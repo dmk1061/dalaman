@@ -138,7 +138,7 @@ export const TAXI_DESTINATIONS: TaxiDestination[] = [
     name: {
       ru: 'Каш',
       en: 'Kaş',
-      de: 'Kaш',
+      de: 'Kaş',
       tr: 'Kaş'
     },
     distanceKm: 148,
@@ -231,3 +231,33 @@ export const FERRY_ROUTES: FerryRoute[] = [
     typicalDuration: '1h 45m'
   }
 ];
+
+export interface ShuttleFare2026 {
+  try: number;
+  eurApprox: number;
+  route: string;
+  direct: boolean;
+}
+
+// SOURCE [28.11.2026]: Официальные тарифы шаттлов MUTTAŞ (Muğla Büyükşehir Belediyesi) и Havaş из аэропорта Даламан (DLM) на сезон 2026 (URL: https://www.muttas.com.tr и https://www.dalamanhavalimani.com)
+export const SHUTTLE_FARES_2026: Record<
+  'fethiye' | 'marmaris' | 'gocek' | 'ortaca' | 'koycegiz' | 'akyaka',
+  ShuttleFare2026
+> = {
+  fethiye: { try: 360, eurApprox: 7, route: 'DLM → Göcek (D400) → Fethiye Otogar', direct: true },
+  marmaris: { try: 500, eurApprox: 9.5, route: 'DLM → Ortaca → Köyceğiz → Gökova → Marmaris Otogar', direct: true },
+  gocek: { try: 260, eurApprox: 5, route: 'DLM → Göcek Yol Ayrımı (D400)', direct: true },
+  ortaca: { try: 260, eurApprox: 5, route: 'DLM → Ortaca (D400)', direct: true },
+  koycegiz: { try: 320, eurApprox: 6, route: 'DLM → Köyceğiz (D400)', direct: true },
+  akyaka: { try: 360, eurApprox: 7, route: 'DLM → Gökova Kavşağı (D400)', direct: true },
+};
+
+// SOURCE [28.11.2026]: Официальный тариф платного тоннеля Гёджек (Göcek Tüneli) на трассе D400 в 2026 году — наличные на шлагбауме не принимаются, оплата через HGS или банковской картой (URL: https://www.dalamanhavalimani.com)
+export const GOCEK_TUNNEL_TOLLS_2026 = {
+  carTry: 75,
+  carEurApprox: 1.4,
+  motorcycleTry: 40,
+  minibusTry: 150,
+  busTry: 185,
+  cashAccepted: false,
+} as const;

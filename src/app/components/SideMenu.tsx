@@ -24,6 +24,9 @@ import {
   FaCocktail,
   FaLandmark,
   FaTree,
+  FaWater,
+  FaAnchor,
+  FaShip,
 } from 'react-icons/fa';
 import LivePortalInformers from './LivePortalInformers';
 
@@ -250,6 +253,34 @@ const SideMenu = ({ isOpen: controlledOpen, onClose, locale: propLocale }: SideM
                 onClose={handleClose}
               />
               <MenuItem
+                icon={<FaWater className="text-sky-600" />}
+                title={
+                  locale === 'ru'
+                    ? 'КАНЬОНЫ, РЕКИ И ОЗЁРА'
+                    : locale === 'de'
+                    ? 'SCHLUCHTEN, FLÜSSE & SEEN'
+                    : locale === 'tr'
+                    ? 'KANYONLAR, NEHİRLER & GÖLLER'
+                    : 'CANYONS, RIVERS & LAKES'
+                }
+                href={localize('/canyons-rivers')}
+                onClose={handleClose}
+              />
+              <MenuItem
+                icon={<FaAnchor className="text-cyan-600" />}
+                title={
+                  locale === 'ru'
+                    ? 'ОСТРОВА, БУХТЫ И ЗАЛИВЫ'
+                    : locale === 'de'
+                    ? 'INSELN, BUCHTEN & GOLF'
+                    : locale === 'tr'
+                    ? 'ADALAR, KOYLAR VE KÖRFEZLER'
+                    : 'ISLANDS, BAYS & COVES'
+                }
+                href={localize('/islands-bays')}
+                onClose={handleClose}
+              />
+              <MenuItem
                 icon={<FaRoute className="text-emerald-600" />}
                 title={locale === 'ru' ? 'МАРШРУТЫ И АТЛАС ТРОП' : 'ROUTES & TRAILS'}
                 href={localize('/routes')}
@@ -267,6 +298,20 @@ const SideMenu = ({ isOpen: controlledOpen, onClose, locale: propLocale }: SideM
                     : 'DIVING & FISHING'
                 }
                 href={localize('/diving-fishing')}
+                onClose={handleClose}
+              />
+              <MenuItem
+                icon={<FaShip className="text-sky-700" />}
+                title={
+                  locale === 'ru'
+                    ? 'ЯХТИНГ И МОРСКИЕ ПРОГУЛКИ'
+                    : locale === 'de'
+                    ? 'YACHTING & BOOTSFAHRTEN'
+                    : locale === 'tr'
+                    ? 'YATÇILIK VE MAVİ YOLCULUK'
+                    : 'YACHTING & BOATING'
+                }
+                href={localize('/yachting')}
                 onClose={handleClose}
               />
               <MenuItem

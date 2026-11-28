@@ -46,6 +46,7 @@ Zwischen **[Kaş](/de/kas)** und Demre schirmt die schmale Insel **Kekova** eine
 ---
 
 ### Siehe auch
+- **[Interaktiver 3D-Hub: Inseln, Buchten & Golf 2026](/de/islands-bays)** — 3D-Karte mit 15 Zielen, Bootskostenrechner & Mavi-Kart-Regeln.
 - **[Yachting und Blaue Reisen](/de/articles/yachting)** — Marinas, Gulet-Routen und mehrtägige Törns.
 - **[Sarsala-Bucht bei Dalaman](/de/articles/sarsala-bay)** — Anfahrt mit dem Auto zu einer Top-Ankerbucht.
 - **[Kille-Bucht bei Göcek](/de/articles/kille-bay)** — schattiges Naturufer unweit der D400.

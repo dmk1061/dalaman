@@ -38,7 +38,8 @@ Deniz tutmasından çekinenler için kıyının en büyük nimeti ise korunaklı
 ---
 
 ### 🔗 İlgili Rehberler
-- **[Adalar, Koylar ve Körfezler](/tr/articles/islands-bays)** — Hamam Koyu, Bedri Rahmi ve Kekova duraklarının hikâyesi.
+- **[İnteraktif 3D Rehber: Yatçılık, Marinalar, Rotalar ve Marketler 2026](/tr/yachting)** — VHF/Lift bilgili 14 marina haritası, 4 Mavi Yolculuk rotası, gerçekçi 2026 kiralama bütçesi, yat/av marketleri ve IYT/RYA rehberi.
+- **[Adalar, Koylar ve Körfezler](/tr/islands-bays)** — Hamam Koyu, Bedri Rahmi ve Kekova duraklarının hikâyesi.
 - **[Bölgede Yat ve Gulet Kiralama](/tr/services/yacht-rental)** — Kaptanlı günlük ve haftalık tekne seçenekleri.
 - **[Göcek Gezi Rehberi](/tr/articles/gocek-guide)** — Marina kıyıları, restoranlar ve koy ulaşımı.
 - **[Ulaşım ve Yunan Adaları Feribotları](/tr/articles/transport)** — Rodos, Meis ve Datça–Bodrum sefer tarifeleri.

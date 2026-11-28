@@ -62,6 +62,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/nightlife',
     '/ancient-cities',
     '/nature-parks',
+    '/canyons-rivers',
+    '/islands-bays',
+    '/yachting',
+    '/yachting/fleet',
+    '/yachting/pilot',
+    '/yachting/school',
     '/articles/airport-dalaman',
     '/articles/transport',
   ];

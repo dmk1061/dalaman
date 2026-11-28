@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { FaPlane, FaBus, FaTaxi, FaCarSide, FaKey, FaCompass, FaSun, FaUtensils, FaLandmark, FaMapMarkedAlt, FaFish, FaPaperPlane, FaWind, FaHotTub, FaShoppingBag, FaChild, FaCocktail, FaTree } from 'react-icons/fa';
+import { FaPlane, FaBus, FaTaxi, FaCarSide, FaKey, FaCompass, FaSun, FaUtensils, FaLandmark, FaMapMarkedAlt, FaFish, FaPaperPlane, FaWind, FaHotTub, FaShoppingBag, FaChild, FaCocktail, FaTree, FaWater, FaAnchor, FaShip } from 'react-icons/fa';
 import { getDictionary, Locale } from '@/lib/dictionary';
 
 type LeftSidebarProps = {
@@ -95,6 +95,18 @@ const LeftSidebar = async ({ locale = 'ru' }: LeftSidebarProps) => {
           : 'Best Bays & Beaches',
       href: '/beaches',
       icon: <FaSun className="text-amber-500" />,
+    },
+    {
+      title:
+        locale === 'ru'
+          ? 'Яхтинг и морские прогулки'
+          : locale === 'de'
+          ? 'Yachting & Bootsfahrten'
+          : locale === 'tr'
+          ? 'Yatçılık ve Mavi Yolculuk'
+          : 'Yachting & Boating',
+      href: '/yachting',
+      icon: <FaShip className="text-sky-700" />,
     },
     {
       title:
@@ -215,6 +227,30 @@ const LeftSidebar = async ({ locale = 'ru' }: LeftSidebarProps) => {
           : 'Nature & National Parks',
       href: '/nature-parks',
       icon: <FaTree className="text-emerald-600" />,
+    },
+    {
+      name:
+        locale === 'ru'
+          ? 'Каньоны, реки и озёра'
+          : locale === 'de'
+          ? 'Schluchten, Flüsse & Seen'
+          : locale === 'tr'
+          ? 'Kanyonlar, Nehirler ve Göller'
+          : 'Canyons, Rivers & Lakes',
+      href: '/canyons-rivers',
+      icon: <FaWater className="text-sky-600" />,
+    },
+    {
+      name:
+        locale === 'ru'
+          ? 'Острова, бухты и заливы'
+          : locale === 'de'
+          ? 'Inseln, Buchten & Golf'
+          : locale === 'tr'
+          ? 'Adalar, Koylar ve Körfezler'
+          : 'Islands, Bays & Coves',
+      href: '/islands-bays',
+      icon: <FaAnchor className="text-cyan-600" />,
     },
   ];
 

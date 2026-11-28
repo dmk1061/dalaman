@@ -1,7 +1,8 @@
 ---
-title: "Dalaman Havalimanı (DLM): Terminaller, HAVAŞ, MUTTAŞ ve Transfer Tarifeleri"
+title: "Dalaman Havalimanı (DLM) ve Uçuş Ağı: Canlı Tablo, Terminaller, Muttaş & Transfer"
 slug: "airport-dalaman"
-description: "Dalaman Havalimanı (DLM) pratik rehberi: İç ve Dış Hatlar geçişi, İstanbul ve Ankara uçuşları, 2026 MUTTAŞ/HAVAŞ ücretleri, UKOME taksi tarifesi ve Göcek Tüneli."
+description: "Dalaman Havalimanı (DLM) kapsamlı yolcu rehberi: resmi YDA canlı uçuş tablosu, T1/T2 geçişi, 2026 MUTTAŞ/HAVAŞ ücretleri, dolmuş aktarmaları, taksi tarifesi ve Göcek Tüneli."
+image: "/images/airport-dlm/hero-dlm-terminal.jpg"
 ---
 
 # Dalaman Havalimanı (DLM): Terminaller, Servisler ve Kıyıya Ulaşım

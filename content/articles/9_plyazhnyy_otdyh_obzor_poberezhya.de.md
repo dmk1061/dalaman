@@ -49,7 +49,8 @@ Auf der **[Halbinsel Datça](/de/articles/datca-peninsula)** folgen an der Südk
 ---
 
 ### Siehe auch
-- **[Inseln, Buchten und Golfe](/de/articles/islands-bays)** — welche Küstenabschnitte sich am besten vom Boot aus erschließen.
+- **[Interaktiver 3D-Hub: Alle 40 Strände 2026](/de/beaches)** — 3D-Karte von Datça bis Kaş, Strandtyp-Filter & aktuelle Eintrittspreise.
+- **[Inseln, Buchten und Golfe](/de/islands-bays)** — welche Küstenabschnitte sich am besten vom Boot aus erschließen.
 - **[Ölüdeniz: Belcekız und Blaue Lagune](/de/articles/oludeniz)** — detaillierte Strand- und Naturparktipps.
 - **[İztuzu-Strand bei Dalyan](/de/articles/iztuzu-beach)** — Naturschutzregeln und Anfahrt per Boot oder Auto.
 - **[Sarıgerme am Flughafen Dalaman](/de/articles/sarigerme-guide)** — sieben Kilometer Sand in zwanzig Minuten ab Terminal.

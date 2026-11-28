@@ -327,7 +327,7 @@ export const REGIONAL_FESTIVALS: RegionalFestivalItem[] = [
       de: 'Auch ohne eigenes Boot genießen Zuschauer Zieleinläufe und das Feuerwerk am 29. Oktober optimal von der Netsel Marina und der Burgmauer.',
       tr: 'Tekneye binmeden de Netsel Marina yürüyüş yolundan ve Marmaris Kalesi çevresinden filo geçişlerini ve 29 Ekim havai fişeklerini izleyebilirsiniz.',
     },
-    relatedHref: '/articles/yachting',
+    relatedHref: '/yachting',
     relatedLabel: {
       ru: 'Гид по яхтингу и маршрутам бухт →',
       en: 'Yachting & Cove Routes Guide →',

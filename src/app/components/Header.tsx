@@ -98,11 +98,11 @@ const Header = async ({ locale = 'ru' }: HeaderProps) => {
         },
         {
           name: locale === 'ru' ? 'Острова, бухты и заливы' : locale === 'de' ? 'Inseln, Buchten & Golf' : locale === 'tr' ? 'Adalar, Koylar ve Körfezler' : 'Islands, Bays & Coves',
-          href: '/articles/islands-bays',
+          href: '/islands-bays',
         },
         {
           name: locale === 'ru' ? 'Каньоны, реки и озёра (Саклыкент)' : locale === 'de' ? 'Schluchten, Flüsse & Seen (Saklıkent)' : locale === 'tr' ? 'Kanyonlar, Nehirler ve Göller' : 'Canyons, Rivers & Lakes (Saklıkent)',
-          href: '/articles/natural-attractions-canyons-rivers-lakes',
+          href: '/canyons-rivers',
         },
         {
           name: dict.header.nav.ancient_cities,
@@ -125,7 +125,7 @@ const Header = async ({ locale = 'ru' }: HeaderProps) => {
           : 'Things to Do',
       href: localize('/collections'),
       dropdown: [
-        { name: dict.header.nav.yachting, href: '/articles/yachting' },
+        { name: dict.header.nav.yachting, href: '/yachting' },
         { name: dict.header.nav.paragliding, href: '/paragliding' },
         { name: dict.header.nav.diving_fishing, href: '/diving-fishing' },
         { name: dict.header.nav.kitesurfing, href: '/kitesurfing' },

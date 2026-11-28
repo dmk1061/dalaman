@@ -47,6 +47,7 @@ Turistik broşürlerde **"12 Adalar"** adıyla geçen bölge aslında tek bir ro
 ---
 
 ### 🔗 İlgili Rehberler
+- **[İnteraktif 3D Rehber: Adalar, Koylar ve Körfezler 2026](/tr/islands-bays)** — 15 noktalı canlı 3D harita, tekne bütçe hesaplayıcı ve Mavi Kart kuralları.
 - **[Yatçılık ve Mavi Yolculuk Rehberi](/tr/articles/yachting)** — Marinalar, Mavi Kart ve gulet kiralama.
 - **[Sarsala Koyu (Dalaman)](/tr/articles/sarsala-bay)** — Fethiye Körfezi'nin ünlü koyuna kara yoluyla iniş.
 - **[Kille Koyu (Göcek)](/tr/articles/kille-bay)** — Çamların gölgesinde sakin bir kaçamak.

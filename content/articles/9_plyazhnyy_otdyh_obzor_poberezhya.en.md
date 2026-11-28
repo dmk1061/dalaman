@@ -50,7 +50,8 @@ Out on the **[Datça Peninsula](/en/articles/datca-peninsula)**, beaches unwind 
 ---
 
 ### 🔗 See Also
-- **[Islands, Coves & Bays: Boat Guide](/en/articles/islands-bays)** — the anchorages you can only reach by sea.
+- **[Interactive 3D Hub: 40 Coastal Beaches 2026](/en/beaches)** — live 3D map from Datça to Kaş, sand/pebble filters & 2026 entry/club prices.
+- **[Islands, Coves & Bays: Boat Guide](/en/islands-bays)** — the anchorages you can only reach by sea.
 - **[Ölüdeniz & Blue Lagoon Guide](/en/articles/oludeniz)** — pairing the lagoon with Babadağ and Butterfly Valley.
 - **[İztuzu Beach & Dalyan Delta](/en/articles/iztuzu-beach)** — visiting loggerhead turtle sands responsibly.
 - **[Sarıgerme Near Dalaman Airport](/en/articles/sarigerme-guide)** — 7 km of family-friendly sand 20 minutes from arrivals.

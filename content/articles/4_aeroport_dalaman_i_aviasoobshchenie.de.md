@@ -1,7 +1,8 @@
 ---
-title: "Flughafen Dalaman (DLM): Terminals, Havaş & Muttaş Shuttle, Taxipreise 2026"
+title: "Flughafen Dalaman (DLM) & Flugverkehr: Live-Flugtafel, Terminals & Muttaş-Busse"
 slug: "airport-dalaman"
-description: "Praxisguide für die Ankunft in Dalaman (DLM): Weg zwischen T1 und T2, Shuttlebusse nach Fethiye und Marmaris, offizielle Taxipreise 2026 und der Göcek-Tunnel."
+description: "Praxisguide für Dalaman (DLM): Live-Tafel von YDA, Weg zwischen T1 und T2, Shuttlebusse nach Fethiye und Marmaris, Dolmuş-Umstiege, Taxipreise 2026 und der Göcek-Tunnel."
+image: "/images/airport-dlm/hero-dlm-terminal.jpg"
 ---
 
 # Flughafen Dalaman (DLM): Ankunft, Shuttlebusse und Weiterfahrt

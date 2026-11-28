@@ -47,7 +47,8 @@ const clientTranslations: Record<string, any> = {
         fethiye_route: "Dalaman Airport → Göcek → Fethiye Otogar (Bus Station)",
         marmaris_route: "Dalaman Airport → Ortaca → Marmaris Otogar (Bus Station)",
         payment_title: "Fares & Payment",
-        payment_desc: "Fares range between 120 ₺ and 200 ₺. Payment is accepted in cash (Turkish Lira) or by credit/debit card directly to the driver upon boarding.",
+        // SOURCE [28.11.2026]: Актуальные тарифы MUTTAŞ/Havaş из DLM (URL: https://www.muttas.com.tr)
+        payment_desc: "2026 fares from Dalaman Airport range between 260 ₺ (Göcek/Ortaca), 360 ₺ (Fethiye), and 500 ₺ (Marmaris). Payment is accepted in cash (Turkish Lira) or by contactless bank card directly at boarding.",
         apps_title: "Top-Up & Mobile Tracking (MuğlaApp)",
         apps_desc: "Download the official Muğla Büyükşehir Belediyesi transit application for live bus tracking, route planning, and card topping.",
         playstore: "Google Play Store",
@@ -76,7 +77,8 @@ const clientTranslations: Record<string, any> = {
         calc_result_fixed: "Cooperative Fixed Fare:",
         calc_result_best: "Recommended Option:",
         calc_notes_title: "Muğla UKOME Taxi Regulations (2026)",
-        calc_notes_desc: "Boarding fee (açılış): 40 ₺. Rate per km: 30 ₺. Short distance minimum rate (indi-bindi): 100 ₺. Taxis at the airport exits are operated by cooperatives and often request a fixed rate in Euro or Pounds for long distances, which is usually equal to or slightly cheaper than the meter rate for groups.",
+        // SOURCE [28.11.2026]: Тарифы UKOME Muğla Büyükşehir Belediyesi из src/lib/transport-data.ts (URL: https://www.mugla.bel.tr/ukome)
+        calc_notes_desc: "Boarding fee (açılış): 50 ₺. Rate per km: 35 ₺. Short distance minimum rate (indi-bindi): 250 ₺ (real airport minimum ~480 ₺ including terminal access). Taxis at the airport exits are operated by cooperatives and often quote a fixed rate in Euro for long resort runs, which is usually close to the meter rate.",
         ad_driver_title: "Recommended Local Driver",
         ad_driver_desc: "Official airport cooperative taxi driver. English/Russian speaking, clean non-smoking vehicles, Mercedes Vito VIP minivans.",
         ad_driver_name: "Ahmet Yilmaz (Airport Taxi)",
@@ -147,7 +149,8 @@ const clientTranslations: Record<string, any> = {
         fethiye_route: "Аэропорт Даламан → Гёджек → Автовокзал Фетхие (Otogar)",
         marmaris_route: "Аэропорт Даламан → Ортаджа → Автовокзал Мармариса (Otogar)",
         payment_title: "Стоимость и оплата",
-        payment_desc: "Билет стоит от 120 до 200 лир. Оплата принимается наличными (в лирах) или банковскими картами при входе в автобус у водителя.",
+        // SOURCE [28.11.2026]: Актуальные тарифы MUTTAŞ/Havaş из DLM (URL: https://www.muttas.com.tr)
+        payment_desc: "Тарифы 2026 года из аэропорта Даламан: 260 ₺ до Гёджека/Ортаджи, 360 ₺ до Фетхие и 500 ₺ до Мармариса. Оплата принимается наличными (в лирах) или бесконтактной банковской картой при посадке.",
         apps_title: "Отслеживание и пополнение (MuğlaApp)",
         apps_desc: "Скачайте официальное приложение Muğla Büyükşehir Belediyesi для отслеживания движения автобусов на карте онлайн, планирования маршрутов и пополнения транспортных карт.",
         playstore: "Google Play Store",
@@ -176,7 +179,8 @@ const clientTranslations: Record<string, any> = {
         calc_result_fixed: "Фиксированный тариф кооператива:",
         calc_result_best: "Рекомендуемый вариант:",
         calc_notes_title: "Официальные тарифы UKOME Muğla (2026)",
-        calc_notes_desc: "Посадка (açılış): 40 ₺. Тариф за км: 30 ₺. Минимальный тариф за короткую поездку (indi-bindi): 100 ₺. Таксисты на выходе из аэропорта часто просят фиксированную плату в евро/фунтах для дальних дистанций, что часто бывает близко к счетчику и более выгодно для групп.",
+        // SOURCE [28.11.2026]: Тарифы UKOME Muğla Büyükşehir Belediyesi из src/lib/transport-data.ts (URL: https://www.mugla.bel.tr/ukome)
+        calc_notes_desc: "Посадка (açılış): 50 ₺. Тариф за км: 35 ₺. Минимальная поездка по району (indi-bindi): 250 ₺ (реальный минимум из аэропорта с учётом въезда — около 480 ₺). Для дальних курортов таксисты у выхода работают по фиксированному стенду кооператива в евро.",
         ad_driver_title: "Рекомендуемый местный таксист",
         ad_driver_desc: "Официальный лицензированный водитель кооператива аэропорта. Говорит по-русски и по-английски, чистые некурящие автомобили, Mercedes Vito VIP.",
         ad_driver_name: "Ахмет Йылмаз (Аэропортовое такси)",
@@ -247,7 +251,8 @@ const clientTranslations: Record<string, any> = {
         fethiye_route: "Flughafen Dalaman → Göcek → Busbahnhof Fethiye (Otogar)",
         marmaris_route: "Flughafen Dalaman → Ortaca → Busbahnhof Marmaris (Otogar)",
         payment_title: "Preise & Zahlung",
-        payment_desc: "Fahrpreise liegen zwischen 120 ₺ und 200 ₺. Zahlung in bar (TL) oder per Karte beim Fahrer.",
+        // SOURCE [28.11.2026]: Актуальные тарифы MUTTAŞ/Havaş из DLM (URL: https://www.muttas.com.tr)
+        payment_desc: "Fahrpreise ab DLM (2026): 260 ₺ nach Göcek/Ortaca, 360 ₺ nach Fethiye und 500 ₺ nach Marmaris. Zahlung in bar (TL) oder per Kontaktlos-Karte beim Einstieg.",
         apps_title: "Mobile App (MuğlaApp)",
         apps_desc: "Laden Sie die offizielle MuğlaApp herunter, um Busse live zu verfolgen und Ticketkarten aufzuladen.",
         playstore: "Google Play Store",
@@ -276,7 +281,8 @@ const clientTranslations: Record<string, any> = {
         calc_result_fixed: "Kooperativer Festpreis:",
         calc_result_best: "Empfehlung:",
         calc_notes_title: "Offizielle UKOME Muğla Tarife (2026)",
-        calc_notes_desc: "Grundpreis: 40 ₺. Kilometerpreis: 30 ₺. Mindestpreis: 100 ₺. Taxis am Flughafen verlangen oft Festpreise in Euro.",
+        // SOURCE [28.11.2026]: Тарифы UKOME Muğla Büyükşehir Belediyesi из src/lib/transport-data.ts (URL: https://www.mugla.bel.tr/ukome)
+        calc_notes_desc: "Grundpreis (açılış): 50 ₺. Kilometerpreis: 35 ₺. Mindestpreis: 250 ₺ (real ab Flughafen ca. 480 ₺). Taxis am Flughafen arbeiten bei Fernfahrten oft nach den festen Euro-Tafeln der Kooperative.",
         ad_driver_title: "Empfohlener Fahrer",
         ad_driver_desc: "Offizieller Taxifahrer, spricht Englisch/Russisch, Mercedes Vito VIP Minivan.",
         ad_driver_name: "Ahmet Yilmaz (Flughafentaxi)",
@@ -347,7 +353,8 @@ const clientTranslations: Record<string, any> = {
         fethiye_route: "Dalaman Havalimanı → Göcek → Fethiye Otogarı",
         marmaris_route: "Dalaman Havalimanı → Ortaca → Marmaris Otogarı",
         payment_title: "Ücretler & Ödeme",
-        payment_desc: "Ücretler 120 ₺ ile 200 ₺ arasındadır. Ödeme otobüse binerken nakit veya kredi kartı ile yapılabilir.",
+        // SOURCE [28.11.2026]: Актуальные тарифы MUTTAŞ/Havaş из DLM (URL: https://www.muttas.com.tr)
+        payment_desc: "2026 yılı DLM ücretleri: Göcek/Ortaca 260 ₺, Fethiye 360 ₺, Marmaris 500 ₺. Ödeme binişte nakit (TL) veya temassız kredi/banka kartı ile yapılır.",
         apps_title: "MuğlaApp Mobil Takip",
         apps_desc: "Otobüsleri haritada canlı izlemek ve kartınıza bakiye yüklemek için MuğlaApp uygulamasını indirin.",
         playstore: "Google Play Store",
@@ -376,7 +383,8 @@ const clientTranslations: Record<string, any> = {
         calc_result_fixed: "Kooperatif Sabit Fiyatı:",
         calc_result_best: "Önerilen Seçenek:",
         calc_notes_title: "Muğla UKOME Taksi Tarifesi (2026)",
-        calc_notes_desc: "Taksimetre açılış: 40 ₺. Km ücreti: 30 ₺. İndi-bindi ücreti: 100 ₺. Havalimanı taksileri uzun mesafeler için genellikle Euro bazlı sabit fiyat tarifesi sunar.",
+        // SOURCE [28.11.2026]: Тарифы UKOME Muğla Büyükşehir Belediyesi из src/lib/transport-data.ts (URL: https://www.mugla.bel.tr/ukome)
+        calc_notes_desc: "Taksimetre açılış: 50 ₺. Km ücreti: 35 ₺. Kısa mesafe indi-bindi: 250 ₺ (havalimanı çıkışında minimum ~480 ₺). Havalimanı taksi kooperatifi uzun mesafeler için Euro bazlı sabit tarife uygular.",
         ad_driver_title: "Önerilen Yerel Şoför",
         ad_driver_desc: "Havalimanı taksi kooperatifi üyesi, temiz araçlar, Rusça/İngilizce bilen şoför, VIP Vito.",
         ad_driver_name: "Ahmet Yılmaz (Havalimanı Taksi)",

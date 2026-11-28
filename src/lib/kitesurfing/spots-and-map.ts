@@ -828,7 +828,7 @@ export const NO_KITE_ZONES: NoKiteZone[] = [
       de: 'Besser in Göcek: Yachtcharter-Guide →',
       tr: 'Göcek’te doğrusu: Yatçılık & Koy Rehberi →',
     },
-    alternativeHref: '/articles/yachting',
+    alternativeHref: '/yachting',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=36.7494,28.9250',
   },
   {

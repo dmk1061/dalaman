@@ -40,7 +40,8 @@ You don't need a private yacht budget to spend all day on the water:
 ---
 
 ### 🔗 See Also
-- **[Islands, Bays & Hidden Coves](/en/articles/islands-bays)** — cove-by-cove breakdown from Gökova to Kekova.
+- **[Interactive 3D Hub: Yachting, Marinas, Cruises & Marine Shops 2026](/en/yachting)** — 3D map of 14 marinas & boatyards (VHF, Travel Lift, Port of Entry), 4 day-by-day Blue Cruises, realistic 2026 charter calculator & IYT/RYA skipper guide.
+- **[Islands, Bays & Hidden Coves](/en/islands-bays)** — cove-by-cove breakdown from Gökova to Kekova.
 - **[Yacht & Gulet Charter Service Hub](/en/services/yacht-rental)** — private day boats and skippered weekly cruises.
 - **[Göcek Town Guide](/en/articles/gocek-guide)** — waterfront promenades, marinas, and dockside dining.
 - **[Regional Transport & Greece Ferries](/en/articles/transport)** — schedules and port rules for Rhodes, Meis, and Symi.

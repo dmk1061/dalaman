@@ -27,7 +27,7 @@ const slugImages: Record<string, string> = {
     'diving': '/api/images/locations/kas/beach/limangzi/limangzi.jpg',
     'paragliding': '/dalaman2.jpg',
     'trekking': '/dalaman2.jpg',
-    'airport-dalaman': '/dalaman1.jpg',
+    'airport-dalaman': '/images/airport-dlm/hero-dlm-terminal.jpg',
     'transport': '/dalaman1.jpg',
     'real-estate': '/dalaman2.jpg',
     'climate-and-seasons': '/hero-bg.jpg',

@@ -3,7 +3,7 @@ import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
 import Image from 'next/image';
 import Link from 'next/link';
-import { FaHeart, FaUserFriends, FaUtensils, FaCompass, FaChevronRight, FaMountain, FaCalendarAlt, FaFish, FaPaperPlane, FaWind, FaHotTub, FaShoppingBag, FaChild, FaCocktail, FaLandmark, FaTree } from 'react-icons/fa';
+import { FaHeart, FaUserFriends, FaUtensils, FaCompass, FaChevronRight, FaMountain, FaCalendarAlt, FaFish, FaPaperPlane, FaWind, FaHotTub, FaShoppingBag, FaChild, FaCocktail, FaLandmark, FaTree, FaWater, FaAnchor, FaShip } from 'react-icons/fa';
 import { getDictionary, Locale } from '@/lib/dictionary';
 import { Metadata } from 'next';
 import { buildPageMetadata } from '@/lib/seo';
@@ -247,6 +247,69 @@ const getCollections = (locale: string, dict: any) => [
             : '3D map of 15 reserves from İztuzu DEKAMER & glacial Saklıkent Gorge to Azmak River & Kıdrak: river temps (+6–40 °C), heat-escape picker & 2026 laws.',
         color: "bg-emerald-700",
         href: `/${locale}/nature-parks`
+    },
+    {
+        title: locale === 'ru'
+            ? 'Каньоны, реки, водопады и озёра 3D'
+            : locale === 'de'
+            ? 'Schluchten, Flüsse & Seen 3D'
+            : locale === 'tr'
+            ? 'Kanyonlar, Nehirler ve Göller 3D'
+            : 'Canyons, Rivers, Waterfalls & Lakes 3D',
+        image: "/api/images/locations/fethiye/todo/saklikent/saklikent.jpg",
+        tag: locale === 'ru' ? 'Реки 3D' : locale === 'de' ? 'Flüsse 3D' : locale === 'tr' ? 'Kanyon 3D' : 'Rivers 3D',
+        icon: <FaWater />,
+        description: locale === 'ru'
+            ? '3D-карта 13 водных локаций: Саклыкент (+8 °C), Гизликент, рафтинг Даламан, Юварлакчай, река Азмак, оз. Кёйджегиз, чек-листы обуви и готовые петли дня.'
+            : locale === 'de'
+            ? '3D-Karte für 13 Gewässer: Saklıkent-Schlucht (+8 °C), Gizlikent, Dalaman-Rafting, Yuvarlakçay, Azmak-Fluss, Köyceğiz-See & Packlisten.'
+            : locale === 'tr'
+            ? 'Saklıkent (+8 °C), Gizlikent, Dalaman rafting, Yuvarlakçay, Azmak ve Köyceğiz Gölü dahil 13 noktalı 3D harita, ekipman listeleri ve günlük rotalar.'
+            : '3D map of 13 water escapes: Saklıkent Gorge (+8 °C), Gizlikent Falls, Dalaman Grade 3–4 rafting, Yuvarlakçay, Azmak River & Köyceğiz Lake.',
+        color: "bg-sky-700",
+        href: `/${locale}/canyons-rivers`
+    },
+    {
+        title: locale === 'ru'
+            ? 'Острова, бухты и заливы 3D'
+            : locale === 'de'
+            ? 'Inseln, Buchten & Golf 3D'
+            : locale === 'tr'
+            ? 'Adalar, Koylar ve Körfezler 3D'
+            : 'Islands, Bays & Anchorages 3D',
+        image: "/api/images/locations/gocek/beach/bedri/bedri3.jpg",
+        tag: locale === 'ru' ? 'Море 3D' : locale === 'de' ? 'Inseln 3D' : locale === 'tr' ? 'Adalar 3D' : 'Bays 3D',
+        icon: <FaAnchor />,
+        description: locale === 'ru'
+            ? '3D-карта 15 островов и бухт: 12 островов Гёчека, Седир, Кекова, Сарсала, Экинджик, Гемилер и Селимие + калькулятор стоимости яхты на 1–10 чел.'
+            : locale === 'de'
+            ? '3D-Karte für 15 Inseln & Buchten: 12 Inseln Göcek, Sedir, Kekova, Sarsala, Selimiye & Gemiler + Charter-Rechner für 1–10 Pers.'
+            : locale === 'tr'
+            ? 'Göcek 12 Adalar, Sedir, Kekova, Sarsala, Ekincik, Selimiye ve Gemiler dahil 15 noktalı 3D harita ve 1–10 kişilik tekne bütçe hesaplayıcı.'
+            : '3D map of 15 islands & coves: Göcek 12 Islands, Sedir, Kekova, Sarsala, Ekincik, Selimiye & Gemiler + interactive 1–10 guest boat cost calculator.',
+        color: "bg-cyan-700",
+        href: `/${locale}/islands-bays`
+    },
+    {
+        title: locale === 'ru'
+            ? 'Яхтинг, марины и Голубые круизы 3D'
+            : locale === 'de'
+            ? 'Yachting, Marinas & Blaue Reisen 3D'
+            : locale === 'tr'
+            ? 'Yatçılık, Marinalar ve Mavi Yolculuk 3D'
+            : 'Yachting, Marinas & Blue Cruises 3D',
+        image: "/images/nightlife/fethiye-marina.jpg",
+        tag: locale === 'ru' ? 'Яхтинг 3D' : locale === 'de' ? 'Yachting 3D' : locale === 'tr' ? 'Yatçılık 3D' : 'Yachting 3D',
+        icon: <FaShip />,
+        description: locale === 'ru'
+            ? '3D-карта 14 марин и верфей (VHF, Travel-Lift, Port of Entry), 4 маршрута по дням, калькулятор сметы с Transitlog, магазины запчастей и ПО, школы IYT/RYA и FindACrew.'
+            : locale === 'de'
+            ? '3D-Karte von 14 Marinas & Werften (VHF, Lift, Zoll), 4 Mehrtagestörns, Charter-Rechner inkl. Transitlog, Ausrüster- & Angelshops sowie IYT/RYA-Infos.'
+            : locale === 'tr'
+            ? '14 marina ve tersanenin 3D haritası (VHF, Lift, Gümrük), 4 Mavi Yolculuk rotası, Transitlog dahil bütçe hesaplayıcı, yat/av marketleri ve IYT/RYA rehberi.'
+            : '3D map of 14 marinas & boatyards (VHF, Travel Lift, Port of Entry), 4 day-by-day Blue Cruises, full 2026 charter calculator, marine/tackle shops & IYT/RYA guide.',
+        color: "bg-sky-800",
+        href: `/${locale}/yachting`
     }
 ];
 

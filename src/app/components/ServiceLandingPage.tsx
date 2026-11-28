@@ -185,8 +185,8 @@ const servicesRegistry: Record<string, ServiceItem> = {
             tr: "Tahmini 2026 fiyatları: Gruplar için günlük özel tekne kiralama (~350-700 €/gün), Haftalık katamaran çarteri (~3.500-6.500 €/hafta)."
         },
         guides: [
-            { slug: "yachting", label: { ru: "Полный гид по яхтингу и морским прогулкам", en: "Comprehensive Yachting & Blue Cruise Guide", de: "Ausführlicher Leitfaden für Yachting & Blaue Reisen", tr: "Kapsamlı Yatçılık ve Mavi Yolculuk Rehberi" } },
-            { slug: "islands-bays", label: { ru: "Острова, бухты и заливы Ликийского побережья", en: "Top Islands, Bays, and Secluded Coves", de: "Schönste Inseln, Buchten und Ankerplätze", tr: "Likya Kıyılarının En Güzel Koyları ve Adaları" } }
+            { slug: "yachting", href: "/yachting", label: { ru: "Интерактивный хаб: Яхтинг, марины, маршруты и верфи 2026 (3D-карта)", en: "Interactive Hub: Yachting, Marinas, Cruises & Yards 2026 (3D Map)", de: "Interaktiver Hub: Yachting, Marinas & Blaue Reisen (3D-Karte)", tr: "İnteraktif Rehber: Yatçılık, Marinalar ve Mavi Yolculuk (3D)" } },
+            { slug: "islands-bays", href: "/islands-bays", label: { ru: "Интерактивный хаб: Острова, бухты и заливы (3D-карта и калькулятор лодок)", en: "Interactive Hub: Islands, Bays & Coves (3D Map & Boat Calculator)", de: "Interaktiver Hub: Inseln, Buchten & Golf (3D-Karte & Bootsrechner)", tr: "İnteraktif Rehber: Adalar, Koylar ve Körfezler (3D Harita ve Tekne Hesaplayıcı)" } }
         ],
         heroBg: "/api/images/locations/gocek/beach/dresort/dresort.jpg"
     },
@@ -353,6 +353,8 @@ const servicesRegistry: Record<string, ServiceItem> = {
         guides: [
             { slug: "ancient-cities-hub", href: "/ancient-cities", label: { ru: "Интерактивный хаб: Античные города Ликии и Карии (3D-карта и билеты 2026)", en: "Interactive Hub: Ancient Cities of Lycia & Caria (3D Map & 2026 Pass Calc)", de: "Interaktiver Hub: Antike Städte Lykiens & Kariens (3D-Karte & Ticketcheck)", tr: "İnteraktif Rehber: Likya ve Karya Antik Kentleri (3D Harita ve Biletler)" } },
             { slug: "nature-parks-hub", href: "/nature-parks", label: { ru: "Интерактивный хаб: Нацпарки, заповедники, каньоны и реки (3D-карта)", en: "Interactive Hub: National Parks, Turtle Reserves & Canyons (3D Map)", de: "Interaktiver Hub: Nationalparks, Schutzgebiete & Schluchten (3D-Karte)", tr: "İnteraktif Rehber: Millî Parklar, Kanyonlar ve Koruma Alanları (3D)" } },
+            { slug: "canyons-rivers-hub", href: "/canyons-rivers", label: { ru: "Интерактивный хаб: Каньоны, реки, водопады и озёра (3D-карта и чек-листы)", en: "Interactive Hub: Canyons, Rivers, Waterfalls & Lakes (3D Map & Gear)", de: "Interaktiver Hub: Schluchten, Flüsse, Wasserfälle & Seen (3D-Karte)", tr: "İnteraktif Rehber: Kanyonlar, Nehirler, Şelaleler ve Göller (3D)" } },
+            { slug: "islands-bays-hub", href: "/islands-bays", label: { ru: "Интерактивный хаб: Острова, бухты и заливы (3D-карта и расчёт яхты)", en: "Interactive Hub: Islands, Bays & Coves (3D Map & Boat Calculator)", de: "Interaktiver Hub: Inseln, Buchten & Golf (3D-Karte & Bootsrechner)", tr: "İnteraktif Rehber: Adalar, Koylar ve Körfezler (3D ve Tekne Hesabı)" } },
             { slug: "paragliding-hub", href: "/paragliding", label: { ru: "Интерактивный хаб: Параглайдинг (Бабадаг 3D, слоты и цены)", en: "Interactive Hub: Paragliding (Babadağ 3D, Slots & Prices)", de: "Interaktiver Hub: Paragliding (Babadağ 3D, Zeiten & Preise)", tr: "İnteraktif Rehber: Yamaç Paraşütü (Babadağ 3D, Saatler & Fiyatlar)" } },
             { slug: "kitesurfing-hub", href: "/kitesurfing", label: { ru: "Интерактивный хаб: Кайт и виндсёрфинг (Акьяка, Датча, Сарыгерме)", en: "Interactive Hub: Kite & Windsurfing (Akyaka, Datça, Sarıgerme)", de: "Interaktiver Hub: Kite & Windsurfen (Akyaka, Datça, Sarıgerme)", tr: "İnteraktif Rehber: Kite & Rüzgar Sörfü (Akyaka, Datça, Sarıgerme)" } },
             { slug: "thermal-spa-hub", href: "/thermal-spa", label: { ru: "Интерактивный хаб: Горячие источники, хаммамы и СПА (Султание, Даламан)", en: "Interactive Hub: Hot Springs, Hammams & Spas (Sultaniye, Dalaman)", de: "Interaktiver Hub: Thermalquellen, Hamam & Spa (Sultaniye, Dalaman)", tr: "İnteraktif Rehber: Kaplıcalar, Hamam ve Spa (Sultaniye, Dalaman)" } },
@@ -525,7 +527,7 @@ const servicesRegistry: Record<string, ServiceItem> = {
         guides: [
             { slug: "diving-fishing", href: "/diving-fishing", label: { ru: "Интерактивный хаб: Дайвинг, рыбалка и энциклопедия рыб", en: "Interactive Hub: Diving, Fishing & Fish Encyclopedia", de: "Interaktiver Hub: Tauchen, Angeln & Fisch-Enzyklopädie", tr: "İnteraktif Rehber: Dalış, Balıkçılık ve Balık Ansiklopedisi" } },
             { slug: "diving-and-tuna-fishing", label: { ru: "Подробный гид по подводной охоте и рыбалке в регионе", en: "Detailed Spearfishing & Sport Fishing Guide", de: "Ausführlicher Leitfaden zum Fischen & Unterwasserjagd", tr: "Detaylı Sportif Balıkçılık ve Zıpkın Avı Rehberi" } },
-            { slug: "yachting", label: { ru: "Аренда яхт и морские прогулки", en: "Yacht Charters & Private Boat Excursions", de: "Yachtcharter & Bootsausflüge", tr: "Yat Kiralama ve Özel Tekne Gezileri" } }
+            { slug: "yachting", href: "/yachting", label: { ru: "Интерактивный хаб: Яхтинг, марины, верфи и магазины (3D)", en: "Interactive Hub: Yachting, Marinas & Marine Shops (3D)", de: "Interaktiver Hub: Yachting, Marinas & Shops (3D)", tr: "İnteraktif Rehber: Yatçılık, Marinalar ve Marketler (3D)" } }
         ],
         heroBg: "/api/images/locations/fethiye/beach/belcekiz/belcekiz.jpg"
     },

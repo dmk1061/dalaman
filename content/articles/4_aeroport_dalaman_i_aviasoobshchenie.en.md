@@ -1,7 +1,8 @@
 ---
-title: "Dalaman Airport (DLM) Guide: Terminals, Muttaş/Havaş Shuttles & Transfers"
+title: "Dalaman Airport (DLM) & Flights Hub: Live YDA Board, Muttaş Shuttles & Transfers"
 slug: "airport-dalaman"
-description: "Practical guide to Dalaman International Airport (DLM): T1 vs T2, free Wi-Fi, Muttaş & Havaş shuttle fares to Fethiye and Marmaris, 2026 taxi rates, and the Göcek Tunnel toll."
+description: "Unified guide to Dalaman International Airport (DLM): live YDA flight board, T1 vs T2, free Wi-Fi, Muttaş & Havaş shuttles, dolmuş links, 2026 taxi rates, and the Göcek Tunnel toll."
+image: "/images/airport-dlm/hero-dlm-terminal.jpg"
 ---
 
 # Dalaman Airport (DLM): Terminals, Shuttles & Getting to Your Resort

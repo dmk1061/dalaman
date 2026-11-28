@@ -37,7 +37,8 @@ Göcek ist der führende Ausgangshafen für die berühmte Route der **„12 Inse
 ---
 
 ### Siehe auch
-- **[Inseln, Buchten und Golfe](/de/articles/islands-bays)** — detaillierte Übersicht aller Buchten in Göcek, Bozburun & Kekova.
+- **[Interaktiver 3D-Hub: Yachting, Marinas, Törns & Werften 2026](/de/yachting)** — 3D-Karte von 14 Marinas & Werften (VHF, Lift, Zoll), 4 Mehrtagestörns, Charter-Rechner, Chandlery-/Angelshops & Skipper-Tipps.
+- **[Inseln, Buchten und Golfe](/de/islands-bays)** — detaillierte Übersicht aller Buchten in Göcek, Bozburun & Kekova.
 - **[Yachtcharter und Gulets in Dalaman](/de/services/yacht-rental)** — passende Schiffe mit Skipper für Tagestour oder Woche.
 - **[Göcek Reiseführer](/de/articles/gocek-guide)** — Promenade, Marinas und Restaurants.
 - **[Transport & Fähren nach Griechenland](/de/articles/transport)** — Linienfähren nach Rhodos und Meis im Überblick.

@@ -48,7 +48,8 @@ Kıyı arayanların üç klasik durağı ise şunlardır:
 ---
 
 ### 🔗 İlgili Rehberler
-- **[Adalar, Koylar ve Körfezler: Deniz Rehberi](/tr/articles/islands-bays)** — Yalnızca tekneyle ulaşılan bakir noktalar.
+- **[İnteraktif 3D Rehber: Kıyının Tüm 40 Plajı (2026)](/tr/beaches)** — Datça’dan Kaş’a 3D harita, kum/çakıl filtreleri ve güncel 2026 giriş ücretleri.
+- **[Adalar, Koylar ve Körfezler: Deniz Rehberi](/tr/islands-bays)** — Yalnızca tekneyle ulaşılan bakir noktalar.
 - **[Ölüdeniz Rehberi](/tr/articles/oludeniz)** — Belcekız, Mavi Lagün, Babadağ ve Kelebekler Vadisi.
 - **[İztuzu Plajı ve Dalyan Deltası](/tr/articles/iztuzu-beach)** — Caretta kuralları ve nehir motorları.
 - **[Sarıgerme Rehberi](/tr/articles/sarigerme-guide)** — Havalimanına en yakın aile dostu kum sahil.
