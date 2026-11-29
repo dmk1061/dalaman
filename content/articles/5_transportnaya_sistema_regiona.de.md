@@ -2,6 +2,7 @@
 title: "Öffentlicher Verkehr von Datça bis Kaş: Dolmuş, Muttaş, Taxi & Fähren"
 slug: "transport"
 description: "Ohne Mietwagen an der Lykischen Küste: MuğlaKart-Preise 2026, Dolmuş-Sprüche, Taxiknöpfe an der Straße sowie Fähren nach Rhodos, Meis und Bodrum."
+image: "/images/transport/dolmus-fethiye.jpg"
 ---
 
 # Unterwegs zwischen Datça und Kaş: Dolmuş, Busse, Taxis und Fähren

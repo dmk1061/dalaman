@@ -1,6 +1,7 @@
 ---
 title: "Turkish Residency Permit (İkamet) Around Dalaman: 2026 Relocation Guide"
 slug: "residency-permit"
+image: "/images/nature-parks/azmak-river.jpg"
 description: "Moving to Dalaman, Fethiye or Kaş in 2026: 90/180-day visa-free rules, why touristic rental permits get rejected, $200k TAPU residency, e-ikamet portal steps, banking & IMEI rules."
 ---
 

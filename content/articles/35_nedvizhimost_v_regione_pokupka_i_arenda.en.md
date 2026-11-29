@@ -1,6 +1,7 @@
 ---
 title: "Real Estate Around Dalaman & Fethiye (2026): Buying, Renting & Property Laws"
 slug: "real-estate"
+image: "/images/islands-bays/selimiye-bay.jpg"
 description: "Property market guide from Datça to Kaş in 2026: district breakdown, the $200,000 USD residency threshold, $400k citizenship, Law №7464 Airbnb rules, 4% Tapu tax, and due diligence."
 ---
 

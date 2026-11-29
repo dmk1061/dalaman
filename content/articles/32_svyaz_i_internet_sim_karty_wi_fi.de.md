@@ -2,6 +2,7 @@
 title: "Internet & SIM-Karte Türkei 2026: eSIM-Sperre, EU-Roaming-Falle & 120 Tage"
 slug: "mobile-connection-and-internet-sim-cards"
 description: "Wichtig für DACH-Urlauber vor dem Flug nach Dalaman: Warum die Türkei nicht im EU-Roaming liegt, eSIM wegen BTK-Sperre vorab installieren, Turkcell-Preise & 120-Tage-IMEI-Regel."
+image: "/images/airport-dlm/dlm-terminal-exterior.jpg"
 ---
 
 # Mobilfunk & Internet in Dalaman 2026: Keine Kostenfalle nach der Landung
@@ -28,7 +29,7 @@ Wenn Sie länger als drei Wochen bleiben, eine türkische Telefonnummer (z. B. f
 
 **Was sie kostet und wo Sie kaufen sollten (Stand 2026):**
 * Für jede türkische SIM-Karte gilt **Ausweispflicht mit Original-Reisepass** (oder anerkanntem Reisedokument zur Registrierung; mit dem deutschen Personalausweis lehnen manche lokale Shops die Tourist-SIM-Freischaltung technisch ab — nehmen Sie dafür am besten Ihren Reisepass mit).
-* In **offiziellen Stadtläden** von Dalaman, Fethiye oder Marmaris kostet ein typisches *Tourist Welcome Pack* (~20 GB Daten, 200 Gesprächsminuten, meist Messenger-Flat auf 28 Tage) rund **1.800 ₺ (~32 €)**.
+* In **offiziellen Stadtläden** von Dalaman, Fethiye oder Marmaris kostet ein typisches *Tourist Welcome Pack* (~20 GB Daten, 200 Gesprächsminuten auf 28 Tage) rund **1.000–1.800 ₺ (~23–42 € je nach Anbieter)**.
 * **Kaufen Sie am Flughafen nur im Notfall:** Händler im Ankunftsbereich von Dalaman berechnen für dasselbe Paket oft **45–60 €**. Für die erste Fahrt in die Unterkunft reichen 240 Minuten kostenloses `DLM free Wi-Fi` am Terminal oder Ihre zu Hause geladene eSIM völlig aus.
 
 ## 120-Tage-Regel und IMEI-Steuer (wichtig für Überwinterer)

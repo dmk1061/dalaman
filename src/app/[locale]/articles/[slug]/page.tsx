@@ -16,7 +16,17 @@ import Sidebar from '@/app/components/Sidebar';
 import ArticleActions from '@/app/components/ArticleActions';
 
 const articlesDirectory = path.join(process.cwd(), 'content/articles');
-const STATIC_ARTICLE_ROUTES = new Set(['airport-dalaman', 'transport']);
+const STATIC_ARTICLE_ROUTES = new Set([
+  'airport-dalaman',
+  'transport',
+  'travel-budget-and-money-saving-tips',
+  'currency-exchange-and-payments',
+  'mobile-connection-and-internet-sim-cards',
+  'climate-and-seasons',
+  'residency-permit',
+  'useful-contacts',
+  'real-estate',
+]);
 
 const slugImages: Record<string, string> = {
     'history': '/api/images/locations/dacha/ruine/knidos/knidos.jpg',
@@ -28,11 +38,14 @@ const slugImages: Record<string, string> = {
     'paragliding': '/dalaman2.jpg',
     'trekking': '/dalaman2.jpg',
     'airport-dalaman': '/images/airport-dlm/hero-dlm-terminal.jpg',
-    'transport': '/dalaman1.jpg',
-    'real-estate': '/dalaman2.jpg',
-    'climate-and-seasons': '/hero-bg.jpg',
-    'useful-contacts': '/dalaman1.jpg',
-    'residency-permit': '/dalaman2.jpg',
+    'transport': '/images/transport/dolmus-fethiye.jpg',
+    'travel-budget-and-money-saving-tips': '/images/markets-crafts/fethiye-market.jpg',
+    'currency-exchange-and-payments': '/images/nightlife/fethiye-marina.jpg',
+    'mobile-connection-and-internet-sim-cards': '/images/airport-dlm/dlm-terminal-exterior.jpg',
+    'real-estate': '/images/islands-bays/selimiye-bay.jpg',
+    'climate-and-seasons': '/images/nature-parks/oludeniz-lagoon.jpg',
+    'useful-contacts': '/images/nature-parks/marmaris-national-park.jpg',
+    'residency-permit': '/images/nature-parks/azmak-river.jpg',
     'culture-and-traditions': '/dalaman1.jpg',
     'kitesurfing': '/dalaman2.jpg',
     'suveniry-i-remesla': '/dalaman1.jpg',

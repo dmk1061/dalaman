@@ -1,7 +1,8 @@
 ---
 title: "Money in Turkey (2026): Exchange Rates, Cash, Travel Cards & ATM Traps"
 slug: "currency-exchange-and-payments"
-description: "Smart payment guide for Dalaman, Fethiye & Kaş in 2026: bringing GBP/EUR/USD cash, avoiding old $100 bills, why Wise/Revolut/credit cards rule, and dodging the 14% DCC ATM trap."
+description: "Smart payment guide for Dalaman, Fethiye & Kaş in 2026: bringing GBP/EUR/USD cash, crisp $100 bills, why Wise/Revolut/credit cards rule, PTT/Halkbank ATMs & dodging the 14% DCC ATM trap."
+image: "/images/nightlife/fethiye-marina.jpg"
 ---
 
 # Money, Currency Exchange & Cards Around Dalaman (2026)
@@ -50,5 +51,5 @@ Even with Apple Pay set to zero-FX perfection, keep folded **50, 100, and 200 �
 ### 🔗 See Also
 - **[Dalaman Travel Budget 2026](/en/articles/travel-budget-and-money-saving-tips)** — what food, transit, and ruins cost per day.
 - **[Banking in Turkey & Opening Local Accounts](/en/articles/banking-system-and-opening-an-account)** — useful for property buyers and long-stay residents.
-- **[Weekly Markets & Shopping Calendar](/en/articles/markets-shopping)** — where crisp small lira notes go furthest.
+- **[Weekly Markets, Bazaars & Crafts (3D Map)](/en/markets-crafts)** — where crisp small lira notes go furthest.
 - **[Regional Transport: MuğlaKart & Taxis](/en/articles/transport)** — where contactless cards tap seamlessly vs. cash routes.

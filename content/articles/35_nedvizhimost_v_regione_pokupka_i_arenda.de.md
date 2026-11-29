@@ -1,6 +1,7 @@
 ---
 title: "Immobilien Dalaman & Fethiye 2026: Kauf, Langzeitmiete & neue Gesetze"
 slug: "real-estate"
+image: "/images/islands-bays/selimiye-bay.jpg"
 description: "Immobilienmarkt von Datça bis Kaş 2026: Lagen in Dalaman, Fethiye, Göcek & Kaş, 200.000-USD-Grenze für İkamet, Ferienvermietungsgesetz Nr. 7464 und Nebenkosten."
 ---
 

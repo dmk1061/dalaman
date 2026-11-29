@@ -1,6 +1,7 @@
 ---
 title: "Dalaman, Fethiye & Marmaris Weather: Best Time to Visit by Month"
 slug: "climate-and-seasons"
+image: "/images/nature-parks/oludeniz-lagoon.jpg"
 description: "Month-by-month air and sea temperatures from Datça to Kaş: when to hike the Lycian Way, catch Datça's almond blossoms, beat August humidity, and swim in +28°C lagoons."
 ---
 

@@ -1,1209 +1,1816 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { 
-  FaBus, 
-  FaTaxi, 
-  FaCar, 
-  FaShip, 
-  FaMapMarkerAlt, 
-  FaExternalLinkAlt, 
-  FaPhoneAlt, 
-  FaWhatsapp, 
+import {
+  FaAnchor,
+  FaArrowRight,
+  FaBus,
   FaCalculator,
+  FaCar,
+  FaCarSide,
   FaCheckCircle,
+  FaChevronDown,
+  FaCommentDots,
+  FaCompass,
+  FaCreditCard,
+  FaExclamationTriangle,
+  FaExternalLinkAlt,
+  FaGlobeEurope,
   FaInfoCircle,
-  FaGooglePlay,
-  FaApple,
+  FaMapMarkedAlt,
+  FaMapMarkerAlt,
   FaMobileAlt,
-  FaTicketAlt,
-  FaExchangeAlt
+  FaMotorcycle,
+  FaPlane,
+  FaRoute,
+  FaShip,
+  FaTaxi,
 } from 'react-icons/fa';
-import { TAXI_DESTINATIONS, FERRY_ROUTES, UKOME_TAXI_RATES } from '@/lib/transport-data';
+import TransportNetworkMap from '@/app/components/TransportNetworkMap';
+import DlmTaxiPriceTable from '@/app/components/DlmTaxiPriceTable';
+import {
+  DOLMUS_CLUSTER_ROUTES,
+  FERRY_LINES_2026,
+  INTERNATIONAL_OVERLAND_ROUTES,
+  MUGLA_FARES_2026,
+  OVERLAND_TRUNK_HUBS,
+  TRANSIT_MAP_NODES,
+  TRANSPORT_FAQS,
+  TRANSPORT_PHRASES,
+  VISUAL_TRANSPORT_CARDS,
+  WATER_TAXI_LINES,
+  resolveTransportLocale,
+  type DolmusClusterId,
+  type LocaleCode,
+  type OverlandRegionId,
+  type OverlandRouteStatus,
+  type TransitNodeCategory,
+} from '@/lib/transport-hub';
+import {
+  AFFILIATE_LINK_REL,
+  getBikesBookingUrl,
+  getGetTransferUrl,
+  getKiwitaxiUrl,
+  getLocalrentUrl,
+} from '@/lib/affiliates';
 
-interface TransportClientProps {
-  locale: string;
-}
+// SOURCE [29.11.2026]: Официальные тарифы такси UKOME Muğla (50 TRY посадка + 35 TRY/км, минимум 250 TRY) / Muğla Büyükşehir Belediyesi UKOME (URL: https://www.mugla.bel.tr/ukome)
+const UKOME_FLAG_DROP_TRY = 50;
+const UKOME_PER_KM_TRY = 35;
+const UKOME_MIN_FARE_TRY = 250;
 
-const clientTranslations: Record<string, any> = {
-  en: {
-    title: "TRANSPORTATION GUIDE",
-    subtitle: "Complete information about local buses, taxis, car rentals, dolmuş minibuses, and ferries in the Muğla region.",
-    tabs: {
-      buses: "Buses & Shuttles",
-      taxi: "Taxi & Fare Estimator",
-      rentals: "Car & Scooter Hire",
-      ferries: "Dolmuş & Ferries"
-    },
-    sections: {
-      buses: {
-        title: "Havaş & Muttaş Airport Shuttles",
-        desc: "Comfortable and cheap municipal and private shuttles run 24/7 between Dalaman Airport and major resort hubs.",
-        sync_title: "Flight Schedule Synchronization",
-        sync_desc: "Important: Shuttles are synchronized with Turkish domestic flight arrivals (Pegasus, AJet, Turkish Airlines). If your flight is delayed, the buses will wait at the exit until all passengers clear baggage claim.",
-        routes_title: "Key Routes & End Stations",
-        routes_desc: "Shuttles depart from the lower level terminal exit:",
-        fethiye_route: "Dalaman Airport → Göcek → Fethiye Otogar (Bus Station)",
-        marmaris_route: "Dalaman Airport → Ortaca → Marmaris Otogar (Bus Station)",
-        payment_title: "Fares & Payment",
-        // SOURCE [28.11.2026]: Актуальные тарифы MUTTAŞ/Havaş из DLM (URL: https://www.muttas.com.tr)
-        payment_desc: "2026 fares from Dalaman Airport range between 260 ₺ (Göcek/Ortaca), 360 ₺ (Fethiye), and 500 ₺ (Marmaris). Payment is accepted in cash (Turkish Lira) or by contactless bank card directly at boarding.",
-        apps_title: "Top-Up & Mobile Tracking (MuğlaApp)",
-        apps_desc: "Download the official Muğla Büyükşehir Belediyesi transit application for live bus tracking, route planning, and card topping.",
-        playstore: "Google Play Store",
-        appstore: "App Store",
-        moovit_title: "Moovit Web & Route Planner",
-        moovit_desc: "If you prefer planning in your web browser without downloading apps, use the Moovit Muğla portal or MUTTAŞ official site for intercity route maps and timing details.",
-        moovit_btn: "Open Moovit Muğla",
-        muttas_btn: "Open MUTTAŞ Site",
-        obilet_title: "Intercity Bus Tickets (Obilet)",
-        obilet_desc: "For travel to other regions of Turkey (Antalya, Istanbul, Izmir, Bodrum), use the official obilet.com portal to book bus tickets.",
-        obilet_btn: "Search Tickets on Obilet"
-      },
-      taxi: {
-        title: "Taxis & Private Transfers",
-        desc: "All official city taxis in Muğla are yellow and run on taximeters. Private VIP transfers are booked at fixed rates.",
-        calc_title: "Smart Taxi Fare Estimator",
-        calc_desc: "Calculate fares dynamically. We fetch live Turkish Lira exchange rates to provide accurate conversions. Compares UKOME taximeter fares with airport cooperative fixed prices.",
-        destination_label: "Select Destination",
-        currency_label: "Select Currency",
-        vehicle_label: "Vehicle Type",
-        vehicle_standard: "Standard Sedan (Yellow Taxi)",
-        vehicle_vip: "VIP Vito Minivan / Private Transfer",
-        calc_result_dist: "Approximate Distance:",
-        calc_result_time: "Travel Time:",
-        calc_result_meter: "UKOME Taximeter Estimate:",
-        calc_result_fixed: "Cooperative Fixed Fare:",
-        calc_result_best: "Recommended Option:",
-        calc_notes_title: "Muğla UKOME Taxi Regulations (2026)",
-        // SOURCE [28.11.2026]: Тарифы UKOME Muğla Büyükşehir Belediyesi из src/lib/transport-data.ts (URL: https://www.mugla.bel.tr/ukome)
-        calc_notes_desc: "Boarding fee (açılış): 50 ₺. Rate per km: 35 ₺. Short distance minimum rate (indi-bindi): 250 ₺ (real airport minimum ~480 ₺ including terminal access). Taxis at the airport exits are operated by cooperatives and often quote a fixed rate in Euro for long resort runs, which is usually close to the meter rate.",
-        ad_driver_title: "Recommended Local Driver",
-        ad_driver_desc: "Official airport cooperative taxi driver. English/Russian speaking, clean non-smoking vehicles, Mercedes Vito VIP minivans.",
-        ad_driver_name: "Ahmet Yilmaz (Airport Taxi)",
-        ad_driver_whatsapp: "Message via WhatsApp",
-        ad_driver_call: "Call Phone",
-        ad_transfer_title: "Pre-Book VIP Transfer",
-        ad_transfer_desc: "Private transfer with sign meetup at arrivals terminal. Flat rates, flight monitoring, child seats included.",
-        ad_transfer_btn: "Book Transfer Online",
-        taxi_board_title: "Official Airport Taxi Rates Board",
-        taxi_board_desc: "Below are the standardized fixed-price rates displayed on the huge boards outside the Arrivals hall of Dalaman Airport:"
-      },
-      rentals: {
-        title: "Car, Scooter & ATV Rentals",
-        desc: "Renting a car at Dalaman Airport gives you the freedom to explore isolated beaches, ruins, and mountain villages at your own pace.",
-        airport_rental_title: "Airport Car Rental Desks",
-        airport_rental_desc: "Major international brands (Avis, Budget, Enterprise, Europcar, Hertz, Sixt) and local Turkish agencies have desks in the Arrivals terminal. We recommend booking in advance, especially during the summer peak season.",
-        docs_title: "Rental Requirements",
-        doc1: "Valid driver's license (held for at least 1-2 years).",
-        doc2: "International Driving Permit (IDP) if your license is not in Latin script (e.g. Cyrillic).",
-        doc3: "Credit card in the driver's name for the security deposit hold.",
-        scooter_title: "Scooter & ATV Hire",
-        scooter_desc: "For local trips in Göcek, Fethiye, Marmaris, or Kas, renting a 125cc scooter or an ATV is a fantastic way to bypass summer traffic jams. Helmets are mandatory by Turkish law."
-      },
-      ferries: {
-        title: "Dolmuş & Ferry Routes",
-        desc: "Use local dolmuş minibuses to explore nearby bays, or catch a ferry to the Greek islands or across the gulf.",
-        dolmus_title: "Local Dolmuş Minibuses",
-        dolmus_desc: "Dolmuş (meaning 'stuffed') is the Turkish version of a shared route minibus. They run every 10-20 minutes between city centers and nearby beaches or ruins.",
-        dolmus_tips: "Dolmuş Tips for Travelers",
-        tip1: "You can stop a dolmuş anywhere along its road by waving your hand.",
-        tip2: "Hand cash forward through other passengers if you sit in the back. Driver will pass change back.",
-        tip3: "To get off, stand up and say loudly: 'İnecek var!' (meaning 'someone wants to get off').",
-        ferries_title: "Ferry Departures & Docks",
-        ferries_desc: "Regular high-speed catamarans and car ferries connect the Lycian Coast with Greek islands and major gulf ports.",
-        port_gps: "Port Location & GPS Navigation",
-        gps_btn: "Open in Google Maps",
-        ferry_schedule_btn: "Check Schedules & Tickets"
-      }
-    },
-    common: {
-      gps_label: "Otogar GPS Location",
-      km: "km",
-      mins: "mins",
-      currency: "Currency",
-      standard: "Standard",
-      vip: "VIP Vito",
-      meter_compare: "The metered rate is calculated using the official Muğla UKOME tariff. For longer distances, a fixed pre-booked VIP Vito is often cleaner and has fixed pricing.",
-      exchange_info: "Live exchange rates fetched successfully. Conversion is updated."
-    }
-  },
-  ru: {
-    title: "ТРАНСПОРТНЫЙ ГИД",
-    subtitle: "Полное руководство по автобусам, такси, аренде авто, долмушам и паромному сообщению в провинции Мугла.",
-    tabs: {
-      buses: "Автобусы и шаттлы",
-      taxi: "Такси и калькулятор",
-      rentals: "Прокат авто и скутеров",
-      ferries: "Долмуши и паромы"
-    },
-    sections: {
-      buses: {
-        title: "Шаттлы Havaş и Muttaş",
-        desc: "Комфортабельные и недорогие муниципальные и частные автобусы курсируют круглосуточно между аэропортом Даламан и основными городами побережья.",
-        sync_title: "Синхронизация с расписанием рейсов",
-        sync_desc: "Важно: Шаттлы подстроены под расписание внутренних рейсов (Pegasus, AJet, Turkish Airlines). Автобусы всегда ждут выхода пассажиров на площади перед терминалом, даже если рейс задержался.",
-        routes_title: "Основные маршруты и автовокзалы",
-        routes_desc: "Шаттлы отправляются с нижнего уровня выхода из терминала прилетов:",
-        fethiye_route: "Аэропорт Даламан → Гёджек → Автовокзал Фетхие (Otogar)",
-        marmaris_route: "Аэропорт Даламан → Ортаджа → Автовокзал Мармариса (Otogar)",
-        payment_title: "Стоимость и оплата",
-        // SOURCE [28.11.2026]: Актуальные тарифы MUTTAŞ/Havaş из DLM (URL: https://www.muttas.com.tr)
-        payment_desc: "Тарифы 2026 года из аэропорта Даламан: 260 ₺ до Гёджека/Ортаджи, 360 ₺ до Фетхие и 500 ₺ до Мармариса. Оплата принимается наличными (в лирах) или бесконтактной банковской картой при посадке.",
-        apps_title: "Отслеживание и пополнение (MuğlaApp)",
-        apps_desc: "Скачайте официальное приложение Muğla Büyükşehir Belediyesi для отслеживания движения автобусов на карте онлайн, планирования маршрутов и пополнения транспортных карт.",
-        playstore: "Google Play Store",
-        appstore: "App Store",
-        moovit_title: "Moovit в вебе и MUTTAŞ",
-        moovit_desc: "Если вы хотите планировать поездки в браузере без установки приложений, используйте веб-портал Moovit Muğla или сайт MUTTAŞ с расписанием.",
-        moovit_btn: "Открыть Moovit Muğla",
-        muttas_btn: "Сайт MUTTAŞ",
-        obilet_title: "Билеты на междугородние автобусы (Obilet)",
-        obilet_desc: "Для путешествий в другие города Турции (Анталья, Стамбул, Измир, Бодрум) используйте официальный сервис бронирования билетов obilet.com.",
-        obilet_btn: "Поиск билетов на Obilet"
-      },
-      taxi: {
-        title: "Такси и трансферы",
-        desc: "Все городские такси в провинции Мугла — желтого цвета с обязательным расчетом по счетчику (таксометру). Для поездок на курорты часто выгоднее заказать VIP-трансфер.",
-        calc_title: "Умный калькулятор стоимости такси",
-        calc_desc: "Рассчитайте стоимость поездки. Мы автоматически загружаем актуальные курсы обмена лиры (TRY) для пересчета. Сравнивает тариф счетчика UKOME с фиксированной ценой аэропорта.",
-        destination_label: "Направление",
-        currency_label: "Валюта расчета",
-        vehicle_label: "Класс автомобиля",
-        vehicle_standard: "Стандарт (Желтое такси)",
-        vehicle_vip: "VIP Минивэн / Трансфер (Vito)",
-        calc_result_dist: "Расстояние:",
-        calc_result_time: "Время в пути:",
-        calc_result_meter: "Расчет по таксометру UKOME:",
-        calc_result_fixed: "Фиксированный тариф кооператива:",
-        calc_result_best: "Рекомендуемый вариант:",
-        calc_notes_title: "Официальные тарифы UKOME Muğla (2026)",
-        // SOURCE [28.11.2026]: Тарифы UKOME Muğla Büyükşehir Belediyesi из src/lib/transport-data.ts (URL: https://www.mugla.bel.tr/ukome)
-        calc_notes_desc: "Посадка (açılış): 50 ₺. Тариф за км: 35 ₺. Минимальная поездка по району (indi-bindi): 250 ₺ (реальный минимум из аэропорта с учётом въезда — около 480 ₺). Для дальних курортов таксисты у выхода работают по фиксированному стенду кооператива в евро.",
-        ad_driver_title: "Рекомендуемый местный таксист",
-        ad_driver_desc: "Официальный лицензированный водитель кооператива аэропорта. Говорит по-русски и по-английски, чистые некурящие автомобили, Mercedes Vito VIP.",
-        ad_driver_name: "Ахмет Йылмаз (Аэропортовое такси)",
-        ad_driver_whatsapp: "Написать в WhatsApp",
-        ad_driver_call: "Позвонить водителю",
-        ad_transfer_title: "VIP-трансфер по фиксированной цене",
-        ad_transfer_desc: "Индивидуальный трансфер с встречей с табличкой в терминале. Фиксированная цена, отслеживание рейса, детские кресла.",
-        ad_transfer_btn: "Забронировать онлайн",
-        taxi_board_title: "Официальный стенд тарифов такси",
-        taxi_board_desc: "Ниже приведена таблица тарифов, отображаемая на больших стендах при выходе из терминалов прилета аэропорта Даламан:"
-      },
-      rentals: {
-        title: "Аренда автомобилей, скутеров и квадроциклов",
-        desc: "Аренда авто в аэропорту Даламан — лучший способ увидеть секретные бухты, древние города и горные деревни без привязки к расписаниям.",
-        airport_rental_title: "Прокат авто в аэропорту",
-        airport_rental_desc: "Стойки международных брендов (Avis, Budget, Enterprise, Europcar, Hertz, Sixt) и турецких агентств находятся в зале прилетов. Летом в пик сезона крайне рекомендуется бронировать машину заранее.",
-        docs_title: "Требования для аренды",
-        doc1: "Водительские права (стаж вождения от 1-2 лет).",
-        doc2: "Международное водительское удостоверение (МВУ), если ваши права не на латинице.",
-        doc3: "Кредитная карта на имя водителя для блокировки депозита.",
-        scooter_title: "Прокат скутеров и квадроциклов",
-        scooter_desc: "Для локальных поездок по Гёджеку, Фетхие, Мармарису или Кашу аренда скутера 125сс или квадроцикла — прекрасный вариант объехать летние пробки. По закону шлем обязателен."
-      },
-      ferries: {
-        title: "Маршрутки-долмуши и паромы",
-        desc: "Местные долмуши отвезут вас на пляжи, а паромы доставят на греческие острова и через заливы.",
-        dolmus_title: "Местные маршрутки (Долмуши)",
-        dolmus_desc: "Долмуш (букв. 'заполненный') — турецкий вариант маршрутки. Ходят каждые 10-20 минут, соединяя центр городов с бухтами и античными руинами.",
-        dolmus_tips: "Советы по использованию долмушей",
-        tip1: "Остановить долмуш можно взмахом руки в любом месте на дороге.",
-        tip2: "Если сели сзади, передавайте наличные вперед через пассажиров. Сдачу водитель передаст назад.",
-        tip3: "Для выхода скажите водителю громко: 'Инеджек вар!' (inecek var — 'есть выходящий').",
-        ferries_title: "Паромы и терминалы",
-        ferries_desc: "Скоростные катамараны и автомобильные паромы связывают Ликийское побережье с островами Греции и портами залива.",
-        port_gps: "Координаты порта для навигации",
-        gps_btn: "Открыть в Google Картах",
-        ferry_schedule_btn: "Проверить расписание и билеты"
-      }
-    },
-    common: {
-      gps_label: "GPS автовокзала (Otogar)",
-      km: "км",
-      mins: "мин",
-      currency: "Валюта",
-      standard: "Стандарт",
-      vip: "VIP Vito",
-      meter_compare: "Поездка по счетчику регулируется тарифом UKOME. Для дальних дистанций VIP-минивэн с фиксированной ценой удобнее и комфортнее для компании.",
-      exchange_info: "Курсы валют обновлены в реальном времени с API."
-    }
-  },
-  de: {
-    title: "TRANSPORT-LEITFADEN",
-    subtitle: "Vollständige Informationen über Busse, Taxis, Autovermietungen, Dolmuş-Minibusse und Fähren in der Region Muğla.",
-    tabs: {
-      buses: "Busse & Shuttles",
-      taxi: "Taxi & Tarifrechner",
-      rentals: "Mietwagen & Roller",
-      ferries: "Dolmuş & Fähren"
-    },
-    sections: {
-      buses: {
-        title: "Havaş & Muttaş Shuttles",
-        desc: "Komfortable und günstige Busse verkehren rund um die Uhr zwischen dem Flughafen Dalaman und den wichtigsten Ferienorten.",
-        sync_title: "Flugplan-Synchronisation",
-        sync_desc: "Wichtig: Die Shuttles sind auf Inlandsflüge (Pegasus, AJet, Turkish Airlines) abgestimmt und warten bei Verspätungen.",
-        routes_title: "Wichtigste Routen & Busbahnhöfe",
-        routes_desc: "Die Shuttles fahren am Ausgang der Ankunftshalle ab:",
-        fethiye_route: "Flughafen Dalaman → Göcek → Busbahnhof Fethiye (Otogar)",
-        marmaris_route: "Flughafen Dalaman → Ortaca → Busbahnhof Marmaris (Otogar)",
-        payment_title: "Preise & Zahlung",
-        // SOURCE [28.11.2026]: Актуальные тарифы MUTTAŞ/Havaş из DLM (URL: https://www.muttas.com.tr)
-        payment_desc: "Fahrpreise ab DLM (2026): 260 ₺ nach Göcek/Ortaca, 360 ₺ nach Fethiye und 500 ₺ nach Marmaris. Zahlung in bar (TL) oder per Kontaktlos-Karte beim Einstieg.",
-        apps_title: "Mobile App (MuğlaApp)",
-        apps_desc: "Laden Sie die offizielle MuğlaApp herunter, um Busse live zu verfolgen und Ticketkarten aufzuladen.",
-        playstore: "Google Play Store",
-        appstore: "App Store",
-        moovit_title: "Moovit & MUTTAŞ im Web",
-        moovit_desc: "Verwenden Sie Moovit Muğla im Browser für Routenkarten und den Fahrplan von MUTTAŞ.",
-        moovit_btn: "Moovit Muğla öffnen",
-        muttas_btn: "MUTTAŞ Website",
-        obilet_title: "Fernbus-Tickets (Obilet)",
-        obilet_desc: "Für Fahrten in andere Städte der Türkei nutzen Sie die Plattform obilet.com.",
-        obilet_btn: "Tickets auf Obilet suchen"
-      },
-      taxi: {
-        title: "Taxis & Private Transfers",
-        desc: "Alle offiziellen Taxis sind gelb und fahren mit Taxameter. Private VIP-Transfers sind oft günstiger bei Festpreisen.",
-        calc_title: "Intelligenter Taxi-Rechner",
-        calc_desc: "Berechnen Sie Taxitarife basierend auf Live-Wechselkursen. Vergleicht UKOME-Taxameter mit Festpreisen.",
-        destination_label: "Zielort",
-        currency_label: "Währung",
-        vehicle_label: "Fahrzeugklasse",
-        vehicle_standard: "Standard-Limousine (Gelbes Taxi)",
-        vehicle_vip: "VIP Vito Minivan / Privater Transfer",
-        calc_result_dist: "Entfernung:",
-        calc_result_time: "Fahrzeit:",
-        calc_result_meter: "UKOME-Taxameter Schätzung:",
-        calc_result_fixed: "Kooperativer Festpreis:",
-        calc_result_best: "Empfehlung:",
-        calc_notes_title: "Offizielle UKOME Muğla Tarife (2026)",
-        // SOURCE [28.11.2026]: Тарифы UKOME Muğla Büyükşehir Belediyesi из src/lib/transport-data.ts (URL: https://www.mugla.bel.tr/ukome)
-        calc_notes_desc: "Grundpreis (açılış): 50 ₺. Kilometerpreis: 35 ₺. Mindestpreis: 250 ₺ (real ab Flughafen ca. 480 ₺). Taxis am Flughafen arbeiten bei Fernfahrten oft nach den festen Euro-Tafeln der Kooperative.",
-        ad_driver_title: "Empfohlener Fahrer",
-        ad_driver_desc: "Offizieller Taxifahrer, spricht Englisch/Russisch, Mercedes Vito VIP Minivan.",
-        ad_driver_name: "Ahmet Yilmaz (Flughafentaxi)",
-        ad_driver_whatsapp: "Über WhatsApp schreiben",
-        ad_driver_call: "Anrufen",
-        ad_transfer_title: "VIP-Transfer buchen",
-        ad_transfer_desc: "Privater Transfer mit Namensschild in der Ankunftshalle. Feste Preise.",
-        ad_transfer_btn: "Online buchen",
-        taxi_board_title: "Offizielle Taxipreise-Tafel",
-        taxi_board_desc: "Preise, die auf den großen Tafeln am Ausgang des Flughafens Dalaman angezeigt werden:"
-      },
-      rentals: {
-        title: "Mietwagen & Rollervermietung",
-        desc: "Ein Mietwagen gibt Ihnen die Freiheit, einsame Buchten und antike Städte unabhängig zu erkunden.",
-        airport_rental_title: "Mietwagenschalter am Flughafen",
-        airport_rental_desc: "Große internationale Anbieter und lokale Agenturen haben Schalter in der Ankunftshalle.",
-        docs_title: "Mietbedingungen",
-        doc1: "Gültiger Führerschein (seit mindestens 1-2 Jahren).",
-        doc2: "Internationaler Führerschein, falls nicht in lateinischer Schrift.",
-        doc3: "Kreditkarte auf den Namen des Fahrers für die Kaution.",
-        scooter_title: "Roller- und ATV-Verleih",
-        scooter_desc: "Für Fahrten in den Küstenstädten ist ein Roller (125cc) ideal, um Staus zu umgehen. Helmpflicht!"
-      },
-      ferries: {
-        title: "Dolmuş & Fährverbindungen",
-        desc: "Nutzen Sie Dolmuş-Busse für lokale Strände oder Fähren zu den griechischen Inseln.",
-        dolmus_title: "Dolmuş-Minibusse",
-        dolmus_desc: "Dolmuşse fahren alle 10-20 Minuten vom Stadtzentrum zu Stränden und Ruinen.",
-        dolmus_tips: "Dolmuş-Tipps für Reisende",
-        tip1: "Geben Sie Handzeichen, um den Bus an der Straße anzuhalten.",
-        tip2: "Reichen Sie das Fahrgeld nach vorne durch, wenn Sie hinten sitzen.",
-        tip3: "Zum Aussteigen rufen Sie laut: 'İnecek var!' (Es gibt einen Aussteiger).",
-        ferries_title: "Fährverbindungen & Anleger",
-        ferries_desc: "Katamarane und Autofähren verbinden die Küste mit Rhodos, Kos und Bodrum.",
-        port_gps: "Hafenkoordinaten für Navigation",
-        gps_btn: "In Google Maps öffnen",
-        ferry_schedule_btn: "Fahrpläne und Tickets"
-      }
-    },
-    common: {
-      gps_label: "Otogar GPS-Koordinaten",
-      km: "km",
-      mins: "Min.",
-      currency: "Währung",
-      standard: "Standard",
-      vip: "VIP Vito",
-      meter_compare: "Der Taxameterpreis wird nach dem UKOME-Tarif berechnet. Für lange Strecken ist ein VIP-Transfer komfortabler.",
-      exchange_info: "Wechselkurse live aktualisiert."
-    }
-  },
-  tr: {
-    title: "ULAŞIM REHBERİ",
-    subtitle: "Muğla bölgesindeki yerel otobüsler, taksiler, araç kiralama, dolmuşlar ve feribot seferleri hakkında güncel bilgiler.",
-    tabs: {
-      buses: "Otobüs & Servisler",
-      taxi: "Taksi & Ücret Hesaplama",
-      rentals: "Araç & Motor Kiralama",
-      ferries: "Dolmuş & Feribotlar"
-    },
-    sections: {
-      buses: {
-        title: "Havaş & Muttaş Havalimanı Servisleri",
-        desc: "Dalaman Havalimanı ile turistik merkezler arasında 24 saat hizmet veren konforlu servisler.",
-        sync_title: "Uçuş Saatleri ile Uyum",
-        sync_desc: "Önemli: Servisler iç hat uçuşlarına göre (Pegasus, AJet, Türk Hava Yolları) ayarlanır. Rötar durumlarında otobüsler yolcuları bekler.",
-        routes_title: "Önemli Güzergahlar & Otogarlar",
-        routes_desc: "Servisler gelen yolcu terminal çıkışından kalkar:",
-        fethiye_route: "Dalaman Havalimanı → Göcek → Fethiye Otogarı",
-        marmaris_route: "Dalaman Havalimanı → Ortaca → Marmaris Otogarı",
-        payment_title: "Ücretler & Ödeme",
-        // SOURCE [28.11.2026]: Актуальные тарифы MUTTAŞ/Havaş из DLM (URL: https://www.muttas.com.tr)
-        payment_desc: "2026 yılı DLM ücretleri: Göcek/Ortaca 260 ₺, Fethiye 360 ₺, Marmaris 500 ₺. Ödeme binişte nakit (TL) veya temassız kredi/banka kartı ile yapılır.",
-        apps_title: "MuğlaApp Mobil Takip",
-        apps_desc: "Otobüsleri haritada canlı izlemek ve kartınıza bakiye yüklemek için MuğlaApp uygulamasını indirin.",
-        playstore: "Google Play Store",
-        appstore: "App Store",
-        moovit_title: "Moovit Web & MUTTAŞ Seferleri",
-        moovit_desc: "Moovit Muğla web portalı veya MUTTAŞ resmi sitesini kullanarak bilgisayarınızdan güzergahları planlayabilirsiniz.",
-        moovit_btn: "Moovit Muğla'yı Aç",
-        muttas_btn: "MUTTAŞ Web Sitesi",
-        obilet_title: "Şehirlerarası Otobüs Biletleri (Obilet)",
-        obilet_desc: "Diğer şehirlere (Antalya, İstanbul, İzmir, Bodrum) otobüs biletleri için obilet.com sitesini kullanabilirsiniz.",
-        obilet_btn: "Obilet'te Bilet Ara"
-      },
-      taxi: {
-        title: "Taksi & Özel Transferler",
-        desc: "Muğla'daki tüm resmi taksiler sarıdır ve taksimetre ile çalışır. Uzun mesafelerde VIP transferler de tercih edilmektedir.",
-        calc_title: "Akıllı Taksi Ücreti Hesaplama",
-        calc_desc: "Anlık döviz kurlarını çekerek taksimetre ile havalimanı kooperatif fiyatlarını karşılaştıran akıllı hesaplayıcı.",
-        destination_label: "Gidilecek Yer",
-        currency_label: "Para Birimi",
-        vehicle_label: "Araç Sınıfı",
-        vehicle_standard: "Standart Taksi (Sarı)",
-        vehicle_vip: "VIP Vito / Özel Transfer",
-        calc_result_dist: "Mesafe:",
-        calc_result_time: "Yolculuk Süresi:",
-        calc_result_meter: "UKOME Taksimetre Tahmini:",
-        calc_result_fixed: "Kooperatif Sabit Fiyatı:",
-        calc_result_best: "Önerilen Seçenek:",
-        calc_notes_title: "Muğla UKOME Taksi Tarifesi (2026)",
-        // SOURCE [28.11.2026]: Тарифы UKOME Muğla Büyükşehir Belediyesi из src/lib/transport-data.ts (URL: https://www.mugla.bel.tr/ukome)
-        calc_notes_desc: "Taksimetre açılış: 50 ₺. Km ücreti: 35 ₺. Kısa mesafe indi-bindi: 250 ₺ (havalimanı çıkışında minimum ~480 ₺). Havalimanı taksi kooperatifi uzun mesafeler için Euro bazlı sabit tarife uygular.",
-        ad_driver_title: "Önerilen Yerel Şoför",
-        ad_driver_desc: "Havalimanı taksi kooperatifi üyesi, temiz araçlar, Rusça/İngilizce bilen şoför, VIP Vito.",
-        ad_driver_name: "Ahmet Yılmaz (Havalimanı Taksi)",
-        ad_driver_whatsapp: "WhatsApp'tan Yaz",
-        ad_driver_call: "Şoförü Ara",
-        ad_transfer_title: "Sabit Fiyatlı VIP Transfer Boku",
-        ad_transfer_desc: "Gelen yolcu kapısında isimle karşılama, sabit fiyat, uçuş takip desteği.",
-        ad_transfer_btn: "İnternetten Rezervasyon Yap",
-        taxi_board_title: "Resmi Havalimanı Taksi Fiyat Tarifesi",
-        taxi_board_desc: "Dalaman Havalimanı gelen yolcu çıkışındaki büyük fiyat tabelalarında ilan edilen standart kooperatif ücretleri:"
-      },
-      rentals: {
-        title: "Araç, Motor ve ATV Kiralama",
-        desc: "Dalaman Havalimanı'ndan araç kiralayarak gizli koyları ve antik kentleri özgürce keşfedin.",
-        airport_rental_title: "Havalimanı Araç Kiralama Ofisleri",
-        airport_rental_desc: "Uluslararası ve yerel kiralama firmalarının gelen yolcu salonunda ofisleri bulunmaktadır.",
-        docs_title: "Kiralama Şartları",
-        doc1: "En az 1-2 yıllık geçerli sürücü belgesi.",
-        doc2: "Sürücü adına düzenlenmiş kredi kartı (depozito için).",
-        doc3: "Latin alfabesi dışındaki ehliyetler için uluslararası sürücü belgesi.",
-        scooter_title: "Motosiklet & ATV Kiralama",
-        scooter_desc: "Bölgedeki trafikten kaçınmak için scooter (125cc) veya ATV kiralamak harika bir alternatiftir. Kask takmak zorunludur."
-      },
-      ferries: {
-        title: "Dolmuş & Feribot Hatları",
-        desc: "Çevre plajlara gitmek için dolmuşları, Yunan adalarına gitmek için feribotları kullanabilirsiniz.",
-        dolmus_title: "Yerel Dolmuş Hatları",
-        dolmus_desc: "Dolmuşlar şehir merkezlerinden plajlara ve antik kentlere her 10-20 dakikada bir kalkar.",
-        dolmus_tips: "Dolmuş Kullanım İpuçları",
-        tip1: "Yolda durdurmak için el sallamanız yeterlidir.",
-        tip2: "Arkada oturuyorsanız ücreti öndeki yolcular vasıtasıyla şoföre iletebilirsiniz.",
-        tip3: "İneceğiniz zaman şoföre yüksek sesle 'İnecek var!' demelisiniz.",
-        ferries_title: "Feribot Seferleri & Limanlar",
-        ferries_desc: "Hızlı katamaranlar ve arabalı feribotlar sahil şeridini Yunan adalarına ve karşı limanlara bağlar.",
-        port_gps: "Liman GPS Konumu",
-        gps_btn: "Google Haritalarda Aç",
-        ferry_schedule_btn: "Seferleri Sorgula & Bilet Al"
-      }
-    },
-    common: {
-      gps_label: "Otogar GPS Konumu",
-      km: "km",
-      mins: "dk",
-      currency: "Para Birimi",
-      standard: "Standart",
-      vip: "VIP Vito",
-      meter_compare: "Taksimetre fiyatı UKOME tarifesine göre hesaplanır. Uzun mesafelerde VIP transferler sabit fiyat güvencesi sunar.",
-      exchange_info: "Döviz kurları canlı olarak güncellendi."
-    }
-  }
+// SOURCE [28.11.2026]: Стоимость проезда через платный тоннель Гёджек для легкового авто (75 TRY) / T.C. Ulaştırma ve Altyapı Bakanlığı (URL: https://www.kgm.gov.tr)
+const GOCEK_TUNNEL_TOLL_TRY = 75;
+
+const FALLBACK_TRY_RATES = {
+  EUR: 0.025,
+  USD: 0.027,
+  RUB: 2.55,
 };
 
-const TransportClient = ({ locale }: TransportClientProps) => {
-  const t = clientTranslations[locale] || clientTranslations['en'];
-  const [activeTab, setActiveTab] = useState<'buses' | 'taxi' | 'rentals' | 'ferries'>('buses');
-  
-  // Calculator state
-  const [calcDest, setCalcDest] = useState(TAXI_DESTINATIONS[4].id); // Default to Fethiye
-  const [calcCurrency, setCalcCurrency] = useState('EUR');
-  const [calcVehicle, setCalcVehicle] = useState<'standard' | 'vip'>('standard');
-  
-  // Live exchange rates state
-  const [rates, setRates] = useState<Record<string, number>>({
-    TRY: 1,
-    EUR: 0.028,
-    USD: 0.031,
-    GBP: 0.024
-  });
-  const [ratesLoaded, setRatesLoaded] = useState(false);
+interface TransportClientCopy {
+  visualEyebrow: string;
+  visualTitle: string;
+  visualSubtitle: string;
+  photoCreditPrefix: string;
 
-  // Fetch exchange rates from TRY base
+  mapEyebrow: string;
+  mapTitle: string;
+  mapSubtitle: string;
+  filterAll: string;
+  filterOtogar: string;
+  filterFerry: string;
+  filterAirport: string;
+  directoryTitle: string;
+  landmarkLabel: string;
+  linesLabel: string;
+  paymentLabel: string;
+  focusOnMapBtn: string;
+  googleMapsBtn: string;
+  resortGuideBtn: string;
+
+  busesEyebrow: string;
+  busesTitle: string;
+  busesSubtitle: string;
+  kasAlertTitle: string;
+  kasAlertDesc: string;
+  dlmCtaTitle: string;
+  dlmCtaDesc: string;
+  dlmCtaBtn: string;
+  fareTableTitle: string;
+  colRoute: string;
+  colMuglaKart: string;
+  col2Ride: string;
+  colNotes: string;
+  dolmusExplorerTitle: string;
+  clusterFethiye: string;
+  clusterMarmaris: string;
+  clusterDalaman: string;
+  appsTitle: string;
+  appsList: Array<{ name: string; role: string }>;
+
+  taxiEyebrow: string;
+  taxiTitle: string;
+  taxiSubtitle: string;
+  ukomeRules: Array<{ label: string; value: string; note: string }>;
+  calcTitle: string;
+  calcDistanceLabel: string;
+  calcEstimateLabel: string;
+  calcMinNotice: string;
+  calcExchangeNote: string;
+  calcLiveSuffix: string;
+  calcFallbackSuffix: string;
+  compareTransfersTitle: string;
+  compareTransfersDesc: string;
+  btnPortalTransfer: string;
+  btnKiwitaxi: string;
+  btnGetTransfer: string;
+
+  ferriesEyebrow: string;
+  ferriesTitle: string;
+  ferriesSubtitle: string;
+  gocekNoteTitle: string;
+  gocekNoteDesc: string;
+  portOnMapBtn: string;
+  scheduleBtn: string;
+  waterTaxiTitle: string;
+
+  overlandEyebrow: string;
+  overlandTitle: string;
+  overlandSubtitle: string;
+  step1Title: string;
+  step1Badge: string;
+  step1RecommendedHub: string;
+  step1CarriersLabel: string;
+  step1TicketsBtn: string;
+  step2Title: string;
+  regionAll: string;
+  regionCaucasus: string;
+  regionEurope: string;
+  regionCyprus: string;
+  regionMiddleEast: string;
+  statusOpen: string;
+  statusViaGeorgia: string;
+  statusRestricted: string;
+  borderGateLabel: string;
+  totalEstimateLabel: string;
+  operatorsLabel: string;
+
+  rentalsEyebrow: string;
+  rentalsTitle: string;
+  rentalsSubtitle: string;
+  carRentalTitle: string;
+  carRentalDesc: string;
+  carRentalBtn: string;
+  carPortalBtn: string;
+  bikeRentalTitle: string;
+  bikeRentalDesc: string;
+  bikeRentalBtn: string;
+  tunnelNoteTitle: string;
+  tunnelNoteDesc: string;
+  phrasesTitle: string;
+  phrasesSubtitle: string;
+  faqTitle: string;
+}
+
+const COPY: Record<LocaleCode, TransportClientCopy> = {
+  ru: {
+    visualEyebrow: 'ВИЗУАЛЬНЫЙ ГИД • ЧТО ИСКАТЬ НА УЛИЦЕ И У ТЕРМИНАЛА',
+    visualTitle: 'Как выглядят автобусы, долмуши, жёлтые такси и паромы в Турции',
+    visualSubtitle:
+      'Реальные фотографии и проверенные ориентиры — чтобы после выхода из аэропорта или на остановке сразу отличать шаттл MUTTAŞ/HAVAŞ, местный долмуш и официальное такси.',
+    photoCreditPrefix: 'Фото:',
+
+    mapEyebrow: 'ИНТЕРАКТИВНАЯ КАРТА АВТОВОКЗАЛОВ (OTOGAR) И ПОРТОВ',
+    mapTitle: 'Все автовокзалы региона, аэропорт DLM и 4 паромных порта на одной карте',
+    mapSubtitle:
+      'В отличие от обычных остановок на трассе, в Турции все междугородние пересадки идут через городской Otogar. Выберите тип узла или нажмите на нужный автовокзал в списке ниже — карта сразу покажет точку и координаты для Google Maps.',
+    filterAll: 'Все узлы (15)',
+    filterOtogar: 'Автовокзалы Otogar (10)',
+    filterFerry: 'Паромные порты (4)',
+    filterAirport: 'Аэропорт DLM (1)',
+    directoryTitle: 'Справочник автовокзалов и портов побережья',
+    landmarkLabel: 'Ориентир:',
+    linesLabel: 'Направления:',
+    paymentLabel: 'Оплата:',
+    focusOnMapBtn: 'Показать на карте ↑',
+    googleMapsBtn: 'Google Maps',
+    resortGuideBtn: 'Гид по курорту →',
+
+    busesEyebrow: 'ОБЩЕСТВЕННЫЙ ТРАНСПОРТ · ТАРИФЫ 2026',
+    busesTitle: 'Автобусы MUTTAŞ / HAVAŞ, карта MuğlaKart и сеть долмушей',
+    busesSubtitle:
+      'Единая таблица тарифов провинции Мугла и кластеры долмушей по Фетхие, Мармарису/Датче и долине Даламан.',
+    kasAlertTitle: 'Важно: граница провинций Мугла и Анталья проходит перед Калканом!',
+    kasAlertDesc:
+      'В Калкане и Каше карта MuğlaKart и автобусы MUTTAŞ НЕ действуют — эти курорты уже относятся к провинции Анталья. От автовокзала Фетхие туда ходят междугородние маршрутки Batı Antalya с оплатой наличными ₺ или банковской картой у водителя.',
+    dlmCtaTitle: 'Ищете, откуда именно уходят автобусы прямо в аэропорту Даламан?',
+    dlmCtaDesc:
+      'Городские долмуши на территорию терминалов не заезжают. Посмотрите нашу наглядную схему терминалов T1/T2 с точным местом перрона MUTTAŞ и HAVAŞ у выхода внутреннего терминала.',
+    dlmCtaBtn: 'Открыть схему автобусов в DLM →',
+    fareTableTitle: 'Проверенные тарифы MUTTAŞ и MuğlaKart (2026)',
+    colRoute: 'Маршрут',
+    colMuglaKart: 'MuğlaKart / NFC',
+    col2Ride: 'Разовая (2 поездки)',
+    colNotes: 'Особенности',
+    dolmusExplorerTitle: 'Кластеры долмушей: как добраться до бухт и пляжей',
+    clusterFethiye: 'Фетхие, Олюдениз и Каш',
+    clusterMarmaris: 'Мармарис, Ичмелер и Датча',
+    clusterDalaman: 'Даламан, Дальян и Гёджек',
+    appsTitle: 'Приложения и сервисы, которые реально работают в Мугле',
+    appsList: [
+      {
+        name: 'MuğlaApp',
+        role: 'Официальное приложение муниципалитета Муглы: маршруты MUTTAŞ, поиск ближайшей остановки и время прибытия по GPS.',
+      },
+      {
+        name: 'MUTTAŞ (muttas.com.tr)',
+        role: 'Актуальные таблицы рейсов DLM ↔ Фетхие/Мармарис, привязанные к внутренним прилётам.',
+      },
+      {
+        name: 'Obilet',
+        role: 'Главный агрегатор междугородних автобусов (Pamukkale, Kamil Koç, Metro) до Антальи, Измира, Анкары и Стамбула.',
+      },
+      {
+        name: 'Moovit',
+        role: 'Удобное построение маршрутов по городу в Фетхие и Мармарисе с пересадками.',
+      },
+    ],
+
+    taxiEyebrow: 'СЧЁТЧИК UKOME 2026 И ОФИЦИАЛЬНЫЕ СТОЯНКИ',
+    taxiTitle: 'Такси региона: единые правила счётчика и прайс-лист аэропорта',
+    taxiSubtitle:
+      'Все жёлтые такси провинции Мугла работают по счётчику UKOME (за исключением фиксированной доски выезда из аэропорта DLM).',
+    ukomeRules: [
+      { label: 'Посадка (Açılış)', value: '50 ₺', note: 'Стартовая сумма на таксометре' },
+      { label: 'За километр', value: '35 ₺/км', note: 'Единый дневной/ночной тариф' },
+      { label: 'Минималка (İndi-Bindi)', value: '250 ₺', note: 'По городу (~480 ₺ короткий выезд от DLM)' },
+      { label: 'Ночная наценка', value: '0% (НЕТ)', note: 'Круглосуточно один тариф + жёлтые кнопки вызова' },
+    ],
+    calcTitle: 'Калькулятор поездки по счётчику UKOME в 4 валютах',
+    calcDistanceLabel: 'Расстояние поездки (км):',
+    calcEstimateLabel: 'Оценка по счётчику UKOME:',
+    calcMinNotice: 'Сработала минимальная городская ставка 250 ₺ (İndi-Bindi).',
+    calcExchangeNote: 'Ориентировочный пересчёт по курсу:',
+    calcLiveSuffix: 'живой курс',
+    calcFallbackSuffix: 'базовый курс',
+    compareTransfersTitle: 'Дальняя поездка или прилёт ночью? Сравните с фикс-трансфером',
+    compareTransfersDesc:
+      'Для поездок от 30–50 км и ночных прилётов предзаказанный трансфер (встреча с табличкой у выхода T2/T1) часто обходится дешевле или сопоставимо с уличным такси.',
+    btnPortalTransfer: 'Калькулятор трансфера портала',
+    btnKiwitaxi: 'Kiwitaxi (фикс)',
+    btnGetTransfer: 'GetTransfer',
+
+    ferriesEyebrow: 'МОРСКОЕ СООБЩЕНИЕ · ГРЕЦИЯ, БОДРУМ И КАТЕРА',
+    ferriesTitle: 'Паромные линии 2026 и кооперативные водные такси',
+    ferriesSubtitle:
+      '4 действующих паромных направления (3 международных в Грецию и 1 внутренний в Бодрум через залив) плюс сезонные водные шаттлы.',
+    gocekNoteTitle: 'Важное уточнение про Гёджек и Даламан',
+    gocekNoteDesc:
+      'Из марин Гёджека и Даламана регулярные рейсовые паромы на греческие острова НЕ ходят (только частные яхты и гулеты). За паромом на Родос езжайте в Мармарис или Фетхие, на Мейс — в Каш.',
+    portOnMapBtn: 'Порт на карте ↑',
+    scheduleBtn: 'Оператор и расписание',
+    waterTaxiTitle: 'Локальные водные такси и речные маршрутки',
+
+    overlandEyebrow: 'ТУРЦИЯ КАК ПЕРЕКРЁСТОК · АВТОБУСЫ И ПАРОМЫ ЗА ГРАНИЦУ',
+    overlandTitle: 'Дальние выезды из Даламана: через Анкару и Стамбул в Грузию, Европу и на Кипр',
+    overlandSubtitle:
+      'Прямых международных автобусов прямо от перрона DLM нет, но вся Турция связана плотной сетью магистральных лайнеров. Опорная схема — 1 пересадка в Анкаре (автовокзал AŞTİ для Грузии/Кавказа), в Стамбуле (Esenler для Европы) или в порту Ташуджу (для Северного Кипра).',
+    step1Title: 'Шаг 1. Доехать от Даламана / Фетхие / Мармариса до опорного хаба Турции',
+    step1Badge: '1 пересадка из региона',
+    step1RecommendedHub: 'Рекомендуемый центральный хаб для Востока и Грузии',
+    step1CarriersLabel: 'Перевозчики:',
+    step1TicketsBtn: 'Смотреть билеты на Obilet',
+    step2Title: 'Шаг 2. Международные направления от хабов, цены 2026 и реальный статус границ',
+    regionAll: 'Все направления',
+    regionCaucasus: 'Грузия и Армения',
+    regionEurope: 'Европа и Балканы',
+    regionCyprus: 'Северный Кипр',
+    regionMiddleEast: 'Сирия и Ливан',
+    statusOpen: 'Работает через 1 хаб',
+    statusViaGeorgia: 'Прямая граница закрыта · объезд через Грузию',
+    statusRestricted: 'Нет туристических автобусов · лучше перелёт',
+    borderGateLabel: 'Граница / порт:',
+    totalEstimateLabel: 'Весь путь от региона:',
+    operatorsLabel: 'Компании:',
+
+    rentalsEyebrow: 'АВТО, СКУТЕРЫ, РАЗГОВОРНИК И FAQ',
+    rentalsTitle: 'Аренда транспорта, тоннель Гёджек, 6 фраз и частые вопросы',
+    rentalsSubtitle:
+      'Практические детали перед дорогой и ответы на вопросы, с которыми чаще всего сталкиваются туристы в Мугле.',
+    carRentalTitle: 'Аренда авто без залога и кредитной карты',
+    carRentalDesc:
+      'Для Капакуша/Каша, Долины Бабочек, полуострова Датча и диких бухт оптимальна машина. Подачу можно заказать прямо к выходу DLM или к отелю.',
+    carRentalBtn: 'Localrent (подбор в регионе)',
+    carPortalBtn: 'Гид по аренде авто на портале →',
+    bikeRentalTitle: 'Скутеры и мотобайки в Фетхие, Каше и Мармарисе',
+    bikeRentalDesc:
+      'Удобны летом для объезда пробок у пляжей Олюдениза и парковки в старом центре Каша.',
+    bikeRentalBtn: 'BikesBooking (сравнить скутеры)',
+    tunnelNoteTitle: 'Тоннель Гёджек (трасса D400): 75 ₺ за проезд',
+    tunnelNoteDesc:
+      'Единственный платный участок по пути между Даламаном и Фетхие/Олюденизом. Наличные у шлагбаума не принимают: в прокатном авто списывается с наклейки HGS (либо оплата бесконтактной банковской картой через переносной терминал контролёра).',
+    phrasesTitle: '6 фраз на турецком для автобуса и такси',
+    phrasesSubtitle: 'Нажмите или покажите водителю — работают от Даламана до Каша:',
+    faqTitle: 'Частые вопросы о транспорте в регионе Даламан',
+  },
+  en: {
+    visualEyebrow: 'VISUAL FIELD GUIDE · WHAT TO LOOK FOR',
+    visualTitle: 'What Airport Coaches, Dolmuş Vans, Yellow Taxis & Ferries Look Like',
+    visualSubtitle:
+      'Real photographs and visual checklists so you can spot MUTTAŞ/HAVAŞ shuttles, shared dolmuş minibuses, licensed taxis, and ferries immediately upon arrival.',
+    photoCreditPrefix: 'Photo:',
+
+    mapEyebrow: 'INTERACTIVE OTOGAR & FERRY PORT MAP',
+    mapTitle: 'All 10 Bus Terminals (Otogar), DLM Airport & 4 Ferry Ports on One Map',
+    mapSubtitle:
+      'Long-distance and inter-town routes connect through local Otogar bus stations rather than highway curbs. Filter by type or select any station below to highlight it on the map and launch Google Maps navigation.',
+    filterAll: 'All Nodes (15)',
+    filterOtogar: 'Bus Terminals / Otogar (10)',
+    filterFerry: 'Ferry Ports (4)',
+    filterAirport: 'DLM Airport (1)',
+    directoryTitle: 'Directory of Bus Hubs & Coastal Ferry Piers',
+    landmarkLabel: 'Landmark:',
+    linesLabel: 'Key lines:',
+    paymentLabel: 'Payment:',
+    focusOnMapBtn: 'Locate on Map ↑',
+    googleMapsBtn: 'Google Maps',
+    resortGuideBtn: 'Resort Guide →',
+
+    busesEyebrow: 'PUBLIC TRANSIT · 2026 TARIFFS',
+    busesTitle: 'MUTTAŞ / HAVAŞ Coaches, MuğlaKart & Regional Dolmuş Network',
+    busesSubtitle:
+      'Unified Muğla municipal fare sheet plus local dolmuş clusters across Fethiye, Marmaris/Datça, and the Dalaman valley.',
+    kasAlertTitle: 'Provincial Border Alert: MuğlaKart Stops Before Kalkan & Kaş!',
+    kasAlertDesc:
+      'Kalkan and Kaş belong to Antalya Province, not Muğla. MuğlaKart and MUTTAŞ buses do NOT operate there — ride Batı Antalya intercity minibuses from Fethiye Otogar using TRY cash or contactless card onboard.',
+    dlmCtaTitle: 'Want to see the exact shuttle bay outside Dalaman Airport terminals?',
+    dlmCtaDesc:
+      'Local dolmuş vans do not enter the airport loop. View our DLM terminal schematic showing where MUTTAŞ and HAVAŞ coaches park right outside Domestic Terminal T1.',
+    dlmCtaBtn: 'Open DLM Bus Bay Schematic →',
+    fareTableTitle: 'Verified MUTTAŞ & MuğlaKart Fares (2026)',
+    colRoute: 'Route',
+    colMuglaKart: 'MuğlaKart / NFC',
+    col2Ride: '2-Ride Ticket',
+    colNotes: 'Details',
+    dolmusExplorerTitle: 'Dolmuş Route Clusters by Resort Base',
+    clusterFethiye: 'Fethiye, Ölüdeniz & Kaş',
+    clusterMarmaris: 'Marmaris, İçmeler & Datça',
+    clusterDalaman: 'Dalaman, Dalyan & Göcek',
+    appsTitle: 'Apps & Sites That Actually Work Around Muğla',
+    appsList: [
+      {
+        name: 'MuğlaApp',
+        role: 'Official Muğla municipality app with live MUTTAŞ bus lines, nearby stops, and GPS arrival tracking.',
+      },
+      {
+        name: 'MUTTAŞ (muttas.com.tr)',
+        role: 'Updated airport coach departure tables synced with Turkish domestic flights at DLM.',
+      },
+      {
+        name: 'Obilet',
+        role: 'Leading intercity coach booking app (Pamukkale, Kamil Koç, Metro) for Antalya, İzmir, Ankara & Istanbul.',
+      },
+      {
+        name: 'Moovit',
+        role: 'Handy urban route planner inside Fethiye and Marmaris with stop-by-stop directions.',
+      },
+    ],
+
+    taxiEyebrow: 'UKOME 2026 TAXI METER & DLM FIXED COOPERATIVE BOARD',
+    taxiTitle: 'Regional Taxis: Regulated Meter Rules & Live Airport Cooperative Tariffs',
+    taxiSubtitle:
+      'Street taxis across Muğla run strictly by UKOME digital meter (while DLM airport departures post fixed vehicle rates per resort zone).',
+    ukomeRules: [
+      { label: 'Flag Drop (Açılış)', value: '50 ₺', note: 'Starting meter charge' },
+      { label: 'Per Kilometer', value: '35 ₺/km', note: 'Flat rate day and night' },
+      { label: 'Minimum Fare', value: '250 ₺', note: 'City minimum (~480 ₺ airport short hop)' },
+      { label: 'Night Surcharge', value: '0% (NONE)', note: 'No double night rate; use yellow call buttons' },
+    ],
+    calcTitle: 'UKOME Meter Fare Estimator (4 Currencies)',
+    calcDistanceLabel: 'Trip distance (km):',
+    calcEstimateLabel: 'Estimated UKOME meter fare:',
+    calcMinNotice: 'Minimum urban fare (250 ₺ İndi-Bindi) applies.',
+    calcExchangeNote: 'Indicative FX conversion:',
+    calcLiveSuffix: 'live rate',
+    calcFallbackSuffix: 'baseline rate',
+    compareTransfersTitle: 'Longer Coast Drive or Midnight Arrival? Compare Fixed Transfers',
+    compareTransfersDesc:
+      'For drives over 30–50 km or late-night charters, pre-booked private transfers with arrivals hall meet-and-greet often match or beat street meter costs.',
+    btnPortalTransfer: 'Portal Transfer Calculator',
+    btnKiwitaxi: 'Kiwitaxi (Fixed)',
+    btnGetTransfer: 'GetTransfer',
+
+    ferriesEyebrow: 'SEA LINKS · GREEK ISLANDS, BODRUM & WATER TAXIS',
+    ferriesTitle: '2026 Ferry Lines & Local Water Shuttles',
+    ferriesSubtitle:
+      '4 active passenger ferry lines (3 international crossings to Greece + 1 domestic car ferry to Bodrum) alongside summer riverboats and bay shuttles.',
+    gocekNoteTitle: 'Important Note About Göcek & Dalaman Harbors',
+    gocekNoteDesc:
+      'There are NO scheduled public ferries from Göcek or Dalaman to Greek islands (Göcek serves private yachts only). Head to Marmaris or Fethiye ports for Rhodes, or Kaş Harbour for Meis.',
+    portOnMapBtn: 'Show Port on Map ↑',
+    scheduleBtn: 'Operator Schedule',
+    waterTaxiTitle: 'Local Water Taxis & River Boats',
+
+    overlandEyebrow: 'TURKEY AS A CROSSROADS · OVERLAND BUSES & FERRIES ABROAD',
+    overlandTitle: 'Long-Distance Overland & Sea Travel From Dalaman via Ankara & Istanbul',
+    overlandSubtitle:
+      'No international coach starts directly inside DLM, yet Turkey’s vast intercity bus grid makes overland trips straightforward: ride an overnight coach to Ankara (AŞTİ — best central hub for Georgia), Istanbul (Esenler — gateway to Europe), or Taşucu (ferry port for Northern Cyprus).',
+    step1Title: 'Step 1. Ride From Dalaman / Fethiye / Marmaris to Turkey’s Trunk Hubs',
+    step1Badge: '1 transfer from coast',
+    step1RecommendedHub: 'Top central interchange for Georgia & Eastern Anatolia',
+    step1CarriersLabel: 'Operators:',
+    step1TicketsBtn: 'Check schedules on Obilet',
+    step2Title: 'Step 2. Onward International Routes, 2026 Benchmarks & Honest Border Status',
+    regionAll: 'All Regions',
+    regionCaucasus: 'Georgia & Armenia',
+    regionEurope: 'Europe & Balkans',
+    regionCyprus: 'Northern Cyprus',
+    regionMiddleEast: 'Syria & Lebanon',
+    statusOpen: 'Open (1 hub transfer)',
+    statusViaGeorgia: 'Direct border closed · transit via Georgia',
+    statusRestricted: 'No tourist buses · fly instead',
+    borderGateLabel: 'Crossing / Port:',
+    totalEstimateLabel: 'Total from Dalaman:',
+    operatorsLabel: 'Carriers:',
+
+    rentalsEyebrow: 'CAR & SCOOTER HIRE, PHRASEBOOK & FAQ',
+    rentalsTitle: 'Vehicle Rentals, Göcek Tunnel, 6 Turkish Phrases & Top Questions',
+    rentalsSubtitle:
+      'Essential road tolls, rental options without credit cards, quick driver phrases, and clear answers to frequent regional questions.',
+    carRentalTitle: 'Rent a Car With Low/Zero Deposit',
+    carRentalDesc:
+      'Ideal for exploring Kaputaş, Kayaköy, Datça Peninsula, and mountain villages on your own schedule.',
+    carRentalBtn: 'Browse Localrent in Region',
+    carPortalBtn: 'Portal Car Hire Guide →',
+    bikeRentalTitle: 'Scooters & Motorbikes in Fethiye, Kaş & Marmaris',
+    bikeRentalDesc:
+      'Skip coastal summer parking jams at Ölüdeniz lagoon and Kaş peninsula.',
+    bikeRentalBtn: 'Compare BikesBooking',
+    tunnelNoteTitle: 'Göcek Toll Tunnel (Highway D400): 75 ₺ Per Crossing',
+    tunnelNoteDesc:
+      'Cash is NOT accepted at the toll barrier. Rental cars use windshield HGS tags (settled later) or tap contactless bank cards on the attendant’s handheld terminal.',
+    phrasesTitle: '6 Handy Turkish Phrases for Buses & Taxis',
+    phrasesSubtitle: 'Say aloud or show your screen to any driver between Dalaman and Kaş:',
+    faqTitle: 'Frequently Asked Transport Questions',
+  },
+  de: {
+    visualEyebrow: 'VISUELLER GUIDE • FAHRZEUGE AUF EINEN BLICK',
+    visualTitle: 'So sehen Flughafenshuttles, Dolmuş-Kleinbusse, Taxis & Fähren vor Ort aus',
+    visualSubtitle:
+      'Echte Fotos und Erkennungsmerkmale, damit Sie nach der Ankunft sofort den richtigen Bus, Dolmuş oder das offizielle Taxi finden.',
+    photoCreditPrefix: 'Foto:',
+
+    mapEyebrow: 'INTERAKTIVE OTOGAR- & FÄHRHAFEN-KARTE',
+    mapTitle: 'Alle 10 Busbahnhöfe (Otogar), Flughafen DLM & 4 Fährhäfen auf einer Karte',
+    mapSubtitle:
+      'Fern- und Regionalbusse fahren über die zentralen Otogars. Filtern Sie nach Kategorie oder klicken Sie unten auf einen Knoten für Standort, Linien und Google Maps.',
+    filterAll: 'Alle Punkte (15)',
+    filterOtogar: 'Busbahnhöfe Otogar (10)',
+    filterFerry: 'Fährhäfen (4)',
+    filterAirport: 'Flughafen DLM (1)',
+    directoryTitle: 'Verzeichnis aller Busbahnhöfe & Küstenhäfen',
+    landmarkLabel: 'Orientierung:',
+    linesLabel: 'Linien:',
+    paymentLabel: 'Zahlung:',
+    focusOnMapBtn: 'Auf Karte zeigen ↑',
+    googleMapsBtn: 'Google Maps',
+    resortGuideBtn: 'Orts-Guide →',
+
+    busesEyebrow: 'ÖFFENTLICHER NAHVERKEHR · TARIFE 2026',
+    busesTitle: 'MUTTAŞ / HAVAŞ Busse, MuğlaKart & Dolmuş-Liniennetz',
+    busesSubtitle:
+      'Offizielle Tariftabelle der Provinz Muğla sowie lokale Dolmuş-Gruppen rund um Fethiye, Marmaris/Datça und Dalaman.',
+    kasAlertTitle: 'Wichtig: Provinzgrenze Muğla / Antalya kurz vor Kalkan!',
+    kasAlertDesc:
+      'Kalkan und Kaş gehören bereits zur Provinz Antalya — dort gelten weder MuğlaKart noch MUTTAŞ-Busse. Ab Fethiye Otogar fahren Kleinbusse von Batı Antalya (Barzahlung in TL oder Karte beim Fahrer).',
+    dlmCtaTitle: 'Wo genau halten die Busse am Flughafen Dalaman?',
+    dlmCtaDesc:
+      'Normale Orts-Dolmuşse fahren nicht vor das Terminal. Auf unserem Lageplan sehen Sie genau den MUTTAŞ-/HAVAŞ-Bussteig vor Terminal T1.',
+    dlmCtaBtn: 'Zum DLM-Lageplan & Bussteig →',
+    fareTableTitle: 'Geprüfte MUTTAŞ- & MuğlaKart-Tarife (2026)',
+    colRoute: 'Strecke',
+    colMuglaKart: 'MuğlaKart / NFC',
+    col2Ride: '2er-Ticket',
+    colNotes: 'Hinweise',
+    dolmusExplorerTitle: 'Dolmuş-Verbindungen nach Ferienregion',
+    clusterFethiye: 'Fethiye, Ölüdeniz & Kaş',
+    clusterMarmaris: 'Marmaris, İçmeler & Datça',
+    clusterDalaman: 'Dalaman, Dalyan & Göcek',
+    appsTitle: 'Nützliche Apps & Buchungsportale für Muğla',
+    appsList: [
+      {
+        name: 'MuğlaApp',
+        role: 'Offizielle App der Provinz Muğla mit MUTTAŞ-Linien, Haltestellen & Live-Ankunftszeiten.',
+      },
+      {
+        name: 'MUTTAŞ (muttas.com.tr)',
+        role: 'Aktuelle Abfahrtszeiten der Flughafenshuttles abgestimmt auf Inlandsflüge am DLM.',
+      },
+      {
+        name: 'Obilet',
+        role: 'Größtes Portal für Überlandbusse (Pamukkale, Kamil Koç, Metro) nach Antalya, Izmir, Ankara & Istanbul.',
+      },
+      {
+        name: 'Moovit',
+        role: 'Praktischer Routenplaner innerhalb von Fethiye und Marmaris.',
+      },
+    ],
+
+    taxiEyebrow: 'UKOME-TAXAMETER 2026 & DLM-KOOPERATIVE',
+    taxiTitle: 'Taxis in Muğla: UKOME-Tarifregeln & aktuelle Flughafen-Preisliste',
+    taxiSubtitle:
+      'In Städten läuft das offizielle UKOME-Taxameter, während ab Flughafen DLM feste Zonenpreise pro Fahrzeug auf der Tafel gelten.',
+    ukomeRules: [
+      { label: 'Grundpreis (Açılış)', value: '50 ₺', note: 'Startbetrag auf dem Taxameter' },
+      { label: 'Kilometerpreis', value: '35 ₺/km', note: 'Tag & Nacht identischer Tarif' },
+      { label: 'Mindestfahrt', value: '250 ₺', note: 'Stadtminimum (~480 ₺ ab Flughafen)' },
+      { label: 'Nachtzuschlag', value: '0% (KEINER)', note: 'Rund um die Uhr gleicher Satz; gelbe Ruftasten' },
+    ],
+    calcTitle: 'UKOME-Taxameter-Rechner (4 Währungen)',
+    calcDistanceLabel: 'Strecke (km):',
+    calcEstimateLabel: 'Geschätzter UKOME-Preis:',
+    calcMinNotice: 'Stadt-Mindesttarif (250 ₺ İndi-Bindi) greift.',
+    calcExchangeNote: 'Richtwert-Umrechnung:',
+    calcLiveSuffix: 'Live-Kurs',
+    calcFallbackSuffix: 'Basiskurs',
+    compareTransfersTitle: 'Lange Strecke oder Nachtankunft? Mit Festpreis-Transfer vergleichen',
+    compareTransfersDesc:
+      'Ab 30–50 km oder bei Nachtankünften ist ein vorab gebuchter Privattransfer inklusive Abholung oft günstiger oder preisgleich.',
+    btnPortalTransfer: 'Portal-Transferrechner',
+    btnKiwitaxi: 'Kiwitaxi (Festpreis)',
+    btnGetTransfer: 'GetTransfer',
+
+    ferriesEyebrow: 'SCHIFFSVERBINDUNGEN · GRIECHENLAND, BODRUM & WASSERTAXIS',
+    ferriesTitle: 'Fährverbindungen 2026 & lokale Bootsshuttles',
+    ferriesSubtitle:
+      '4 reguläre Fährlinien (3 nach Griechenland + 1 Autofähre nach Bodrum) plus sommerliche Wassertaxis und Flussboote.',
+    gocekNoteTitle: 'Wichtiger Hinweis zu Göcek und Dalaman',
+    gocekNoteDesc:
+      'Ab Göcek oder Dalaman verkehren KEINE Linienfähren zu griechischen Inseln (nur private Charteryachten). Für Rhodos nutzen Sie Marmaris oder Fethiye, für Meis Kaş.',
+    portOnMapBtn: 'Hafen auf Karte ↑',
+    scheduleBtn: 'Fahrplan & Reederei',
+    waterTaxiTitle: 'Lokale Wassertaxis & Flussboote',
+
+    overlandEyebrow: 'TÜRKEI ALS DREHSCHEIBE · FERNBUSSE & FÄHREN INS AUSLAND',
+    overlandTitle: 'Überlandreisen ab Dalaman über Ankara & Istanbul nach Georgien, Europa & Nordzypern',
+    overlandSubtitle:
+      'Direkte Auslandsbusse starten nicht am DLM, doch das türkische Fernbusnetz verbindet alles effizient mit 1 Umstieg: Über Nacht nach Ankara AŞTİ (ideal für Georgien/Kaukasus), Istanbul Esenler (Tor nach Europa) oder Hafen Taşucu (Nordzypern).',
+    step1Title: 'Schritt 1. Von Dalaman / Fethiye / Marmaris zum Haupt-Drehkreuz',
+    step1Badge: '1 Umstieg ab Küste',
+    step1RecommendedHub: 'Zentraler Knotenpunkt für Georgien & den Osten',
+    step1CarriersLabel: 'Anbieter:',
+    step1TicketsBtn: 'Tickets auf Obilet prüfen',
+    step2Title: 'Schritt 2. Weiterverbindungen ins Ausland, Preise 2026 & realer Grenzstatus',
+    regionAll: 'Alle Regionen',
+    regionCaucasus: 'Georgien & Armenien',
+    regionEurope: 'Europa & Balkan',
+    regionCyprus: 'Nordzypern',
+    regionMiddleEast: 'Syrien & Libanon',
+    statusOpen: 'Offen (1 Umstieg)',
+    statusViaGeorgia: 'Direktgrenze zu · über Georgien',
+    statusRestricted: 'Keine Touristenbusse · besser Flug',
+    borderGateLabel: 'Grenze / Hafen:',
+    totalEstimateLabel: 'Gesamtkosten ab Region:',
+    operatorsLabel: 'Reedereien / Bus:',
+
+    rentalsEyebrow: 'MIETWAGEN, ROLLER, SPRACHFÜHRER & FAQ',
+    rentalsTitle: 'Fahrzeugmiete, Göcek-Tunnel, 6 türkische Sätze & FAQ',
+    rentalsSubtitle:
+      'Praxiswissen zu Mautgebühren, Mietoptionen ohne Kreditkarte, hilfreichen Sätzen und den wichtigsten Fragen.',
+    carRentalTitle: 'Mietwagen ohne hohe Kaution',
+    carRentalDesc:
+      'Ideal für Kaputaş, Kayaköy, die Datça-Halbinsel und abgelegene Buchten — Übergabe am DLM oder direkt am Hotel.',
+    carRentalBtn: 'Localrent in Muğla prüfen',
+    carPortalBtn: 'Portal Mietwagen-Guide →',
+    bikeRentalTitle: 'Roller & Motorräder in Fethiye, Kaş & Marmaris',
+    bikeRentalDesc:
+      'Perfekt im Hochsommer, um Staus vor Ölüdeniz und Parkplatzsuche in Kaş zu umgehen.',
+    bikeRentalBtn: 'BikesBooking vergleichen',
+    tunnelNoteTitle: 'Mautpflichtiger Göcek-Tunnel (D400): 75 ₺ pro Durchfahrt',
+    tunnelNoteDesc:
+      'An der Schranke wird KEIN Bargeld angenommen: Mietwagen nutzen HGS oder kontaktlose Kreditkarte am mobilen Terminal.',
+    phrasesTitle: '6 praktische Sätze für Bus & Taxi',
+    phrasesSubtitle: 'Einfach vorlesen oder dem Fahrer auf dem Handy zeigen:',
+    faqTitle: 'Häufige Fragen zum Nahverkehr in Dalaman',
+  },
+  tr: {
+    visualEyebrow: 'GÖRSEL REHBER • SOKAKTA VE TERMİNALDE NE ARAMALI?',
+    visualTitle: 'Bölgedeki Havalimanı Servisleri, Dolmuşlar, Sarı Taksiler ve Feribotlar',
+    visualSubtitle:
+      'Havalimanından çıktığınızda veya durakta beklerken MUTTAŞ/HAVAŞ otobüslerini, ilçe dolmuşlarını ve resmi taksileri ilk bakışta tanımanız için gerçek fotoğraflar.',
+    photoCreditPrefix: 'Fotoğraf:',
+
+    mapEyebrow: 'ETKİLEŞİMLİ OTOGAR VE FERİBOT LİMANI HARİTASI',
+    mapTitle: '10 Otogar, Dalaman Havalimanı (DLM) ve 4 Feribot Limanı Tek Haritada',
+    mapSubtitle:
+      'Şehirlerarası ve ilçe arası aktarmalar ilçe otogarlarından yapılır. Kategori seçin veya aşağıdaki listeden bir durak tıklayarak haritada konumunu ve Google Maps rotasını açın.',
+    filterAll: 'Tümü (15)',
+    filterOtogar: 'Otogarlar (10)',
+    filterFerry: 'Feribot Limanları (4)',
+    filterAirport: 'DLM Havalimanı (1)',
+    directoryTitle: 'Bölge Otogarları ve İskeleleri Rehberi',
+    landmarkLabel: 'Konum:',
+    linesLabel: 'Önemli hatlar:',
+    paymentLabel: 'Ödeme:',
+    focusOnMapBtn: 'Haritada Göster ↑',
+    googleMapsBtn: 'Google Maps',
+    resortGuideBtn: 'Bölge Rehberi →',
+
+    busesEyebrow: 'TOPLU TAŞIMA · 2026 TARİFELERİ',
+    busesTitle: 'MUTTAŞ / HAVAŞ Servisleri, MuğlaKart ve Dolmuş Hatları',
+    busesSubtitle:
+      '2026 Muğla Büyükşehir resmi ücret tablosu ve Fethiye, Marmaris/Datça ile Dalaman çevresi dolmuş kümeleri.',
+    kasAlertTitle: 'Önemli İl Sınırı Uyarısı: Kalkan ve Kaş’ta MuğlaKart Geçmez!',
+    kasAlertDesc:
+      'Kalkan ve Kaş idari olarak Antalya iline bağlıdır; bu nedenle MUTTAŞ ve MuğlaKart burada sona erer. Fethiye Otogarı’ndan kalkan Batı Antalya araçlarında nakit TL veya temassız banka kartı kullanılır.',
+    dlmCtaTitle: 'Dalaman Havalimanı içinde otobüslerin tam yerini görmek ister misiniz?',
+    dlmCtaDesc:
+      'İlçe dolmuşları havalimanı içine girmez. DLM İç Hatlar T1 çıkışındaki MUTTAŞ ve HAVAŞ peronlarını havalimanı şemamızda inceleyin.',
+    dlmCtaBtn: 'DLM Otobüs Şemasını Aç →',
+    fareTableTitle: 'Onaylı MUTTAŞ ve MuğlaKart Ücretleri (2026)',
+    colRoute: 'Güzergâh',
+    colMuglaKart: 'MuğlaKart / NFC',
+    col2Ride: '2 Binişlik (Kullan-At)',
+    colNotes: 'Notlar',
+    dolmusExplorerTitle: 'Bölgelere Göre Dolmuş Hatları',
+    clusterFethiye: 'Fethiye, Ölüdeniz & Kaş',
+    clusterMarmaris: 'Marmaris, İçmeler & Datça',
+    clusterDalaman: 'Dalaman, Dalyan & Göcek',
+    appsTitle: 'Muğla’da Gerçekten İşe Yarayan Ulaşım Uygulamaları',
+    appsList: [
+      {
+        name: 'MuğlaApp',
+        role: 'Muğla Büyükşehir resmi uygulaması: MUTTAŞ hatları, en yakın durak ve canlı araç takip sistemi.',
+      },
+      {
+        name: 'MUTTAŞ (muttas.com.tr)',
+        role: 'DLM iç hat uçuş saatlerine göre güncellenen havalimanı servis çizelgeleri.',
+      },
+      {
+        name: 'Obilet',
+        role: 'Antalya, İzmir, Ankara ve İstanbul yönüne Pamukkale, Kamil Koç, Metro biletleri.',
+      },
+      {
+        name: 'Moovit',
+        role: 'Fethiye ve Marmaris içi aktarmalı durak rehberi.',
+      },
+    ],
+
+    taxiEyebrow: 'UKOME 2026 TAKSİMETRE & DLM KOOPERATİF LİSTESİ',
+    taxiTitle: 'Bölge Taksileri: UKOME Taksimetre Kuralları ve DLM Fiyat Panosu',
+    taxiSubtitle:
+      'Muğla genelinde resmi taksimetre tarifesi uygulanır; Dalaman Havalimanı çıkışında ise kooperatifin sabit bölge fiyatları geçerlidir.',
+    ukomeRules: [
+      { label: 'Açılış Ücreti', value: '50 ₺', note: 'Taksimetre başlangıç tutarı' },
+      { label: 'Kilometre Başı', value: '35 ₺/km', note: 'Gece-gündüz tek tarife' },
+      { label: 'İndi-Bindi (Min.)', value: '250 ₺', note: 'Şehir içi minimum (DLM kısa mesafe ~480 ₺)' },
+      { label: 'Gece Farkı', value: '%0 (YOK)', note: 'Türkiye’de gece zammı yoktur; sarı direk butonları' },
+    ],
+    calcTitle: 'UKOME Taksimetre Ücret Hesaplayıcı',
+    calcDistanceLabel: 'Tahmini mesafe (km):',
+    calcEstimateLabel: 'Tahmini UKOME taksimetre tutarı:',
+    calcMinNotice: 'Şehir içi indi-bindi alt sınırı (250 ₺) uygulanır.',
+    calcExchangeNote: 'Yaklaşık kur karşılığı:',
+    calcLiveSuffix: 'güncel kur',
+    calcFallbackSuffix: 'referans kur',
+    compareTransfersTitle: 'Uzun Mesafe veya Gece İnişi mi? Sabit Transferle Kıyaslayın',
+    compareTransfersDesc:
+      '30–50 km üzerindeki güzergâhlarda ve gece gelişlerinde karşılama dahil ön rezervasyonlu VIP transfer sıklıkla benzer veya daha ekonomiktir.',
+    btnPortalTransfer: 'Portal Transfer Hesaplayıcı',
+    btnKiwitaxi: 'Kiwitaxi (Sabit)',
+    btnGetTransfer: 'GetTransfer',
+
+    ferriesEyebrow: 'DENİZ ULAŞIMI · YUNAN ADALARI, BODRUM & TEKNELER',
+    ferriesTitle: '2026 Feribot Hatları ve Yerel Deniz Dolmuşları',
+    ferriesSubtitle:
+      '3 uluslararası Yunanistan hattı ve 1 iç hat arabalı Bodrum feribotunun yanı sıra yazlık nehir/koy dolmuş tekneleri.',
+    gocekNoteTitle: 'Göcek ve Dalaman Hakkında Önemli Bilgi',
+    gocekNoteDesc:
+      'Göcek veya Dalaman’dan Yunan adalarına tarifeli yolcu feribotu YOKTUR (Göcek’ten yalnızca özel yat turları kalkar). Rodos için Marmaris/Fethiye, Meis için Kaş limanını kullanın.',
+    portOnMapBtn: 'Limanı Haritada Gör ↑',
+    scheduleBtn: 'Sefer ve İşletmeci',
+    waterTaxiTitle: 'Yerel Deniz Taksileri ve Nehir Tekneleri',
+
+    overlandEyebrow: 'KAVŞAK NOKTASI TÜRKİYE · OTOBÜS VE FERİBOTLA YURT DIŞINA ÇIKIŞ',
+    overlandTitle: 'Dalaman’dan Ankara ve İstanbul Üzerinden Gürcistan, Avrupa ve KKTC’ye Kara/Deniz Rotaları',
+    overlandSubtitle:
+      'Dalaman’dan doğrudan uluslararası otobüs kalkmaz; ancak gece otobüsleriyle Ankara AŞTİ (Gürcistan ve doğu için ideal tek aktarma), İstanbul Esenler (Avrupa kapısı) veya Taşucu’na (KKTC feribotu) kolayca ulaşılır.',
+    step1Title: '1. Adım: Dalaman / Fethiye / Marmaris’ten Ana Aktarma Merkezine Ulaşım',
+    step1Badge: 'Tek aktarmalı bağlantı',
+    step1RecommendedHub: 'Gürcistan ve Doğu Anadolu için en pratik merkez',
+    step1CarriersLabel: 'Firmalar:',
+    step1TicketsBtn: 'Obilet’te Seferleri Gör',
+    step2Title: '2. Adım: Yurt Dışı Hatlar, 2026 Maliyetleri ve Güncel Sınır Durumu',
+    regionAll: 'Tüm Bölgeler',
+    regionCaucasus: 'Gürcistan & Ermenistan',
+    regionEurope: 'Avrupa & Balkanlar',
+    regionCyprus: 'Kuzey Kıbrıs (KKTC)',
+    regionMiddleEast: 'Suriye & Lübnan',
+    statusOpen: 'Aktarma ile açık',
+    statusViaGeorgia: 'Doğrudan sınır kapalı · Gürcistan üzeri',
+    statusRestricted: 'Turistik otobüs yok · uçak önerilir',
+    borderGateLabel: 'Sınır / Liman:',
+    totalEstimateLabel: 'Bölgeden toplam süre/tutar:',
+    operatorsLabel: 'İşletmeciler:',
+
+    rentalsEyebrow: 'ARAÇ & SCOOTER KİRALAMA, KALIP İFADELER & SSS',
+    rentalsTitle: 'Kiralık Araç, Göcek Tüneli, 6 Pratik İfade ve Sık Sorulan Sorular',
+    rentalsSubtitle:
+      'Yola çıkmadan bilmeniz gereken geçiş ücretleri, yerel ifadeler ve pratik yanıtlar.',
+    carRentalTitle: 'Düşük / Depozitosuz Araç Kiralama',
+    carRentalDesc:
+      'Kaputaş, Kayaköy, Datça koyları ve yaylalar için en özgür seçenek. Havalimanına veya otele teslim imkânı.',
+    carRentalBtn: 'Localrent ile Araç Bul',
+    carPortalBtn: 'Portal Araç Kiralama Rehberi →',
+    bikeRentalTitle: 'Fethiye, Kaş ve Marmaris’te Scooter Kiralama',
+    bikeRentalDesc:
+      'Yazın Ölüdeniz ve Kaş merkezindeki park yeri sorunundan kurtulmak için ideal.',
+    bikeRentalBtn: 'BikesBooking Kıyasla',
+    tunnelNoteTitle: 'Göcek Tüneli (D400): Geçiş Başına 75 ₺',
+    tunnelNoteDesc:
+      'Gişede nakit geçmez: kiralık araçlarda HGS etiketiyle otomatik düşer veya görevlinin mobil POS cihazında temassız kartla ödenir.',
+    phrasesTitle: 'Otobüs ve Taksilerde Hayat Kurtaran 6 İfade',
+    phrasesSubtitle: 'Türkçe okunuşuyla seslenin veya şoföre gösterin:',
+    faqTitle: 'Bölge Ulaşımı Hakkında Sık Sorulan Sorular',
+  },
+};
+
+export default function TransportClient({ locale: rawLocale }: { locale: string }) {
+  const locale = resolveTransportLocale(rawLocale);
+  const t = COPY[locale];
+
+  // Interactive Map State
+  const [mapCategory, setMapCategory] = useState<'all' | TransitNodeCategory>('all');
+  const [selectedNodeId, setSelectedNodeId] = useState<string>('dlm-airport');
+
+  // Dolmuş Cluster Filter
+  const [activeCluster, setActiveCluster] = useState<DolmusClusterId>('fethiye');
+
+  // UKOME Calculator State
+  const [taxiKm, setTaxiKm] = useState<number>(18);
+  const [rates, setRates] = useState(FALLBACK_TRY_RATES);
+  const [isLiveRates, setIsLiveRates] = useState(false);
+
+  // Overland Region Filter
+  const [overlandRegion, setOverlandRegion] = useState<OverlandRegionId>('all');
+
+  // FAQ Accordion State
+  const [openFaqId, setOpenFaqId] = useState<string>(TRANSPORT_FAQS[0]?.id || 'faq-muglakart');
+
   useEffect(() => {
+    let cancelled = false;
     fetch('https://open.er-api.com/v6/latest/TRY')
-      .then(res => res.json())
-      .then(data => {
-        if (data && data.rates) {
-          // Verify we have EUR, USD, GBP, TRY
-          const r = data.rates;
+      .then((r) => r.json())
+      .then((json) => {
+        if (cancelled) return;
+        const r = json?.rates;
+        if (r && typeof r.EUR === 'number' && typeof r.USD === 'number' && typeof r.RUB === 'number') {
           setRates({
-            TRY: 1,
-            EUR: r.EUR || 0.028,
-            USD: r.USD || 0.031,
-            GBP: r.GBP || 0.024
+            EUR: r.EUR,
+            USD: r.USD,
+            RUB: r.RUB,
           });
-          setRatesLoaded(true);
+          setIsLiveRates(true);
         }
       })
-      .catch(err => {
-        console.error('Failed to fetch live exchange rates:', err);
+      .catch(() => {
+        // Keep safe baseline FX fallback rates
       });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  // Calculate pricing based on UKOME formula
-  const currentDest = TAXI_DESTINATIONS.find(d => d.id === calcDest) || TAXI_DESTINATIONS[4];
-  
-  // Calculate UKOME Meter TRY with realistic airport short-trip threshold (AIRPORT_MIN_REALITY_TRY)
-  const meterPriceTry = Math.max(
-    currentDest.distanceKm <= 12 ? (UKOME_TAXI_RATES.AIRPORT_MIN_REALITY_TRY || 480) : UKOME_TAXI_RATES.MIN_FARE_TRY,
-    UKOME_TAXI_RATES.OPENING_TRY + (currentDest.distanceKm * UKOME_TAXI_RATES.RATE_PER_KM_TRY)
+  const visibleNodes = useMemo(() => {
+    if (mapCategory === 'all') return TRANSIT_MAP_NODES;
+    return TRANSIT_MAP_NODES.filter((node) => node.category === mapCategory);
+  }, [mapCategory]);
+
+  const activeClusterRoutes = useMemo(
+    () => DOLMUS_CLUSTER_ROUTES.filter((r) => r.cluster === activeCluster),
+    [activeCluster]
   );
 
-  // Function to convert TRY to active currency
-  const convertTryToSelected = (priceTry: number, currency: string) => {
-    const rate = rates[currency] || 1;
-    return priceTry * rate;
+  const visibleOverlandRoutes = useMemo(() => {
+    if (overlandRegion === 'all') return INTERNATIONAL_OVERLAND_ROUTES;
+    return INTERNATIONAL_OVERLAND_ROUTES.filter((r) => r.region === overlandRegion);
+  }, [overlandRegion]);
+
+  const estimatedTry = Math.max(
+    UKOME_MIN_FARE_TRY,
+    Math.round(UKOME_FLAG_DROP_TRY + taxiKm * UKOME_PER_KM_TRY)
+  );
+  const isMinApplied = UKOME_FLAG_DROP_TRY + taxiKm * UKOME_PER_KM_TRY < UKOME_MIN_FARE_TRY;
+  const estimatedEur = Math.round(estimatedTry * rates.EUR);
+  const estimatedUsd = Math.round(estimatedTry * rates.USD);
+  const estimatedRub = Math.round(estimatedTry * rates.RUB);
+
+  const formatNum = (val: number) =>
+    val.toLocaleString(locale === 'ru' ? 'ru-RU' : locale === 'de' ? 'de-DE' : 'en-US');
+
+  const focusNodeOnMap = (nodeId: string, resetToAll = false) => {
+    if (resetToAll) {
+      setMapCategory('all');
+    }
+    setSelectedNodeId(nodeId);
+    if (typeof window !== 'undefined') {
+      document.getElementById('otogar-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
-  // Function to convert EUR fixed to active currency
-  const convertEurToSelected = (priceEur: number, currency: string) => {
-    // first convert EUR to TRY: priceEur / rates.EUR
-    const priceTry = priceEur / rates.EUR;
-    // then convert TRY to currency
-    return convertTryToSelected(priceTry, currency);
-  };
-
-  // Set visual prices
-  const selectedMeter = convertTryToSelected(meterPriceTry, calcCurrency);
-  
-  // VIP Vito flat rate is roughly 1.3x standard cooperative fixed rate
-  const rawFixedEur = calcVehicle === 'standard' ? currentDest.fixedEur : Math.round(currentDest.fixedEur * 1.3);
-  const selectedFixed = convertEurToSelected(rawFixedEur, calcCurrency);
-
-  const formatCurrency = (val: number, curr: string) => {
-    const symbolMap: Record<string, string> = {
-      EUR: '€',
-      USD: '$',
-      GBP: '£',
-      TRY: '₺'
+  const getStatusBadgeStyle = (status: OverlandRouteStatus) => {
+    if (status === 'open') {
+      return {
+        label: t.statusOpen,
+        classes: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+      };
+    }
+    if (status === 'via_georgia') {
+      return {
+        label: t.statusViaGeorgia,
+        classes: 'bg-amber-50 text-amber-900 border-amber-300',
+      };
+    }
+    return {
+      label: t.statusRestricted,
+      classes: 'bg-rose-50 text-rose-900 border-rose-200',
     };
-    const symbol = symbolMap[curr] || curr;
-    return `${symbol}${val.toFixed(0)}`;
-  };
-
-  const getGpsLink = (coords: string) => {
-    return `https://www.google.com/maps/search/?api=1&query=${coords}`;
   };
 
   return (
-    <div className="w-full">
-      {/* Hero Banner Section */}
-      <div className="relative bg-gradient-to-br from-cyan-900 via-slate-900 to-blue-950 text-white py-16 overflow-hidden rounded-[2.5rem] mb-8 shadow-lg">
-        <div className="absolute inset-0 bg-[url('/hero-bg.jpg')] bg-cover bg-center mix-blend-overlay opacity-30 brightness-[0.3]" />
-        <div className="relative z-10 max-w-5xl mx-auto px-4 text-center">
-          <span className="text-cyan-400 font-black text-xs uppercase tracking-[0.4em] mb-4 inline-block">
-            {locale === 'ru' ? 'Справочник путешественника' : 'TRAVELER REFERENCE'}
+    <div className="space-y-12 md:space-y-16">
+      {/* ===================================================================== */}
+      {/* 1. VISUAL FIELD GUIDE (REAL TRANSPORT PHOTOS)                         */}
+      {/* ===================================================================== */}
+      <section id="visual-guide" className="scroll-mt-24 space-y-6">
+        <div className="space-y-1.5">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-cyan-700 block">
+            {t.visualEyebrow}
           </span>
-          <h1 className="text-4xl md:text-6xl font-black mb-4 uppercase italic tracking-tight leading-tight">
-            {t.title}
-          </h1>
-          <p className="text-base md:text-lg text-slate-300 font-medium max-w-3xl mx-auto leading-relaxed">
-            {t.subtitle}
-          </p>
-        </div>
-      </div>
-
-      {/* Main Tabbed Layout Container */}
-      <div className="w-full pb-20">
-        
-        {/* Navigation Pills */}
-        <div className="bg-white rounded-[2rem] p-3 premium-shadow border border-slate-100 flex flex-wrap md:flex-nowrap gap-2 mb-10">
-          <button
-            onClick={() => setActiveTab('buses')}
-            className={`flex-1 py-4 px-6 rounded-2xl flex items-center justify-center gap-3 text-sm font-bold tracking-wide uppercase transition-all duration-300 ${
-              activeTab === 'buses' 
-                ? 'bg-cyan-600 text-white shadow-lg shadow-cyan-600/20' 
-                : 'text-slate-600 hover:bg-slate-50'
-            }`}
-          >
-            <FaBus size={18} />
-            <span className="hidden sm:inline">{t.tabs.buses}</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('taxi')}
-            className={`flex-1 py-4 px-6 rounded-2xl flex items-center justify-center gap-3 text-sm font-bold tracking-wide uppercase transition-all duration-300 ${
-              activeTab === 'taxi' 
-                ? 'bg-cyan-600 text-white shadow-lg shadow-cyan-600/20' 
-                : 'text-slate-600 hover:bg-slate-50'
-            }`}
-          >
-            <FaTaxi size={18} />
-            <span className="hidden sm:inline">{t.tabs.taxi}</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('rentals')}
-            className={`flex-1 py-4 px-6 rounded-2xl flex items-center justify-center gap-3 text-sm font-bold tracking-wide uppercase transition-all duration-300 ${
-              activeTab === 'rentals' 
-                ? 'bg-cyan-600 text-white shadow-lg shadow-cyan-600/20' 
-                : 'text-slate-600 hover:bg-slate-50'
-            }`}
-          >
-            <FaCar size={18} />
-            <span className="hidden sm:inline">{t.tabs.rentals}</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('ferries')}
-            className={`flex-1 py-4 px-6 rounded-2xl flex items-center justify-center gap-3 text-sm font-bold tracking-wide uppercase transition-all duration-300 ${
-              activeTab === 'ferries' 
-                ? 'bg-cyan-600 text-white shadow-lg shadow-cyan-600/20' 
-                : 'text-slate-600 hover:bg-slate-50'
-            }`}
-          >
-            <FaShip size={18} />
-            <span className="hidden sm:inline">{t.tabs.ferries}</span>
-          </button>
+          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
+            {t.visualTitle}
+          </h2>
+          <p className="text-sm text-slate-600 max-w-3xl leading-relaxed">{t.visualSubtitle}</p>
         </div>
 
-        {/* Tab Contents */}
-        <div className="space-y-12">
-          
-          {/* BUSES SECTION */}
-          {activeTab === 'buses' && (
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              {/* Left Column: Shuttles Guide */}
-              <div className="lg:col-span-2 space-y-8">
-                <div className="bg-white rounded-[2.5rem] p-8 md:p-10 premium-shadow border border-slate-50 space-y-6">
-                  <div className="flex items-center gap-4 text-cyan-600">
-                    <FaBus size={32} />
-                    <h2 className="text-2xl md:text-3xl font-black uppercase italic tracking-tight text-slate-800">
-                      {t.sections.buses.title}
-                    </h2>
-                  </div>
-                  <p className="text-slate-600 leading-relaxed">
-                    {t.sections.buses.desc}
-                  </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+          {VISUAL_TRANSPORT_CARDS.map((card) => (
+            <article
+              key={card.id}
+              className="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow"
+            >
+              <div>
+                <div className="relative h-48 w-full bg-slate-100 overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={card.image}
+                    alt={card.imageAlt[locale]}
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-sm text-white text-[10px] font-extrabold uppercase tracking-wider border border-white/15">
+                    {card.badge[locale]}
+                  </span>
+                </div>
 
-                  <div className="bg-amber-50/60 border border-amber-100 rounded-[1.5rem] p-6 space-y-2 flex gap-4">
-                    <div className="text-amber-500 mt-1 flex-shrink-0">
-                      <FaInfoCircle size={22} />
+                <div className="p-5 space-y-3">
+                  <h3 className="text-base font-extrabold text-slate-900 leading-snug">
+                    {card.title[locale]}
+                  </h3>
+
+                  <ul className="space-y-2 text-xs text-slate-600 leading-relaxed">
+                    {card.visualSigns.map((sign, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <FaCheckCircle
+                          size={12}
+                          className="text-emerald-600 mt-0.5 flex-shrink-0"
+                        />
+                        <span>{sign[locale]}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="px-5 pb-5 pt-3 border-t border-slate-100 space-y-2">
+                <div className="text-xs font-extrabold text-cyan-800 bg-cyan-50/70 border border-cyan-100 rounded-xl px-3 py-2">
+                  {card.paymentSummary[locale]}
+                </div>
+                <div className="text-[11px] text-slate-400 truncate">
+                  {t.photoCreditPrefix}{' '}
+                  <a
+                    href={card.photoSourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-slate-600 underline decoration-slate-300"
+                  >
+                    {card.photoCredit}
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* 2. INTERACTIVE OTOGAR, AIRPORT & FERRY PORT MAP                       */}
+      {/* ===================================================================== */}
+      <section
+        id="otogar-map"
+        className="scroll-mt-24 bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6"
+      >
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div className="space-y-1.5">
+            <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-700 block">
+              {t.mapEyebrow}
+            </span>
+            <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
+              {t.mapTitle}
+            </h2>
+            <p className="text-sm text-slate-600 max-w-3xl leading-relaxed">{t.mapSubtitle}</p>
+          </div>
+
+          <div className="flex flex-wrap gap-2 flex-shrink-0">
+            {(
+              [
+                { id: 'all', label: t.filterAll },
+                { id: 'otogar', label: t.filterOtogar },
+                { id: 'ferry', label: t.filterFerry },
+                { id: 'airport', label: t.filterAirport },
+              ] as const
+            ).map((btn) => {
+              const active = mapCategory === btn.id;
+              return (
+                <button
+                  key={btn.id}
+                  type="button"
+                  onClick={() => setMapCategory(btn.id)}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-extrabold border transition-colors ${
+                    active
+                      ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                  }`}
+                >
+                  {btn.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <TransportNetworkMap
+          locale={locale}
+          categoryFilter={mapCategory}
+          onCategoryChange={setMapCategory}
+          selectedNodeId={selectedNodeId}
+          onSelectNode={setSelectedNodeId}
+        />
+
+        {/* Synchronized Station & Port Cards Directory */}
+        <div className="space-y-4 pt-2">
+          <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
+            <FaMapMarkedAlt className="text-cyan-700" size={16} />
+            <span>
+              {t.directoryTitle} ({visibleNodes.length})
+            </span>
+          </h3>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            {visibleNodes.map((node) => {
+              const isSelected = node.id === selectedNodeId;
+              const [lng, lat] = node.coordinates;
+              const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+              const badgeBg =
+                node.category === 'otogar'
+                  ? 'bg-sky-600'
+                  : node.category === 'ferry'
+                  ? 'bg-teal-600'
+                  : 'bg-slate-900';
+
+              return (
+                <div
+                  key={node.id}
+                  className={`rounded-2xl border p-4 flex flex-col justify-between gap-3 transition-all ${
+                    isSelected
+                      ? 'border-cyan-500 bg-cyan-50/45 shadow-md ring-1 ring-cyan-500/30'
+                      : 'border-slate-200 bg-slate-50/60 hover:bg-white'
+                  }`}
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <span
+                          className={`w-7 h-7 rounded-full ${badgeBg} text-white text-xs font-extrabold inline-flex items-center justify-center flex-shrink-0`}
+                        >
+                          {node.number}
+                        </span>
+                        <div>
+                          <h4 className="text-sm font-extrabold text-slate-900 leading-snug">
+                            {node.name[locale]}
+                          </h4>
+                          <p className="text-[11px] font-semibold text-cyan-800">
+                            {node.subtitle[locale]}
+                          </p>
+                        </div>
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="font-bold text-amber-900 text-sm uppercase tracking-wide">
-                        {t.sections.buses.sync_title}
-                      </h4>
-                      <p className="text-amber-800/90 text-sm leading-relaxed">
-                        {t.sections.buses.sync_desc}
+
+                    <div className="space-y-1 text-xs text-slate-600 leading-relaxed pt-1">
+                      <p>
+                        <strong className="text-slate-800">{t.landmarkLabel}</strong>{' '}
+                        {node.landmark[locale]}
+                      </p>
+                      <p>
+                        <strong className="text-slate-800">{t.linesLabel}</strong>{' '}
+                        {node.keyLines[locale]}
+                      </p>
+                      <p>
+                        <strong className="text-slate-800">{t.paymentLabel}</strong>{' '}
+                        {node.paymentNote[locale]}
                       </p>
                     </div>
                   </div>
 
-                  <div className="space-y-4 pt-4">
-                    <h3 className="font-black text-sm uppercase tracking-widest text-slate-700 italic border-b border-slate-100 pb-2">
-                      {t.sections.buses.routes_title}
-                    </h3>
-                    <p className="text-slate-500 text-xs">{t.sections.buses.routes_desc}</p>
-                    <div className="space-y-3">
-                      <div className="flex items-start gap-3">
-                        <div className="w-5 h-5 rounded-full bg-cyan-100 flex items-center justify-center text-cyan-600 text-xs font-bold mt-1 flex-shrink-0">1</div>
-                        <p className="text-slate-700 text-sm font-semibold">{t.sections.buses.fethiye_route}</p>
-                      </div>
-                      <div className="flex items-start gap-3">
-                        <div className="w-5 h-5 rounded-full bg-cyan-100 flex items-center justify-center text-cyan-600 text-xs font-bold mt-1 flex-shrink-0">2</div>
-                        <p className="text-slate-700 text-sm font-semibold">{t.sections.buses.marmaris_route}</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-4 pt-4">
-                    <h3 className="font-black text-sm uppercase tracking-widest text-slate-700 italic border-b border-slate-100 pb-2">
-                      {t.sections.buses.payment_title}
-                    </h3>
-                    <p className="text-slate-600 text-sm leading-relaxed">
-                      {t.sections.buses.payment_desc}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Terminals list with coordinates */}
-                <div className="bg-white rounded-[2.5rem] p-8 md:p-10 premium-shadow border border-slate-50 space-y-6">
-                  <h3 className="font-black text-lg uppercase tracking-wide text-slate-800 italic">
-                    {locale === 'ru' ? 'Автовокзалы региона (Otogar)' : 'Regional Bus Stations (Otogar)'}
-                  </h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {TAXI_DESTINATIONS.filter(d => d.otogarGps).map(dest => (
-                      <div key={dest.id} className="border border-slate-100 rounded-2xl p-4 flex justify-between items-center bg-slate-50/50 hover:bg-slate-50 transition-colors">
-                        <div>
-                          <h4 className="font-bold text-slate-800 text-sm">{dest.name[locale] || dest.name.en}</h4>
-                          <p className="text-slate-400 text-[10px] mt-0.5">{dest.otogarName[locale] || dest.otogarName.en}</p>
-                        </div>
-                        <Link 
-                          href={getGpsLink(dest.otogarGps)}
-                          target="_blank"
-                          className="px-3 py-1.5 bg-cyan-600 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm hover:bg-cyan-700 transition-colors"
-                        >
-                          <FaMapMarkerAlt size={10} />
-                          <span>Map</span>
-                        </Link>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Column: Apps & Online bookings */}
-              <div className="space-y-8">
-                {/* MuğlaApp Card */}
-                <div className="bg-gradient-to-br from-slate-900 to-cyan-950 text-white rounded-[2.5rem] p-8 premium-shadow border border-slate-800 space-y-6">
-                  <div className="flex items-center gap-3 text-cyan-400">
-                    <FaMobileAlt size={28} />
-                    <h3 className="font-black text-lg uppercase tracking-wide italic">MuğlaApp</h3>
-                  </div>
-                  <p className="text-slate-300 text-sm leading-relaxed">
-                    {t.sections.buses.apps_desc}
-                  </p>
-                  
-                  <div className="space-y-3 pt-4">
-                    <Link 
-                      href="https://play.google.com/store/apps/details?id=kentkart.mobile.muglakentkart" 
-                      target="_blank"
-                      className="flex items-center justify-center gap-3 py-3 px-4 bg-slate-800 hover:bg-slate-700 transition-colors rounded-xl font-bold text-xs uppercase tracking-wide border border-slate-700"
-                    >
-                      <FaGooglePlay size={16} />
-                      <span>{t.sections.buses.playstore}</span>
-                    </Link>
-                    <Link 
-                      href="https://apps.apple.com/tr/app/mu%C4%9Fla-kart/id1220772502" 
-                      target="_blank"
-                      className="flex items-center justify-center gap-3 py-3 px-4 bg-slate-800 hover:bg-slate-700 transition-colors rounded-xl font-bold text-xs uppercase tracking-wide border border-slate-700"
-                    >
-                      <FaApple size={18} />
-                      <span>{t.sections.buses.appstore}</span>
-                    </Link>
-                  </div>
-                </div>
-
-                {/* Moovit Web Portal Card */}
-                <div className="bg-white rounded-[2.5rem] p-8 premium-shadow border border-slate-50 space-y-6">
-                  <div className="flex items-center gap-3 text-orange-500">
-                    <FaExchangeAlt size={24} />
-                    <h3 className="font-black text-base uppercase tracking-wide text-slate-800 italic">Moovit & MUTTAŞ Web</h3>
-                  </div>
-                  <p className="text-slate-500 text-xs leading-relaxed">
-                    {t.sections.buses.moovit_desc}
-                  </p>
-                  <div className="space-y-3">
-                    <Link 
-                      href="https://moovitapp.com/index/tr/toplu_ta%C5%9F%C4%B1ma-Mugla-5984" 
-                      target="_blank"
-                      className="flex items-center justify-center gap-2 py-2.5 px-4 bg-orange-500 text-white rounded-xl text-xs font-black uppercase tracking-widest hover:bg-orange-600 transition-colors shadow-sm"
-                    >
-                      <span>{t.sections.buses.moovit_btn}</span>
-                      <FaExternalLinkAlt size={10} />
-                    </Link>
-                    <Link 
-                      href="https://muttas.com.tr" 
-                      target="_blank"
-                      className="flex items-center justify-center gap-2 py-2.5 px-4 border border-slate-200 text-slate-600 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-slate-50 transition-colors"
-                    >
-                      <span>{t.sections.buses.muttas_btn}</span>
-                      <FaExternalLinkAlt size={10} />
-                    </Link>
-                  </div>
-                </div>
-
-                {/* Intercity ticket reservation (Obilet) */}
-                <div className="bg-white rounded-[2.5rem] p-8 premium-shadow border border-slate-50 space-y-6">
-                  <div className="flex items-center gap-3 text-cyan-600">
-                    <FaTicketAlt size={22} />
-                    <h3 className="font-black text-base uppercase tracking-wide text-slate-800 italic">Obilet Tickets</h3>
-                  </div>
-                  <p className="text-slate-500 text-xs leading-relaxed">
-                    {t.sections.buses.obilet_desc}
-                  </p>
-                  <Link 
-                    href="https://www.obilet.com" 
-                    target="_blank"
-                    className="flex items-center justify-center gap-2 py-3 px-4 bg-cyan-600 text-white rounded-xl text-xs font-black uppercase tracking-widest hover:bg-cyan-700 transition-colors shadow-sm w-full"
-                  >
-                    <span>{t.sections.buses.obilet_btn}</span>
-                    <FaExternalLinkAlt size={10} />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* TAXI SECTION */}
-          {activeTab === 'taxi' && (
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              
-              {/* Left Column: Estimator & Notes */}
-              <div className="lg:col-span-2 space-y-8">
-                
-                {/* Dynamic Taxi Calculator */}
-                <div className="bg-white rounded-[2.5rem] p-8 md:p-10 premium-shadow border border-slate-50 space-y-6">
-                  <div className="flex items-center gap-4 text-cyan-600">
-                    <FaCalculator size={30} />
-                    <h2 className="text-2xl md:text-3xl font-black uppercase italic tracking-tight text-slate-800">
-                      {t.sections.taxi.calc_title}
-                    </h2>
-                  </div>
-                  <p className="text-slate-500 text-xs leading-relaxed">
-                    {t.sections.taxi.calc_desc}
-                  </p>
-
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
-                    {/* Destination Select */}
-                    <div className="space-y-2">
-                      <label className="text-xs font-black uppercase tracking-wide text-slate-500">
-                        {t.sections.taxi.destination_label}
-                      </label>
-                      <select 
-                        value={calcDest}
-                        onChange={(e) => setCalcDest(e.target.value)}
-                        className="w-full bg-slate-50 border border-slate-100 rounded-xl py-3 px-4 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-cyan-500/20"
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => focusNodeOnMap(node.id)}
+                        className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition-colors"
                       >
-                        {TAXI_DESTINATIONS.map(d => (
-                          <option key={d.id} value={d.id}>
-                            {d.name[locale] || d.name.en}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    {/* Currency Select */}
-                    <div className="space-y-2">
-                      <label className="text-xs font-black uppercase tracking-wide text-slate-500">
-                        {t.sections.taxi.currency_label}
-                      </label>
-                      <select 
-                        value={calcCurrency}
-                        onChange={(e) => setCalcCurrency(e.target.value)}
-                        className="w-full bg-slate-50 border border-slate-100 rounded-xl py-3 px-4 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-cyan-500/20"
+                        {t.focusOnMapBtn}
+                      </button>
+                      <a
+                        href={gmapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-bold inline-flex items-center gap-1"
                       >
-                        <option value="TRY">TRY (₺)</option>
-                        <option value="EUR">EUR (€)</option>
-                        <option value="USD">USD ($)</option>
-                        <option value="GBP">GBP (£)</option>
-                      </select>
+                        <FaMapMarkerAlt size={10} className="text-rose-500" />
+                        <span>{t.googleMapsBtn}</span>
+                      </a>
                     </div>
-
-                    {/* Vehicle Select */}
-                    <div className="space-y-2">
-                      <label className="text-xs font-black uppercase tracking-wide text-slate-500">
-                        {t.sections.taxi.vehicle_label}
-                      </label>
-                      <div className="flex bg-slate-50 border border-slate-100 rounded-xl p-1">
-                        <button
-                          onClick={() => setCalcVehicle('standard')}
-                          className={`flex-1 py-2 text-center text-xs font-bold rounded-lg transition-all ${
-                            calcVehicle === 'standard' 
-                              ? 'bg-white text-slate-800 shadow-sm' 
-                              : 'text-slate-400 hover:text-slate-600'
-                          }`}
-                        >
-                          {t.common.standard}
-                        </button>
-                        <button
-                          onClick={() => setCalcVehicle('vip')}
-                          className={`flex-1 py-2 text-center text-xs font-bold rounded-lg transition-all ${
-                            calcVehicle === 'vip' 
-                              ? 'bg-white text-slate-800 shadow-sm' 
-                              : 'text-slate-400 hover:text-slate-600'
-                          }`}
-                        >
-                          {t.common.vip}
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Calculations Result Block */}
-                  <div className="bg-slate-900 text-white rounded-[2rem] p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-6 relative overflow-hidden">
-                    <div className="space-y-4 relative z-10">
-                      <div>
-                        <span className="text-[10px] text-cyan-400 font-bold uppercase tracking-wider block mb-1">
-                          {t.sections.taxi.calc_result_dist}
-                        </span>
-                        <span className="text-2xl font-black italic">{currentDest.distanceKm} {t.common.km}</span>
-                      </div>
-                      <div>
-                        <span className="text-[10px] text-cyan-400 font-bold uppercase tracking-wider block mb-1">
-                          {t.sections.taxi.calc_result_time}
-                        </span>
-                        <span className="text-2xl font-black italic">~{currentDest.durationMin} {t.common.mins}</span>
-                      </div>
-                    </div>
-                    
-                    <div className="space-y-4 relative z-10 border-t md:border-t-0 md:border-l border-slate-800 md:pl-6 pt-4 md:pt-0">
-                      <div>
-                        <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block mb-1">
-                          {t.sections.taxi.calc_result_meter}
-                        </span>
-                        <span className="text-xl font-bold text-slate-300">
-                          {formatCurrency(selectedMeter, calcCurrency)}
-                        </span>
-                      </div>
-                      <div>
-                        <span className="text-[10px] text-cyan-400 font-bold uppercase tracking-wider block mb-1 flex items-center gap-1.5">
-                          <FaCheckCircle size={10} />
-                          {t.sections.taxi.calc_result_fixed}
-                        </span>
-                        <span className="text-3xl font-black text-cyan-400">
-                          {formatCurrency(selectedFixed, calcCurrency)}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {ratesLoaded && (
-                    <p className="text-[10px] text-slate-400 italic text-center">
-                      ✓ {t.common.exchange_info} (1 EUR = {(1/rates.EUR).toFixed(1)} ₺)
-                    </p>
-                  )}
-
-                  <p className="text-slate-500 text-[11px] leading-relaxed">
-                    💡 *{t.common.meter_compare}*
-                  </p>
-                </div>
-
-                {/* UKOME rules info block */}
-                <div className="bg-white rounded-[2.5rem] p-8 premium-shadow border border-slate-50 space-y-4">
-                  <h3 className="font-black text-sm uppercase tracking-widest text-slate-700 italic border-b border-slate-100 pb-2 flex items-center gap-2">
-                    <FaInfoCircle className="text-cyan-500" />
-                    {t.sections.taxi.calc_notes_title}
-                  </h3>
-                  <p className="text-slate-600 text-sm leading-relaxed">
-                    {t.sections.taxi.calc_notes_desc}
-                  </p>
-                </div>
-
-                {/* Cooperative prices table mockup */}
-                <div className="bg-white rounded-[2.5rem] p-8 md:p-10 premium-shadow border border-slate-50 space-y-6">
-                  <div>
-                    <h3 className="font-black text-lg uppercase tracking-wide text-slate-800 italic">
-                      {t.sections.taxi.taxi_board_title}
-                    </h3>
-                    <p className="text-slate-500 text-xs mt-1">
-                      {t.sections.taxi.taxi_board_desc}
-                    </p>
-                  </div>
-
-                  {/* Pricing table */}
-                  <div className="overflow-x-auto rounded-2xl border border-slate-100">
-                    <table className="w-full text-left border-collapse">
-                      <thead>
-                        <tr className="bg-slate-50 text-slate-500 text-[10px] font-black uppercase tracking-wider border-b border-slate-100">
-                          <th className="py-4 px-6">{locale === 'ru' ? 'Направление' : 'Destination'}</th>
-                          <th className="py-4 px-6 text-center">{locale === 'ru' ? 'Расстояние' : 'Distance'}</th>
-                          <th className="py-4 px-6 text-center">{locale === 'ru' ? 'Время' : 'Duration'}</th>
-                          <th className="py-4 px-6 text-right">{locale === 'ru' ? 'Стандарт (Sedan)' : 'Standard'}</th>
-                          <th className="py-4 px-6 text-right">{locale === 'ru' ? 'VIP Vito' : 'VIP Vito'}</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-100 text-sm font-semibold text-slate-700">
-                        {TAXI_DESTINATIONS.map(d => (
-                          <tr key={d.id} className="hover:bg-slate-50/50 transition-colors">
-                            <td className="py-4 px-6 font-bold text-slate-900">{d.name[locale] || d.name.en}</td>
-                            <td className="py-4 px-6 text-center text-slate-500">{d.distanceKm} {t.common.km}</td>
-                            <td className="py-4 px-6 text-center text-slate-500">~{d.durationMin} {t.common.mins}</td>
-                            <td className="py-4 px-6 text-right text-cyan-600 font-bold">€{d.fixedEur}</td>
-                            <td className="py-4 px-6 text-right text-slate-900 font-bold">€{Math.round(d.fixedEur * 1.3)}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-
-                  {/* Photo Taxi Board placeholder */}
-                  <div className="border-2 border-dashed border-slate-200 rounded-[2rem] p-8 text-center bg-slate-50/40">
-                    <p className="text-slate-400 text-xs italic">
-                      {locale === 'ru' 
-                        ? '[Здесь будет реальное фото стенда с тарифами из аэропорта Даламан]' 
-                        : '[Here will be the actual photo of the Dalaman Airport taxi stand board]'}
-                    </p>
+                    {node.resortSlug && (
+                      <Link
+                        href={`/${locale}/resorts/${node.resortSlug}`}
+                        className="text-[11px] font-extrabold text-cyan-700 hover:underline"
+                      >
+                        {t.resortGuideBtn}
+                      </Link>
+                    )}
                   </div>
                 </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
-              </div>
-
-              {/* Right Column: Promo & Booking Advertisements */}
-              <div className="space-y-8">
-                
-                {/* Taxi Driver Promotion Card */}
-                <div className="bg-gradient-to-br from-slate-900 via-cyan-950 to-slate-950 text-white rounded-[2.5rem] p-8 premium-shadow border border-slate-800 space-y-6 relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/10 rounded-full blur-3xl" />
-                  
-                  <div className="flex items-center gap-3 text-cyan-400">
-                    <FaTaxi size={24} />
-                    <h3 className="font-black text-base uppercase tracking-wide italic">
-                      {t.sections.taxi.ad_driver_title}
-                    </h3>
-                  </div>
-
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-4">
-                      {/* Driver Avatar placeholder */}
-                      <div className="w-16 h-16 rounded-full bg-cyan-600/20 border border-cyan-500 flex items-center justify-center text-2xl font-black text-cyan-400">
-                        A
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-base">{t.sections.taxi.ad_driver_name}</h4>
-                        <div className="flex text-amber-400 text-xs gap-0.5 mt-1">★ ★ ★ ★ ★ <span className="text-slate-400 ml-1">(4.9/5)</span></div>
-                      </div>
-                    </div>
-
-                    <p className="text-slate-300 text-xs leading-relaxed">
-                      {t.sections.taxi.ad_driver_desc}
-                    </p>
-                  </div>
-
-                  <div className="space-y-3 pt-2">
-                    <Link 
-                      href="https://wa.me/905321234567" 
-                      target="_blank"
-                      className="flex items-center justify-center gap-2 py-3 px-4 bg-emerald-600 hover:bg-emerald-700 transition-colors rounded-xl font-bold text-xs uppercase tracking-widest"
-                    >
-                      <FaWhatsapp size={16} />
-                      <span>{t.sections.taxi.ad_driver_whatsapp}</span>
-                    </Link>
-                    <Link 
-                      href="tel:+905321234567" 
-                      className="flex items-center justify-center gap-2 py-3 px-4 bg-slate-800 hover:bg-slate-700 transition-colors rounded-xl font-bold text-xs uppercase tracking-widest border border-slate-700"
-                    >
-                      <FaPhoneAlt size={12} />
-                      <span>{t.sections.taxi.ad_driver_call}</span>
-                    </Link>
-                  </div>
-                </div>
-
-                {/* VIP Transfers Promotion Card */}
-                <div className="bg-white rounded-[2.5rem] p-8 premium-shadow border border-slate-50 space-y-6">
-                  <div className="flex items-center gap-3 text-cyan-600">
-                    <FaCheckCircle size={22} />
-                    <h3 className="font-black text-base uppercase tracking-wide text-slate-800 italic">
-                      {t.sections.taxi.ad_transfer_title}
-                    </h3>
-                  </div>
-                  <p className="text-slate-500 text-xs leading-relaxed">
-                    {t.sections.taxi.ad_transfer_desc}
-                  </p>
-                  
-                  <div className="bg-slate-50 rounded-xl p-4 space-y-2 text-xs text-slate-600 font-bold">
-                    <div className="flex justify-between"><span>Dalaman → Fethiye:</span> <span className="text-cyan-600">€55</span></div>
-                    <div className="flex justify-between"><span>Dalaman → Göcek:</span> <span className="text-cyan-600">€35</span></div>
-                    <div className="flex justify-between"><span>Dalaman → Marmaris:</span> <span className="text-cyan-600">€70</span></div>
-                  </div>
-
-                  <Link 
-                    href={`/${locale}/services/transfers`}
-                    className="flex items-center justify-center gap-2 py-3 px-4 bg-cyan-600 text-white rounded-xl text-xs font-black uppercase tracking-widest hover:bg-cyan-700 transition-colors shadow-sm w-full"
-                  >
-                    <span>{t.sections.taxi.ad_transfer_btn}</span>
-                  </Link>
-                </div>
-
-              </div>
-
-            </div>
-          )}
-
-          {/* RENTALS SECTION */}
-          {activeTab === 'rentals' && (
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              {/* Left Column: Guides */}
-              <div className="lg:col-span-2 space-y-8">
-                {/* Car rentals desk */}
-                <div className="bg-white rounded-[2.5rem] p-8 md:p-10 premium-shadow border border-slate-50 space-y-6">
-                  <div className="flex items-center gap-4 text-cyan-600">
-                    <FaCar size={32} />
-                    <h2 className="text-2xl md:text-3xl font-black uppercase italic tracking-tight text-slate-800">
-                      {t.sections.rentals.airport_rental_title}
-                    </h2>
-                  </div>
-                  <p className="text-slate-600 leading-relaxed text-sm">
-                    {t.sections.rentals.airport_rental_desc}
-                  </p>
-
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
-                    {['Avis', 'Enterprise', 'Europcar', 'Hertz', 'Sixt', 'Goldcar'].map(brand => (
-                      <div key={brand} className="border border-slate-100 rounded-xl p-3 text-center text-sm font-black uppercase tracking-wide text-slate-500 bg-slate-50/50">
-                        {brand}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Scooter and ATV rentals */}
-                <div className="bg-white rounded-[2.5rem] p-8 md:p-10 premium-shadow border border-slate-50 space-y-6">
-                  <h3 className="font-black text-xl text-slate-800 italic uppercase">
-                    {t.sections.rentals.scooter_title}
-                  </h3>
-                  <p className="text-slate-600 leading-relaxed text-sm">
-                    {t.sections.rentals.scooter_desc}
-                  </p>
-                </div>
-              </div>
-
-              {/* Right Column: Requirements Checklist */}
-              <div className="bg-white rounded-[2.5rem] p-8 premium-shadow border border-slate-50 space-y-6">
-                <h3 className="font-black text-lg uppercase tracking-wide text-slate-800 italic">
-                  {t.sections.rentals.docs_title}
-                </h3>
-                <div className="space-y-4">
-                  {[t.sections.rentals.doc1, t.sections.rentals.doc2, t.sections.rentals.doc3].map((doc, idx) => (
-                    <div key={idx} className="flex gap-3 items-start">
-                      <div className="text-cyan-600 mt-1 flex-shrink-0">
-                        <FaCheckCircle size={16} />
-                      </div>
-                      <p className="text-slate-600 text-xs leading-relaxed font-semibold">{doc}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* FERRIES SECTION */}
-          {activeTab === 'ferries' && (
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              {/* Left Column: Dolmuş & Ferries descriptions */}
-              <div className="lg:col-span-2 space-y-8">
-                
-                {/* Local Dolmus minibuses */}
-                <div className="bg-white rounded-[2.5rem] p-8 md:p-10 premium-shadow border border-slate-50 space-y-6">
-                  <div className="flex items-center gap-4 text-cyan-600">
-                    <FaBus size={32} />
-                    <h2 className="text-2xl md:text-3xl font-black uppercase italic tracking-tight text-slate-800">
-                      {t.sections.ferries.dolmus_title}
-                    </h2>
-                  </div>
-                  <p className="text-slate-600 leading-relaxed text-sm">
-                    {t.sections.ferries.dolmus_desc}
-                  </p>
-
-                  <div className="bg-slate-50 rounded-[1.5rem] p-6 space-y-4">
-                    <h4 className="font-black text-xs uppercase tracking-widest text-slate-700 italic border-b border-slate-200 pb-2">
-                      {t.sections.ferries.dolmus_tips}
-                    </h4>
-                    <div className="space-y-3">
-                      <div className="flex items-start gap-3">
-                        <div className="w-5 h-5 rounded-full bg-cyan-100 flex items-center justify-center text-cyan-600 text-xs font-bold mt-0.5 flex-shrink-0">1</div>
-                        <p className="text-slate-600 text-xs font-semibold leading-relaxed">{t.sections.ferries.tip1}</p>
-                      </div>
-                      <div className="flex items-start gap-3">
-                        <div className="w-5 h-5 rounded-full bg-cyan-100 flex items-center justify-center text-cyan-600 text-xs font-bold mt-0.5 flex-shrink-0">2</div>
-                        <p className="text-slate-600 text-xs font-semibold leading-relaxed">{t.sections.ferries.tip2}</p>
-                      </div>
-                      <div className="flex items-start gap-3">
-                        <div className="w-5 h-5 rounded-full bg-cyan-100 flex items-center justify-center text-cyan-600 text-xs font-bold mt-0.5 flex-shrink-0">3</div>
-                        <p className="text-slate-600 text-xs font-semibold leading-relaxed">{t.sections.ferries.tip3}</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Ferry Routes List */}
-                <div className="bg-white rounded-[2.5rem] p-8 md:p-10 premium-shadow border border-slate-50 space-y-8">
-                  <div>
-                    <h3 className="font-black text-2xl text-slate-800 italic uppercase">
-                      {t.sections.ferries.ferries_title}
-                    </h3>
-                    <p className="text-slate-500 text-xs mt-1">
-                      {t.sections.ferries.ferries_desc}
-                    </p>
-                  </div>
-
-                  <div className="space-y-6">
-                    {FERRY_ROUTES.map(route => (
-                      <div key={route.id} className="border border-slate-100 rounded-[2rem] p-6 hover:border-slate-200 transition-colors space-y-4">
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                          <div className="flex items-center gap-3">
-                            <span className="font-black text-lg text-slate-900">{route.from[locale] || route.from.en}</span>
-                            <span className="text-slate-400">→</span>
-                            <span className="font-black text-lg text-cyan-600">{route.to[locale] || route.to.en}</span>
-                          </div>
-                          <span className="px-3 py-1 bg-slate-100 rounded-full text-[10px] font-black text-slate-500 uppercase tracking-widest text-center self-start sm:self-center">
-                            ⏱ {route.typicalDuration}
-                          </span>
-                        </div>
-
-                        <p className="text-slate-400 text-xs font-bold flex items-center gap-2">
-                          <FaMapMarkerAlt />
-                          <span>{route.portName[locale] || route.portName.en}</span>
-                        </p>
-
-                        <div className="flex flex-wrap gap-2 pt-2">
-                          <Link 
-                            href={getGpsLink(route.gps)}
-                            target="_blank"
-                            className="py-2 px-4 bg-cyan-600 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm hover:bg-cyan-700 transition-colors"
-                          >
-                            <FaMapMarkerAlt size={10} />
-                            <span>{t.sections.ferries.port_gps}</span>
-                          </Link>
-                          <Link 
-                            href={route.scheduleLink}
-                            target="_blank"
-                            className="py-2 px-4 border border-slate-200 text-slate-600 rounded-xl text-xs font-bold hover:bg-slate-50 transition-colors"
-                          >
-                            <span>{t.sections.ferries.ferry_schedule_btn}</span>
-                            <FaExternalLinkAlt size={10} className="ml-1 inline" />
-                          </Link>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-              </div>
-
-              {/* Right Column: Visual information */}
-              <div className="bg-white rounded-[2.5rem] p-8 premium-shadow border border-slate-50 space-y-6">
-                <h3 className="font-black text-lg uppercase tracking-wide text-slate-800 italic">
-                  {locale === 'ru' ? 'Информация о паромах' : 'Ferry Information'}
-                </h3>
-                <p className="text-slate-500 text-xs leading-relaxed">
-                  {locale === 'ru' 
-                    ? 'Международные паромы до греческих островов (Родос, Кос) курсируют в основном в сезон с мая по октябрь. Для поездки гражданам РФ требуется действующая шенгенская виза или временная островная виза (если доступна программа упрощенного въезда). Прибывайте в порты отправления минимум за 1 час до отплытия для прохождения таможенного контроля.'
-                    : 'International ferries to Greek islands (Rhodes, Kos) run mostly during the high season from May to October. For this trip, non-EU passport holders usually require a Schengen visa. Please arrive at the ports at least 1 hour before departure for custom clearance procedures.'}
-                </p>
-              </div>
-            </div>
-          )}
-
+      {/* ===================================================================== */}
+      {/* 3. PUBLIC TRANSIT: MUTTAS, MUGLAKART & DOLMUS CLUSTERS                */}
+      {/* ===================================================================== */}
+      <section id="buses-dolmus" className="scroll-mt-24 space-y-6">
+        <div className="space-y-1.5">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-700 block">
+            {t.busesEyebrow}
+          </span>
+          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
+            {t.busesTitle}
+          </h2>
+          <p className="text-sm text-slate-600 max-w-3xl leading-relaxed">{t.busesSubtitle}</p>
         </div>
 
-      </div>
+        {/* Province Border Alert (Muğla vs Antalya) */}
+        <div className="rounded-2xl border border-amber-300 bg-amber-50 p-5 flex items-start gap-3.5">
+          <FaExclamationTriangle className="text-amber-600 mt-0.5 flex-shrink-0" size={18} />
+          <div className="space-y-1">
+            <h3 className="text-sm font-extrabold text-amber-950">{t.kasAlertTitle}</h3>
+            <p className="text-xs sm:text-sm text-amber-900 leading-relaxed">{t.kasAlertDesc}</p>
+          </div>
+        </div>
+
+        {/* Cross-link Banner to DLM Terminal Schematic */}
+        <div className="rounded-3xl bg-gradient-to-r from-cyan-950 via-slate-900 to-emerald-950 text-white p-6 md:p-7 border border-cyan-800/40 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-md">
+          <div className="space-y-1.5 max-w-2xl">
+            <h3 className="text-lg md:text-xl font-extrabold">{t.dlmCtaTitle}</h3>
+            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">{t.dlmCtaDesc}</p>
+          </div>
+          <Link
+            href={`/${locale}/articles/airport-dalaman#terminal-schematic`}
+            className="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-lg transition-colors flex-shrink-0"
+          >
+            <FaBus size={14} />
+            <span>{t.dlmCtaBtn}</span>
+          </Link>
+        </div>
+
+        {/* 2026 Fare Table */}
+        <div className="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-4">
+          <h3 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            <FaCreditCard className="text-emerald-600" size={16} />
+            <span>{t.fareTableTitle}</span>
+          </h3>
+
+          <div className="overflow-x-auto rounded-2xl border border-slate-200">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th className="py-3 px-4 font-bold">{t.colRoute}</th>
+                  <th className="py-3 px-4 font-bold whitespace-nowrap">{t.colMuglaKart}</th>
+                  <th className="py-3 px-4 font-bold whitespace-nowrap">{t.col2Ride}</th>
+                  <th className="py-3 px-4 font-bold">{t.colNotes}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {MUGLA_FARES_2026.map((row) => (
+                  <tr key={row.id} className="hover:bg-slate-50/80">
+                    <td className="py-3 px-4 font-bold text-slate-900">{row.route[locale]}</td>
+                    <td className="py-3 px-4 font-extrabold text-emerald-700 whitespace-nowrap">
+                      {row.muglaKartTry}
+                    </td>
+                    <td className="py-3 px-4 font-semibold text-slate-600 whitespace-nowrap">
+                      {row.disposable2RideTry || '—'}
+                    </td>
+                    <td className="py-3 px-4 text-xs text-slate-600 leading-relaxed">
+                      {row.notes[locale]}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* Dolmuş Route Cluster Explorer + Official Apps */}
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <div className="xl:col-span-8 bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <h3 className="text-lg font-extrabold text-slate-900">{t.dolmusExplorerTitle}</h3>
+              <div className="flex flex-wrap gap-2">
+                {(
+                  [
+                    { id: 'fethiye', label: t.clusterFethiye },
+                    { id: 'marmaris', label: t.clusterMarmaris },
+                    { id: 'dalaman', label: t.clusterDalaman },
+                  ] as const
+                ).map((tab) => {
+                  const active = activeCluster === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveCluster(tab.id)}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-colors ${
+                        active
+                          ? 'bg-emerald-700 text-white border-emerald-700'
+                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {activeClusterRoutes.map((route) => (
+                <div
+                  key={route.id}
+                  className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5"
+                >
+                  <h4 className="text-sm font-extrabold text-slate-900">
+                    {route.routeTitle[locale]}
+                  </h4>
+                  <div className="flex flex-wrap gap-2 text-[11px] font-bold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700">
+                      {route.duration[locale]}
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-cyan-50 border border-cyan-200 text-cyan-800">
+                      {route.frequency[locale]}
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800">
+                      {route.fareNote[locale]}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed">{route.tip[locale]}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Useful Transit Apps */}
+          <div className="xl:col-span-4 bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-4">
+            <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <FaMobileAlt className="text-cyan-700" size={16} />
+              <span>{t.appsTitle}</span>
+            </h3>
+            <div className="space-y-3">
+              {t.appsList.map((app) => (
+                <div
+                  key={app.name}
+                  className="rounded-2xl border border-slate-100 bg-slate-50/80 p-3.5 space-y-1"
+                >
+                  <div className="text-xs font-extrabold text-slate-900">{app.name}</div>
+                  <p className="text-xs text-slate-600 leading-relaxed">{app.role}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* 4. TAXI UKOME RULES, CALCULATOR & LIVE DLM TAXI PRICE BOARD           */}
+      {/* ===================================================================== */}
+      <section id="taxi-ukome" className="scroll-mt-24 space-y-6">
+        <div className="space-y-1.5">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-amber-700 block">
+            {t.taxiEyebrow}
+          </span>
+          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
+            {t.taxiTitle}
+          </h2>
+          <p className="text-sm text-slate-600 max-w-3xl leading-relaxed">{t.taxiSubtitle}</p>
+        </div>
+
+        {/* 4 UKOME Rule KPI Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {t.ukomeRules.map((rule) => (
+            <div
+              key={rule.label}
+              className="bg-white rounded-2xl border border-amber-200/80 p-5 shadow-sm space-y-1"
+            >
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                {rule.label}
+              </div>
+              <div className="text-2xl font-extrabold text-amber-700">{rule.value}</div>
+              <div className="text-xs text-slate-600">{rule.note}</div>
+            </div>
+          ))}
+        </div>
+
+        {/* UKOME Calculator + Transfer Comparison */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div className="lg:col-span-7 bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-5">
+            <h3 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <FaCalculator className="text-amber-600" size={16} />
+              <span>{t.calcTitle}</span>
+            </h3>
+
+            <div className="space-y-3">
+              <div className="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-700">
+                <span>{t.calcDistanceLabel}</span>
+                <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold">
+                  {taxiKm} km
+                </span>
+              </div>
+              <input
+                type="range"
+                min={1}
+                max={120}
+                value={taxiKm}
+                onChange={(e) => setTaxiKm(Number(e.target.value))}
+                aria-label={t.calcDistanceLabel}
+                className="w-full accent-amber-500 cursor-pointer"
+              />
+              <div className="flex justify-between text-[11px] font-semibold text-slate-400">
+                <span>1 km</span>
+                <span>25 km</span>
+                <span>50 km</span>
+                <span>90 km</span>
+                <span>120 km</span>
+              </div>
+            </div>
+
+            <div className="rounded-2xl bg-slate-900 text-white p-5 space-y-3">
+              <div className="text-xs font-bold uppercase tracking-wider text-amber-300">
+                {t.calcEstimateLabel}
+              </div>
+              <div className="flex flex-wrap items-baseline gap-3">
+                <span className="text-3xl font-extrabold text-white">
+                  {formatNum(estimatedTry)} ₺
+                </span>
+                <span className="text-sm font-bold text-slate-300">
+                  ≈ €{formatNum(estimatedEur)} · ${formatNum(estimatedUsd)} ·{' '}
+                  {formatNum(estimatedRub)} ₽
+                </span>
+              </div>
+              {isMinApplied && (
+                <div className="text-xs font-semibold text-amber-300">{t.calcMinNotice}</div>
+              )}
+              <div className="text-[11px] text-slate-400">
+                {t.calcExchangeNote} 100 ₺ ≈ €{(100 * rates.EUR).toFixed(2)} (
+                {isLiveRates ? t.calcLiveSuffix : t.calcFallbackSuffix})
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 rounded-3xl bg-gradient-to-br from-cyan-950 to-slate-900 text-white p-6 md:p-8 border border-cyan-800/40 flex flex-col justify-between gap-5 shadow-sm">
+            <div className="space-y-2.5">
+              <div className="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-300">
+                <FaCarSide size={18} />
+              </div>
+              <h3 className="text-lg font-extrabold leading-snug">{t.compareTransfersTitle}</h3>
+              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                {t.compareTransfersDesc}
+              </p>
+            </div>
+
+            <div className="space-y-2.5">
+              <Link
+                href={`/${locale}/services/transfers`}
+                className="w-full py-3 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold inline-flex items-center justify-center gap-2 transition-colors"
+              >
+                <span>{t.btnPortalTransfer}</span>
+                <FaArrowRight size={11} />
+              </Link>
+              <div className="grid grid-cols-2 gap-2">
+                <a
+                  href={getKiwitaxiUrl({ subId: 'transport_hub_taxi' })}
+                  target="_blank"
+                  rel={AFFILIATE_LINK_REL}
+                  className="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold text-center transition-colors"
+                >
+                  {t.btnKiwitaxi}
+                </a>
+                <a
+                  href={getGetTransferUrl({ locale, subId: 'transport_hub_taxi' })}
+                  target="_blank"
+                  rel={AFFILIATE_LINK_REL}
+                  className="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold text-center transition-colors"
+                >
+                  {t.btnGetTransfer}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Live-synced DLM Taxi Cooperative Tariff Table */}
+        <DlmTaxiPriceTable locale={locale} />
+      </section>
+
+      {/* ===================================================================== */}
+      {/* 5. FERRIES & LOCAL WATER TAXIS                                        */}
+      {/* ===================================================================== */}
+      <section id="ferries-boats" className="scroll-mt-24 space-y-6">
+        <div className="space-y-1.5">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-teal-700 block">
+            {t.ferriesEyebrow}
+          </span>
+          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
+            {t.ferriesTitle}
+          </h2>
+          <p className="text-sm text-slate-600 max-w-3xl leading-relaxed">{t.ferriesSubtitle}</p>
+        </div>
+
+        {/* Göcek No-Ferry Clarification */}
+        <div className="rounded-2xl border border-teal-200 bg-teal-50/70 p-4 flex items-start gap-3">
+          <FaInfoCircle className="text-teal-700 mt-0.5 flex-shrink-0" size={17} />
+          <div className="space-y-0.5">
+            <h3 className="text-xs sm:text-sm font-extrabold text-teal-950">{t.gocekNoteTitle}</h3>
+            <p className="text-xs text-teal-900 leading-relaxed">{t.gocekNoteDesc}</p>
+          </div>
+        </div>
+
+        {/* 4 Official Ferry Lines */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {FERRY_LINES_2026.map((ferry) => (
+            <div
+              key={ferry.id}
+              className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between gap-4"
+            >
+              <div className="space-y-3">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center text-teal-700 flex-shrink-0">
+                      <FaShip size={18} />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-extrabold text-slate-900">
+                        {ferry.from[locale]} ↔ {ferry.to[locale]}
+                      </h3>
+                      <p className="text-xs font-semibold text-teal-800">{ferry.portName[locale]}</p>
+                    </div>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-extrabold whitespace-nowrap">
+                    {ferry.duration[locale]}
+                  </span>
+                </div>
+
+                <div className="rounded-xl bg-emerald-50/70 border border-emerald-200 px-3.5 py-2 text-xs font-extrabold text-emerald-900">
+                  {ferry.priceBenchmark[locale]}
+                </div>
+
+                <div className="space-y-1 text-xs text-slate-600 leading-relaxed">
+                  <p>
+                    <strong className="text-slate-800">{ferry.seasonality[locale]}</strong>
+                  </p>
+                  <p>{ferry.passportNote[locale]}</p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+                <button
+                  type="button"
+                  onClick={() => focusNodeOnMap(ferry.mapNodeId, true)}
+                  className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors"
+                >
+                  {t.portOnMapBtn}
+                </button>
+                <a
+                  href={ferry.scheduleUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-bold inline-flex items-center gap-1.5"
+                >
+                  <span>{t.scheduleBtn}</span>
+                  <FaExternalLinkAlt size={10} />
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* 3 Local Water Taxi Shuttles */}
+        <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
+            <FaAnchor className="text-cyan-700" size={15} />
+            <span>{t.waterTaxiTitle}</span>
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {WATER_TAXI_LINES.map((wt) => (
+              <div
+                key={wt.id}
+                className="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 space-y-1.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-extrabold text-slate-900">{wt.route[locale]}</span>
+                  <span className="px-2 py-0.5 rounded-full bg-cyan-50 text-cyan-800 text-[11px] font-bold whitespace-nowrap">
+                    {wt.duration[locale]}
+                  </span>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">{wt.notes[locale]}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* 6. OVERLAND & SEA INTERNATIONAL ROUTES VIA ANKARA / ISTANBUL / TASUCU */}
+      {/* ===================================================================== */}
+      <section
+        id="overland-international"
+        className="scroll-mt-24 bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-8"
+      >
+        <div className="space-y-1.5">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-indigo-700 block">
+            {t.overlandEyebrow}
+          </span>
+          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2.5">
+            <FaGlobeEurope className="text-indigo-600 flex-shrink-0" size={24} />
+            <span>{t.overlandTitle}</span>
+          </h2>
+          <p className="text-sm text-slate-600 max-w-4xl leading-relaxed">{t.overlandSubtitle}</p>
+        </div>
+
+        {/* Step 1: Trunk Hubs (Ankara AŞTİ Highlighted, Istanbul Esenler, Taşucu Port) */}
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-base md:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <FaRoute className="text-indigo-600" size={15} />
+              <span>{t.step1Title}</span>
+            </h3>
+            <span className="px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-extrabold">
+              {t.step1Badge}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {OVERLAND_TRUNK_HUBS.map((hub) => {
+              const isAnkara = hub.id === 'ankara';
+              return (
+                <div
+                  key={hub.id}
+                  className={`rounded-2xl border p-5 flex flex-col justify-between gap-3 ${
+                    isAnkara
+                      ? 'border-indigo-400 bg-indigo-50/45 ring-1 ring-indigo-300/60 shadow-sm'
+                      : 'border-slate-200 bg-slate-50/70'
+                  }`}
+                >
+                  <div className="space-y-2.5">
+                    {isAnkara && (
+                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-indigo-700 text-white text-[10px] font-extrabold uppercase tracking-wider">
+                        {t.step1RecommendedHub}
+                      </span>
+                    )}
+                    <div>
+                      <h4 className="text-base font-extrabold text-slate-900">
+                        {hub.hubName[locale]}
+                      </h4>
+                      <p className="text-xs font-semibold text-slate-500">
+                        {hub.fromRegion[locale]}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-baseline gap-2">
+                      <span className="text-lg font-extrabold text-indigo-800">{hub.priceTry}</span>
+                      <span className="text-xs font-bold text-slate-500">
+                        ({hub.priceEurApprox})
+                      </span>
+                    </div>
+
+                    <div className="text-xs font-bold text-slate-700">{hub.duration[locale]}</div>
+                    <p className="text-xs text-slate-600 leading-relaxed">{hub.onwardRole[locale]}</p>
+                    <p className="text-[11px] text-slate-500">
+                      <strong className="text-slate-700">{t.step1CarriersLabel}</strong>{' '}
+                      {hub.carriers}
+                    </p>
+                  </div>
+
+                  <a
+                    href={hub.bookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 py-2 px-3.5 rounded-xl border border-indigo-200 bg-white hover:bg-indigo-50 text-indigo-900 text-xs font-extrabold transition-colors"
+                  >
+                    <span>{t.step1TicketsBtn}</span>
+                    <FaExternalLinkAlt size={10} />
+                  </a>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Step 2: Filterable International Overland Routes */}
+        <div className="space-y-4 pt-2 border-t border-slate-100">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <h3 className="text-base md:text-lg font-extrabold text-slate-900">{t.step2Title}</h3>
+
+            <div className="flex flex-wrap gap-2">
+              {(
+                [
+                  { id: 'all', label: t.regionAll },
+                  { id: 'caucasus', label: t.regionCaucasus },
+                  { id: 'europe', label: t.regionEurope },
+                  { id: 'cyprus', label: t.regionCyprus },
+                  { id: 'middle_east', label: t.regionMiddleEast },
+                ] as const
+              ).map((filter) => {
+                const active = overlandRegion === filter.id;
+                return (
+                  <button
+                    key={filter.id}
+                    type="button"
+                    onClick={() => setOverlandRegion(filter.id)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-colors ${
+                      active
+                        ? 'bg-slate-900 text-white border-slate-900'
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                    }`}
+                  >
+                    {filter.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            {visibleOverlandRoutes.map((route) => {
+              const badge = getStatusBadgeStyle(route.status);
+              const isInternalLink = route.bookingUrl.startsWith('/');
+              const href = isInternalLink ? `/${locale}${route.bookingUrl}` : route.bookingUrl;
+
+              return (
+                <article
+                  key={route.id}
+                  className="rounded-2xl border border-slate-200 bg-slate-50/50 p-5 flex flex-col justify-between gap-4"
+                >
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="flex items-start gap-2.5">
+                        <span className="text-2xl leading-none mt-0.5" aria-hidden="true">
+                          {route.countryFlag}
+                        </span>
+                        <div>
+                          <h4 className="text-base font-extrabold text-slate-900 leading-snug">
+                            {route.title[locale]}
+                          </h4>
+                          <span className="text-xs font-bold text-indigo-700">
+                            {route.hubUsed[locale]}
+                          </span>
+                        </div>
+                      </div>
+
+                      <span
+                        className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold border ${badge.classes}`}
+                      >
+                        {badge.label}
+                      </span>
+                    </div>
+
+                    <div className="text-xs text-slate-600">
+                      <strong className="text-slate-800">{t.borderGateLabel}</strong>{' '}
+                      {route.borderOrPort[locale]}
+                    </div>
+
+                    <div className="rounded-xl bg-white border border-slate-200/90 p-3.5 space-y-1.5 text-xs">
+                      <div className="font-semibold text-slate-800">{route.leg1Summary[locale]}</div>
+                      <div className="font-semibold text-indigo-900">{route.leg2Summary[locale]}</div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      <span className="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-extrabold">
+                        {t.totalEstimateLabel} {route.totalPriceEstimate[locale]}
+                      </span>
+                      <span className="px-2.5 py-1 rounded-lg bg-slate-200/80 text-slate-800 font-bold">
+                        {route.totalDuration[locale]}
+                      </span>
+                    </div>
+
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      {route.practicalNote[locale]}
+                    </p>
+                    <p className="text-[11px] text-slate-500">
+                      <strong className="text-slate-700">{t.operatorsLabel}</strong>{' '}
+                      {route.operators}
+                    </p>
+                  </div>
+
+                  <div className="pt-2 border-t border-slate-200/70">
+                    {isInternalLink ? (
+                      <Link
+                        href={href}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition-colors"
+                      >
+                        <FaPlane size={11} />
+                        <span>{route.bookingLabel[locale]}</span>
+                      </Link>
+                    ) : (
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold transition-colors"
+                      >
+                        <span>{route.bookingLabel[locale]}</span>
+                        <FaExternalLinkAlt size={10} />
+                      </a>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* 7. RENTALS, GÖCEK TUNNEL, 6 PHRASES & FAQ ACCORDION                   */}
+      {/* ===================================================================== */}
+      <section id="rentals-faq" className="scroll-mt-24 space-y-8">
+        <div className="space-y-1.5">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-cyan-700 block">
+            {t.rentalsEyebrow}
+          </span>
+          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
+            {t.rentalsTitle}
+          </h2>
+          <p className="text-sm text-slate-600 max-w-3xl leading-relaxed">{t.rentalsSubtitle}</p>
+        </div>
+
+        {/* Car & Bike Rental + Tunnel Card */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between gap-4">
+            <div className="space-y-2">
+              <div className="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-700 flex items-center justify-center">
+                <FaCar size={18} />
+              </div>
+              <h3 className="text-base font-extrabold text-slate-900">{t.carRentalTitle}</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">{t.carRentalDesc}</p>
+            </div>
+            <div className="space-y-2">
+              <a
+                href={getLocalrentUrl({ location: 'dlm', locale, subId: 'transport_hub_cars' })}
+                target="_blank"
+                rel={AFFILIATE_LINK_REL}
+                className="w-full py-2.5 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-extrabold inline-flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <span>{t.carRentalBtn}</span>
+                <FaExternalLinkAlt size={10} />
+              </a>
+              <Link
+                href={`/${locale}/services/car-rental`}
+                className="w-full py-2 px-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-bold text-center block transition-colors"
+              >
+                {t.carPortalBtn}
+              </Link>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between gap-4">
+            <div className="space-y-2">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                <FaMotorcycle size={18} />
+              </div>
+              <h3 className="text-base font-extrabold text-slate-900">{t.bikeRentalTitle}</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">{t.bikeRentalDesc}</p>
+            </div>
+            <a
+              href={getBikesBookingUrl({ locale, subId: 'transport_hub_bikes' })}
+              target="_blank"
+              rel={AFFILIATE_LINK_REL}
+              className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold inline-flex items-center justify-center gap-1.5 transition-colors"
+            >
+              <span>{t.bikeRentalBtn}</span>
+              <FaExternalLinkAlt size={10} />
+            </a>
+          </div>
+
+          <div className="rounded-3xl p-6 border border-amber-200 bg-amber-50/70 flex flex-col justify-between gap-4">
+            <div className="space-y-2">
+              <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-extrabold text-sm">
+                {GOCEK_TUNNEL_TOLL_TRY} ₺
+              </div>
+              <h3 className="text-base font-extrabold text-amber-950">{t.tunnelNoteTitle}</h3>
+              <p className="text-xs text-amber-900 leading-relaxed">{t.tunnelNoteDesc}</p>
+            </div>
+            <Link
+              href={`/${locale}/articles/airport-dalaman#dlm-map`}
+              className="inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-900 hover:underline"
+            >
+              <FaCompass size={12} />
+              <span>DLM → Göcek / Fethiye Map</span>
+            </Link>
+          </div>
+        </div>
+
+        {/* 6 Useful Turkish Phrases */}
+        <div className="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-4">
+          <div>
+            <h3 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <FaCommentDots className="text-cyan-700" size={16} />
+              <span>{t.phrasesTitle}</span>
+            </h3>
+            <p className="text-xs text-slate-600 mt-1">{t.phrasesSubtitle}</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            {TRANSPORT_PHRASES.map((phrase) => (
+              <div
+                key={phrase.id}
+                className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-1.5"
+              >
+                <div className="text-sm font-extrabold text-cyan-800">{phrase.turkish}</div>
+                <div className="text-[11px] font-bold text-slate-500">[{phrase.pronunciation}]</div>
+                <p className="text-xs text-slate-700 leading-relaxed">{phrase.meaning[locale]}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 6-Item FAQ Accordion */}
+        <div className="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-4">
+          <h3 className="text-lg md:text-xl font-extrabold text-slate-900">{t.faqTitle}</h3>
+          <div className="divide-y divide-slate-200 border border-slate-200 rounded-2xl overflow-hidden">
+            {TRANSPORT_FAQS.map((faq) => {
+              const isOpen = openFaqId === faq.id;
+              return (
+                <div key={faq.id} className="bg-white">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqId(isOpen ? '' : faq.id)}
+                    aria-expanded={isOpen}
+                    className="w-full text-left px-5 py-4 flex items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors"
+                  >
+                    <span className="text-sm font-extrabold text-slate-900">
+                      {faq.question[locale]}
+                    </span>
+                    <FaChevronDown
+                      size={13}
+                      className={`text-slate-400 flex-shrink-0 transition-transform ${
+                        isOpen ? 'rotate-180 text-cyan-700' : ''
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 bg-slate-50/40">
+                      {faq.answer[locale]}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
     </div>
   );
-};
-
-export default TransportClient;
+}

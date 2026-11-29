@@ -230,6 +230,16 @@ export const FERRY_ROUTES: FerryRoute[] = [
     portName: { ru: 'Паромный причал Körmen', en: 'Körmen Ferry Pier (Datça)', de: 'Körmen Fähranleger (Datça)', tr: 'Körmen Feribot İskelesi' },
     scheduleLink: 'https://www.bodrumferibot.com',
     typicalDuration: '1h 45m'
+  },
+  // SOURCE [29.11.2026]: Паромная линия Каш ↔ о. Мейс / Кастелоризо (URL: https://www.meisferrylines.com)
+  {
+    id: 'kas-meis',
+    from: { ru: 'Каш', en: 'Kaş', de: 'Kaş', tr: 'Kaş' },
+    to: { ru: 'о. Мейс / Кастелоризо (Греция)', en: 'Meis / Kastellorizo (Greece)', de: 'Insel Meis / Kastellorizo (Griechenland)', tr: 'Meis Adası (Yunanistan)' },
+    gps: '36.1991, 29.6396',
+    portName: { ru: 'Порт Каша (Kaş Limanı)', en: 'Kaş Passenger Harbour', de: 'Hafen Kaş', tr: 'Kaş Limanı' },
+    scheduleLink: 'https://www.meisferrylines.com',
+    typicalDuration: '20-30m'
   }
 ];
 

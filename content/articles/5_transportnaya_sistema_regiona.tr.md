@@ -2,6 +2,7 @@
 title: "Datça'dan Kaş'a Ulaşım: Dolmuşlar, MUTTAŞ, MuğlaKart, Taksi ve Feribotlar"
 slug: "transport"
 description: "Bölgede arabasız gezme rehberi: 2026 MuğlaKart ve MUTTAŞ ücretleri, ilçe dolmuşları, UKOME taksi tarifesi, Rodos/Meis kapıda vize ve Datça–Bodrum feribotu."
+image: "/images/transport/dolmus-fethiye.jpg"
 ---
 
 # Datça'dan Kaş'a Ulaşım: Dolmuşlar, MUTTAŞ, Taksi ve Feribotlar

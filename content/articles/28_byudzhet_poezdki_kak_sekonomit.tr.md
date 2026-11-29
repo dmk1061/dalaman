@@ -1,7 +1,8 @@
 ---
-title: "2026 Dalaman Tatil Bütçesi: Günlük Harcama Rehberi ve Tasarruf Yolları"
+title: "2026 Dalaman Tatil Bütçesi: Günlük Harcama, Pazar Yemekleri ve Tasarruf Yolları"
 slug: "travel-budget-and-money-saving-tips"
-description: "Datça'dan Kaş'a 2026 gerçekçi tatil maliyeti: ekonomik, orta ve lüks günlük bütçe tablosu, MUTTAŞ/MuğlaKart, MüzeKart 300 TL avantajı ve yerlilerin tasarruf alışkanlıkları."
+description: "Datça'dan Kaş'a 2026 gerçekçi tatil maliyeti: ekonomik, orta ve lüks günlük bütçe, semt pazarlarında ekonomik beslenme (gözleme 70–150 ₺), MUTTAŞ/MuğlaKart ve MüzeKart 300 TL avantajı."
+image: "/images/markets-crafts/fethiye-market.jpg"
 ---
 
 # Dalaman Tatil Bütçesi (2026): Günlük Ne Kadar Harcanır ve Nasıl Tasarruf Edilir?
@@ -64,8 +65,8 @@ Aşağıda 2026 sezonu için ulaşım (uçak hariç) dışındaki günlük gerç
 1. **Omuz Sezonunu Seçin (%25–40 İndirim):** Mayıs, Haziran'ın ilk yarısı ve Eylül ortasından Ekim sonuna kadar olan dönemde hem uçak biletleri hem apart/villa fiyatları Temmuz–Ağustos zirvesine göre %25–40 daha düşüktür; üstelik Eylül–Ekim'de deniz hâlâ +24…+27 °C'dir.
 2. **Havalimanından [MUTTAŞ / HAVAŞ](/tr/articles/airport-dalaman) ve İl İçinde `MuğlaKart`:** `DLM` çıkışından Fethiye'ye **360 ₺**, Marmaris'e **500 ₺** ödeyerek taksinin altıda birine ulaşırsınız. Şehir içi otobüslerde tek kullanımlık 71 ₺ yerine **MuğlaKart** ile **50 ₺** ödeyin.
 3. **"İkinci Hat" Konaklamayı Değerlendirin:** Ölüdeniz sahili ya da Kaş merkez yerine **[Dalaman](/tr/dalaman)** merkezde, Fethiye'nin **Çalış** ya da **Ovacık / Hisarönü** hattında veya **Dalyan**'da konaklamak konaklama faturasını üçte bir oranında düşürür; aynı plajlar yalnızca 10–20 dakika uzaklıktadır.
-4. **Esnaf Lokantası ve Pideci Rotası:** Sahilde manzaraya yüksek ücret ödemek yerine öğlen 12:00–15:30 arası çarşıdaki **Esnaf Lokantaları**nda (~280–500 ₺) ev yemeği, akşam ise mahalle **Pideci**lerinde odun fırınından taze pide-lahmacun yemek hem daha lezzetlidir hem cüzdanı korur.
-5. **BİM / A101 / Şok ve Haftalık Halk Pazarları:** 5 litrelik içme suyunu, meyveyi, kahvaltılık peyniri ve zeytini sahil büfelerinden değil indirim marketlerinden ve ilçe **[Halk Pazarları](/tr/articles/markets-shopping)**ndan alın.
+4. **Semt Pazarları, Esnaf Lokantası ve Pideci Rotası:** Sahilde manzaraya yüksek ücret ödemek yerine ilçe pazarlarında sacdan yeni çıkmış gözleme (**70–150 ₺**), çay (**10–25 ₺**) ve üretici fiyatına domates-meyve-peynirle beslenin; öğlen ve akşamları arka sokak **Esnaf Lokantaları** (~5–9 €), **Pideci**ler ve Fethiye Balık Pazarı (150–300 ₺ pişirme ücreti) hem daha lezzetlidir hem bütçeyi korur.
+5. **BİM / A101 / Şok İndirim Marketleri:** 5 litrelik içme suyunu (25–40 ₺), ekmeği (10–15 ₺), yumurta ve yoğurdu sahil büfelerinden değil indirim marketlerinden alın.
 6. **Ücretsiz Halk Plajları ve Ücretsiz Antik Kentler:** Kıyı Kanunu gereği tüm **Halk Plajları**na giriş ücretsizdir (kendi portatif şemsiyenizi veya havlunuzu götürerek şezlong harcama limitlerinden kaçınabilirsiniz). Ören yerlerinde ise dağ kentleri **[Pinara](/tr/articles/pinara-ancient-city)** ve **Kadyanda** ile İztuzu'ndaki kaplumbağa hastanesi **DEKAMER** tamamen ücretsizdir.
 7. **MüzeKart (2026: 300 ₺):** T.C. ve KKTC vatandaşları için yıllık yalnızca **300 ₺** olan **MüzeKart**, tek başına Patara veya Myra girişinde bile kendini amorti eder (*yabancı misafirleriniz içinse birkaç ören yeri gezeceklerse 90 €'luk 7 günlük **MuseumPass Akdeniz** kartını kontrol etmeleri kârlı olur*).
 
@@ -77,5 +78,5 @@ Aşağıda 2026 sezonu için ulaşım (uçak hariç) dışındaki günlük gerç
 ### 🔗 İlgili Rehberler
 - **[Ödemeler, ATM ve Nakit Kullanımı](/tr/articles/currency-exchange-and-payments)** — TAM ATM ücretsiz ağı ve DCC kur tuzağı.
 - **[Dalaman Havalimanı (DLM) Transfer ve Servis Ücretleri](/tr/articles/airport-dalaman)** — Güncel 2026 MUTTAŞ ve taksi tarifeleri.
-- **[Halk Pazarları Takvimi](/tr/articles/markets-shopping)** — Hangi gün hangi ilçede ucuz üretici pazarı kurulur?
+- **[Halk Pazarları ve El Sanatları (3D Harita)](/tr/markets-crafts)** — Hangi gün hangi ilçede ucuz üretici pazarı kurulur?
 - **[Konaklama Rehberi](/tr/articles/accommodation)** — Apart, pansiyon ve villa karşılaştırması.

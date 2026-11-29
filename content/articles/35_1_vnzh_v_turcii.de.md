@@ -1,6 +1,7 @@
 ---
 title: "Aufenthaltserlaubnis Türkei (İkamet) 2026: Regeln für Dalaman, Fethiye & Kaş"
 slug: "residency-permit"
+image: "/images/nature-parks/azmak-river.jpg"
 description: "Auswandern & Überwintern für DACH-Bürger 2026: 90-Tage-Regel, warum Miet-İkamet kaum noch klappt, Eigentum ab 200.000 USD, e-ikamet, Reisepasspflicht & IMEI-Gebühr."
 ---
 

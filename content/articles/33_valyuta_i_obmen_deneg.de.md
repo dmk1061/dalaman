@@ -1,7 +1,8 @@
 ---
 title: "Währung, Geldwechsel & Kartenzahlung Türkei 2026: Lira, Döviz & ATM-Falle"
 slug: "currency-exchange-and-payments"
-description: "Clever bezahlen zwischen Datça und Kaş: Bargeld in 20/50/100 € mitnehmen, bei Döviz-Büros wechseln, Visa/Mastercard richtig nutzen und 10 % Verlust durch DCC vermeiden."
+description: "Clever bezahlen zwischen Datça und Kaş: Bargeld in 20/50/100 € mitnehmen, bei Döviz-Büros wechseln, Visa/Mastercard & PTT-ATMs richtig nutzen und 10 % Verlust durch DCC vermeiden."
+image: "/images/nightlife/fethiye-marina.jpg"
 ---
 
 # Währung und Bezahlen um Dalaman: Ohne versteckte Gebühren zahlen
@@ -49,5 +50,5 @@ Auch mit bester Reisekreditkarte sollten immer ein paar Scheine über **50, 100 
 ### Siehe auch
 - **[Reisebudget 2026: Was der Urlaub kostet](/de/articles/travel-budget-and-money-saving-tips)** — Tagesbudgets und echte Spartipps.
 - **[Bankensystem Türkei: Kontoeröffnung vor Ort](/de/articles/banking-system-and-opening-an-account)** — relevant bei Immobilienkauf oder Langzeitaufenthalt.
-- **[Wochenmärkte (*Pazar*) und Shopping](/de/articles/markets-shopping)** — wann und wo Sie Ihr Bargeld am besten einsetzen.
+- **[Wochenmärkte, Basare & Handwerk (3D-Karte)](/de/markets-crafts)** — wann und wo Sie Ihr Bargeld am besten einsetzen.
 - **[Öffentlicher Verkehr & Taxis](/de/articles/transport)** — wo die Karte gilt und wo nur Barzahlung möglich ist.

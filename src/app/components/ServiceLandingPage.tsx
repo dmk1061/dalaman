@@ -10,7 +10,6 @@ import { FaShieldAlt, FaCheckCircle, FaBookOpen, FaExternalLinkAlt, FaInfoCircle
 import TransfersSmartHub from "@/app/components/TransfersSmartHub";
 import CarRentalSmartHub from "@/app/components/CarRentalSmartHub";
 import GeoSmartHotelHub from "@/app/components/GeoSmartHotelHub";
-import YachtRentalSmartHub from "@/app/components/YachtRentalSmartHub";
 import FlightsSmartHub from "@/app/components/FlightsSmartHub";
 import ExcursionsSmartHub from "@/app/components/ExcursionsSmartHub";
 
@@ -76,7 +75,7 @@ const servicesRegistry: Record<string, ServiceItem> = {
         },
         guides: [
             { slug: "airport-dalaman", label: { ru: "Гид по Аэропорту Даламан (DLM)", en: "Dalaman Airport (DLM) Guide", de: "Flughafen Dalaman (DLM) Leitfaden", tr: "Dalaman Havalimanı (DLM) Rehberi" } },
-            { slug: "transport-system", label: { ru: "Транспортная система региона: автобусы Havaş & Muttaş", en: "Regional Transport System: Havaş & Muttaş Buses", de: "Öffentlicher Verkehr: Havaş & Muttaş Busse", tr: "Bölgesel Ulaşım Sistemi: Havaş & Muttaş Otobüsleri" } }
+            { slug: "transport", label: { ru: "Транспортная система региона: автобусы Havaş & Muttaş", en: "Regional Transport System: Havaş & Muttaş Buses", de: "Öffentlicher Verkehr: Havaş & Muttaş Busse", tr: "Bölgesel Ulaşım Sistemi: Havaş & Muttaş Otobüsleri" } }
         ],
         heroBg: "/api/images/locations/dalaman/beach/sarsala/sarsala.jpg"
     },
@@ -131,7 +130,7 @@ const servicesRegistry: Record<string, ServiceItem> = {
         },
         guides: [
             { slug: "vehicle-rental-cars-scooters-bikes", label: { ru: "Подробный гид по аренде транспорта и ПДД Турции", en: "Detailed Vehicle Rental Guide & Turkish Driving Rules", de: "Ausführlicher Leitfaden zu Mietwagen und Verkehrsregeln", tr: "Detaylı Araç Kiralama ve Trafik Kuralları Rehberi" } },
-            { slug: "transport-system", label: { ru: "Альтернативы: общественный транспорт и паромы", en: "Alternatives: Public Bus Routes & Ferries", de: "Alternativen: Öffentliche Busse & Fähren", tr: "Alternatifler: Toplu Taşıma ve Feribot Hatları" } }
+            { slug: "transport", label: { ru: "Альтернативы: общественный транспорт и паромы", en: "Alternatives: Public Bus Routes & Ferries", de: "Alternativen: Öffentliche Busse & Fähren", tr: "Alternatifler: Toplu Taşıma ve Feribot Hatları" } }
         ],
         heroBg: "/api/images/locations/fethiye/beach/belcekiz/belcekiz.jpg"
     },
@@ -820,11 +819,8 @@ const ServiceLandingPage = ({ serviceKey, locale }: ServiceLandingPageProps) => 
                                 {serviceKey === "car-rental" && (
                                     <CarRentalSmartHub locale={activeLocale} />
                                 )}
-                                {(serviceKey === "real-estate" || serviceKey === "hotels") && (
+                                {serviceKey === "hotels" && (
                                     <GeoSmartHotelHub locale={activeLocale} />
-                                )}
-                                {serviceKey === "yacht-rental" && (
-                                    <YachtRentalSmartHub locale={activeLocale} />
                                 )}
                                 {serviceKey === "flights" && (
                                     <FlightsSmartHub locale={activeLocale} />

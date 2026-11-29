@@ -2,6 +2,7 @@
 title: "Mobile Data, eSIMs & Turkey's 120-Day IMEI Rule (2026 Update)"
 slug: "mobile-connection-and-internet-sim-cards"
 description: "Crucial 2026 Turkey mobile update: BTK blocked foreign travel-eSIM apps inside the country—install before flying! Plus Turkcell vs. Vodafone prices and the 54,258 TRY IMEI tax."
+image: "/images/airport-dlm/dlm-terminal-exterior.jpg"
 ---
 
 # Mobile Data, eSIMs & SIM Cards in Dalaman: Crucial 2026 Rules
@@ -27,7 +28,7 @@ Staying longer than three weeks, needing a +90 local phone number to call taxis 
 
 **2026 Logistics & Avoiding Airport Price Gouging:**
 * Bring your **original physical passport**—every Turkish SIM binds strictly by passport serial number in state databases (photocopies won't fly).
-* Official downtown stores in Dalaman, Fethiye, or Marmaris price standard 28-day *Tourist Welcome Packs* (~20 GB data, local minutes, social perks) around **1,800 ₺ (~€32)**.
+* Official downtown stores in Dalaman, Fethiye, or Marmaris price standard 28-day *Tourist Welcome Packs* (~20 GB data, local minutes, social perks) between **1,000–1,600 ₺** (Türk Telekom / Vodafone) and **~1,800 ₺** (Turkcell, ~€23–42 depending on carrier).
 * **Walk past the glowing SIM desks inside Dalaman Arrivals** unless your job hinges on instant WhatsApp before baggage reclaim: airport concession markups routinely push the exact same tourist pack to **€45–60**. Lean on `DLM free Wi-Fi` (240 complimentary minutes inside either terminal) or your pre-loaded travel eSIM until reaching town.
 
 ## The 120-Day Rule & Turkey's 54,258 ₺ IMEI Tax (Long Stays)

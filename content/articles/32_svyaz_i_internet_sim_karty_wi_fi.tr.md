@@ -2,6 +2,7 @@
 title: "Dalaman'da Mobil Bağlantı ve İnternet (2026): Kapsama Alanı, BTK eSIM ve IMEI Kuralı"
 slug: "mobile-connection-and-internet-sim-cards"
 description: "Muğla-Kaş hattında Turkcell, Vodafone ve Türk Telekom çekim gerçeği; yurtdışından gelen gurbetçiler ve misafirler için 2026 BTK eSIM engeli, 120 gün ve 54.258 TL IMEI harcı."
+image: "/images/airport-dlm/dlm-terminal-exterior.jpg"
 ---
 
 # Mobil Bağlantı ve İnternet (2026): Koy ve Dağlarda Hangi Hat Çeker?
@@ -32,7 +33,7 @@ Avrupa veya başka ülkelerden kendi telefonunu getirerek Türkiye'ye inen ziyar
 
 ## Havalimanında vs Şehir Merkezinde Turist SIM Paketleri
 
-Türkiye pasaportu veya Mavi Kartı olmayan yabancı misafirler pasaport asıllarıyla **Turkcell / Vodafone / Türk Telekom** bayilerinden 28 günlük **Turist Hoşgeldin Paketi** (~20 GB internet, 200 dk) çıkarabilir. Ancak ilçe merkezindeki resmi bayide ortalama **~1.800 ₺ (~32 €)** olan bu paketler, **Dalaman Havalimanı (DLM)** geliş salonundaki stantlarda bayi marjıyla **~2.500–3.400 ₺ (45–60 €)** fiyatına satılabilmektedir. İnişte acil ihtiyaç yoksa terminaldeki **240 dakikalık ücretsiz `DLM free Wi-Fi`** bağlantısıyla beldeye geçip şehir içi resmi mağazadan işlem yapmak bütçeyi korur.
+Türkiye pasaportu veya Mavi Kartı olmayan yabancı misafirler pasaport asıllarıyla **Turkcell / Vodafone / Türk Telekom** bayilerinden 28 günlük **Turist Hoşgeldin Paketi** (~20 GB internet, 200 dk) çıkarabilir. Ancak ilçe merkezindeki resmi bayide ortalama **1.000–1.800 ₺ (~23–42 €)** olan bu paketler, **Dalaman Havalimanı (DLM)** geliş salonundaki stantlarda bayi marjıyla **~2.500–3.400 ₺ (45–60 €)** fiyatına satılabilmektedir. İnişte acil ihtiyaç yoksa terminaldeki **240 dakikalık ücretsiz `DLM free Wi-Fi`** bağlantısıyla beldeye geçip şehir içi resmi mağazadan işlem yapmak bütçeyi korur.
 
 > [!TIP]
 > **Kapanan Hat Uyarısı:** Yabancı pasaporta tanımlanan turist hatları genellikle 28 günlük paket sonunda ya da birkaç ay yükleme yapılmadığında otomatik iptal edilir ve bir sonraki yaz aynı numara aktif olmaz. Tatilde sık sık banka doğrulama SMS'i alacaksanız bunu kendi kalıcı hattınıza yönlendirmeniz güvenlidir.

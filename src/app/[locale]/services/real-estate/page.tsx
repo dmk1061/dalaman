@@ -1,27 +1,25 @@
-import ServiceLandingPage, { generateServiceMetadata } from "@/app/components/ServiceLandingPage";
-import type { Metadata } from "next";
-import React from "react";
+import React from 'react';
+import type { Metadata } from 'next';
+import RealEstateHubPage, {
+  buildRealEstateMetadata,
+} from '@/app/components/real-estate/RealEstateHubPage';
 
-export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
-    return generateServiceMetadata("real-estate", params.locale, "/services/real-estate");
+export async function generateMetadata({
+  params,
+}: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  return buildRealEstateMetadata(params.locale);
 }
 
-const ServiceRoutePage = ({ params }: { params: { locale: string } }) => {
-    return (
-        <ServiceLandingPage
-            serviceKey="real-estate"
-            locale={params.locale}
-        />
-    );
-};
-
-export async function generateStaticParams() {
-    return [
-        { locale: 'en' },
-        { locale: 'ru' },
-        { locale: 'de' },
-        { locale: 'tr' }
-    ];
+export function generateStaticParams() {
+  return ['en', 'ru', 'de', 'tr'].map((locale) => ({ locale }));
 }
 
-export default ServiceRoutePage;
+export default function ServiceRealEstatePage({
+  params,
+}: {
+  params: { locale: string };
+}) {
+  return <RealEstateHubPage locale={params.locale} section="services" />;
+}

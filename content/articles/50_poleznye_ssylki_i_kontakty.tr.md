@@ -1,6 +1,7 @@
 ---
 title: "Dalaman Bölgesi Faydalı Bağlantılar, Acil Numaralar ve Nöbetçi Eczaneler (2026)"
 slug: "useful-contacts"
+image: "/images/nature-parks/marmaris-national-park.jpg"
 description: "Dalaman, Fethiye, Marmaris ve Kaş için resmî acil numaralar (112, Alo 176, YİMER 157), 7/24 Nöbetçi Eczane sorgulama linkleri, MUTTAŞ/HAVAŞ/YDA Dalaman ve e-Devlet kapısı."
 ---
 

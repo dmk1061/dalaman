@@ -1,6 +1,7 @@
 ---
 title: "Dalaman ve Fethiye'de Emlak, Ev Alma ve Uzun Dönem Kiralama (2026)"
 slug: "real-estate"
+image: "/images/islands-bays/selimiye-bay.jpg"
 description: "Datça'dan Kaş'a emlak rehberi: Dalaman, Ortaca, Fethiye, Göcek ve Kaş piyasası, 7464 sayılı kısa dönem kiralama yasası, İskan ve yabancı alıcılarda $200k TAPU kuralı."
 ---
 

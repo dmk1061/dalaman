@@ -1,7 +1,8 @@
 ---
 title: "Dalaman'da Ödemeler, TAM ATM Ağı, Döviz ve Kur İpuçları (2026)"
 slug: "currency-exchange-and-payments"
-description: "Datça'dan Kaş'a ödeme pratikleri: 200 TL en büyük banknot sorunu, ücretsiz TAM ATM ağı, yeni mavi 100 $ kuralı, tekne/dalışta avro fiyatları ve gurbetçilere DCC tuzağı."
+description: "Datça'dan Kaş'a ödeme pratikleri: 200 TL en büyük banknot sorunu, ücretsiz TAM ATM ağı, temiz 100 $ kuralı, tekne/dalışta avro fiyatları ve gurbetçilere DCC tuzağı."
+image: "/images/nightlife/fethiye-marina.jpg"
 ---
 
 # Kıyıda Ödemeler, Nakit, TAM ATM ve Döviz İpuçları (2026)
@@ -19,7 +20,7 @@ Günlük harcamaların %85'inde kredi/banka kartı, Troy, Visa/Mastercard ve QR 
 * **200 ₺ Banknot Kalabalığı:** En yüksek kupür hâlâ **200 ₺** (~3,5 €) olduğu için döviz bozdurduğunuzda veya büyük nakit çektiğinizde kalın desteler taşınır. Ağırlığı azaltmak için büyük alışverişleri kartla yapıp cüzdanda yalnızca ihtiyaç kadar **50, 100 ve 200 ₺** tutmak en rahatıdır.
 * **Nakit Gereken 4 Yer:**
   1. Özel köy ve belde dolmuşları (özellikle Dalyan içi ve Kaş–Kalkan minibüs hatları);
-  2. Haftalık köylü pazarlarında ([Halk Pazarları](/tr/articles/markets-shopping)) köylü üretici tezgâhları;
+  2. Haftalık köylü pazarlarında ([Halk Pazarları](/tr/markets-crafts)) köylü üretici tezgâhları;
   3. Köy yolu kenarındaki gözlemeci, mısırcı ve taze nar suyu stantları;
   4. Kaptan, tekne mürettebatı, vale ve kat görevlisi bahşişleri.
 
@@ -44,5 +45,5 @@ Günlük harcamaların %85'inde kredi/banka kartı, Troy, Visa/Mastercard ve QR 
 ### 🔗 İlgili Rehberler
 - **[2026 Tatil Bütçesi ve Tasarruf İpuçları](/tr/articles/travel-budget-and-money-saving-tips)** — Günlük harcama tablosu ve bütçe dengesi.
 - **[Türkiye Bankacılık Sistemi ve FAST 300.000 ₺](/tr/articles/banking-system-and-opening-an-account)** — Troy vs Visa/Mastercard ve yabancıların hesap açılışı.
-- **[Haftalık Halk Pazarları ve Alışveriş](/tr/articles/markets-shopping)** — Nakit gereken köy pazarları listesi.
+- **[Halk Pazarları, Çarşılar ve El Sanatları](/tr/markets-crafts)** — Nakit gereken köy pazarları listesi.
 - **[Bölge Ulaşımı ve Taksi Tarifeleri](/tr/articles/transport)** — MuğlaKart ve UKOME ödeme kuralları.

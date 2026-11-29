@@ -1,6 +1,7 @@
 ---
 title: "Useful Contacts & Official Links Around Dalaman (2026 Directory)"
 slug: "useful-contacts"
+image: "/images/nature-parks/marmaris-national-park.jpg"
 description: "Save before flying to Dalaman, Fethiye, Marmaris or Kaş: unified 112 emergency line, official 24/7 Nöbetçi Eczane duty pharmacies (Muğla & e-Devlet), UK/US/CA/AU embassies, and bus links."
 ---
 

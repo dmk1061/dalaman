@@ -1422,6 +1422,32 @@ export default function AirportClient({ locale }: AirportClientProps) {
                     {activeResort.shuttleDirect ? t.cardPublicDirect : t.cardPublicTransfer}
                   </span>
                 </div>
+                <figure className="rounded-xl overflow-hidden border border-emerald-200/80 bg-white">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/transport/shuttle-bus-turkey.jpg"
+                    alt={
+                      locale === 'ru'
+                        ? 'Туристический автобус класса шаттлов MUTTAŞ / HAVAŞ у терминала T1'
+                        : locale === 'de'
+                        ? 'Reisebus der Fahrzeugklasse der MUTTAŞ- / HAVAŞ-Flughafenshuttles'
+                        : locale === 'tr'
+                        ? 'T1 önündeki MUTTAŞ / HAVAŞ servis otobüsleri sınıfında büyük otobüs'
+                        : 'Intercity coach class used for MUTTAŞ & HAVAŞ airport shuttles'
+                    }
+                    loading="lazy"
+                    className="h-28 w-full object-cover"
+                  />
+                  <figcaption className="px-2.5 py-1 text-[10px] font-semibold text-emerald-900 bg-emerald-50/90 truncate">
+                    {locale === 'ru'
+                      ? 'Ищите табличку MUTTAŞ / HAVAŞ на лобовом стекле у T1'
+                      : locale === 'de'
+                      ? 'Auf MUTTAŞ- / HAVAŞ-Schild vorn vor T1 achten'
+                      : locale === 'tr'
+                      ? 'T1 çıkışında ön camda MUTTAŞ / HAVAŞ tabelasını arayın'
+                      : 'Look for MUTTAŞ / HAVAŞ signs behind the windshield'}
+                  </figcaption>
+                </figure>
                 <h3 className="font-extrabold text-sm text-slate-900">{t.cardPublicTitle}</h3>
                 <div className="text-base font-extrabold text-emerald-800">
                   {activeResort.shuttleFareTry}{' '}
@@ -1455,6 +1481,32 @@ export default function AirportClient({ locale }: AirportClientProps) {
                     24/7
                   </span>
                 </div>
+                <figure className="rounded-xl overflow-hidden border border-amber-200/80 bg-white">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/transport/yellow-taxi-turkey.jpg"
+                    alt={
+                      locale === 'ru'
+                        ? 'Официальное жёлтое турецкое такси со знаком TAKSİ на крыше'
+                        : locale === 'de'
+                        ? 'Offizielles gelbes türkisches Taxi mit TAKSİ-Dachleuchte'
+                        : locale === 'tr'
+                        ? 'Tepesinde TAKSİ tabelası bulunan resmi sarı taksi'
+                        : 'Official yellow Turkish taxi with TAKSİ roof light'
+                    }
+                    loading="lazy"
+                    className="h-28 w-full object-cover"
+                  />
+                  <figcaption className="px-2.5 py-1 text-[10px] font-semibold text-amber-950 bg-amber-50/90 truncate">
+                    {locale === 'ru'
+                      ? 'Жёлтые седаны с шашкой TAKSİ и фикс-стендом у дверей'
+                      : locale === 'de'
+                      ? 'Gelbe Taxis mit TAKSİ-Schild & Festpreistafel am Ausgang'
+                      : locale === 'tr'
+                      ? 'Kapı çıkışında sarı taksiler ve sabit fiyat panosu'
+                      : 'Yellow TAKSİ sedans with fixed price board at exit'}
+                  </figcaption>
+                </figure>
                 <h3 className="font-extrabold text-sm text-slate-900">{t.cardTaxiTitle}</h3>
                 <div>
                   <div className="text-lg font-extrabold text-slate-900">

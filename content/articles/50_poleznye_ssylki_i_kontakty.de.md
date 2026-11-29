@@ -1,6 +1,7 @@
 ---
 title: "Wichtige Kontakte & Notruf Türkei 2026: 112, Nöbetçi Eczane & Konsulate (DACH)"
 slug: "useful-contacts"
+image: "/images/nature-parks/marmaris-national-park.jpg"
 description: "Lesezeichen für den Urlaub um Dalaman: Notruf 112, deutsche Konsulate Izmir/Antalya + Bereitschaftsnummer +90 532 111 91 05, Ö/CH-Botschaften, Nachtapotheken & Muttaş/DLM."
 ---
 

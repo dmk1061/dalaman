@@ -1,6 +1,7 @@
 ---
 title: "Dalaman, Fethiye ve Marmaris'te İklim ve Mevsimler: Ne Zaman Gidilmeli?"
 slug: "climate-and-seasons"
+image: "/images/nature-parks/oludeniz-lagoon.jpg"
 description: "Datça'dan Kaş'a aylara göre hava ve deniz suyu sıcaklığı takvimi: Likya Yolu için en iyi dönem, badem çiçeği zamanı ve Ağustos sıcağından kaçış ipuçları."
 ---
 

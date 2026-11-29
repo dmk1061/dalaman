@@ -1,6 +1,7 @@
 ---
 title: "Türkiye'de İkamet İzni (İkamet) ve Yerleşme Rehberi: 2026 Güncel Kuralları"
 slug: "residency-permit"
+image: "/images/nature-parks/azmak-river.jpg"
 description: "Yabancı eş, aile ferdi ve yatırımcılar için Dalaman ve Fethiye'de 2026 İkamet (Vize/Oturum) kuralları: $200.000 TAPU şartı, kapalı mahalleler, e-ikamet ve Göç İdaresi süreci."
 ---
 

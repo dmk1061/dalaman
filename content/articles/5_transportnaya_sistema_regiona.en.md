@@ -2,6 +2,7 @@
 title: "Getting Around Dalaman, Fethiye & Marmaris: Dolmuş, Muttaş, Taxis & Ferries"
 slug: "transport"
 description: "How to travel Turkey's Turquoise Coast without a car: MuğlaKart bus fares, flagging down dolmuş minibuses, yellow street taxi buttons, and real ferry routes to Greece and Bodrum."
+image: "/images/transport/dolmus-fethiye.jpg"
 ---
 
 # Getting Around the Coast: Buses, Dolmuş Minibuses, Taxis & Ferries

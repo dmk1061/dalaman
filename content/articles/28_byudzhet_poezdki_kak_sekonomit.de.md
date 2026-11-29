@@ -1,7 +1,8 @@
 ---
-title: "Reisebudget Türkei 2026 (Dalaman): Kosten, Preise & 7 echte Spartipps"
+title: "Reisebudget Türkei 2026 (Dalaman): Kosten, günstig essen auf Märkten & echte Spartipps"
 slug: "travel-budget-and-money-saving-tips"
-description: "Realistische Urlaubskosten von Datça bis Kaş in Euro für 2026: Budget-, Komfort- und Yacht-Niveau, günstiges Essen in Lokantas, Muttaş-Busse und kostenlose Ruinen."
+description: "Realistische Urlaubskosten von Datça bis Kaş in Euro für 2026: Budget-, Komfort- und Yacht-Niveau, günstig essen auf Wochenmärkten (Gözleme 70–150 ₺) & in Lokantas, Muttaş-Busse und kostenlose Ruinen."
+image: "/images/markets-crafts/fethiye-market.jpg"
 ---
 
 # Reisebudget 2026: Was der Urlaub um Dalaman kostet — und wo man klug spart
@@ -62,10 +63,10 @@ Hier ist die realistische Kalkulation für die Saison 2026 samt sieben erprobten
 ## Sieben ehrliche Tipps für ein besseres Preis-Leistungs-Verhältnis
 
 1. **Nebensaison schlägt Hochsommer:** Im **Mai, Anfang Juni und von Ende September bis Oktober** liegen Unterkünfte und Mietwagen oft **25 bis 40 % unter** Juli- und Augustpreisen — bei angenehmen +25 bis +27 °C Wassertemperatur im Frühherbst.
-2. **Ab Flughafen den Shuttlebus **[Muttaş / Havaş](/de/articles/airport-dalaman)** nehmen:** Die Fahrt nach Fethiye (360 ₺ ≈ 6,50 €) oder Marmaris (500 ₺ ≈ 9 €) kostet nur einen Bruchteil eines Taxis (45–55 €). In der Provinz Muğla senkt die **MuğlaKart** jede Busfahrt auf 50 ₺ (~0,90 €) statt 71 ₺ für Einzeltickets.
+2. **Ab Flughafen den Shuttlebus [Muttaş / Havaş](/de/articles/airport-dalaman) nehmen:** Die Fahrt nach Fethiye (360 ₺) oder Marmaris (500 ₺) kostet nur einen Bruchteil eines DLM-Flughafentaxis (60 € nach Fethiye / 100 € nach Marmaris). In der Provinz Muğla senkt die **MuğlaKart** jede Busfahrt auf 50 ₺ statt 71 ₺ für Einzeltickets.
 3. **Zweite Reihe statt erste Strandfront:** Wer statt direkt in der Bucht von Ölüdeniz oder der Altstadt von Kaş im benachbarten **Ovacık / Hisarönü**, an der Strandmeile **Çalış**, in **Dalyan** oder direkt in **[Dalaman](/de/dalaman)** übernachtet, zahlt oft ein Drittel weniger bei nur 10–20 Minuten Weg ans Wasser.
-4. **Mittags wie Einheimische essen (*Esnaf Lokantası*):** In schlichten Tagesküchen und Steinofenbäckereien (*Pideci*) zwei Straßen abseits des Hafens speisen Sie frisch für **5–9 €** statt 25–30 € in erster Wasserlage. Zum schnellen Frühstück liefern Stadt-Bäckereien (*Pastane*) frischen Simit, Börek und Tee für zwei bis drei Euro.
-5. **Discounter und Wochenmärkte nutzen:** 5-Liter-Wasserkanister, Joghurt und Obst kosten in **BİM, A101 und Şok** sowie auf den wöchentlichen Bauernmärkten (**Pazar**, z. B. donnerstags in Dalaman, dienstags/freitags in Fethiye, samstags in Dalyan) deutlich weniger als im Strand-Minimarkt.
+4. **Auf Wochenmärkten (*Halk Pazarı*) & in *Esnaf Lokantası* essen:** Direkt an den Marktständen kosten frisch gebackenes *Gözleme* nur **70–150 ₺ (~1,8–3,8 €)**, Tee **10–25 ₺**, Tomaten 30–75 ₺/kg, Obst 35–95 ₺/kg und Käse 150–350 ₺/kg. Abends bieten *Lokantas*, *Pideci* (5–9 €) und der Fischmarkt in Fethiye (150–300 ₺ Grillpauschale) halbe Promenade-Preise.
+5. **Wasser & Basics im Discounter kaufen:** 5-Liter-Wasserkanister (25–40 ₺), Brot (10–15 ₺), Joghurt und Obst kosten in **BİM, A101 und Şok** nur einen Bruchteil der Strandkioske.
 6. **Kostenlose Gemeindestrände und freie Ruinenstädte einplanen:** Der Zugang zu allen Gemeindestränden (*Halk Plajı*) ist frei — mit eigenem Handtuch und einfachem Schirm aus dem Supermarkt zahlen Sie null Euro. Und neben teuren Ausgrabungen warten beeindruckende, komplett **kostenlose Stätten** wie **[Pinara](/de/articles/pinara-ancient-city)**, **Kadyanda** oder das Schildkrötenzentrum **DEKAMER** auf İztuzu.
 7. **Mietwagen und eSIM schon zu Hause buchen:** Spontane Automieten vor Ort im Juli kosten bis zu 50 % mehr; und eine Touristen-SIM direkt im Ankunftsterminal von Dalaman schlägt oft mit 45–60 € zu Buche, während ein noch vor Abflug eingerichtetes Reise-eSIM-Paket (oder 32 € im Stadtladen) massiv spart.
 
@@ -76,5 +77,5 @@ Hier ist die realistische Kalkulation für die Saison 2026 samt sieben erprobten
 ### Siehe auch
 - **[Währung, Geldautomaten & Karten in der Türkei](/de/articles/currency-exchange-and-payments)** — wie Sie Dynamische Währungsumrechnung (DCC) und 10 % Automaten-Gebühren vermeiden.
 - **[Flughafen Dalaman (DLM): Shuttles & Taxitarife](/de/articles/airport-dalaman)** — alle Transfers auf einen Blick.
-- **[Wochenmärkte nach Wochentagen](/de/articles/markets-shopping)** — wo Obst, Käse und Olivenöl direkt vom Erzeuger kommen.
+- **[Wochenmärkte, Basare & Handwerk (3D-Karte)](/de/markets-crafts)** — wo Obst, Käse, Gözleme und Olivenöl direkt vom Erzeuger kommen.
 - **[Unterkünfte im Vergleich](/de/articles/accommodation)** — die richtige Wohnkategorie fürs Budget.

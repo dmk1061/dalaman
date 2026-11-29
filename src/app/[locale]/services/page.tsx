@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
 import Link from 'next/link';
-import { FaCar, FaAnchor, FaMapMarkedAlt, FaHome, FaShuttleVan, FaFish, FaWater, FaChevronRight, FaPlane } from 'react-icons/fa';
+import { FaCar, FaAnchor, FaMapMarkedAlt, FaHome, FaShuttleVan, FaFish, FaWater, FaChevronRight, FaPlane, FaHotel } from 'react-icons/fa';
 import { buildPageMetadata } from '@/lib/seo';
 
 const servicesConfig = [
@@ -48,6 +48,12 @@ const servicesConfig = [
         href: "/services/tuna-fishing",
         icon: <FaFish size={28} />,
         color: "bg-indigo-500"
+    },
+    {
+        key: "hotels",
+        href: "/services/hotels",
+        icon: <FaHotel size={28} />,
+        color: "bg-rose-500"
     },
     {
         key: "real_estate",
@@ -95,12 +101,16 @@ const translations: Record<string, {
                 description: "Dives for beginners and certified divers in the crystal clear waters of Kaş - the best dive spot in Turkey."
             },
             tuna_fishing: {
-                title: "Underwater Hunting",
-                description: "Exclusive fishing tours and underwater hunting for tuna with experienced local captains."
+                title: "Deep-Sea Tuna Fishing",
+                description: "Wild bluefin tuna observation & offshore sport charters near İzmir farms (partner showcase) plus Muğla day fishing."
+            },
+            hotels: {
+                title: "Hotels & Pool Villas",
+                description: "Short-term stays via legal Otelz.com (pay at check-in inside Turkey) and international Booking gateways."
             },
             real_estate: {
                 title: "Real Estate",
-                description: "Purchase and long-term rental of villas and apartments in Dalaman, Fethiye, Göcek and Kaş."
+                description: "2026 market guide for buying property ($200k TAPU residency, Law 7464) and long-term rentals in Dalaman, Fethiye, Göcek & Kaş."
             }
         }
     },
@@ -135,12 +145,16 @@ const translations: Record<string, {
                 description: "Погружения для новичков и сертифицированных дайверов в кристально чистых водах Каша — лучшем дайв-споте Турции."
             },
             tuna_fishing: {
-                title: "Подводная охота",
-                description: "Эксклюзивные рыболовные туры и подводная охота на тунца с опытными местными капитанами."
+                title: "Морская рыбалка на тунца",
+                description: "Выходы в открытое море в районе Измира у тунцовых акваферм и трофейная рыбалка (открытый партнёрский раздел)."
+            },
+            hotels: {
+                title: "Отели и виллы на отпуск",
+                description: "Посуточная аренда и отели 4–5★ через легальный шлюз Otelz.com (оплата при заселении) и Booking.com."
             },
             real_estate: {
                 title: "Недвижимость",
-                description: "Покупка и долгосрочная аренда вилл и апартаментов в Даламане, Фетхие, Гёджеке и Каше."
+                description: "Аналитический гид 2026: покупка, калькулятор налогов, порог $200k для ВНЖ, Закон №7464 и долгосрочная аренда."
             }
         }
     },
@@ -175,12 +189,16 @@ const translations: Record<string, {
                 description: "Tauchgänge für Anfänger und zertifizierte Taucher im kristallklaren Wasser von Kaş - dem besten Tauchplatz der Türkei."
             },
             tuna_fishing: {
-                title: "Unterwasserjagd",
-                description: "Exklusive Angeltouren und Unterwasserjagd auf Thunfisch mit erfahrenen lokalen Kapitänen."
+                title: "Hochseeangeln auf Thunfisch",
+                description: "Offshore-Touren rund um die Thunfischfarmen vor Izmir & Ägäis (Partner-Bereich in Vorbereitung)."
+            },
+            hotels: {
+                title: "Hotels & Ferienvillen",
+                description: "Kurzzeit-Buchung von Hotels und Villen über Otelz.com (Zahlung vor Ort in der Türkei) und Booking.com."
             },
             real_estate: {
                 title: "Immobilien",
-                description: "Kauf und langfristige Vermietung von Villen und Apartments in Dalaman, Fethiye, Göcek und Kaş."
+                description: "Markt- & Rechtsguide 2026 für Kauf (200.000-$-İkamet, Gesetz 7464) und Langzeitmiete in Dalaman, Fethiye, Göcek & Kaş."
             }
         }
     },
@@ -215,12 +233,16 @@ const translations: Record<string, {
                 description: "Türkiye'nin en iyi dalış noktası olan Kaş'ın kristal berraklığındaki sularında yeni başlayanlar ve sertifikalı dalgıçlar için dalışlar."
             },
             tuna_fishing: {
-                title: "Zıpkınla Avcılık",
-                description: "Deneyimli yerel kaptanlarla özel balıkçılık turları ve zıpkınla orkinos avcılığı."
+                title: "Orkinos Balıkçılığı",
+                description: "İzmir açıklarındaki orkinos çiftlikleri çevresinde gözlem ve sportif derin deniz avı (iş ortağı vitrini)."
+            },
+            hotels: {
+                title: "Oteller ve Tatil Villaları",
+                description: "Türkiye içinde Otelz.com (otelde ödeme) ve uluslararası Booking.com üzerinden yasal kısa dönem konaklama."
             },
             real_estate: {
-                title: "Emlak",
-                description: "Dalaman, Fethiye, Göcek ve Kaş'ta satılık ve uzun dönem kiralık villa ve daireler."
+                title: "Emlak ve Konut",
+                description: "Dalaman, Fethiye, Göcek ve Kaş’ta 2026 satın alma maliyetleri, 7464 sayılı kanun ve uzun dönem kiralama rehberi."
             }
         }
     }

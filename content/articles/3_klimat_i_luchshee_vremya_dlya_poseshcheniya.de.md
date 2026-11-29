@@ -1,6 +1,7 @@
 ---
 title: "Klima und beste Reisezeit für Dalaman, Fethiye und Marmaris"
 slug: "climate-and-seasons"
+image: "/images/nature-parks/oludeniz-lagoon.jpg"
 description: "Monat für Monat von Datça bis Kaş: Wann der Lykische Weg ideal ist, wann die Mandeln auf Datça blühen und wann das Meer auf +28 °C steigt."
 ---
 
