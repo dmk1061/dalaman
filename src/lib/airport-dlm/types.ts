@@ -33,6 +33,7 @@ export interface CorridorResort {
   shuttleFareTry: string;
   shuttleFareEur: string;
   taxiFixedEur: number;
+  taxiFixedTry: string;
   vipMinivanEurRange: string;
   publicTransitFromDlm: LocalizedText;
   publicTransitToDlm: LocalizedText;

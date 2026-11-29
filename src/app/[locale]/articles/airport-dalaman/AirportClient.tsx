@@ -35,6 +35,8 @@ import {
   FaWifi,
 } from 'react-icons/fa';
 import AirportDlmMap from '@/app/components/AirportDlmMap';
+import AirportTerminalSchematic from '@/app/components/AirportTerminalSchematic';
+import DlmTaxiPriceTable from '@/app/components/DlmTaxiPriceTable';
 import type {
   DlmFlightsApiResponse,
   DlmFlightStatusCode,
@@ -1222,6 +1224,11 @@ export default function AirportClient({ locale }: AirportClientProps) {
       </section>
 
       {/* ===================================================================== */}
+      {/* 1.5 TERMINAL SCHEMATIC & BUS BAY FINDER                               */}
+      {/* ===================================================================== */}
+      <AirportTerminalSchematic locale={locale} />
+
+      {/* ===================================================================== */}
       {/* 2. PUBLIC TRANSPORT SPOTLIGHT & RESORT EXIT ESTIMATOR                 */}
       {/* ===================================================================== */}
       <section id="public-transport-and-exit" className="scroll-mt-24 space-y-6">
@@ -1451,21 +1458,27 @@ export default function AirportClient({ locale }: AirportClientProps) {
                 <h3 className="font-extrabold text-sm text-slate-900">{t.cardTaxiTitle}</h3>
                 <div>
                   <div className="text-lg font-extrabold text-slate-900">
-                    ~€{activeResort.taxiFixedEur}{' '}
-                    <span className="text-xs font-bold text-slate-500">{t.perCarLabel}</span>
+                    {activeResort.taxiFixedTry}{' '}
+                    <span className="text-sm font-bold text-slate-600">(~€{activeResort.taxiFixedEur})</span>
                   </div>
                   <div className="text-xs font-bold text-amber-800">
-                    {t.perPersonApprox} €{taxiPerPersonEur} ({paxCount} pax)
+                    {t.perCarLabel} · {t.perPersonApprox} €{taxiPerPersonEur} ({paxCount} pax)
                   </div>
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">{t.cardTaxiDesc}</p>
               </div>
-              <Link
-                href={`/${locale}/articles/transport`}
+              <a
+                href="#taxi-prices"
                 className="w-full py-2.5 px-3.5 rounded-xl border border-amber-300 bg-white hover:bg-amber-50 text-amber-950 text-xs font-extrabold text-center transition-colors"
               >
-                UKOME 2026 →
-              </Link>
+                {locale === 'ru'
+                  ? 'Полный прайс-лист такси ↓'
+                  : locale === 'de'
+                  ? 'Komplette Taxi-Preisliste ↓'
+                  : locale === 'tr'
+                  ? 'Tam Taksi Fiyat Listesi ↓'
+                  : 'Full Taxi Price List ↓'}
+              </a>
             </div>
 
             {/* 3. VIP Transfer */}
@@ -1544,6 +1557,11 @@ export default function AirportClient({ locale }: AirportClientProps) {
           </div>
         </div>
       </section>
+
+      {/* ===================================================================== */}
+      {/* 2.5 OFFICIAL DLM COOPERATIVE TAXI PRICE LIST                          */}
+      {/* ===================================================================== */}
+      <DlmTaxiPriceTable locale={locale} />
 
       {/* ===================================================================== */}
       {/* 3. INTERACTIVE 2-MODE MAP & DIRECTORY                                 */}
@@ -1643,7 +1661,7 @@ export default function AirportClient({ locale }: AirportClientProps) {
                             Bus: {resort.shuttleFareEur}
                           </span>
                           <span>·</span>
-                          <span>Taxi: ~€{resort.taxiFixedEur}</span>
+                          <span>Taxi: {resort.taxiFixedTry} (€{resort.taxiFixedEur})</span>
                           {resort.usesGocekTunnel && (
                             <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold text-[10px]">
                               75 ₺ Tunnel

@@ -305,7 +305,7 @@ export default function AirportDlmMap({
             ${escapeHtml(r.name[locale] || r.name.en)}
           </div>
           <div style="font-size:11px;font-weight:700;color:#0369a1;margin-bottom:4px;">
-            Bus: ${escapeHtml(r.shuttleFareTry)} · Taxi: ~€${r.taxiFixedEur} · VIP: ${escapeHtml(r.vipMinivanEurRange)}
+            Bus: ${escapeHtml(r.shuttleFareTry)} · Taxi: ${escapeHtml(r.taxiFixedTry)} (€${r.taxiFixedEur}) · VIP: ${escapeHtml(r.vipMinivanEurRange)}
           </div>
           <div style="font-size:11px;color:#475569;line-height:1.35;margin-bottom:6px;">
             ${escapeHtml(r.publicTransitFromDlm[locale] || r.publicTransitFromDlm.en)}

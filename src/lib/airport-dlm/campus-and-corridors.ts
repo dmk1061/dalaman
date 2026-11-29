@@ -267,7 +267,7 @@ export const DLM_CAMPUS_PINS: CampusPin[] = [
   },
 ];
 
-// SOURCE [28.11.2026]: Расстояния, время в пути, тарифы такси UKOME / кооператива и координаты Otogar синхронизированы с src/lib/transport-data.ts (URL: https://www.mugla.bel.tr/ukome, https://www.dalaman-airport.com/taksi.html) и тарифами MUTTAŞ 2026 (URL: https://www.muttas.com.tr)
+// SOURCE [29.11.2026]: Расстояния, время в пути, координаты Otogar и официальный прайс-лист такси синхронизированы с Dalaman Havalimanı Taksiciler Kooperatifi (URL: https://www.dalamanairporttaxi.com/tr/fiyat-listesi/), UKOME Muğla (URL: https://www.mugla.bel.tr/ukome) и MUTTAŞ 2026 (URL: https://www.muttas.com.tr)
 export const DLM_CORRIDOR_RESORTS: CorridorResort[] = [
   {
     id: 'dalaman_city',
@@ -287,7 +287,8 @@ export const DLM_CORRIDOR_RESORTS: CorridorResort[] = [
     shuttleDirect: false,
     shuttleFareTry: '~100 ₺ (попутный автобус/долмуш до трассы)',
     shuttleFareEur: '~€2',
-    taxiFixedEur: 15,
+    taxiFixedEur: 20,
+    taxiFixedTry: '1 000–1 200 ₺',
     vipMinivanEurRange: '€25',
     resortSlug: 'dalaman',
     publicTransitFromDlm: {
@@ -321,7 +322,8 @@ export const DLM_CORRIDOR_RESORTS: CorridorResort[] = [
     shuttleDirect: false,
     shuttleFareTry: 'Нет прямого шаттла (через Ортаджу ~260+60 ₺)',
     shuttleFareEur: '~€6 с пересадкой',
-    taxiFixedEur: 25,
+    taxiFixedEur: 20,
+    taxiFixedTry: '1 100 ₺',
     vipMinivanEurRange: '€30–40',
     resortSlug: 'dalaman',
     publicTransitFromDlm: {
@@ -355,7 +357,8 @@ export const DLM_CORRIDOR_RESORTS: CorridorResort[] = [
     shuttleDirect: true,
     shuttleFareTry: '260 ₺ (высадка на трассе D400)',
     shuttleFareEur: '~€5',
-    taxiFixedEur: 25,
+    taxiFixedEur: 30,
+    taxiFixedTry: '1 400 ₺',
     vipMinivanEurRange: '€35–45',
     resortSlug: 'gocek',
     publicTransitFromDlm: {
@@ -390,6 +393,7 @@ export const DLM_CORRIDOR_RESORTS: CorridorResort[] = [
     shuttleFareTry: '260 ₺ (до Ортаджи) + ~60 ₺ долмуш',
     shuttleFareEur: '~€6 с пересадкой',
     taxiFixedEur: 35,
+    taxiFixedTry: '1 650 ₺',
     vipMinivanEurRange: '€40–50',
     resortSlug: 'dalyan',
     publicTransitFromDlm: {
@@ -424,6 +428,7 @@ export const DLM_CORRIDOR_RESORTS: CorridorResort[] = [
     shuttleFareTry: '320 ₺ (по трассе D400)',
     shuttleFareEur: '~€6',
     taxiFixedEur: 35,
+    taxiFixedTry: '1 750 ₺',
     vipMinivanEurRange: '€45–55',
     resortSlug: 'koycegiz',
     publicTransitFromDlm: {
@@ -457,7 +462,8 @@ export const DLM_CORRIDOR_RESORTS: CorridorResort[] = [
     shuttleDirect: true,
     shuttleFareTry: '360 ₺ (прямой Muttaş/Havaş)',
     shuttleFareEur: '~€7',
-    taxiFixedEur: 45,
+    taxiFixedEur: 60,
+    taxiFixedTry: '3 000 ₺',
     vipMinivanEurRange: '€50–65',
     resortSlug: 'fethiye',
     publicTransitFromDlm: {
@@ -491,7 +497,8 @@ export const DLM_CORRIDOR_RESORTS: CorridorResort[] = [
     shuttleDirect: true,
     shuttleFareTry: '360 ₺ (высадка на развилке Gökova)',
     shuttleFareEur: '~€7',
-    taxiFixedEur: 50,
+    taxiFixedEur: 70,
+    taxiFixedTry: '3 500 ₺',
     vipMinivanEurRange: '€60–75',
     resortSlug: 'marmaris',
     publicTransitFromDlm: {
@@ -525,7 +532,8 @@ export const DLM_CORRIDOR_RESORTS: CorridorResort[] = [
     shuttleDirect: true,
     shuttleFareTry: '500 ₺ (прямой Muttaş/Havaş)',
     shuttleFareEur: '~€9,5',
-    taxiFixedEur: 55,
+    taxiFixedEur: 100,
+    taxiFixedTry: '5 000 ₺',
     vipMinivanEurRange: '€75–90',
     resortSlug: 'marmaris',
     publicTransitFromDlm: {
@@ -559,7 +567,8 @@ export const DLM_CORRIDOR_RESORTS: CorridorResort[] = [
     shuttleDirect: false,
     shuttleFareTry: '360 ₺ + междугородний автобус (~600 ₺)',
     shuttleFareEur: '~€11–13 (с пересадкой)',
-    taxiFixedEur: 95,
+    taxiFixedEur: 155,
+    taxiFixedTry: '8 000 ₺',
     vipMinivanEurRange: '€110–135',
     resortSlug: 'kas',
     publicTransitFromDlm: {
@@ -593,7 +602,8 @@ export const DLM_CORRIDOR_RESORTS: CorridorResort[] = [
     shuttleDirect: false,
     shuttleFareTry: '500 ₺ + автобус Мармарис→Датча (~700 ₺)',
     shuttleFareEur: '~€13–15 (с пересадкой)',
-    taxiFixedEur: 110,
+    taxiFixedEur: 155,
+    taxiFixedTry: '8 000 ₺',
     vipMinivanEurRange: '€130–150',
     resortSlug: 'dacha',
     publicTransitFromDlm: {

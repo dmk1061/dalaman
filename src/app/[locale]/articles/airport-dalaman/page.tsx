@@ -12,6 +12,8 @@ import {
   FaPlaneArrival,
   FaQuestionCircle,
   FaRegBuilding,
+  FaRoute,
+  FaTaxi,
 } from 'react-icons/fa';
 import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
@@ -47,7 +49,9 @@ interface AirportPageCopy {
   kpiResorts: string;
   kpiWifi: string;
   btnBoard: string;
+  btnSchematic: string;
   btnTransit: string;
+  btnTaxiPrices: string;
   btnMap: string;
   btnScenarios: string;
   btnTerminals: string;
@@ -75,7 +79,9 @@ const PAGE_COPY: Record<LocaleCode, AirportPageCopy> = {
     kpiResorts: '20–140 мин до 10 курортов',
     kpiWifi: 'Wi-Fi 240 мин бесплатно',
     btnBoard: 'Живое табло YDA',
+    btnSchematic: 'Схема и где автобусы',
     btnTransit: 'Автобусы и выезд из DLM',
+    btnTaxiPrices: 'Прайс такси 2026',
     btnMap: 'Карта DLM и курортов',
     btnScenarios: 'Прилёт / Вылет и расчёт',
     btnTerminals: 'Терминалы и авиасеть',
@@ -99,7 +105,9 @@ const PAGE_COPY: Record<LocaleCode, AirportPageCopy> = {
     kpiResorts: '20–140 min to 10 resorts',
     kpiWifi: 'Free 240-min Wi-Fi',
     btnBoard: 'Live YDA Board',
+    btnSchematic: 'Terminal & Bus Map',
     btnTransit: 'Buses & Leaving DLM',
+    btnTaxiPrices: 'Taxi Price List 2026',
     btnMap: 'Campus & Coast Map',
     btnScenarios: 'Arrival / Departure Steps',
     btnTerminals: 'Terminals & Airlines',
@@ -123,7 +131,9 @@ const PAGE_COPY: Record<LocaleCode, AirportPageCopy> = {
     kpiResorts: '20–140 Min. zu 10 Orten',
     kpiWifi: '240 Min. Gratis-WLAN',
     btnBoard: 'Live-Flugtafel YDA',
+    btnSchematic: 'Lageplan & Bussteig',
     btnTransit: 'Busse & Weiterfahrt',
+    btnTaxiPrices: 'Taxi-Preisliste 2026',
     btnMap: 'Terminal- & Küstenkarte',
     btnScenarios: 'Ankunft / Abflug & Rechner',
     btnTerminals: 'Terminals & Airlines',
@@ -147,7 +157,9 @@ const PAGE_COPY: Record<LocaleCode, AirportPageCopy> = {
     kpiResorts: '10 beldeye 20–140 dk',
     kpiWifi: '240 dk ücretsiz Wi-Fi',
     btnBoard: 'Canlı YDA Tablosu',
+    btnSchematic: 'Havalimanı Şeması & Otobüs',
     btnTransit: 'Otobüs & Çıkış Seçici',
+    btnTaxiPrices: 'Taksi Fiyatları 2026',
     btnMap: 'DLM & Bölge Haritası',
     btnScenarios: 'Geliş / Gidiş & Süre',
     btnTerminals: 'Terminaller & Hatlar',
@@ -294,11 +306,25 @@ export default function AirportPage({ params }: PageProps) {
                 <span>{copy.btnBoard}</span>
               </a>
               <a
+                href="#terminal-schematic"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold tracking-wide transition-colors shadow-lg shadow-emerald-600/25"
+              >
+                <FaRoute size={12} />
+                <span>{copy.btnSchematic}</span>
+              </a>
+              <a
                 href="#public-transport-and-exit"
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/70 hover:bg-slate-800 border border-white/20 text-white text-xs font-bold tracking-wide transition-colors backdrop-blur-sm"
               >
                 <FaBus size={12} className="text-emerald-300" />
                 <span>{copy.btnTransit}</span>
+              </a>
+              <a
+                href="#taxi-prices"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/70 hover:bg-slate-800 border border-white/20 text-white text-xs font-bold tracking-wide transition-colors backdrop-blur-sm"
+              >
+                <FaTaxi size={12} className="text-amber-300" />
+                <span>{copy.btnTaxiPrices}</span>
               </a>
               <a
                 href="#dlm-map"

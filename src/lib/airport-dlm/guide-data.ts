@@ -634,11 +634,13 @@ export const AIRPORT_PHRASES: AirportPhrase[] = [
   },
 ];
 
-// SOURCE [28.11.2026]: Официальные веб-ресурсы и контактные порталы YDA Dalaman Airport (URL: https://www.dalamanairport.aero/en/), MUTTAŞ (URL: https://www.muttas.com.tr), Havaş (URL: https://www.havas.net) и Flightradar24 (URL: https://www.flightradar24.com/data/airports/dlm)
+// SOURCE [29.11.2026]: Официальные веб-ресурсы и контактные порталы YDA Dalaman Airport (URL: https://www.dalamanairport.aero/en/), 3D-карта терминалов YDA (URL: https://map.dalamanairport.aero/), прайс-лист такси кооператива (URL: https://www.dalamanairporttaxi.com/tr/fiyat-listesi/), MUTTAŞ (URL: https://www.muttas.com.tr), Havaş (URL: https://www.havas.net) и Flightradar24 (URL: https://www.flightradar24.com/data/airports/dlm)
 export const OFFICIAL_AIRPORT_LINKS = {
   ydaHome: 'https://www.dalamanairport.aero/en/',
   ydaFlights: 'https://www.dalamanairport.aero/en/flights',
+  ydaTerminalMap: 'https://map.dalamanairport.aero/',
   ydaContact: 'https://www.dalamanairport.aero/en/contact',
+  taxiCooperativePrices: 'https://www.dalamanairporttaxi.com/tr/fiyat-listesi/',
   flightradarDlm: 'https://www.flightradar24.com/data/airports/dlm',
   flightradarArrivals: 'https://www.flightradar24.com/data/airports/dlm/arrivals',
   flightradarDepartures: 'https://www.flightradar24.com/data/airports/dlm/departures',

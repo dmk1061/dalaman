@@ -48,8 +48,8 @@ const TRANSFERS_DATA_2026: TransferRoute[] = [
         // SOURCE [28.11.2026]: Тариф Muttaş/Havaş DLM -> Fethiye Otogar 2026 (URL: https://www.muttas.com.tr и https://www.dalamanhavalimani.com)
         shuttlePriceTry: "360 TRY",
         shuttlePriceEur: "~€7",
-        // SOURCE [15.07.2026]: Dalaman Airport Taxi Tariff DLM -> Fethiye (URL: https://www.dalaman-airport.com/taksi.html)
-        taxiPriceEur: "40 - 50 EUR",
+        // SOURCE [29.11.2026]: Официальный прайс Dalaman Havalimanı Taksiciler Kooperatifi DLM -> Fethiye (URL: https://www.dalamanairporttaxi.com/tr/fiyat-listesi/)
+        taxiPriceEur: "60 EUR (3.000 TRY)",
         // SOURCE [15.07.2026]: VIP Minivan Mercedes Vito 6 pax via GetTransfer / local TÜRSAB fleets (URL: https://gettransfer.com)
         vipMinivanEur: "50 - 65 EUR",
         description: {
@@ -72,8 +72,8 @@ const TRANSFERS_DATA_2026: TransferRoute[] = [
         // SOURCE [28.11.2026]: Тариф Havaş/Muttaş DLM -> Marmaris Otogar 2026 (URL: https://www.muttas.com.tr и https://www.dalamanhavalimani.com)
         shuttlePriceTry: "500 TRY",
         shuttlePriceEur: "~€9.5",
-        // SOURCE [15.07.2026]: Dalaman Airport Taxi DLM -> Marmaris (URL: https://www.dalaman-airport.com/taksi.html)
-        taxiPriceEur: "65 - 75 EUR",
+        // SOURCE [29.11.2026]: Официальный прайс Dalaman Havalimanı Taksiciler Kooperatifi DLM -> Marmaris (URL: https://www.dalamanairporttaxi.com/tr/fiyat-listesi/)
+        taxiPriceEur: "100 EUR (5.000 TRY)",
         // SOURCE [15.07.2026]: GetTransfer VIP Minivan DLM -> Marmaris / İçmeler (URL: https://gettransfer.com)
         vipMinivanEur: "75 - 90 EUR",
         description: {
@@ -96,8 +96,8 @@ const TRANSFERS_DATA_2026: TransferRoute[] = [
         // SOURCE [28.11.2026]: Проходящий автобус Muttaş/Havaş DLM -> Göcek (высадка на трассе D400, URL: https://www.muttas.com.tr)
         shuttlePriceTry: "260 TRY",
         shuttlePriceEur: "~€5 (D400)",
-        // SOURCE [15.07.2026]: Dalaman Airport Taxi DLM -> Göcek (URL: https://www.dalaman-airport.com/taksi.html)
-        taxiPriceEur: "25 - 30 EUR",
+        // SOURCE [29.11.2026]: Официальный прайс Dalaman Havalimanı Taksiciler Kooperatifi DLM -> Göcek (URL: https://www.dalamanairporttaxi.com/tr/fiyat-listesi/)
+        taxiPriceEur: "30 EUR (1.400 TRY)",
         // SOURCE [15.07.2026]: VIP Mercedes Vito DLM -> Göcek Marinas (URL: https://gettransfer.com)
         vipMinivanEur: "35 - 45 EUR",
         description: {
@@ -120,8 +120,8 @@ const TRANSFERS_DATA_2026: TransferRoute[] = [
         // SOURCE [28.11.2026]: Автобус Muttaş DLM -> Fethiye (360 TRY) + пересадка на автобус Batı Antalya (URL: https://www.muttas.com.tr)
         shuttlePriceTry: "360 ₺ + bus (~600 TRY)",
         shuttlePriceEur: "~€11 - €13",
-        // SOURCE [15.07.2026]: Dalaman Airport Taxi DLM -> Kaş (URL: https://www.dalaman-airport.com/taksi.html)
-        taxiPriceEur: "90 - 110 EUR",
+        // SOURCE [29.11.2026]: Официальный прайс Dalaman Havalimanı Taksiciler Kooperatifi DLM -> Kaş (URL: https://www.dalamanairporttaxi.com/tr/fiyat-listesi/)
+        taxiPriceEur: "155 EUR (8.000 TRY)",
         // SOURCE [15.07.2026]: VIP Mercedes Vito DLM -> Kaş / Kalkan (URL: https://gettransfer.com)
         vipMinivanEur: "110 - 135 EUR",
         description: {
@@ -144,8 +144,8 @@ const TRANSFERS_DATA_2026: TransferRoute[] = [
         // SOURCE [28.11.2026]: Автобус Muttaş/Havaş DLM -> Marmaris (500 TRY) + долмуш Marmaris -> Datça (URL: https://www.muttas.com.tr)
         shuttlePriceTry: "500 ₺ + bus (~700 TRY)",
         shuttlePriceEur: "~€13 - €15",
-        // SOURCE [15.07.2026]: Dalaman Airport Taxi DLM -> Datça (URL: https://www.dalaman-airport.com/taksi.html)
-        taxiPriceEur: "110 - 130 EUR",
+        // SOURCE [29.11.2026]: Официальный прайс Dalaman Havalimanı Taksiciler Kooperatifi DLM -> Datça (URL: https://www.dalamanairporttaxi.com/tr/fiyat-listesi/)
+        taxiPriceEur: "155 EUR (8.000 TRY)",
         // SOURCE [15.07.2026]: VIP Mercedes Vito DLM -> Datça Peninsula (URL: https://gettransfer.com)
         vipMinivanEur: "130 - 150 EUR",
         description: {
@@ -168,8 +168,8 @@ const TRANSFERS_DATA_2026: TransferRoute[] = [
         // SOURCE [28.11.2026]: Автобус Muttaş DLM -> Ortaca (260 TRY) + местный долмуш в Дальян (URL: https://www.muttas.com.tr)
         shuttlePriceTry: "260 ₺ + dolmuş (~320 TRY)",
         shuttlePriceEur: "~€6",
-        // SOURCE [15.07.2026]: Dalaman Airport Taxi DLM -> Dalyan (URL: https://www.dalaman-airport.com/taksi.html)
-        taxiPriceEur: "30 - 35 EUR",
+        // SOURCE [29.11.2026]: Официальный прайс Dalaman Havalimanı Taksiciler Kooperatifi DLM -> Dalyan (URL: https://www.dalamanairporttaxi.com/tr/fiyat-listesi/)
+        taxiPriceEur: "35 EUR (1.650 TRY)",
         // SOURCE [15.07.2026]: VIP Mercedes Vito DLM -> Dalyan (URL: https://gettransfer.com)
         vipMinivanEur: "40 - 50 EUR",
         description: {
@@ -192,8 +192,8 @@ const TRANSFERS_DATA_2026: TransferRoute[] = [
         // SOURCE [15.07.2026]: Прямой долмуш DLM -> Sarıgerme отсутствует, такси является стандартом (URL: https://www.dalaman-airport.com/taksi.html)
         shuttlePriceTry: "100 - 130 TRY",
         shuttlePriceEur: "~€3 - €4",
-        // SOURCE [15.07.2026]: Dalaman Airport Taxi DLM -> Sarıgerme (URL: https://www.dalaman-airport.com/taksi.html)
-        taxiPriceEur: "20 - 25 EUR",
+        // SOURCE [29.11.2026]: Официальный прайс Dalaman Havalimanı Taksiciler Kooperatifi DLM -> Sarıgerme (URL: https://www.dalamanairporttaxi.com/tr/fiyat-listesi/)
+        taxiPriceEur: "20 EUR (1.100 TRY)",
         // SOURCE [15.07.2026]: VIP Mercedes Vito DLM -> Sarıgerme Resorts (URL: https://gettransfer.com)
         vipMinivanEur: "30 - 40 EUR",
         description: {
@@ -216,8 +216,8 @@ const TRANSFERS_DATA_2026: TransferRoute[] = [
         // SOURCE [28.11.2026]: Высадка на перекрестке Gökova Kavşağı из автобуса Muttaş DLM -> Marmaris (URL: https://www.muttas.com.tr)
         shuttlePriceTry: "360 TRY",
         shuttlePriceEur: "~€7 (D400)",
-        // SOURCE [15.07.2026]: Dalaman Airport Taxi DLM -> Akyaka (URL: https://www.dalaman-airport.com/taksi.html)
-        taxiPriceEur: "50 - 60 EUR",
+        // SOURCE [29.11.2026]: Официальный прайс Dalaman Havalimanı Taksiciler Kooperatifi DLM -> Gökova / Akyaka (URL: https://www.dalamanairporttaxi.com/tr/fiyat-listesi/)
+        taxiPriceEur: "70 EUR (3.500 TRY)",
         // SOURCE [15.07.2026]: VIP Mercedes Vito DLM -> Akyaka Kitesurf Beach (URL: https://gettransfer.com)
         vipMinivanEur: "60 - 75 EUR",
         description: {
@@ -263,8 +263,8 @@ const TRANSFERS_DATA_2026: TransferRoute[] = [
         // SOURCE [15.07.2026]: Тарификация поездок в горные живописные бухты Сарсала (URL: https://www.mugla.bel.tr/ukome)
         shuttlePriceTry: "Только такси/авто",
         shuttlePriceEur: "-",
-        // SOURCE [15.07.2026]: Реальный тариф счетчика из Даламана по серпантину на пляж Сарсала (~600 ₺)
-        taxiPriceEur: "20 EUR (~600 TRY)",
+        // SOURCE [29.11.2026]: Официальный прайс Dalaman Havalimanı Taksiciler Kooperatifi DLM -> Sarsala (URL: https://www.dalamanairporttaxi.com/tr/fiyat-listesi/)
+        taxiPriceEur: "20 EUR (1.000 TRY)",
         vipMinivanEur: "35 EUR",
         description: {
             ru: "Легендарная бухта с сосновыми склонами и исторической купальней Клеопатры. Путь идет по извилистому горному серпантину из Даламана. Общественного транспорта сюда нет, поездка на такси из города/аэропорта обходится в ~600 лир.",

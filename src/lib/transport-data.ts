@@ -18,6 +18,7 @@ export const UKOME_TAXI_RATES = {
 };
 
 
+// SOURCE [29.11.2026]: Тарифы такси синхронизированы с официальным прайс-листом Dalaman Havalimanı Taksiciler Kooperatifi (URL: https://www.dalamanairporttaxi.com/tr/fiyat-listesi/) и сеткой UKOME Muğla
 export const TAXI_DESTINATIONS: TaxiDestination[] = [
   {
     id: 'dalaman',
@@ -29,7 +30,7 @@ export const TAXI_DESTINATIONS: TaxiDestination[] = [
     },
     distanceKm: 6,
     durationMin: 10,
-    fixedEur: 15,
+    fixedEur: 20,
     otogarGps: '36.7646, 28.8028',
     otogarName: {
       ru: 'Автостанция Даламана',
@@ -48,7 +49,7 @@ export const TAXI_DESTINATIONS: TaxiDestination[] = [
     },
     distanceKm: 22,
     durationMin: 25,
-    fixedEur: 25,
+    fixedEur: 30,
     otogarGps: '36.7538, 28.9405',
     otogarName: {
       ru: 'Остановка долмушей Гёджека',
@@ -86,7 +87,7 @@ export const TAXI_DESTINATIONS: TaxiDestination[] = [
     },
     distanceKm: 16,
     durationMin: 20,
-    fixedEur: 25,
+    fixedEur: 20,
     otogarGps: '36.7212, 28.7015',
     otogarName: {
       ru: 'Центр Сарыгерме (долмуши)',
@@ -105,7 +106,7 @@ export const TAXI_DESTINATIONS: TaxiDestination[] = [
     },
     distanceKm: 49,
     durationMin: 45,
-    fixedEur: 45,
+    fixedEur: 60,
     otogarGps: '36.6276, 29.1413',
     otogarName: {
       ru: 'Автовокзал Фетхие (Otogar)',
@@ -124,7 +125,7 @@ export const TAXI_DESTINATIONS: TaxiDestination[] = [
     },
     distanceKm: 95,
     durationMin: 75,
-    fixedEur: 55,
+    fixedEur: 100,
     otogarGps: '36.8624, 28.2573',
     otogarName: {
       ru: 'Автовокзал Мармариса (Otogar)',
@@ -143,7 +144,7 @@ export const TAXI_DESTINATIONS: TaxiDestination[] = [
     },
     distanceKm: 148,
     durationMin: 120,
-    fixedEur: 95,
+    fixedEur: 155,
     otogarGps: '36.2025, 29.6389',
     otogarName: {
       ru: 'Автовокзал Каша (Otogar)',
@@ -162,7 +163,7 @@ export const TAXI_DESTINATIONS: TaxiDestination[] = [
     },
     distanceKm: 162,
     durationMin: 140,
-    fixedEur: 110,
+    fixedEur: 155,
     otogarGps: '36.7262, 27.6896',
     otogarName: {
       ru: 'Автовокзал Датчи (Otogar)',
