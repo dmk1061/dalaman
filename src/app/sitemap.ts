@@ -47,7 +47,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/routes/weekends',
     '/services',
     '/services/car-rental',
-    '/services/diving',
     '/services/excursions-tours',
     '/services/hotels',
     '/services/real-estate',

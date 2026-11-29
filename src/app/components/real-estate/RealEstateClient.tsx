@@ -561,11 +561,11 @@ export default function RealEstateClient({ locale }: { locale?: string }) {
             onClick={() => setMode('buy')}
             className={`inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-xs sm:text-sm font-extrabold border transition-all ${
               mode === 'buy'
-                ? 'bg-slate-900 text-white border-slate-900 shadow-md'
+                ? 'bg-cyan-600 text-white border-cyan-600 shadow-md'
                 : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-cyan-400 hover:bg-white'
             }`}
           >
-            <FaHome size={13} className={mode === 'buy' ? 'text-cyan-300' : 'text-slate-400'} />
+            <FaHome size={13} className={mode === 'buy' ? 'text-white' : 'text-slate-400'} />
             <span>{t.tabBuy}</span>
           </button>
 
@@ -574,11 +574,11 @@ export default function RealEstateClient({ locale }: { locale?: string }) {
             onClick={() => setMode('rent')}
             className={`inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-xs sm:text-sm font-extrabold border transition-all ${
               mode === 'rent'
-                ? 'bg-slate-900 text-white border-slate-900 shadow-md'
+                ? 'bg-cyan-600 text-white border-cyan-600 shadow-md'
                 : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-cyan-400 hover:bg-white'
             }`}
           >
-            <FaKey size={13} className={mode === 'rent' ? 'text-emerald-300' : 'text-slate-400'} />
+            <FaKey size={13} className={mode === 'rent' ? 'text-white' : 'text-slate-400'} />
             <span>{t.tabRent}</span>
           </button>
         </div>
@@ -654,37 +654,37 @@ export default function RealEstateClient({ locale }: { locale?: string }) {
             </div>
 
             {/* Breakdown */}
-            <div className="lg:col-span-6 rounded-2xl bg-slate-900 text-white p-5 md:p-6 flex flex-col justify-between space-y-4">
+            <div className="lg:col-span-6 rounded-2xl bg-gradient-to-br from-sky-50 via-white to-cyan-50 border border-sky-200/80 text-slate-900 p-5 md:p-6 flex flex-col justify-between space-y-4 shadow-sm">
               <div className="space-y-2.5 text-xs sm:text-sm">
-                <div className="flex justify-between gap-2 pb-2 border-b border-white/10">
-                  <span className="text-slate-300">{t.usdApproxLabel}</span>
-                  <span className="font-extrabold text-cyan-300">{formatUsd(buyUsdApprox)}</span>
+                <div className="flex justify-between gap-2 pb-2 border-b border-sky-200/80">
+                  <span className="text-slate-600">{t.usdApproxLabel}</span>
+                  <span className="font-extrabold text-cyan-700">{formatUsd(buyUsdApprox)}</span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-slate-300">{t.tapuTaxLabel}</span>
-                  <span className="font-bold">{formatEur(tapuTaxEur)}</span>
+                  <span className="text-slate-600">{t.tapuTaxLabel}</span>
+                  <span className="font-bold text-slate-900">{formatEur(tapuTaxEur)}</span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-slate-300">{t.ekspertizFixedLabel}</span>
-                  <span className="font-bold">~{formatEur(fixedBuyCostsEur)}</span>
+                  <span className="text-slate-600">{t.ekspertizFixedLabel}</span>
+                  <span className="font-bold text-slate-900">~{formatEur(fixedBuyCostsEur)}</span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-slate-300">{t.agencyFeeBuyLabel}</span>
-                  <span className="font-bold">{formatEur(agencyBuyEur)}</span>
+                  <span className="text-slate-600">{t.agencyFeeBuyLabel}</span>
+                  <span className="font-bold text-slate-900">{formatEur(agencyBuyEur)}</span>
                 </div>
-                <div className="flex justify-between gap-2 pt-3 border-t border-white/15 text-base font-extrabold">
-                  <span className="text-white">{t.totalBuyCashLabel}</span>
-                  <span className="text-amber-300">{formatEur(totalBuyBudgetEur)}</span>
+                <div className="flex justify-between gap-2 pt-3 border-t border-sky-200/80 text-base font-extrabold">
+                  <span className="text-slate-900">{t.totalBuyCashLabel}</span>
+                  <span className="text-amber-600">{formatEur(totalBuyBudgetEur)}</span>
                 </div>
               </div>
 
               <div
                 className={`rounded-xl p-3.5 text-xs leading-relaxed border ${
                   buyUsdApprox >= 400000
-                    ? 'bg-cyan-500/15 border-cyan-400/40 text-cyan-100'
+                    ? 'bg-cyan-50 border-cyan-300 text-cyan-900'
                     : buyUsdApprox >= 200000
-                    ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-100'
-                    : 'bg-rose-500/20 border-rose-400/40 text-rose-100'
+                    ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+                    : 'bg-rose-50 border-rose-300 text-rose-900'
                 }`}
               >
                 <span className="block font-extrabold uppercase tracking-wider text-[10px] mb-1">
@@ -750,7 +750,7 @@ export default function RealEstateClient({ locale }: { locale?: string }) {
                     onClick={() => setRentDepositsCount(1)}
                     className={`px-3.5 py-2 rounded-xl text-xs font-extrabold border ${
                       rentDepositsCount === 1
-                        ? 'bg-slate-900 text-white border-slate-900'
+                        ? 'bg-cyan-600 text-white border-cyan-600'
                         : 'bg-white text-slate-700 border-slate-200'
                     }`}
                   >
@@ -761,7 +761,7 @@ export default function RealEstateClient({ locale }: { locale?: string }) {
                     onClick={() => setRentDepositsCount(2)}
                     className={`px-3.5 py-2 rounded-xl text-xs font-extrabold border ${
                       rentDepositsCount === 2
-                        ? 'bg-slate-900 text-white border-slate-900'
+                        ? 'bg-cyan-600 text-white border-cyan-600'
                         : 'bg-white text-slate-700 border-slate-200'
                     }`}
                   >
@@ -784,31 +784,31 @@ export default function RealEstateClient({ locale }: { locale?: string }) {
             </div>
 
             {/* Rent Breakdown */}
-            <div className="lg:col-span-6 rounded-2xl bg-slate-900 text-white p-5 md:p-6 flex flex-col justify-between space-y-4">
+            <div className="lg:col-span-6 rounded-2xl bg-gradient-to-br from-sky-50 via-white to-cyan-50 border border-sky-200/80 text-slate-900 p-5 md:p-6 flex flex-col justify-between space-y-4 shadow-sm">
               <div className="space-y-2.5 text-xs sm:text-sm">
                 <div className="flex justify-between gap-2">
-                  <span className="text-slate-300">{t.rentFirstMonth}</span>
-                  <span className="font-bold">{formatEur(safeRentEur)}</span>
+                  <span className="text-slate-600">{t.rentFirstMonth}</span>
+                  <span className="font-bold text-slate-900">{formatEur(safeRentEur)}</span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-slate-300">{t.rentSecurityDeposit}</span>
-                  <span className="font-bold">{formatEur(rentDepositTotalEur)}</span>
+                  <span className="text-slate-600">{t.rentSecurityDeposit}</span>
+                  <span className="font-bold text-slate-900">{formatEur(rentDepositTotalEur)}</span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-slate-300">{t.rentAgencyCommission}</span>
-                  <span className="font-bold">{formatEur(rentAgencyEur)}</span>
+                  <span className="text-slate-600">{t.rentAgencyCommission}</span>
+                  <span className="font-bold text-slate-900">{formatEur(rentAgencyEur)}</span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-slate-300">{t.rentNotaryUtilities}</span>
-                  <span className="font-bold">~{formatEur(rentNotaryAndUtilsEur)}</span>
+                  <span className="text-slate-600">{t.rentNotaryUtilities}</span>
+                  <span className="font-bold text-slate-900">~{formatEur(rentNotaryAndUtilsEur)}</span>
                 </div>
-                <div className="flex justify-between gap-2 pt-3 border-t border-white/15 text-base font-extrabold">
-                  <span className="text-white">{t.rentTotalMoveIn}</span>
-                  <span className="text-emerald-300">{formatEur(totalRentMoveInEur)}</span>
+                <div className="flex justify-between gap-2 pt-3 border-t border-sky-200/80 text-base font-extrabold">
+                  <span className="text-slate-900">{t.rentTotalMoveIn}</span>
+                  <span className="text-emerald-700">{formatEur(totalRentMoveInEur)}</span>
                 </div>
               </div>
 
-              <div className="rounded-xl bg-white/10 border border-white/15 p-3.5 text-xs text-slate-200 leading-relaxed">
+              <div className="rounded-xl bg-white border border-slate-200 p-3.5 text-xs text-slate-600 leading-relaxed">
                 {t.rentAidatHint}
               </div>
             </div>
@@ -842,7 +842,7 @@ export default function RealEstateClient({ locale }: { locale?: string }) {
                   onClick={() => setGoalFilter(filter.id)}
                   className={`px-3.5 py-2 rounded-xl text-xs font-extrabold border transition-all ${
                     active
-                      ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                      ? 'bg-cyan-600 text-white border-cyan-600 shadow-sm'
                       : 'bg-white text-slate-700 border-slate-200 hover:border-cyan-400'
                   }`}
                 >
@@ -1053,16 +1053,16 @@ export default function RealEstateClient({ locale }: { locale?: string }) {
       </section>
 
       {/* SECTION 5: Independent Search Portals + Short-term Hotels Redirect */}
-      <section className="rounded-3xl bg-slate-900 text-white p-6 md:p-8 space-y-6">
+      <section className="rounded-3xl bg-gradient-to-br from-sky-50/90 via-white to-cyan-50/70 border border-sky-200/80 text-slate-900 p-6 md:p-8 space-y-6 shadow-sm">
         <div className="max-w-3xl">
-          <div className="flex items-center gap-2 text-cyan-300 text-xs font-extrabold uppercase tracking-widest mb-1.5">
+          <div className="flex items-center gap-2 text-cyan-700 text-xs font-extrabold uppercase tracking-widest mb-1.5">
             <FaSearch size={12} />
             <span>{t.searchEyebrow}</span>
           </div>
-          <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-2">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
             {t.searchTitle}
           </h2>
-          <p className="text-sm md:text-base text-slate-300 leading-relaxed">
+          <p className="text-sm md:text-base text-slate-600 leading-relaxed">
             {t.searchSubtitle}
           </p>
         </div>
@@ -1071,20 +1071,20 @@ export default function RealEstateClient({ locale }: { locale?: string }) {
           {SEARCH_CHANNELS.map((ch) => (
             <div
               key={ch.id}
-              className="rounded-2xl bg-white/5 border border-white/10 p-5 flex flex-col justify-between"
+              className="rounded-2xl bg-white border border-slate-200 p-5 flex flex-col justify-between shadow-sm"
             >
               <div>
-                <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider text-amber-300 mb-1.5">
+                <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider text-amber-700 mb-1.5">
                   {ch.badge[activeLocale]}
                 </span>
-                <h3 className="text-base font-extrabold text-white mb-2">{ch.name}</h3>
-                <p className="text-xs text-slate-300 leading-relaxed mb-3">
+                <h3 className="text-base font-extrabold text-slate-900 mb-2">{ch.name}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed mb-3">
                   {ch.description[activeLocale]}
                 </p>
               </div>
 
               <div className="space-y-3">
-                <p className="text-[11px] text-cyan-200 bg-white/5 rounded-lg px-2.5 py-2 leading-relaxed">
+                <p className="text-[11px] text-cyan-900 bg-sky-50 border border-sky-100 rounded-lg px-2.5 py-2 leading-relaxed">
                   {ch.tip[activeLocale]}
                 </p>
                 {ch.url ? (
@@ -1092,7 +1092,7 @@ export default function RealEstateClient({ locale }: { locale?: string }) {
                     href={ch.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-extrabold text-cyan-300 hover:text-cyan-200"
+                    className="inline-flex items-center gap-1.5 text-xs font-extrabold text-cyan-700 hover:text-cyan-900"
                   >
                     <span>{t.visitBtn}</span>
                     <FaExternalLinkAlt size={10} />
@@ -1100,7 +1100,7 @@ export default function RealEstateClient({ locale }: { locale?: string }) {
                 ) : (
                   <Link
                     href={`/${activeLocale}/services/hotels`}
-                    className="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-300 hover:text-emerald-200"
+                    className="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-700 hover:text-emerald-900"
                   >
                     <FaHotel size={11} />
                     <span>{t.hotelsBtn}</span>
@@ -1111,8 +1111,8 @@ export default function RealEstateClient({ locale }: { locale?: string }) {
           ))}
         </div>
 
-        <div className="pt-5 border-t border-white/10">
-          <span className="block text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">
+        <div className="pt-5 border-t border-sky-200/70">
+          <span className="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">
             {t.relatedLabel}
           </span>
           <div className="flex flex-wrap gap-2">
@@ -1120,7 +1120,7 @@ export default function RealEstateClient({ locale }: { locale?: string }) {
               <Link
                 key={item.href}
                 href={`/${activeLocale}${item.href}`}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-cyan-600 text-xs font-bold text-white transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-cyan-600 text-xs font-bold text-slate-700 hover:text-white border border-slate-200 hover:border-cyan-600 transition-colors"
               >
                 <span>{item.label}</span>
                 <FaArrowRight size={10} />

@@ -1077,7 +1077,7 @@ export default function AirportClient({ locale }: AirportClientProps) {
               }
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 text-xs font-bold transition-colors"
             >
               <FaPlane size={10} />
               <span>{flightDir === 'arrival' ? t.fr24ArrivalsBtn : t.fr24DeparturesBtn}</span>
@@ -1199,7 +1199,7 @@ export default function AirportClient({ locale }: AirportClientProps) {
                 href={OFFICIAL_AIRPORT_LINKS.flightradarDlm}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold inline-flex items-center gap-2"
+                className="px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 text-xs font-bold inline-flex items-center gap-2"
               >
                 <FaPlane size={10} />
                 <span>Flightradar24 DLM</span>
@@ -1318,7 +1318,7 @@ export default function AirportClient({ locale }: AirportClientProps) {
                       onClick={() => setPaxCount(n)}
                       className={`py-2 rounded-lg text-xs font-extrabold border transition-colors ${
                         paxCount === n
-                          ? 'bg-slate-900 text-white border-slate-900'
+                          ? 'bg-cyan-600 text-white border-cyan-600'
                           : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
@@ -1350,7 +1350,7 @@ export default function AirportClient({ locale }: AirportClientProps) {
                     onClick={() => setTimeWindow('night')}
                     className={`py-2 px-2.5 rounded-lg text-xs font-bold border inline-flex items-center justify-center gap-1.5 transition-colors ${
                       timeWindow === 'night'
-                        ? 'bg-slate-900 text-white border-slate-900'
+                        ? 'bg-indigo-600 text-white border-indigo-600'
                         : 'bg-slate-50 text-slate-600 border-slate-200'
                     }`}
                   >
@@ -1592,7 +1592,7 @@ export default function AirportClient({ locale }: AirportClientProps) {
               <div className="space-y-2">
                 <Link
                   href={`/${locale}/services/car-rental`}
-                  className="block w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold text-center transition-colors"
+                  className="block w-full py-2.5 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-extrabold text-center transition-colors"
                 >
                   {t.rentCarHubBtn} →
                 </Link>
@@ -1759,7 +1759,7 @@ export default function AirportClient({ locale }: AirportClientProps) {
                   onClick={() => setScenarioTab(tab.id)}
                   className={`px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all border ${
                     scenarioTab === tab.id
-                      ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                      ? 'bg-cyan-600 text-white border-cyan-600 shadow-sm'
                       : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                   }`}
                 >
@@ -1780,7 +1780,7 @@ export default function AirportClient({ locale }: AirportClientProps) {
                   <div key={step.id} className={`rounded-2xl border p-4 space-y-1.5 ${borderStyle}`}>
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5">
-                        <span className="w-6 h-6 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold flex items-center justify-center flex-shrink-0">
+                        <span className="w-6 h-6 rounded-lg bg-cyan-600 text-white text-[11px] font-extrabold flex items-center justify-center flex-shrink-0">
                           {step.stepNo}
                         </span>
                         <h3 className="text-sm font-extrabold text-slate-900">
@@ -1803,25 +1803,25 @@ export default function AirportClient({ locale }: AirportClientProps) {
           </div>
 
           {/* Departure Timing Calculator */}
-          <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950 text-white rounded-3xl p-6 border border-slate-800 shadow-lg space-y-5">
+          <div className="lg:col-span-5 bg-gradient-to-br from-sky-50/90 via-white to-cyan-50/70 text-slate-900 rounded-3xl p-6 border border-sky-200/80 shadow-sm space-y-5">
             <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-2 text-cyan-300 text-xs font-extrabold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 text-cyan-700 text-xs font-extrabold uppercase tracking-wider">
                 <FaClock size={12} />
                 <span>DLM Calculator</span>
               </div>
-              <h3 className="text-lg font-extrabold tracking-tight">{t.calcTitle}</h3>
-              <p className="text-xs text-slate-300 leading-relaxed">{t.calcSubtitle}</p>
+              <h3 className="text-lg font-extrabold text-slate-900 tracking-tight">{t.calcTitle}</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">{t.calcSubtitle}</p>
             </div>
 
             <div className="space-y-3">
               <div>
-                <label className="text-[11px] font-bold uppercase tracking-wider text-slate-300 block mb-1.5">
+                <label className="text-[11px] font-bold uppercase tracking-wider text-slate-600 block mb-1.5">
                   {t.selectResortLabel}
                 </label>
                 <select
                   value={selectedResortId}
                   onChange={(e) => setSelectedResortId(e.target.value)}
-                  className="w-full rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-cyan-400"
+                  className="w-full rounded-xl bg-white border border-slate-200 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:border-cyan-500 shadow-xs"
                 >
                   {DLM_CORRIDOR_RESORTS.map((r) => (
                     <option key={r.id} value={r.id}>
@@ -1833,7 +1833,7 @@ export default function AirportClient({ locale }: AirportClientProps) {
 
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-300 block mb-1.5">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 block mb-1.5">
                     {t.calcFlightType}
                   </span>
                   <div className="space-y-1.5">
@@ -1842,8 +1842,8 @@ export default function AirportClient({ locale }: AirportClientProps) {
                       onClick={() => setCalcFlightType('intl')}
                       className={`w-full py-2 px-2.5 rounded-lg text-[11px] font-bold border text-left transition-colors ${
                         calcFlightType === 'intl'
-                          ? 'bg-cyan-600 border-cyan-500 text-white'
-                          : 'bg-slate-800/80 border-slate-700 text-slate-300'
+                          ? 'bg-cyan-600 border-cyan-600 text-white'
+                          : 'bg-white border-slate-200 text-slate-700 hover:bg-sky-50'
                       }`}
                     >
                       {t.calcIntl}
@@ -1853,8 +1853,8 @@ export default function AirportClient({ locale }: AirportClientProps) {
                       onClick={() => setCalcFlightType('dom')}
                       className={`w-full py-2 px-2.5 rounded-lg text-[11px] font-bold border text-left transition-colors ${
                         calcFlightType === 'dom'
-                          ? 'bg-cyan-600 border-cyan-500 text-white'
-                          : 'bg-slate-800/80 border-slate-700 text-slate-300'
+                          ? 'bg-cyan-600 border-cyan-600 text-white'
+                          : 'bg-white border-slate-200 text-slate-700 hover:bg-sky-50'
                       }`}
                     >
                       {t.calcDom}
@@ -1863,7 +1863,7 @@ export default function AirportClient({ locale }: AirportClientProps) {
                 </div>
 
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-300 block mb-1.5">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 block mb-1.5">
                     {t.calcSeason}
                   </span>
                   <div className="space-y-1.5">
@@ -1872,8 +1872,8 @@ export default function AirportClient({ locale }: AirportClientProps) {
                       onClick={() => setCalcSeason('peak')}
                       className={`w-full py-2 px-2.5 rounded-lg text-[11px] font-bold border text-left transition-colors ${
                         calcSeason === 'peak'
-                          ? 'bg-amber-500 border-amber-400 text-slate-950'
-                          : 'bg-slate-800/80 border-slate-700 text-slate-300'
+                          ? 'bg-amber-500 border-amber-500 text-white'
+                          : 'bg-white border-slate-200 text-slate-700 hover:bg-amber-50'
                       }`}
                     >
                       {t.calcPeak}
@@ -1883,8 +1883,8 @@ export default function AirportClient({ locale }: AirportClientProps) {
                       onClick={() => setCalcSeason('regular')}
                       className={`w-full py-2 px-2.5 rounded-lg text-[11px] font-bold border text-left transition-colors ${
                         calcSeason === 'regular'
-                          ? 'bg-amber-500 border-amber-400 text-slate-950'
-                          : 'bg-slate-800/80 border-slate-700 text-slate-300'
+                          ? 'bg-amber-500 border-amber-500 text-white'
+                          : 'bg-white border-slate-200 text-slate-700 hover:bg-amber-50'
                       }`}
                     >
                       {t.calcRegular}
@@ -1894,31 +1894,31 @@ export default function AirportClient({ locale }: AirportClientProps) {
               </div>
             </div>
 
-            <div className="rounded-2xl bg-white/10 border border-white/15 p-4 space-y-3">
+            <div className="rounded-2xl bg-white border border-sky-200 p-4 space-y-3 shadow-xs">
               <div className="flex items-baseline justify-between gap-2">
-                <span className="text-xs font-bold text-cyan-200">{t.calcTotalLabel}</span>
-                <span className="text-2xl font-extrabold text-amber-300">
+                <span className="text-xs font-bold text-cyan-800">{t.calcTotalLabel}</span>
+                <span className="text-2xl font-extrabold text-amber-600">
                   {formatDurationHm(totalLeaveBeforeMin, locale)}
                 </span>
               </div>
-              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-[11px]">
+              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 text-[11px]">
                 <div>
-                  <div className="text-slate-400">{t.calcDriveLabel}</div>
-                  <div className="font-extrabold text-white">{activeResort.driveMin} min</div>
+                  <div className="text-slate-500">{t.calcDriveLabel}</div>
+                  <div className="font-extrabold text-slate-900">{activeResort.driveMin} min</div>
                 </div>
                 <div>
-                  <div className="text-slate-400">{t.calcBufferLabel}</div>
-                  <div className="font-extrabold text-white">+{routeBufferMin} min</div>
+                  <div className="text-slate-500">{t.calcBufferLabel}</div>
+                  <div className="font-extrabold text-slate-900">+{routeBufferMin} min</div>
                 </div>
                 <div>
-                  <div className="text-slate-400">{t.calcAirportLabel}</div>
-                  <div className="font-extrabold text-white">+{airportCutoffMin} min</div>
+                  <div className="text-slate-500">{t.calcAirportLabel}</div>
+                  <div className="font-extrabold text-slate-900">+{airportCutoffMin} min</div>
                 </div>
               </div>
             </div>
 
-            <p className="text-[11px] text-slate-300 leading-relaxed flex items-start gap-2">
-              <FaInfoCircle className="text-cyan-400 mt-0.5 flex-shrink-0" size={13} />
+            <p className="text-[11px] text-slate-600 leading-relaxed flex items-start gap-2">
+              <FaInfoCircle className="text-cyan-600 mt-0.5 flex-shrink-0" size={13} />
               <span>{t.calcNote}</span>
             </p>
           </div>
@@ -2039,15 +2039,15 @@ export default function AirportClient({ locale }: AirportClientProps) {
             </a>
           </div>
 
-          <div className="bg-slate-900 text-white rounded-3xl p-6 border border-slate-800 shadow-sm flex flex-col justify-between gap-4">
+          <div className="bg-gradient-to-br from-sky-50 to-white text-slate-900 rounded-3xl p-6 border border-sky-200/80 shadow-sm flex flex-col justify-between gap-4">
             <div className="space-y-2">
-              <FaTicketAlt size={22} className="text-cyan-400" />
-              <h3 className="text-base font-extrabold">{t.flightsTitle}</h3>
-              <p className="text-xs text-slate-300 leading-relaxed">{t.flightsDesc}</p>
+              <FaTicketAlt size={22} className="text-cyan-600" />
+              <h3 className="text-base font-extrabold text-slate-900">{t.flightsTitle}</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">{t.flightsDesc}</p>
             </div>
             <Link
               href={`/${locale}/services/flights`}
-              className="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-950 text-xs font-extrabold inline-flex items-center justify-center gap-2 transition-colors"
+              className="w-full py-3 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-extrabold inline-flex items-center justify-center gap-2 transition-colors shadow-sm"
             >
               <span>{t.flightsBtn}</span>
             </Link>
@@ -2180,8 +2180,8 @@ export default function AirportClient({ locale }: AirportClientProps) {
               </div>
             </div>
 
-            <div className="bg-slate-900 text-white rounded-3xl p-6 border border-slate-800 space-y-3">
-              <h3 className="text-sm font-extrabold uppercase tracking-wider text-cyan-300">
+            <div className="bg-gradient-to-br from-sky-50 to-white text-slate-900 rounded-3xl p-6 border border-sky-200/80 shadow-sm space-y-3">
+              <h3 className="text-sm font-extrabold uppercase tracking-wider text-cyan-700">
                 {t.contactsTitle}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -2189,37 +2189,37 @@ export default function AirportClient({ locale }: AirportClientProps) {
                   href={OFFICIAL_AIRPORT_LINKS.ydaHome}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 font-bold flex items-center justify-between"
+                  className="px-3 py-2.5 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-slate-800 font-bold flex items-center justify-between transition-colors"
                 >
                   <span>YDA Dalaman</span>
-                  <FaExternalLinkAlt size={10} />
+                  <FaExternalLinkAlt size={10} className="text-slate-400" />
                 </a>
                 <a
                   href={OFFICIAL_AIRPORT_LINKS.muttasSite}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 font-bold flex items-center justify-between"
+                  className="px-3 py-2.5 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-slate-800 font-bold flex items-center justify-between transition-colors"
                 >
                   <span>MUTTAŞ Muğla</span>
-                  <FaExternalLinkAlt size={10} />
+                  <FaExternalLinkAlt size={10} className="text-slate-400" />
                 </a>
                 <a
                   href={OFFICIAL_AIRPORT_LINKS.havasDalaman}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 font-bold flex items-center justify-between"
+                  className="px-3 py-2.5 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-slate-800 font-bold flex items-center justify-between transition-colors"
                 >
                   <span>Havaş Dalaman</span>
-                  <FaExternalLinkAlt size={10} />
+                  <FaExternalLinkAlt size={10} className="text-slate-400" />
                 </a>
                 <a
                   href={OFFICIAL_AIRPORT_LINKS.ydaContact}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 font-bold flex items-center justify-between"
+                  className="px-3 py-2.5 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-slate-800 font-bold flex items-center justify-between transition-colors"
                 >
                   <span>Lost & Found / YDA</span>
-                  <FaExternalLinkAlt size={10} />
+                  <FaExternalLinkAlt size={10} className="text-slate-400" />
                 </a>
               </div>
             </div>

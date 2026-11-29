@@ -9,6 +9,7 @@ import {
   FaChevronRight,
   FaCompass,
   FaEnvelope,
+  FaExternalLinkAlt,
   FaFish,
   FaHandshake,
   FaHome,
@@ -18,6 +19,11 @@ import {
 } from 'react-icons/fa';
 import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
+import {
+  AFFILIATE_LINK_REL,
+  getGetYourGuideUrl,
+  getSputnik8Url,
+} from '@/lib/affiliates';
 import { buildPageMetadata } from '@/lib/seo';
 import { SITE_CONFIG } from '@/lib/site-config';
 
@@ -146,9 +152,10 @@ interface PageCopy {
   heroAlt: string;
   kpiLoc: string;
   kpiFarms: string;
-  kpiWindow: string;
+  kpiDiving: string;
   kpiPartner: string;
   btnFarms: string;
+  btnDiving: string;
   btnSpecies: string;
   btnRules: string;
   btnPartner: string;
@@ -160,6 +167,20 @@ interface PageCopy {
   farmsCard1Body: string;
   farmsCard2Title: string;
   farmsCard2Body: string;
+
+  divingEyebrow: string;
+  divingTitle: string;
+  divingSubtitle: string;
+  divingCards: {
+    badge: string;
+    title: string;
+    spots: string;
+    priceNote: string;
+    resort: 'kas' | 'fethiye';
+  }[];
+  btnBookGyg: string;
+  btnBookSputnik: string;
+  divingEncyclopediaCta: string;
 
   speciesEyebrow: string;
   speciesTitle: string;
@@ -183,25 +204,26 @@ interface PageCopy {
 const COPY: Record<LocaleCode, PageCopy> = {
   ru: {
     metaTitle:
-      'Морская рыбалка и охота на тунца в Турции (Измир и Эгейское море) — партнёрский раздел',
+      'Морская рыбалка на тунца (Измир) и услуги дайвинга в Каше и Фетхие — партнёрский раздел',
     metaDescription:
-      'Трофейная морская рыбалка, наблюдение и охота на дикого синепёрого тунца в районе Измира у тунцовых акваферм, правила ICCAT 2026 и открытая витрина для профильных партнёров.',
+      'Услуги морской рыбалки на синепёрого тунца в Измире у тунцовых ферм, погружения с аквалангом в Каше (Dakota C-47) и Фетхие (Афкуле), правила ICCAT 2026 и открытый слот для партнёров.',
     home: 'Главная',
     servicesCrumb: 'Услуги',
-    pageCrumb: 'Морская рыбалка и тунец',
-    eyebrow: 'ПАРТНЁРСКИЙ РАЗДЕЛ В РАЗРАБОТКЕ · ИЗМИР И ЭГЕЙСКОЕ МОРЕ',
-    h1: 'Морская рыбалка и охота на тунца в Эгейском море (район Измира)',
-    lead: 'Информационная страница для будущего профильного партнёра. Главная магия охоты и наблюдения за гигантским синепёрым тунцом происходит в открытом море под Измиром — там, где к официальным морским садкам тунцовых ферм подходит крупный дикий тунец.',
+    pageCrumb: 'Рыбалка на тунца и дайвинг',
+    eyebrow: 'УСЛУГИ НА МОРЕ И ПАРТНЁРСКАЯ ВИТРИНА • ИЗМИР — ФЕТХИЕ — КАШ',
+    h1: 'Морская рыбалка на тунца (Измир) и услуги дайвинга',
+    lead: 'Прикладной сервис-раздел под передачу профильным партнёрам. Здесь объединены два запроса туристов: выходы к тунцовым аквафермам под Измиром за диким синепёрым тунцом и погружения с дайв-центрами TSSF / PADI в Каше и Фетхие.',
     heroAlt: 'Спокойные воды Эгейского и Средиземного морей у острова Гемиле',
-    kpiLoc: 'Акватория: Измир (Чешме / Алачаты)',
+    kpiLoc: 'Тунец: Измир (Чешме / Алачаты)',
     kpiFarms: 'Дикий тунец у морских садков',
-    kpiWindow: 'Квота ICCAT: 15 июн – 15 окт',
+    kpiDiving: 'Дайвинг: Каш и Фетхие (TSSF)',
     kpiPartner: 'Раздел открыт для партнёров',
-    btnFarms: 'Почему Измир и фермы',
-    btnSpecies: 'Основные трофеи',
-    btnRules: 'Законы Турции 2026',
-    btnPartner: 'Стать партнёром раздела',
-    btnHub: 'Энциклопедия рыб и спотов (Даламан) →',
+    btnFarms: 'Тунец в Измире',
+    btnDiving: 'Услуги дайвинга (Каш / Фетхие)',
+    btnSpecies: 'Трофеи',
+    btnRules: 'Законы 2026',
+    btnPartner: 'Стать партнёром',
+    btnHub: 'Энциклопедия 16 спотов и 23 рыб →',
 
     farmsEyebrow: 'ОСОБЕННОСТЬ ЭГЕЙСКОГО РЕГИОНА',
     farmsTitle: 'Как устроена рыбалка и наблюдение за тунцом рядом с фермами в Измире',
@@ -211,6 +233,32 @@ const COPY: Record<LocaleCode, PageCopy> = {
     farmsCard2Title: 'Дорога из Даламана и дневная рыбалка поближе',
     farmsCard2Body:
       'От аэропорта Даламан (DLM), Фетхие или Мармариса до портов Измира и полуострова Чешме — около 3,5–4,5 часов на автомобиле по современной скоростной трассе. Если нужен выход в море без дальней дороги прямо из Гёджека, Фетхие или Каша, в регионе популярна дневная рыбалка на амберджека, дорадо (махи-махи), барракуду и бонито.',
+
+    divingEyebrow: 'УСЛУГИ ДАЙВИНГА • КАШ И ФЕТХИЕ',
+    divingTitle: 'Погружения с дайв-центрами TSSF / PADI (новички и сертифицированные)',
+    divingSubtitle:
+      'Справочная карта спотов и 23 видов рыб находится в нашей энциклопедии, а здесь — форматы реальных погружений и площадки бронирования на сезон 2026.',
+    divingCards: [
+      {
+        badge: 'СТОЛИЦА ДАЙВИНГА №1',
+        title: 'Каш: рэк Dakota C-47, Каньон и черепахи',
+        spots:
+          'Прозрачность до 25–30 м, затонувший транспортник Dakota C-47 на 22–28 м, подводный танк и рифы с черепахами. Подходит и для пробного Intro Dive (6–10 м), и для опытных Open Water / Advanced.',
+        priceNote: 'Ориентир 2026: Intro Dive с лодки ~€50–€65 · Курс PADI Open Water ~€330–€390',
+        resort: 'kas',
+      },
+      {
+        badge: 'МЯГКИЙ СТАРТ И ПЕЩЕРЫ',
+        title: 'Фетхие и Мармарис: стена Афкуле и бухта Турецкая баня',
+        spots:
+          'Защищённая от волны бухта у острова Кызылада идеальна для первого погружения всей семьёй, а скальная арка и полуподводная пещера Афкуле — главный хит для сертифицированных дайверов.',
+        priceNote: 'Ориентир 2026: 1–2 погружения с обедом с лодки ~€45–€65',
+        resort: 'fethiye',
+      },
+    ],
+    btnBookGyg: 'Смотреть дайв-туры (GetYourGuide)',
+    btnBookSputnik: 'На русском (Sputnik8)',
+    divingEncyclopediaCta: 'Открыть полную 3D-карту 16 дайв-спотов в энциклопедии →',
 
     speciesEyebrow: 'КЛЮЧЕВЫЕ ВИДЫ',
     speciesTitle: 'Кого наблюдают и ловят на морских выходах',
@@ -229,61 +277,88 @@ const COPY: Record<LocaleCode, PageCopy> = {
         body: 'По циркуляру Tebliğ № 6/2 подводная охота в Турции законна исключительно в светлое время суток и без аквалангов SCUBA (только фридайвинг), при наличии любительского удостоверения Amatör Balıkçı Belgesi.',
       },
       {
-        title: 'Дистанция от садков и контроль Береговой охраны',
-        body: 'Заходить внутрь охраняемого периметра промышленных садков запрещено — работа ведётся на разрешённом удалении в открытом море на сертифицированном катере с действующей морской лицензией.',
+        title: 'Дистанция от садков и стандарт TSSF для дайвинга',
+        body: 'Заходить внутрь охраняемого периметра тунцовых садков запрещено. Дайвинг с баллонами в Турции законно проводят только лицензированные центры с регистрацией TSSF и страховкой.',
       },
     ],
 
     partnerBadge: 'ПАРТНЁРСКАЯ ВИТРИНА · ГОТОВО К ПЕРЕДАЧЕ',
-    partnerTitle: 'Ищем профильного партнёра / капитана (Измир — Даламан)',
+    partnerTitle: 'Ищем партнёров: капитанов на тунца (Измир) и дайв-центры (Каш / Фетхие)',
     partnerBody:
-      'Сейчас эта страница работает как открытая информационная заглушка. Если вы капитан катера, организатор туров по наблюдению и охоте на тунца в районе Измира (Чешме / Алачаты / Сеферихисар) или владелец лицензированного чартера, мы готовы передать вам эту страницу под ключ.',
+      'Сейчас эта страница работает как открытая информационная витрина. Если вы капитан катера, организатор выходов к аквафермам Измира на тунца или владелец лицензированного дайв-центра TSSF / PADI в Каше, Фетхие или Мармарисе — мы готовы передать вам профильные блоки под ключ.',
     partnerBullets: [
-      'Размещение вашего флота, фотографий катеров и реальных трофеев',
-      'Актуальное расписание выходов, сезонные цены и формат (рыбалка / фридайвинг / наблюдение)',
+      'Размещение вашего флота, фотографий катеров, снаряжения и реальных трофеев',
+      'Актуальное расписание выходов, сезонные цены и формат (рыбалка / дайвинг / наблюдение)',
       'Прямые контакты, WhatsApp и кнопки бронирования без лишних посредников',
       'Полная локализация на 4 языках (RU / EN / DE / TR) для аудитории всего портала dalaman.info',
     ],
     partnerEmailBtn: 'Написать по партнёрству на email редакции',
-    partnerEmailSubject: 'Партнёрство по странице Морская рыбалка и тунец (dalaman.info)',
+    partnerEmailSubject: 'Партнёрство: тунец / дайвинг (dalaman.info)',
 
     linksTitle: 'Уже доступно на сайте по морской теме:',
     linksList: [
-      { href: '/diving-fishing', label: 'Интерактивный хаб: Дайвинг, рыбалка и 23 вида рыб' },
+      { href: '/diving-fishing', label: 'Энциклопедия: 16 дайв-спотов и 23 вида рыб' },
       { href: '/articles/diving-and-tuna-fishing', label: 'Подробный гид: квоты тунца и правила охоты' },
-      { href: '/services/yacht-rental', label: 'Аренда яхт и катеров в Даламане' },
+      { href: '/services/yacht-rental', label: 'Аренда яхт и гулет в Даламане' },
     ],
   },
   en: {
     metaTitle:
-      'Deep-Sea Fishing & Wild Bluefin Tuna Around İzmir & Dalaman — Partner Showcase',
+      'Deep-Sea Tuna Fishing (İzmir) & Diving Services (Kaş & Fethiye) — Partner Showcase',
     metaDescription:
-      'Offshore sport fishing and wild bluefin tuna encounters near İzmir marine farms (Çeşme / Alaçatı), ICCAT 2026 rules, and an open showcase page ready for a licensed charter partner.',
+      'Wild bluefin tuna charters near İzmir offshore cages plus TSSF/PADI scuba diving trips in Kaş (Dakota C-47) and Fethiye, ICCAT 2026 rules & open partner showcase.',
     home: 'Home',
     servicesCrumb: 'Services',
-    pageCrumb: 'Deep-Sea Tuna Fishing',
-    eyebrow: 'PARTNER SHOWCASE · İZMİR AQUACULTURE WATERS & AEGEAN',
-    h1: 'Deep-Sea Fishing & Wild Bluefin Tuna Near İzmir Marine Farms',
-    lead: 'Informational preview page prepared for a future specialist partner. Turkey’s signature wild bluefin tuna encounters happen off İzmir, where open-water tuna gather near licensed offshore farms and offer rare observation, sport fishing, and freedive opportunities.',
+    pageCrumb: 'Tuna Fishing & Diving',
+    eyebrow: 'MARINE CHARTERS & DIVING SERVICES · İZMİR — FETHİYE — KAŞ',
+    h1: 'Deep-Sea Tuna Fishing (İzmir) & Scuba Diving Services',
+    lead: 'Practical service showcase ready for specialized partners. Covers wild bluefin tuna encounters near licensed İzmir marine farms plus TSSF/PADI scuba charters in Turkey’s top diving centers (Kaş & Fethiye).',
     heroAlt: 'Open Aegean and Mediterranean coastline around Gemiler Island',
-    kpiLoc: 'Waters: İzmir (Çeşme / Alaçatı)',
+    kpiLoc: 'Tuna: İzmir (Çeşme / Alaçatı)',
     kpiFarms: 'Wild tuna near marine cages',
-    kpiWindow: 'ICCAT Window: Jun 15 – Oct 15',
+    kpiDiving: 'Scuba: Kaş & Fethiye (TSSF)',
     kpiPartner: 'Open for specialist partners',
-    btnFarms: 'Why İzmir & Tuna Farms',
+    btnFarms: 'İzmir Tuna Farms',
+    btnDiving: 'Diving Services (Kaş / Fethiye)',
     btnSpecies: 'Target Species',
     btnRules: '2026 Legal Rules',
     btnPartner: 'Claim Partner Slot',
-    btnHub: '23-Species Fish & Dive Hub →',
+    btnHub: '16 Spots & 23 Fish Encyclopedia →',
 
     farmsEyebrow: 'AEGEAN REGION INSIGHT',
-    farmsTitle: 'Why Offshore Charters Focus Around İzmir’s Tuna Farms',
+    farmsTitle: 'Why Offshore Tuna Charters Focus Around İzmir’s Marine Farms',
     farmsCard1Title: 'Wild Bluefin Gathering Outside Sea Cages (Çeşme / Karaburun / Seferihisar)',
     farmsCard1Body:
       'Along Turkey’s western Aegean coast near İzmir, licensed aquaculture operators fatten Atlantic bluefin tuna in deep offshore cages. Natural baitfish shoals gather outside the farm perimeters, drawing large wild bluefin tuna, greater amberjack, and bonito. Certified skippers position safely outside restricted boundaries for legal wildlife viewing, sport fishing, or regulated hunting.',
     farmsCard2Title: 'Access From Dalaman & Local Day Charters',
     farmsCard2Body:
       'Driving from Dalaman Airport (DLM), Fethiye, or Marmaris to İzmir / Çeşme takes roughly 3.5–4.5 hours via modern highway. For travelers staying strictly along the Muğla coast (Göcek, Fethiye, Kaş), shorter half-day sport charters focus primarily on amberjack, mahi-mahi, and bonito.',
+
+    divingEyebrow: 'SCUBA DIVING SERVICES • KAŞ & FETHİYE',
+    divingTitle: 'Licensed TSSF / PADI Dive Trips (Intro Dives & Certified Wreck Dives)',
+    divingSubtitle:
+      'Browse all 16 dive site depths inside our Encyclopedia, or book guided scuba trips below.',
+    divingCards: [
+      {
+        badge: '#1 TURKISH DIVING CAPITAL',
+        title: 'Kaş: Dakota C-47 Wreck, Canyon & Turtle Reefs',
+        spots:
+          'Up to 30m visibility featuring the scuttled C-47 transport plane (22–28m), underwater tank, and loggerhead reef walls. Suitable for both first-time Intro Dives (6–10m) and certified divers.',
+        priceNote: '2026 Benchmark: Boat Intro Dive ~€50–€65 · PADI Open Water ~€330–€390',
+        resort: 'kas',
+      },
+      {
+        badge: 'CALM BAYS & CAVERNS',
+        title: 'Fethiye & Marmaris: Afkule Wall & Aquarium Bays',
+        spots:
+          'Sheltered crystal water off Kızılada Island ideal for family discovery dives, plus the semi-submerged cavern and dramatic drop-offs of Afkule for licensed divers.',
+        priceNote: '2026 Benchmark: Half/Full-day boat dive with lunch ~€45–€65',
+        resort: 'fethiye',
+      },
+    ],
+    btnBookGyg: 'Browse Dives (GetYourGuide)',
+    btnBookSputnik: 'Russian Groups (Sputnik8)',
+    divingEncyclopediaCta: 'Explore all 16 Dive Spots in our Encyclopedia →',
 
     speciesEyebrow: 'KEY PELAGIC TARGETS',
     speciesTitle: 'Main Offshore Species in Aegean & Lycian Waters',
@@ -302,61 +377,88 @@ const COPY: Record<LocaleCode, PageCopy> = {
         body: 'Under Circular Tebliğ No. 6/2, underwater hunting is legal solely in daylight hours on freedive breath-hold (zero SCUBA tanks) with a valid Amatör Balıkçı Belgesi.',
       },
       {
-        title: 'Aquaculture Exclusion Buffer & Coast Guard Compliance',
-        body: 'Vessels must never enter private aquaculture farm rings; skippers operate strictly at legal offshore standoff distances.',
+        title: 'Farm Exclusion Buffer & TSSF Diving Permits',
+        body: 'Vessels must never enter private aquaculture farm rings; recreational SCUBA operations require official Turkish Underwater Federation (TSSF) dive center licensing.',
       },
     ],
 
     partnerBadge: 'OPEN PARTNER SLOT · READY TO HAND OVER',
-    partnerTitle: 'Seeking a Licensed Captain or Charter Operator (İzmir / Aegean)',
+    partnerTitle: 'Seeking Tuna Captains (İzmir) & Licensed Dive Centers (Kaş / Fethiye)',
     partnerBody:
-      'This page currently serves as a clean informational placeholder built for handover to a specialized maritime partner organizing tuna observation, offshore sport fishing, or spearfishing expeditions out of İzmir, Çeşme, or Alaçatı.',
+      'This page currently serves as a clean informational placeholder built for handover to specialized maritime captains off İzmir or licensed TSSF/PADI dive centers around Kaş, Fethiye, and Marmaris.',
     partnerBullets: [
       'Showcase your boats, real catch/dive photos, and equipment',
-      'Publish live seasonal schedules, group/private charter pricing, and rules',
+      'Publish live seasonal schedules, group/private pricing, and rules',
       'Direct WhatsApp, phone, and booking links with zero middleman clutter',
       'Published in 4 languages (EN, RU, DE, TR) across dalaman.info',
     ],
     partnerEmailBtn: 'Contact Editorial Team for Partnership',
-    partnerEmailSubject: 'Tuna Fishing Partner Inquiry (dalaman.info)',
+    partnerEmailSubject: 'Tuna Fishing & Diving Partner Inquiry (dalaman.info)',
 
     linksTitle: 'Live Coastal Fishing & Marine Hubs:',
     linksList: [
-      { href: '/diving-fishing', label: 'Interactive Hub: 16 Dive Spots & 23 Fish Species' },
+      { href: '/diving-fishing', label: 'Encyclopedia: 16 Dive Spots & 23 Fish Species' },
       { href: '/articles/diving-and-tuna-fishing', label: 'Deep-Sea Quota & Spearfishing Guide' },
-      { href: '/services/yacht-rental', label: 'Yacht & Motor Charter Hub' },
+      { href: '/services/yacht-rental', label: 'Yacht & Gulet Charter Hub' },
     ],
   },
   de: {
     metaTitle:
-      'Hochseeangeln & Blauflossen-Thunfisch vor Izmir & Dalaman — Partner-Vorschau',
+      'Hochseeangeln auf Thunfisch (Izmir) & Tauchbasen (Kaş / Fethiye) — Partner-Showcase',
     metaDescription:
-      'Offshore-Angeln und Beobachten wilder Blauflossen-Thunfische nahe den Aquakultur-Farmen vor Izmir (Çeşme / Alaçatı), ICCAT-Regeln 2026 & Partnerseite zur Übernahme.',
+      'Offshore-Angeln rund um Thunfisch-Farmen vor Izmir sowie PADI/TSSF-Tauchgänge in Kaş (Dakota C-47) & Fethiye, ICCAT-Regeln 2026 und offener Partnerbereich.',
     home: 'Startseite',
     servicesCrumb: 'Services',
-    pageCrumb: 'Hochseeangeln & Thunfisch',
-    eyebrow: 'PARTNER-BEREICH IN VORBEREITUNG · IZMIR & ÄGÄIS',
-    h1: 'Hochseeangeln & wilder Blauflossen-Thunfisch vor Izmir',
-    lead: 'Dieser Bereich dient aktuell als transparente Infoseite für zukünftige spezialisierte Partner. Die großen Begegnungen mit wilden Blauflossen-Thunfischen finden rund um die offiziellen Offshore-Thunfischfarmen vor Izmir statt.',
+    pageCrumb: 'Thunfischangeln & Tauchen',
+    eyebrow: 'MARINE SERVICES & PARTNER-BEREICH • IZMIR — FETHİYE — KAŞ',
+    h1: 'Hochseeangeln auf Thunfisch (Izmir) & Tauchprogramme',
+    lead: 'Praxis-Service-Seite zur Übergabe an spezialisierte Partner: wilde Blauflossen-Thunfische nahe den Farmen vor Izmir sowie TSSF-/PADI-Tauchgänge in Kaş und Fethiye.',
     heroAlt: 'Offenes Meer vor der Insel Gemiler an der türkischen Küste',
-    kpiLoc: 'Revier: Izmir (Çeşme / Alaçatı)',
+    kpiLoc: 'Thunfisch: Izmir (Çeşme / Alaçatı)',
     kpiFarms: 'Wilder Thunfisch nahe Käfigen',
-    kpiWindow: 'ICCAT-Fenster: 15. Jun – 15. Okt',
+    kpiDiving: 'Tauchen: Kaş & Fethiye (TSSF)',
     kpiPartner: 'Offen für lizenzierte Partner',
-    btnFarms: 'Warum Izmir & Farmen',
+    btnFarms: 'Izmir & Farmen',
+    btnDiving: 'Tauchangebote (Kaş / Fethiye)',
     btnSpecies: 'Zielfische',
     btnRules: 'Regeln 2026',
     btnPartner: 'Partner werden',
-    btnHub: '23 Fischarten & Tauch-Hub →',
+    btnHub: '16 Spots & 23 Fischarten →',
 
     farmsEyebrow: 'BESONDERHEIT DER ÄGÄIS',
     farmsTitle: 'Wie Thunfisch-Touren nahe den Farmen bei Izmir ablaufen',
     farmsCard1Title: 'Wilde Thunfische rund um Offshore-Käfige (Çeşme / Karaburun)',
     farmsCard1Body:
-      'Vor der Küste von Izmir (Çeşme, Alaçatı, Karaburun) befinden sich lizenzierte Aquakultur-Anlagen für Blauflossen-Thunfisch. Futterfisch-Schwärme locken außerhalb der Schutzzonen regelmäßig große wilde Blauflossen-Thunfische und Amberjacks an — dort starten erfahrene Skipper Beobachtungs-, Angel- oder regulierte Tauchtouren.',
+      'Vor der Küste von Izmir (Çeşme, Alaçatı, Karaburun) befinden sich lizenzierte Aquakultur-Anlagen für Blauflossen-Thunfisch. Futterfisch-Schwärme locken außerhalb der Schutzzonen regelmäßig große wilde Blauflossen-Thunfische und Amberjacks an — dort starten erfahrene Skipper Beobachtungs-, Angel- oder regulierte Touren.',
     farmsCard2Title: 'Anreise ab Dalaman & regionale Alternativen',
     farmsCard2Body:
       'Von Dalaman, Fethiye oder Marmaris erreicht man die Häfen von Izmir und Çeşme per Autobahn in rund 3,5–4,5 Stunden. Für kürzere Ausfahrten direkt ab Göcek, Fethiye oder Kaş stehen Amberjack, Goldmakrele (Mahi-Mahi) und Bonito im Fokus.',
+
+    divingEyebrow: 'TAUCHBASEN • KAŞ & FETHİYE',
+    divingTitle: 'Lizenzierte TSSF / PADI Tauchausfahrten (Schnuppertauchen & Wracks)',
+    divingSubtitle:
+      'Alle 16 Tauchplätze im Detail finden Sie im Lexikon — hier geht es direkt zu den Tauchprogrammen.',
+    divingCards: [
+      {
+        badge: 'TAUCHHAUPTSTADT NR. 1',
+        title: 'Kaş: Dakota C-47 Wrack, Canyon & Schildkröten',
+        spots:
+          'Bis zu 30 m Sichtweite zum versenkten Transportflugzeug Dakota C-47 (22–28 m), Canyon-Steilwände und Rifftouren für Anfänger (Intro Dive) sowie Open-Water-Taucher.',
+        priceNote: 'Richtpreis 2026: Schnuppertauchgang Boot ~50–65 € · PADI Kurs ~330–390 €',
+        resort: 'kas',
+      },
+      {
+        badge: 'RUHIGE BUCHTEN & HÖHLEN',
+        title: 'Fethiye & Marmaris: Afkule-Steilwand & Kızılada',
+        spots:
+          'Windgeschützte Bucht vor Kızılada ideal für Einsteiger & Familien sowie die beeindruckende Unterwasserhöhle Afkule für zertifizierte Taucher.',
+        priceNote: 'Richtpreis 2026: Tauchtag vom Boot inkl. Mittagessen ~45–65 €',
+        resort: 'fethiye',
+      },
+    ],
+    btnBookGyg: 'Tauchtouren ansehen (GetYourGuide)',
+    btnBookSputnik: 'Russische Gruppen (Sputnik8)',
+    divingEncyclopediaCta: 'Alle 16 Tauchspots im Lexikon ansehen →',
 
     speciesEyebrow: 'ZIELARTEN',
     speciesTitle: 'Wichtige Raubfische der Ägäis und Lykiens',
@@ -375,60 +477,87 @@ const COPY: Record<LocaleCode, PageCopy> = {
         body: 'Gemäß Runderlass Tebliğ Nr. 6/2 ausschließlich tagsüber beim Freitauchen mit gültigem Amateurschein (Amatör Balıkçı Belgesi).',
       },
       {
-        title: 'Sicherheitsabstand zu Aquakulturen',
-        body: 'Das Befahren der abgesperrten Farm-Ringe ist streng untersagt; Ausfahrten erfolgen nur mit lizenzierten Charterbooten außerhalb der Sperrzone.',
+        title: 'Sicherheitsabstand & TSSF-Tauchzulassung',
+        body: 'Sperrzonen um Farmen sind tabu; Gerätetauchen erfordert zwingend eine lizenzierte TSSF-Basis.',
       },
     ],
 
     partnerBadge: 'PARTNER-SLOT · BEREIT ZUR ÜBERNAHME',
-    partnerTitle: 'Spezialisierter Partner / Kapitän gesucht (Izmir – Dalaman)',
+    partnerTitle: 'Kapitäne (Izmir) & TSSF-Tauchbasen (Kaş / Fethiye) gesucht',
     partnerBody:
-      'Diese Seite ist als saubere Übergabe-Vorlage gedacht: Sobald sich ein lizenzierter Charter-Anbieter oder Skipper aus Izmir / Çeşme anschließt, integrieren wir hier Ihre Boote, Termine und direkten Buchungskontakte.',
+      'Diese Seite ist als Übergabe-Vorlage für spezialisierte Thunfisch-Skipper vor Izmir sowie lizenzierte Tauchbasen in Kaş, Fethiye und Marmaris konzipiert.',
     partnerBullets: [
       'Präsentation Ihrer Boote, Ausrüstung und echten Tourenfotos',
       'Eigene Saisonpreise, Kalender und direkte WhatsApp-/Telefon-Kontakte',
       'Sofortige Ausspielung in 4 Sprachen (DE, EN, RU, TR) auf dalaman.info',
     ],
     partnerEmailBtn: 'Redaktion für Partnerschaft schreiben',
-    partnerEmailSubject: 'Partnerschaft Thunfischangeln (dalaman.info)',
+    partnerEmailSubject: 'Partnerschaft Thunfischangeln & Tauchen (dalaman.info)',
 
     linksTitle: 'Bereits live auf dem Portal:',
     linksList: [
-      { href: '/diving-fishing', label: 'Interaktiver Hub: 16 Spots & 23 Fischarten' },
+      { href: '/diving-fishing', label: 'Lexikon: 16 Spots & 23 Fischarten' },
       { href: '/articles/diving-and-tuna-fishing', label: 'Ratgeber: Quoten & Unterwasserjagd 2026' },
       { href: '/services/yacht-rental', label: 'Yacht- & Bootscharter ab Göcek/Fethiye' },
     ],
   },
   tr: {
     metaTitle:
-      'İzmir ve Ege Açıklarında Orkinos Avı ve Deniz Balıkçılığı — İş Ortağı Sayfası',
+      'İzmir Orkinos Avı ve Kaş / Fethiye Dalış Merkezleri — İş Ortağı Sayfası',
     metaDescription:
-      'İzmir (Çeşme / Alaçatı / Karaburun) açıklarındaki orkinos çiftlikleri çevresinde yabani mavi yüzgeçli orkinos gözlemi ve sportif av turları, ICCAT 2026 kuralları ve iş ortağı alanı.',
+      'İzmir orkinos çiftlikleri çevresinde yabani orkinos gözlemi/avı, Kaş (Dakota C-47) ve Fethiye TSSF/PADI dalış hizmetleri, 2026 kuralları ve iş ortağı alanı.',
     home: 'Ana Sayfa',
     servicesCrumb: 'Hizmetler',
-    pageCrumb: 'Orkinos ve Deniz Balıkçılığı',
-    eyebrow: 'İŞ ORTAĞI ALANI HAZIRLANIYOR · İZMİR VE EGE AÇIKLARI',
-    h1: 'İzmir Açıklarında Orkinos Avı, Gözlem ve Sportif Deniz Balıkçılığı',
-    lead: 'Bu sayfa, alanda uzman lisanslı kaptan ve tur operatörlerine devredilmek üzere hazırlanmış bilgilendirme vitrinidir. Büyük yabani mavi yüzgeçli orkinos buluşmaları ağırlıklı olarak İzmir çevresindeki resmî orkinos çiftliklerinin dış açık deniz hattında gerçekleşir.',
+    pageCrumb: 'Orkinos Avı ve Dalış',
+    eyebrow: 'DENİZ HİZMETLERİ VE İŞ ORTAĞI VİTRİNİ • İZMİR — FETHİYE — KAŞ',
+    h1: 'İzmir’de Orkinos Avı ve Kaş / Fethiye Dalış Hizmetleri',
+    lead: 'Alanın uzman kaptanlarına ve TSSF/PADI dalış merkezlerine devredilmek üzere hazırlanmış hizmet sayfası: İzmir açıklarındaki çiftlikler çevresinde yabani orkinos turları ile Kaş ve Fethiye dalış programları tek yerde.',
     heroAlt: 'Gemiler Adası açıklarında berrak Ege ve Akdeniz suları',
-    kpiLoc: 'Bölge: İzmir (Çeşme / Alaçatı)',
+    kpiLoc: 'Orkinos: İzmir (Çeşme / Alaçatı)',
     kpiFarms: 'Çiftlik çevresinde yabani orkinos',
-    kpiWindow: 'ICCAT Sezonu: 15 Haz – 15 Eki',
+    kpiDiving: 'Dalış: Kaş ve Fethiye (TSSF)',
     kpiPartner: 'İş ortaklarına açık sayfa',
-    btnFarms: 'Neden İzmir ve Çiftlikler?',
+    btnFarms: 'İzmir Çiftlikleri',
+    btnDiving: 'Dalış Hizmetleri (Kaş / Fethiye)',
     btnSpecies: 'Hedef Türler',
-    btnRules: '2026 Yasal Kurallar',
+    btnRules: '2026 Kuralları',
     btnPartner: 'İş Ortağı Başvurusu',
-    btnHub: '23 Türlük Balık Ansiklopedisi →',
+    btnHub: '16 Nokta & 23 Balık Ansiklopedisi →',
 
     farmsEyebrow: 'EGE DENİZİ GERÇEĞİ',
     farmsTitle: 'İzmir’deki Orkinos Çiftlikleri Çevresinde Turlar Nasıl Yapılır?',
-    farmsCard1Title: 'Kafesler Çevresine Yaklaşan Yabani Orkinoslar (Çeşme / Karaburun / Seferihisar)',
+    farmsCard1Title: 'Kafesler Çevresine Yaklaşan Yabani Orkinoslar (Çeşme / Karaburun)',
     farmsCard1Body:
-      'İzmir kıyılarındaki (Çeşme, Alaçatı, Karaburun, Seferihisar) lisanslı orkinos yetiştiriciliği kafesleri, yem balıklarının yoğunluğu nedeniyle açık denizden gelen dev yabani mavi yüzgeçli orkinosları ve akyaları bölgeye çeker. Yetkili tekneler, çiftlik koruma sınırının dışındaki izinli sularda gözlem, sportif olta avı veya mevzuata uygun dalış/av organizasyonları düzenler.',
+      'İzmir kıyılarındaki (Çeşme, Alaçatı, Karaburun, Seferihisar) lisanslı orkinos yetiştiriciliği kafesleri, yem balıklarının yoğunluğu nedeniyle açık denizden gelen dev yabani mavi yüzgeçli orkinosları ve akyaları bölgeye çeker. Yetkili tekneler, çiftlik koruma sınırının dışındaki izinli sularda gözlem, sportif olta avı veya mevzuata uygun turlar düzenler.',
     farmsCard2Title: 'Dalaman Bölgesinden Ulaşım ve Yakın Rotalar',
     farmsCard2Body:
       'Dalaman, Fethiye veya Marmaris’ten İzmir ve Çeşme limanlarına otoyol üzerinden yaklaşık 3,5–4,5 saatte ulaşılır. Muğla’dan ayrılmadan yarım günlük sportif çıkış yapmak isteyenler için Göcek, Fethiye ve Kaş açıklarında akya, lambuka ve palamut sırtı avları tercih edilir.',
+
+    divingEyebrow: 'TSSF / PADI DALIŞ HİZMETLERİ • KAŞ VE FETHİYE',
+    divingTitle: 'Lisanslı Dalış Merkezleri ile Keşif ve Sertifikalı Dalış Turları',
+    divingSubtitle:
+      '16 dalış noktasının derinlik haritası ansiklopedimizde, tur ve kurs seçenekleri ise aşağıdadır.',
+    divingCards: [
+      {
+        badge: 'TÜRKİYE’NİN 1 NUMARALI DALIŞ NOKTASI',
+        title: 'Kaş: Dakota C-47 Batığı, Kanyon ve Kaplumbağa Resifleri',
+        spots:
+          '30 m görüş mesafesi, 22–28 m derinlikte Dakota C-47 uçak batığı, sualtı tankı ve Caretta Caretta resifleri. Hem deneme dalışı (Intro Dive) hem sertifikalı dalgıçlar için ideal.',
+        priceNote: '2026 Referans: Tekneden Deneme Dalışı ~€50–€65 · PADI Kursu ~€330–€390',
+        resort: 'kas',
+      },
+      {
+        badge: 'SAKİN KOYLAR VE MAĞARALAR',
+        title: 'Fethiye ve Marmaris: Afkule Duvarı ve Kızılada',
+        spots:
+          'Kızılada açıklarındaki dalgasız sular aile ve ilk kez dalanlar için mükemmeldir; Afkule yarı batık mağarası ise sertifikalı dalgıçların favorisidir.',
+        priceNote: '2026 Referans: Öğle yemeği dahil günlük dalış turu ~€45–€65',
+        resort: 'fethiye',
+      },
+    ],
+    btnBookGyg: 'Dalış Turlarını Gör (GetYourGuide)',
+    btnBookSputnik: 'Rusça Gruplar (Sputnik8)',
+    divingEncyclopediaCta: '16 Dalış Noktasını Ansiklopedide İncele →',
 
     speciesEyebrow: 'HEDEF TÜRLER',
     speciesTitle: 'Ege ve Akdeniz Açıklarının Başlıca Av Balıkları',
@@ -447,26 +576,26 @@ const COPY: Record<LocaleCode, PageCopy> = {
         body: '6/2 Numaralı Tebliğ gereği sualtı avcılığı sadece gün doğumundan gün batımına kadar, tüpsüz olarak ve Amatör Balıkçı Belgesi ile yasaldır.',
       },
       {
-        title: 'Çiftlik Güvenlik Çemberi ve Sahil Güvenlik Uyumu',
-        body: 'Endüstriyel kafes sahalarının içine girmek yasaktır; tüm gözlem ve avlar yasal mesafe dışında ve ruhsatlı teknelerle yürütülür.',
+        title: 'Çiftlik Güvenlik Çemberi ve TSSF Dalış Belgesi',
+        body: 'Kafes güvenlik sahasına girmek yasaktır; tüplü dalış turları yalnızca TSSF yetkili merkezlerce düzenlenebilir.',
       },
     ],
 
     partnerBadge: 'İŞ ORTAĞI VİTRİNİ · DEVRE HAZIR',
-    partnerTitle: 'Lisanslı Kaptan ve Orkinos Turu Partnerleri Arıyoruz (İzmir – Dalaman)',
+    partnerTitle: 'İzmir Orkinos Kaptanları ve Kaş / Fethiye Dalış Merkezleri Arıyoruz',
     partnerBody:
-      'Bu sayfa, İzmir (Çeşme / Alaçatı / Seferihisar) veya Ege–Akdeniz hattında yasal orkinos gözlemi, sportif derin deniz avı ya da dalış turları düzenleyen profesyonel ortaklara devredilmek üzere oluşturulmuştur.',
+      'Bu sayfa, İzmir hattında orkinos turları düzenleyen kaptanlar ve Kaş, Fethiye veya Marmaris’teki TSSF/PADI dalış okullarına devredilmek üzere oluşturulmuştur.',
     partnerBullets: [
-      'Tekne filonuzun, gerçek av fotoğraflarının ve ekipman detaylarının yayınlanması',
+      'Tekne filonuzun, dalış/av fotoğraflarınızın ve ekipman detaylarının yayınlanması',
       'Güncel sezon takvimi, tur paketleri ve doğrudan iletişim/WhatsApp yönlendirmesi',
       'TR, EN, RU ve DE olmak üzere 4 dilde tüm portal ziyaretçilerine görünürlük',
     ],
     partnerEmailBtn: 'İş Birliği İçin Editör Ekibine Yazın',
-    partnerEmailSubject: 'Orkinos Balıkçılığı Sayfası İş Birliği (dalaman.info)',
+    partnerEmailSubject: 'Orkinos ve Dalış Sayfası İş Birliği (dalaman.info)',
 
     linksTitle: 'Sitedeki Hazır Denizcilik Rehberleri:',
     linksList: [
-      { href: '/diving-fishing', label: 'İnteraktif Rehber: 16 Nokta ve 23 Balık Türü' },
+      { href: '/diving-fishing', label: 'Ansiklopedi: 16 Dalış Noktası ve 23 Balık Türü' },
       { href: '/articles/diving-and-tuna-fishing', label: 'Detaylı Rehber: Orkinos Kotaları ve Kurallar' },
       { href: '/services/yacht-rental', label: 'Göcek ve Fethiye Yat Kiralama' },
     ],
@@ -565,7 +694,7 @@ export default function TunaFishingPage({
                 {t.kpiFarms}
               </span>
               <span className="px-3 py-1.5 rounded-lg bg-emerald-500/20 backdrop-blur-sm border border-emerald-400/30 text-xs font-bold text-emerald-200">
-                {t.kpiWindow}
+                {t.kpiDiving}
               </span>
               <span className="px-3 py-1.5 rounded-lg bg-amber-500/20 backdrop-blur-sm border border-amber-400/35 text-xs font-bold text-amber-200">
                 {t.kpiPartner}
@@ -580,6 +709,13 @@ export default function TunaFishingPage({
               >
                 <FaMapMarkerAlt size={12} />
                 <span>{t.btnFarms}</span>
+              </a>
+              <a
+                href="#diving-services"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold tracking-wide transition-colors shadow-lg"
+              >
+                <FaWater size={12} />
+                <span>{t.btnDiving}</span>
               </a>
               <a
                 href="#target-species"
@@ -606,7 +742,6 @@ export default function TunaFishingPage({
                 href={`/${activeLocale}/diving-fishing`}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold tracking-wide transition-colors shadow-lg"
               >
-                <FaWater size={12} />
                 <span>{t.btnHub}</span>
               </Link>
             </div>
@@ -653,7 +788,80 @@ export default function TunaFishingPage({
               </div>
             </section>
 
-            {/* Section 2: Target Species */}
+            {/* Section 2: Diving Services (Kaş & Fethiye) */}
+            <section
+              id="diving-services"
+              className="scroll-mt-24 rounded-3xl bg-white border border-slate-200 shadow-sm p-6 md:p-8 space-y-6"
+            >
+              <div className="max-w-3xl">
+                <div className="flex items-center gap-2 text-sky-700 text-xs font-extrabold uppercase tracking-widest mb-1.5">
+                  <FaWater size={12} />
+                  <span>{t.divingEyebrow}</span>
+                </div>
+                <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+                  {t.divingTitle}
+                </h2>
+                <p className="text-sm md:text-base text-slate-600 leading-relaxed">
+                  {t.divingSubtitle}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {t.divingCards.map((card) => (
+                  <div
+                    key={card.resort}
+                    className="rounded-2xl bg-slate-50 border border-slate-200 p-6 flex flex-col justify-between space-y-4"
+                  >
+                    <div>
+                      <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sky-100 text-sky-900 border border-sky-200 mb-3">
+                        {card.badge}
+                      </span>
+                      <h3 className="text-lg font-extrabold text-slate-900 mb-2">
+                        {card.title}
+                      </h3>
+                      <p className="text-sm text-slate-700 leading-relaxed mb-3">
+                        {card.spots}
+                      </p>
+                      <p className="text-xs font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2">
+                        {card.priceNote}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2.5 pt-1">
+                      <a
+                        href={getGetYourGuideUrl(card.resort, 'tuna_diving_hub')}
+                        target="_blank"
+                        rel={AFFILIATE_LINK_REL}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-extrabold transition-colors"
+                      >
+                        <span>{t.btnBookGyg}</span>
+                        <FaExternalLinkAlt size={10} />
+                      </a>
+                      <a
+                        href={getSputnik8Url(card.resort, 'tuna_diving_hub')}
+                        target="_blank"
+                        rel={AFFILIATE_LINK_REL}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-extrabold transition-colors"
+                      >
+                        <span>{t.btnBookSputnik}</span>
+                        <FaExternalLinkAlt size={10} />
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div>
+                <Link
+                  href={`/${activeLocale}/diving-fishing`}
+                  className="inline-flex items-center gap-2 text-xs font-extrabold text-cyan-700 hover:text-cyan-900"
+                >
+                  <span>{t.divingEncyclopediaCta}</span>
+                </Link>
+              </div>
+            </section>
+
+            {/* Section 3: Target Species */}
             <section id="target-species" className="scroll-mt-24 space-y-6">
               <div className="max-w-3xl">
                 <span className="inline-block text-[11px] font-extrabold uppercase tracking-widest text-cyan-700 mb-1.5">
@@ -705,7 +913,7 @@ export default function TunaFishingPage({
               </div>
             </section>
 
-            {/* Section 3: 2026 Turkish Rules */}
+            {/* Section 4: 2026 Turkish Rules */}
             <section
               id="rules-2026"
               className="scroll-mt-24 rounded-3xl bg-white border border-slate-200 shadow-sm p-6 md:p-8"
@@ -737,31 +945,31 @@ export default function TunaFishingPage({
               </div>
             </section>
 
-            {/* Section 4: Partner Handover Slot + Existing Marine Links */}
+            {/* Section 5: Partner Handover Slot + Existing Marine Links */}
             <section
               id="partner-slot"
               className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"
             >
-              <div className="lg:col-span-7 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950 text-white p-6 md:p-8 flex flex-col justify-between">
+              <div className="lg:col-span-7 rounded-3xl bg-gradient-to-br from-amber-50/90 via-white to-sky-50/80 border border-amber-200/80 text-slate-900 shadow-sm p-6 md:p-8 flex flex-col justify-between">
                 <div>
-                  <span className="inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/35 text-amber-200 mb-4">
+                  <span className="inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 mb-4">
                     <FaHandshake size={11} />
                     <span>{t.partnerBadge}</span>
                   </span>
-                  <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-3">
+                  <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight mb-3">
                     {t.partnerTitle}
                   </h2>
-                  <p className="text-sm text-slate-200 leading-relaxed mb-5">
+                  <p className="text-sm text-slate-700 leading-relaxed mb-5">
                     {t.partnerBody}
                   </p>
                   <ul className="space-y-2.5 mb-6">
                     {t.partnerBullets.map((item, idx) => (
                       <li
                         key={idx}
-                        className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-100 leading-relaxed"
+                        className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed"
                       >
                         <FaCheckCircle
-                          className="text-emerald-400 shrink-0 mt-1"
+                          className="text-emerald-600 shrink-0 mt-1"
                           size={12}
                         />
                         <span>{item}</span>
@@ -773,12 +981,12 @@ export default function TunaFishingPage({
                 <div className="flex flex-wrap items-center gap-3">
                   <a
                     href={partnerMailHref}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition-colors shadow-lg"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold transition-colors shadow-sm"
                   >
                     <FaEnvelope size={12} />
                     <span>{t.partnerEmailBtn}</span>
                   </a>
-                  <span className="text-xs text-slate-300 font-medium">
+                  <span className="text-xs text-slate-600 font-medium">
                     {SITE_CONFIG.contactEmail}
                   </span>
                 </div>

@@ -33,6 +33,7 @@ export const TP_PROGRAMS = {
   getyourguide: { campaignId: '', p: '' },
   sputnik8: { campaignId: '', p: '' },
   tripster: { campaignId: '', p: '' },
+  discovercars: { campaignId: '', p: '' },
 } as const satisfies Record<string, TravelpayoutsProgramConfig>;
 
 export type TravelpayoutsProgramKey = keyof typeof TP_PROGRAMS;
@@ -98,6 +99,8 @@ const LOCALRENT_CITY_MAP: Record<string, string> = {
   dalyan: 'dalaman',
   fethiye: 'fethiye',
   marmaris: 'marmaris',
+  akyaka: 'marmaris',
+  datca: 'marmaris',
   kas: 'kas',
 };
 
@@ -228,4 +231,88 @@ export function getGetYourGuideUrl(resort: string = 'all', subId?: string): stri
           ? 'https://www.getyourguide.com/s/?q=Dalyan+Turkey'
           : 'https://www.getyourguide.com/fethiye-l1373/';
   return buildTravelpayoutsLink('getyourguide', targetUrl, subId);
+}
+
+/**
+ * Возвращает ссылку на поиск жилья на Ostrovok.ru / Zenhotels (Travelpayouts).
+ */
+export function getOstrovokSearchUrl(
+  destination: string,
+  locale: string = 'ru',
+  subId?: string
+): string {
+  const host = locale === 'ru' ? 'ostrovok.ru' : 'www.zenhotels.com';
+  const targetUrl = `https://${host}/hotel/turkey/${encodeURIComponent(destination.toLowerCase())}/`;
+  return buildTravelpayoutsLink('ostrovok', targetUrl, subId);
+}
+
+/**
+ * Возвращает ссылку на поиск отелей на Trip.com (без VPN в Турции, работает с международными/РФ картами).
+ */
+export function getTripComSearchUrl(
+  destination: string,
+  locale: string = 'en',
+  subId?: string
+): string {
+  const langPrefix = locale === 'ru' ? 'ru.' : locale === 'de' ? 'de.' : locale === 'tr' ? 'tr.' : 'www.';
+  const targetUrl = `https://${langPrefix}trip.com/hotels/list?cityName=${encodeURIComponent(destination)}`;
+  return buildTravelpayoutsLink('tripcom', targetUrl, subId);
+}
+
+/**
+ * Возвращает ссылку на международный каталог туров Viator (Tripadvisor).
+ */
+export function getViatorUrl(resort: string = 'all', subId?: string): string {
+  const query =
+    resort === 'marmaris'
+      ? 'Marmaris'
+      : resort === 'kas'
+        ? 'Kas'
+        : resort === 'dalyan'
+          ? 'Dalyan'
+          : 'Fethiye';
+  const targetUrl = `https://www.viator.com/searchResults/all?text=${encodeURIComponent(query + ' Turkey')}`;
+  return buildTravelpayoutsLink('getyourguide', targetUrl, subId);
+}
+
+/**
+ * Возвращает ссылку на англоязычный портал лицензированных частных гидов ToursByLocals.
+ */
+export function getToursByLocalsUrl(resort: string = 'all'): string {
+  const keyword =
+    resort === 'marmaris'
+      ? 'Marmaris'
+      : resort === 'kas'
+        ? 'Kas'
+        : 'Fethiye';
+  return `https://www.toursbylocals.com/find_guide?keyword=${encodeURIComponent(keyword)}`;
+}
+
+/**
+ * Возвращает партнёрскую ссылку на международный агрегатор автопроката в аэропорту Даламан (DiscoverCars).
+ */
+export function getDiscoverCarsUrl({
+  locale = 'en',
+  subId,
+}: {
+  locale?: string;
+  subId?: string;
+} = {}): string {
+  const prefix =
+    locale === 'ru'
+      ? 'ru/'
+      : locale === 'de'
+        ? 'de/'
+        : locale === 'tr'
+          ? 'tr/'
+          : '';
+  const targetUrl = `https://www.discovercars.com/${prefix}turkey/dalaman/dlm`;
+  return buildTravelpayoutsLink('discovercars', targetUrl, subId);
+}
+
+/**
+ * Возвращает ссылку на крупнейший турецкий агрегатор автопарков Yolcu360.
+ */
+export function getYolcu360Url({ locale = 'en' }: { locale?: string } = {}): string {
+  return locale === 'tr' ? 'https://yolcu360.com/' : 'https://yolcu360.com/en/';
 }

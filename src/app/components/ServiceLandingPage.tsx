@@ -7,11 +7,6 @@ import Footer from "@/app/components/Footer";
 import { buildPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { FaShieldAlt, FaCheckCircle, FaBookOpen, FaExternalLinkAlt, FaInfoCircle, FaPhoneAlt, FaMapMarkerAlt, FaStar, FaChevronRight } from "react-icons/fa";
-import TransfersSmartHub from "@/app/components/TransfersSmartHub";
-import CarRentalSmartHub from "@/app/components/CarRentalSmartHub";
-import GeoSmartHotelHub from "@/app/components/GeoSmartHotelHub";
-import FlightsSmartHub from "@/app/components/FlightsSmartHub";
-import ExcursionsSmartHub from "@/app/components/ExcursionsSmartHub";
 
 interface ServiceItem {
     title: Record<string, string>;
@@ -812,23 +807,6 @@ const ServiceLandingPage = ({ serviceKey, locale }: ServiceLandingPageProps) => 
                                     ))}
                                 </div>
 
-                                {/* TRANSFERS & CAR RENTAL SMART HUB INTEGRATION */}
-                                {serviceKey === "transfers" && (
-                                    <TransfersSmartHub locale={activeLocale} />
-                                )}
-                                {serviceKey === "car-rental" && (
-                                    <CarRentalSmartHub locale={activeLocale} />
-                                )}
-                                {serviceKey === "hotels" && (
-                                    <GeoSmartHotelHub locale={activeLocale} />
-                                )}
-                                {serviceKey === "flights" && (
-                                    <FlightsSmartHub locale={activeLocale} />
-                                )}
-                                {serviceKey === "excursions-tours" && (
-                                    <ExcursionsSmartHub locale={activeLocale} />
-                                )}
-
                                 {/* Inflation Shield & Price Note */}
                                 <div className="bg-amber-50 rounded-3xl p-6 md:p-8 border border-amber-200/60 flex items-start space-x-4">
                                     <div className="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center text-white flex-shrink-0 shadow-md">
@@ -862,33 +840,33 @@ const ServiceLandingPage = ({ serviceKey, locale }: ServiceLandingPageProps) => 
 
                         {/* Aside Knowledge Base Links */}
                         <div className="lg:col-span-4 space-y-8 sticky top-28">
-                            <div className="bg-slate-900 text-white rounded-[2.5rem] p-8 md:p-10 shadow-2xl border border-white/10 space-y-6">
-                                <div className="flex items-center space-x-3 border-b border-white/10 pb-5">
-                                    <FaBookOpen className="text-cyan-400" size={22} />
-                                    <h3 className="text-base font-black uppercase tracking-wider italic">
+                            <div className="bg-gradient-to-b from-sky-50/90 to-white text-slate-900 rounded-[2.5rem] p-8 md:p-10 shadow-lg border border-sky-200/80 space-y-6">
+                                <div className="flex items-center space-x-3 border-b border-sky-200/70 pb-5">
+                                    <FaBookOpen className="text-cyan-600" size={22} />
+                                    <h3 className="text-base font-black uppercase tracking-wider italic text-slate-900">
                                         {activeLocale === 'ru' ? 'База Знаний по Теме' : activeLocale === 'de' ? 'Wissensdatenbank' : activeLocale === 'tr' ? 'İlgili Rehberler' : 'Curated Guide Hub'}
                                     </h3>
                                 </div>
 
-                                <div className="space-y-4">
+                                <div className="space-y-3">
                                     {s.guides.map((g, idx) => (
                                         <Link
                                             key={idx}
                                             href={localize(g.href || `/articles/${g.slug}`)}
-                                            className="flex items-center justify-between p-4 rounded-2xl bg-white/5 hover:bg-cyan-600/30 border border-white/10 transition-all group"
+                                            className="flex items-center justify-between p-4 rounded-2xl bg-white hover:bg-sky-50 border border-slate-200 hover:border-cyan-300 transition-all group shadow-sm"
                                         >
-                                            <span className="text-xs font-bold text-slate-200 group-hover:text-white transition-colors">
+                                            <span className="text-xs font-bold text-slate-800 group-hover:text-cyan-700 transition-colors">
                                                 {(g.label[activeLocale] || g.label['en'])}
                                             </span>
-                                            <FaChevronRight size={12} className="text-slate-500 group-hover:text-cyan-400 transition-colors flex-shrink-0 ml-2" />
+                                            <FaChevronRight size={12} className="text-slate-400 group-hover:text-cyan-600 transition-colors flex-shrink-0 ml-2" />
                                         </Link>
                                     ))}
                                 </div>
 
-                                <div className="pt-4 border-t border-white/10">
+                                <div className="pt-4 border-t border-sky-200/70">
                                     <Link
                                         href={localize('/city-guide')}
-                                        className="block w-full py-3.5 bg-cyan-600 text-white text-[11px] font-black uppercase tracking-widest rounded-full text-center hover:bg-cyan-500 transition-all shadow-lg shadow-cyan-600/40"
+                                        className="block w-full py-3.5 bg-cyan-600 text-white text-[11px] font-black uppercase tracking-widest rounded-full text-center hover:bg-cyan-700 transition-all shadow-md shadow-cyan-600/20"
                                     >
                                         {activeLocale === 'ru' ? '← Все курорты региона' : activeLocale === 'de' ? '← Alle Urlaubsorte' : activeLocale === 'tr' ? '← Tüm Tatil Beldeleri' : '← Explore All Resorts'}
                                     </Link>

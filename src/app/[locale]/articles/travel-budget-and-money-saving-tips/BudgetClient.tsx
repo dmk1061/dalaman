@@ -820,38 +820,38 @@ export default function BudgetClient({ locale: rawLocale }: { locale: string }) 
           </div>
 
           {/* Live Summary Card */}
-          <div className="xl:col-span-5 rounded-3xl bg-slate-900 text-white p-6 md:p-7 space-y-5 shadow-lg">
-            <div className="space-y-1 border-b border-slate-800 pb-4">
-              <div className="text-xs font-bold uppercase tracking-wider text-cyan-300">
+          <div className="xl:col-span-5 rounded-3xl bg-gradient-to-br from-sky-50/90 via-white to-cyan-50/70 border border-sky-200/80 text-slate-900 p-6 md:p-7 space-y-5 shadow-sm">
+            <div className="space-y-1 border-b border-sky-200/80 pb-4">
+              <div className="text-xs font-bold uppercase tracking-wider text-cyan-700">
                 {t.dailyPerPersonTitle}
               </div>
               <div className="flex flex-wrap items-baseline gap-3">
-                <span className="text-4xl font-extrabold text-white">
+                <span className="text-4xl font-extrabold text-slate-900">
                   ~€{fmt(calc.dailyPerPersonEur)}
                 </span>
-                <span className="text-sm font-bold text-emerald-300">
+                <span className="text-sm font-bold text-emerald-700">
                   ≈ {fmt(calc.dailyPerPersonEur * fx.TRY)} ₺
                 </span>
               </div>
-              <div className="text-xs text-slate-300">
+              <div className="text-xs text-slate-600">
                 ≈ ${fmt(calc.dailyPerPersonEur * fx.USD)} USD ·{' '}
                 {fmt(calc.dailyPerPersonEur * fx.RUB)} ₽
               </div>
             </div>
 
-            <div className="space-y-1 border-b border-slate-800 pb-4">
-              <div className="text-xs font-bold uppercase tracking-wider text-amber-300">
+            <div className="space-y-1 border-b border-sky-200/80 pb-4">
+              <div className="text-xs font-bold uppercase tracking-wider text-amber-700">
                 {t.tripTotalTitle} ({days}d × {travelers} pax)
               </div>
               <div className="flex flex-wrap items-baseline gap-3">
-                <span className="text-3xl font-extrabold text-amber-300">
+                <span className="text-3xl font-extrabold text-amber-600">
                   ~€{fmt(calc.tripTotalEur)}
                 </span>
-                <span className="text-sm font-bold text-slate-200">
+                <span className="text-sm font-bold text-slate-700">
                   ≈ {fmt(calc.tripTotalEur * fx.TRY)} ₺
                 </span>
               </div>
-              <div className="text-[11px] text-slate-400">
+              <div className="text-[11px] text-slate-500">
                 {t.exclFlightsNote} · {t.fxRatePrefix} {fx.TRY.toFixed(1)} ₺ (
                 {isLiveFx ? t.fxLive : t.fxFallback})
               </div>
@@ -859,67 +859,67 @@ export default function BudgetClient({ locale: rawLocale }: { locale: string }) 
 
             {/* Category Breakdown Bar */}
             <div className="space-y-3">
-              <div className="text-xs font-extrabold uppercase tracking-wider text-slate-300">
+              <div className="text-xs font-extrabold uppercase tracking-wider text-slate-600">
                 {t.breakdownTitle}
               </div>
-              <div className="h-3 w-full rounded-full overflow-hidden flex bg-slate-800">
+              <div className="h-3 w-full rounded-full overflow-hidden flex bg-slate-200">
                 <div
                   style={{ width: `${calc.pctHousing}%` }}
-                  className="bg-cyan-400"
+                  className="bg-cyan-500"
                   title={t.catHousing}
                 />
                 <div
                   style={{ width: `${calc.pctFood}%` }}
-                  className="bg-emerald-400"
+                  className="bg-emerald-500"
                   title={t.catFood}
                 />
                 <div
                   style={{ width: `${calc.pctTransit}%` }}
-                  className="bg-amber-400"
+                  className="bg-amber-500"
                   title={t.catTransit}
                 />
                 <div
                   style={{ width: `${calc.pctActivity}%` }}
-                  className="bg-indigo-400"
+                  className="bg-indigo-500"
                   title={t.catActivity}
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2.5 text-xs">
-                <div className="flex items-center justify-between bg-slate-800/70 rounded-xl px-3 py-2">
-                  <span className="flex items-center gap-1.5 text-slate-200">
-                    <span className="w-2.5 h-2.5 rounded-full bg-cyan-400" />
+                <div className="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-3 py-2">
+                  <span className="flex items-center gap-1.5 text-slate-700">
+                    <span className="w-2.5 h-2.5 rounded-full bg-cyan-500" />
                     {t.catHousing}
                   </span>
-                  <span className="font-extrabold">€{calc.housingDaily}/d</span>
+                  <span className="font-extrabold text-slate-900">€{calc.housingDaily}/d</span>
                 </div>
-                <div className="flex items-center justify-between bg-slate-800/70 rounded-xl px-3 py-2">
-                  <span className="flex items-center gap-1.5 text-slate-200">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                <div className="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-3 py-2">
+                  <span className="flex items-center gap-1.5 text-slate-700">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
                     {t.catFood}
                   </span>
-                  <span className="font-extrabold">€{calc.foodDaily}/d</span>
+                  <span className="font-extrabold text-slate-900">€{calc.foodDaily}/d</span>
                 </div>
-                <div className="flex items-center justify-between bg-slate-800/70 rounded-xl px-3 py-2">
-                  <span className="flex items-center gap-1.5 text-slate-200">
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+                <div className="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-3 py-2">
+                  <span className="flex items-center gap-1.5 text-slate-700">
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
                     {t.catTransit}
                   </span>
-                  <span className="font-extrabold">€{calc.transitDaily}/d</span>
+                  <span className="font-extrabold text-slate-900">€{calc.transitDaily}/d</span>
                 </div>
-                <div className="flex items-center justify-between bg-slate-800/70 rounded-xl px-3 py-2">
-                  <span className="flex items-center gap-1.5 text-slate-200">
-                    <span className="w-2.5 h-2.5 rounded-full bg-indigo-400" />
+                <div className="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-3 py-2">
+                  <span className="flex items-center gap-1.5 text-slate-700">
+                    <span className="w-2.5 h-2.5 rounded-full bg-indigo-500" />
                     {t.catActivity}
                   </span>
-                  <span className="font-extrabold">€{calc.activityDaily}/d</span>
+                  <span className="font-extrabold text-slate-900">€{calc.activityDaily}/d</span>
                 </div>
               </div>
             </div>
 
             {calc.savedVsCafeEur > 0 && (
-              <div className="rounded-2xl bg-emerald-950/80 border border-emerald-500/40 p-3.5 text-xs text-emerald-100 leading-relaxed flex items-start gap-2.5">
-                <FaCheckCircle className="text-emerald-400 mt-0.5 flex-shrink-0" size={14} />
+              <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs text-emerald-900 leading-relaxed flex items-start gap-2.5">
+                <FaCheckCircle className="text-emerald-600 mt-0.5 flex-shrink-0" size={14} />
                 <span>{t.marketSavingsTip(calc.savedVsCafeEur)}</span>
               </div>
             )}
@@ -1047,7 +1047,7 @@ export default function BudgetClient({ locale: rawLocale }: { locale: string }) 
           <div className="overflow-x-auto rounded-2xl border border-slate-200">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="bg-slate-900 text-white">
+                <tr className="bg-sky-50 text-slate-800 border-b border-slate-200">
                   <th className="py-3 px-4 font-bold">{t.colMarketItem}</th>
                   <th className="py-3 px-4 font-bold whitespace-nowrap">{t.colMarketUnit}</th>
                   <th className="py-3 px-4 font-bold whitespace-nowrap">{t.colMarketTry}</th>
@@ -1081,10 +1081,10 @@ export default function BudgetClient({ locale: rawLocale }: { locale: string }) 
         {/* Sample Full Day Receipt + Mon-Sun Quick Market Calendar */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
           {/* Sample Day Receipt */}
-          <div className="xl:col-span-7 rounded-3xl bg-gradient-to-br from-emerald-950 via-slate-900 to-cyan-950 text-white p-6 md:p-7 border border-emerald-800/40 space-y-4 shadow-md">
+          <div className="xl:col-span-7 rounded-3xl bg-gradient-to-br from-emerald-50/80 via-white to-cyan-50/70 text-slate-900 p-6 md:p-7 border border-emerald-200/80 space-y-4 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-lg font-extrabold">{t.sampleDayTitle}</h3>
-              <span className="px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold">
+              <h3 className="text-lg font-extrabold text-slate-900">{t.sampleDayTitle}</h3>
+              <span className="px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold">
                 {t.sampleDayBadge}
               </span>
             </div>
@@ -1093,31 +1093,31 @@ export default function BudgetClient({ locale: rawLocale }: { locale: string }) 
               {SAMPLE_MARKET_DAY_MEALS.map((meal) => (
                 <div
                   key={meal.id}
-                  className="rounded-2xl bg-white/10 border border-white/15 p-4 space-y-1.5"
+                  className="rounded-2xl bg-white border border-slate-200 p-4 space-y-1.5 shadow-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-sm font-extrabold text-emerald-300">
+                    <span className="text-sm font-extrabold text-emerald-700">
                       {meal.mealTitle[locale]}
                     </span>
-                    <span className="text-sm font-extrabold text-white">
+                    <span className="text-sm font-extrabold text-slate-900">
                       {meal.costTwoPeopleEur}{' '}
-                      <span className="text-xs font-bold text-slate-300">
+                      <span className="text-xs font-bold text-slate-500">
                         ({meal.costTwoPeopleTry})
                       </span>
                     </span>
                   </div>
-                  <div className="text-[11px] font-semibold text-cyan-200">{meal.where[locale]}</div>
-                  <p className="text-xs text-slate-100 leading-relaxed">{meal.menu[locale]}</p>
-                  <div className="text-[11px] text-amber-200/90 italic">
+                  <div className="text-[11px] font-semibold text-cyan-700">{meal.where[locale]}</div>
+                  <p className="text-xs text-slate-600 leading-relaxed">{meal.menu[locale]}</p>
+                  <div className="text-[11px] text-amber-700 italic">
                     {meal.comparisonNote[locale]}
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="rounded-2xl bg-emerald-500/20 border border-emerald-400/30 p-3.5 space-y-1">
-              <div className="text-sm font-extrabold text-emerald-200">{t.sampleDaySubtotal}</div>
-              <div className="text-xs text-slate-200">{t.sampleDayComparison}</div>
+            <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 space-y-1">
+              <div className="text-sm font-extrabold text-emerald-900">{t.sampleDaySubtotal}</div>
+              <div className="text-xs text-emerald-800">{t.sampleDayComparison}</div>
             </div>
           </div>
 
@@ -1131,7 +1131,7 @@ export default function BudgetClient({ locale: rawLocale }: { locale: string }) 
             <div className="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden">
               {WEEKLY_PAZAR_QUICK_LIST.map((row) => (
                 <div key={row.day.en} className="p-3 bg-white flex items-start gap-3 text-xs">
-                  <span className="w-9 h-7 rounded-lg bg-slate-900 text-white font-extrabold flex items-center justify-center flex-shrink-0">
+                  <span className="w-9 h-7 rounded-lg bg-cyan-600 text-white font-extrabold flex items-center justify-center flex-shrink-0">
                     {row.day[locale]}
                   </span>
                   <div className="space-y-0.5">
@@ -1202,7 +1202,7 @@ export default function BudgetClient({ locale: rawLocale }: { locale: string }) 
                 onClick={() => setCatalogTab(tab.id)}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold border transition-colors ${
                   active
-                    ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                    ? 'bg-cyan-600 text-white border-cyan-600 shadow-sm'
                     : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                 }`}
               >
@@ -1216,7 +1216,7 @@ export default function BudgetClient({ locale: rawLocale }: { locale: string }) 
         <div className="overflow-x-auto rounded-2xl border border-slate-200">
           <table className="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr className="bg-slate-900 text-white">
+              <tr className="bg-sky-50 text-slate-800 border-b border-slate-200">
                 <th className="py-3 px-4 font-bold">{t.colItem}</th>
                 <th className="py-3 px-4 font-bold whitespace-nowrap">{t.colPrice}</th>
                 <th className="py-3 px-4 font-bold">{t.colDetails}</th>
@@ -1270,7 +1270,7 @@ export default function BudgetClient({ locale: rawLocale }: { locale: string }) 
                       {resort.dailyRangeEur}
                     </div>
                   </div>
-                  <span className="px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-extrabold">
+                  <span className="px-3 py-1 rounded-full bg-cyan-600 text-white text-xs font-extrabold">
                     {resort.tierBadge}
                   </span>
                 </div>
@@ -1388,8 +1388,8 @@ export default function BudgetClient({ locale: rawLocale }: { locale: string }) 
             </div>
 
             {/* Quick Saving Tools Box */}
-            <div className="bg-slate-900 text-white rounded-2xl p-5 space-y-3">
-              <h4 className="text-xs font-extrabold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
+            <div className="bg-gradient-to-br from-sky-50 via-white to-cyan-50 border border-sky-200/80 text-slate-900 rounded-2xl p-5 space-y-3 shadow-sm">
+              <h4 className="text-xs font-extrabold uppercase tracking-wider text-cyan-700 flex items-center gap-1.5">
                 <FaShieldAlt size={12} />
                 <span>{t.usefulToolsTitle}</span>
               </h4>
@@ -1398,7 +1398,7 @@ export default function BudgetClient({ locale: rawLocale }: { locale: string }) 
                   href={getAiraloTurkeyUrl({ subId: 'budget_hub_esim' })}
                   target="_blank"
                   rel={AFFILIATE_LINK_REL}
-                  className="px-3.5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-extrabold flex items-center justify-between"
+                  className="px-3.5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-extrabold flex items-center justify-between shadow-sm"
                 >
                   <span>{t.btnEsim}</span>
                   <FaExternalLinkAlt size={10} />
@@ -1407,33 +1407,33 @@ export default function BudgetClient({ locale: rawLocale }: { locale: string }) 
                   href={getLocalrentUrl({ location: 'dlm', locale, subId: 'budget_hub_car' })}
                   target="_blank"
                   rel={AFFILIATE_LINK_REL}
-                  className="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center justify-between"
+                  className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-slate-800 text-xs font-bold flex items-center justify-between transition-colors"
                 >
                   <span className="inline-flex items-center gap-1.5">
-                    <FaCar size={11} />
+                    <FaCar size={11} className="text-cyan-600" />
                     {t.btnCars}
                   </span>
-                  <FaExternalLinkAlt size={10} />
+                  <FaExternalLinkAlt size={10} className="text-slate-400" />
                 </a>
                 <Link
                   href={`/${locale}/services/transfers`}
-                  className="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center justify-between"
+                  className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-slate-800 text-xs font-bold flex items-center justify-between transition-colors"
                 >
                   <span className="inline-flex items-center gap-1.5">
-                    <FaCompass size={11} />
+                    <FaCompass size={11} className="text-cyan-600" />
                     {t.btnTransfers}
                   </span>
-                  <FaArrowRight size={10} />
+                  <FaArrowRight size={10} className="text-slate-400" />
                 </Link>
                 <Link
                   href={`/${locale}/articles/currency-exchange-and-payments`}
-                  className="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center justify-between"
+                  className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-slate-800 text-xs font-bold flex items-center justify-between transition-colors"
                 >
                   <span className="inline-flex items-center gap-1.5">
-                    <FaCoins size={11} />
+                    <FaCoins size={11} className="text-amber-500" />
                     {t.btnCurrency}
                   </span>
-                  <FaArrowRight size={10} />
+                  <FaArrowRight size={10} className="text-slate-400" />
                 </Link>
               </div>
             </div>

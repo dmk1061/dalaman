@@ -610,7 +610,7 @@ export default function YachtRentalClient({ locale }: { locale?: string }) {
                 <button
                   type="button"
                   onClick={() => selectFormatAndScroll(fmt.id)}
-                  className="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-cyan-700 text-white text-xs font-extrabold transition-colors"
+                  className="w-full py-3 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-extrabold transition-colors"
                 >
                   {t.calcThisBtn}
                 </button>
@@ -655,7 +655,7 @@ export default function YachtRentalClient({ locale }: { locale?: string }) {
                       onClick={() => setCalcFormat(fmt.id)}
                       className={`px-3 py-2.5 rounded-xl text-xs font-extrabold border text-left transition-all ${
                         active
-                          ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                          ? 'bg-cyan-600 text-white border-cyan-600 shadow-sm'
                           : 'bg-white text-slate-700 border-slate-200 hover:border-cyan-400'
                       }`}
                     >
@@ -764,41 +764,41 @@ export default function YachtRentalClient({ locale }: { locale?: string }) {
           </div>
 
           {/* Results Card */}
-          <div className="lg:col-span-5 rounded-2xl bg-slate-900 text-white p-6 flex flex-col justify-between space-y-5">
+          <div className="lg:col-span-5 rounded-2xl bg-gradient-to-br from-sky-50 via-white to-cyan-50 border border-sky-200/80 text-slate-900 p-6 flex flex-col justify-between space-y-5 shadow-sm">
             <div className="space-y-3 text-xs sm:text-sm">
               <div className="flex justify-between gap-2">
-                <span className="text-slate-300">{t.baseCharterLine}</span>
-                <span className="font-bold">{fmtEur(baseCharterEur)}</span>
+                <span className="text-slate-600">{t.baseCharterLine}</span>
+                <span className="font-bold text-slate-900">{fmtEur(baseCharterEur)}</span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-slate-300">{t.extrasLine}</span>
-                <span className="font-bold">{fmtEur(extrasEur)}</span>
+                <span className="text-slate-600">{t.extrasLine}</span>
+                <span className="font-bold text-slate-900">{fmtEur(extrasEur)}</span>
               </div>
               {calcFormat === 'bareboat_week' && (
                 <div className="flex justify-between gap-2">
-                  <span className="text-slate-300">{t.skipperLine}</span>
-                  <span className="font-bold">{fmtEur(skipperEur)}</span>
+                  <span className="text-slate-600">{t.skipperLine}</span>
+                  <span className="font-bold text-slate-900">{fmtEur(skipperEur)}</span>
                 </div>
               )}
-              <div className="flex justify-between gap-2 pt-3 border-t border-white/15 font-extrabold text-base">
-                <span className="text-white">{t.totalBoatLine}</span>
-                <span className="text-cyan-300">{fmtEur(totalBoatEur)}</span>
+              <div className="flex justify-between gap-2 pt-3 border-t border-sky-200/80 font-extrabold text-base">
+                <span className="text-slate-900">{t.totalBoatLine}</span>
+                <span className="text-cyan-700">{fmtEur(totalBoatEur)}</span>
               </div>
             </div>
 
-            <div className="rounded-2xl bg-emerald-500/15 border border-emerald-400/35 p-5 text-center">
-              <span className="block text-[11px] font-extrabold uppercase tracking-wider text-emerald-200 mb-1">
+            <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-5 text-center">
+              <span className="block text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 mb-1">
                 {t.perPersonLabel}
               </span>
-              <span className="block text-3xl md:text-4xl font-black text-white tracking-tight">
+              <span className="block text-3xl md:text-4xl font-black text-emerald-700 tracking-tight">
                 {fmtEur(perPersonEur)}
               </span>
-              <span className="block text-xs text-emerald-100/80 mt-1">
+              <span className="block text-xs text-emerald-700 mt-1">
                 {t.perPersonSub} ({guests})
               </span>
             </div>
 
-            <div className="rounded-xl bg-white/10 border border-white/15 p-3.5 text-xs text-slate-200 leading-relaxed">
+            <div className="rounded-xl bg-white border border-slate-200 p-3.5 text-xs text-slate-600 leading-relaxed">
               {calcFormat === 'bareboat_week'
                 ? t.depositNoteBareboat
                 : t.depositNoteCrewed}
@@ -933,7 +933,7 @@ export default function YachtRentalClient({ locale }: { locale?: string }) {
                 href={plat.urlByLocale[activeLocale]}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-cyan-700 text-white text-xs font-extrabold transition-colors"
+                className="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-extrabold transition-colors"
               >
                 <span>{t.openPlatformBtn}</span>
                 <FaExternalLinkAlt size={10} />
@@ -943,24 +943,24 @@ export default function YachtRentalClient({ locale }: { locale?: string }) {
         </div>
 
         {/* Honest Partner Slot */}
-        <div className="rounded-3xl bg-gradient-to-r from-slate-900 to-cyan-950 text-white p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="rounded-3xl bg-gradient-to-r from-amber-50 via-white to-sky-50 border border-amber-200 text-slate-900 p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/35 text-amber-200 mb-3">
+            <span className="inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 mb-3">
               <FaHandshake size={11} />
               <span>{t.partnerBadge}</span>
             </span>
-            <h3 className="text-xl md:text-2xl font-extrabold mb-2">{t.partnerTitle}</h3>
-            <p className="text-sm text-slate-200 leading-relaxed">{t.partnerBody}</p>
+            <h3 className="text-xl md:text-2xl font-extrabold text-slate-900 mb-2">{t.partnerTitle}</h3>
+            <p className="text-sm text-slate-700 leading-relaxed">{t.partnerBody}</p>
           </div>
           <div className="shrink-0 space-y-2 text-left md:text-right">
             <a
               href={partnerMailHref}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition-colors shadow-lg"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold transition-colors shadow-sm"
             >
               <FaEnvelope size={12} />
               <span>{t.partnerEmailBtn}</span>
             </a>
-            <span className="block text-xs text-slate-300 font-medium">
+            <span className="block text-xs text-slate-500 font-medium">
               {SITE_CONFIG.contactEmail}
             </span>
           </div>
@@ -968,16 +968,16 @@ export default function YachtRentalClient({ locale }: { locale?: string }) {
       </section>
 
       {/* SECTION 5: Bridge to Yachting Encyclopedia */}
-      <section className="rounded-3xl bg-slate-900 text-white p-6 md:p-8 space-y-6">
+      <section className="rounded-3xl bg-gradient-to-br from-sky-50/90 via-white to-cyan-50/70 border border-sky-200/80 text-slate-900 p-6 md:p-8 space-y-6 shadow-sm">
         <div className="max-w-3xl">
-          <div className="flex items-center gap-2 text-cyan-300 text-xs font-extrabold uppercase tracking-widest mb-1.5">
+          <div className="flex items-center gap-2 text-cyan-700 text-xs font-extrabold uppercase tracking-widest mb-1.5">
             <FaCompass size={12} />
             <span>{t.bridgeEyebrow}</span>
           </div>
-          <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-2">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
             {t.bridgeTitle}
           </h2>
-          <p className="text-sm md:text-base text-slate-300 leading-relaxed">
+          <p className="text-sm md:text-base text-slate-600 leading-relaxed">
             {t.bridgeSubtitle}
           </p>
         </div>
@@ -987,27 +987,27 @@ export default function YachtRentalClient({ locale }: { locale?: string }) {
             <Link
               key={card.href}
               href={`/${activeLocale}${card.href}`}
-              className="group rounded-2xl bg-white/5 hover:bg-cyan-600/20 border border-white/10 hover:border-cyan-400/40 p-5 flex flex-col justify-between transition-all"
+              className="group rounded-2xl bg-white hover:bg-sky-50/70 border border-slate-200 hover:border-cyan-300 p-5 flex flex-col justify-between transition-all shadow-sm"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">
                     {card.badge}
                   </span>
                   {idx === 0 ? (
-                    <FaRoute size={13} className="text-cyan-300" />
+                    <FaRoute size={13} className="text-cyan-600" />
                   ) : idx === 1 ? (
-                    <FaShip size={13} className="text-cyan-300" />
+                    <FaShip size={13} className="text-cyan-600" />
                   ) : (
-                    <FaGraduationCap size={14} className="text-cyan-300" />
+                    <FaGraduationCap size={14} className="text-cyan-600" />
                   )}
                 </div>
-                <h3 className="text-base font-extrabold text-white mb-2 group-hover:text-cyan-200 transition-colors">
+                <h3 className="text-base font-extrabold text-slate-900 mb-2 group-hover:text-cyan-700 transition-colors">
                   {card.title}
                 </h3>
-                <p className="text-xs text-slate-300 leading-relaxed mb-4">{card.desc}</p>
+                <p className="text-xs text-slate-600 leading-relaxed mb-4">{card.desc}</p>
               </div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-cyan-300">
+              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-cyan-700">
                 <FaAnchor size={10} />
                 <FaArrowRight size={10} />
               </span>

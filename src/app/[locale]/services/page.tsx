@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
 import Link from 'next/link';
-import { FaCar, FaAnchor, FaMapMarkedAlt, FaHome, FaShuttleVan, FaFish, FaWater, FaChevronRight, FaPlane, FaHotel } from 'react-icons/fa';
+import { FaCar, FaAnchor, FaMapMarkedAlt, FaHome, FaShuttleVan, FaFish, FaChevronRight, FaPlane, FaHotel } from 'react-icons/fa';
 import { buildPageMetadata } from '@/lib/seo';
 
 const servicesConfig = [
@@ -36,12 +36,6 @@ const servicesConfig = [
         href: "/services/excursions-tours",
         icon: <FaMapMarkedAlt size={28} />,
         color: "bg-amber-500"
-    },
-    {
-        key: "diving",
-        href: "/services/diving",
-        icon: <FaWater size={28} />,
-        color: "bg-sky-500"
     },
     {
         key: "tuna_fishing",
@@ -77,36 +71,32 @@ const translations: Record<string, {
         moreDetails: "More Details",
         items: {
             flights: {
-                title: "Flights & Tickets",
-                description: "Direct charters and scheduled flights to Dalaman Airport (DLM) with Aviasales integration and smart benchmarks."
+                title: "Flights & Charters (DLM)",
+                description: "Summer direct charters vs. year-round Istanbul hops, DLM vs. AYT/BJV comparison, Aviasales & delay compensation."
             },
             transfers: {
-                title: "Transfers",
-                description: "Comfortable private transfers from Dalaman airport to any hotel or resort at a fixed price."
+                title: "Transfers & Taxi (DLM)",
+                description: "Pre-book Kiwitaxi & GetTransfer, Vito VIP minivans, 2026 DLM taxi rates & TÜRSAB D2 checklist."
             },
             car_rental: {
-                title: "Car Rental",
-                description: "A wide range of cars from economy to SUVs for self-guided travel around the region."
+                title: "Car & Scooter Rental (DLM)",
+                description: "No-deposit Localrent cars, DiscoverCars terminal desks, Yolcu360 fleets, BikesBooking scooters & HGS tolls."
             },
             yacht_rental: {
                 title: "Yacht Rental",
                 description: "Rental of traditional Turkish gulets, sailing and motor yachts for an unforgettable holiday in the bays of Göcek and Fethiye."
             },
             excursions: {
-                title: "Excursions & Tours",
-                description: "Group and individual programs: ancient cities of Lycia, Dalyan river, Saklıkent gorge and paragliding flights."
-            },
-            diving: {
-                title: "Diving",
-                description: "Dives for beginners and certified divers in the crystal clear waters of Kaş - the best dive spot in Turkey."
+                title: "Excursions & Private Guides",
+                description: "Private local guides (ToursByLocals, Tripster) and outdoor tours (GetYourGuide, Viator, Sputnik8): Babadağ, Dalyan & Kekova."
             },
             tuna_fishing: {
-                title: "Deep-Sea Tuna Fishing",
-                description: "Wild bluefin tuna observation & offshore sport charters near İzmir farms (partner showcase) plus Muğla day fishing."
+                title: "Deep-Sea Tuna Fishing & Diving",
+                description: "Wild bluefin tuna charters near İzmir marine farms plus Kaş & Fethiye scuba diving services (partner showcase)."
             },
             hotels: {
                 title: "Hotels & Pool Villas",
-                description: "Short-term stays via legal Otelz.com (pay at check-in inside Turkey) and international Booking gateways."
+                description: "Geo-Smart 2026 stays: Otelz.com & Trip.com (no VPN in Turkey), Ostrovok & Booking across 6 coastal bases."
             },
             real_estate: {
                 title: "Real Estate",
@@ -121,36 +111,32 @@ const translations: Record<string, {
         moreDetails: "Подробнее",
         items: {
             flights: {
-                title: "Авиабилеты",
-                description: "Прямые чартеры и регулярные рейсы в аэропорт Даламан (DLM) с поиском через Aviasales по лучшим ценам."
+                title: "Авиабилеты и чартеры (DLM)",
+                description: "Летние прямые чартеры и круглогодичные стыковки через Стамбул, сравнение DLM/AYT/BJV и поиск на Aviasales."
             },
             transfers: {
-                title: "Трансферы",
-                description: "Комфортабельные индивидуальные трансферы из аэропорта Даламан до любого отеля или курорта по фиксированной цене."
+                title: "Трансферы и такси (DLM)",
+                description: "Предзаказ Kiwitaxi и GetTransfer, минивэны Vito/Sprinter, тарифы такси DLM 2026 и правила TÜRSAB D2."
             },
             car_rental: {
-                title: "Аренда авто",
-                description: "Широкий выбор автомобилей от эконом-класса до внедорожников для самостоятельных путешествий по региону."
+                title: "Аренда авто и скутеров (DLM)",
+                description: "Localrent без залога и кредитки, стойки в терминале на DiscoverCars, Yolcu360, скутеры BikesBooking и тоннель Гёчек."
             },
             yacht_rental: {
                 title: "Аренда яхт",
                 description: "Аренда традиционных турецких гулет, парусных и моторных яхт для незабываемого отдыха в бухтах Гёджека и Фетхие."
             },
             excursions: {
-                title: "Экскурсии и туры",
-                description: "Групповые и индивидуальные программы: древние города Ликии, река Дальян, ущелье Саклыкент и полеты на параплане."
-            },
-            diving: {
-                title: "Дайвинг",
-                description: "Погружения для новичков и сертифицированных дайверов в кристально чистых водах Каша — лучшем дайв-споте Турции."
+                title: "Экскурсии и частные гиды",
+                description: "Частные гиды (Tripster, ToursByLocals) и групповые туры (Sputnik8, GetYourGuide, Viator): Олюдениз, Дальян, Кекова."
             },
             tuna_fishing: {
-                title: "Морская рыбалка на тунца",
-                description: "Выходы в открытое море в районе Измира у тунцовых акваферм и трофейная рыбалка (открытый партнёрский раздел)."
+                title: "Морская рыбалка на тунца и дайвинг",
+                description: "Выходы на тунца в Измире у акваферм и услуги дайвинга в Каше и Фетхие (открытый партнёрский раздел)."
             },
             hotels: {
                 title: "Отели и виллы на отпуск",
-                description: "Посуточная аренда и отели 4–5★ через легальный шлюз Otelz.com (оплата при заселении) и Booking.com."
+                description: "Geo-Smart подбор жилья на 6 курортах: без VPN в Турции (Otelz, Trip.com, Островок) и Booking.com до вылета."
             },
             real_estate: {
                 title: "Недвижимость",
@@ -165,36 +151,32 @@ const translations: Record<string, {
         moreDetails: "Details",
         items: {
             flights: {
-                title: "Flüge & Tickets",
-                description: "Direkte Charter und Linienflüge zum Flughafen Dalaman (DLM) mit Aviasales-Integration und Live-Vergleich."
+                title: "Flüge & Charter (DLM)",
+                description: "Saisoncharter im Sommer vs. ganzjährige Istanbul-Umstiege, DLM/AYT/BJV-Vergleich und Aviasales-Suche."
             },
             transfers: {
-                title: "Transfers",
-                description: "Komfortable private Transfers vom Flughafen Dalaman zu jedem Hotel oder Resort zum Festpreis."
+                title: "Transfers & Taxi (DLM)",
+                description: "Kiwitaxi & GetTransfer Festpreise, Mercedes Vito Minivans, DLM-Taxitarife 2026 & TÜRSAB D2."
             },
             car_rental: {
-                title: "Autovermietung",
-                description: "Große Auswahl an Fahrzeugen von der Economy-Klasse bis hin zu SUVs für individuelle Reisen in der Region."
+                title: "Mietwagen & Roller (DLM)",
+                description: "Localrent ohne Kaution, Terminal-Schalter auf DiscoverCars, Yolcu360, BikesBooking Roller & HGS-Maut."
             },
             yacht_rental: {
                 title: "Yachtcharter",
                 description: "Vermietung von traditionellen türkischen Gulets, Segel- und Motoryachten für einen unvergesslichen Urlaub in den Buchten von Göcek und Fethiye."
             },
             excursions: {
-                title: "Ausflüge & Touren",
-                description: "Gruppen- und Einzelprogramme: antike Städte Lykiens, Fluss Dalyan, Saklıkent-Schlucht und Paragliding-Flüge."
-            },
-            diving: {
-                title: "Tauchen",
-                description: "Tauchgänge für Anfänger und zertifizierte Taucher im kristallklaren Wasser von Kaş - dem besten Tauchplatz der Türkei."
+                title: "Ausflüge & Privatguides",
+                description: "Lizenzierte Privatguides (ToursByLocals, Tripster) & Touren (GetYourGuide, Viator): Babadağ, Dalyan & Kekova."
             },
             tuna_fishing: {
-                title: "Hochseeangeln auf Thunfisch",
-                description: "Offshore-Touren rund um die Thunfischfarmen vor Izmir & Ägäis (Partner-Bereich in Vorbereitung)."
+                title: "Hochseeangeln auf Thunfisch & Tauchen",
+                description: "Thunfisch-Touren vor den Farmen bei Izmir sowie Tauchprogramme in Kaş & Fethiye (Partner-Showcase)."
             },
             hotels: {
                 title: "Hotels & Ferienvillen",
-                description: "Kurzzeit-Buchung von Hotels und Villen über Otelz.com (Zahlung vor Ort in der Türkei) und Booking.com."
+                description: "Geo-Smart Buchung: Otelz.com & Trip.com (vor Ort ohne VPN), Booking.com & Zenhotels in 6 Küstenorten."
             },
             real_estate: {
                 title: "Immobilien",
@@ -209,36 +191,32 @@ const translations: Record<string, {
         moreDetails: "Daha Fazla Bilgi",
         items: {
             flights: {
-                title: "Uçak Bileti",
-                description: "Aviasales entegrasyonuyla Dalaman Havalimanı (DLM) yönüne en uygun doğrudan ve aktarmalı uçak biletleri."
+                title: "Uçak Bileti ve Çarter (DLM)",
+                description: "Yazlık dış hat çarterleri, yıl boyu İstanbul aktarmaları, DLM/AYT/BJV karşılaştırması ve Aviasales araması."
             },
             transfers: {
-                title: "Transferler",
-                description: "Dalaman Havalimanı'ndan herhangi bir otele veya tesise sabit fiyatla konforlu özel transferler."
+                title: "Transfer ve Taksi (DLM)",
+                description: "Kiwitaxi ve GetTransfer ön rezervasyon, Vito VIP minibüsler, 2026 taksi tarifeleri ve TÜRSAB D2."
             },
             car_rental: {
-                title: "Araç Kiralama",
-                description: "Bölgede bağımsız seyahatler için ekonomik sınıftan SUV'lara kadar geniş araç yelpazesi."
+                title: "Araç ve Scooter Kiralama (DLM)",
+                description: "Depozitosuz Localrent, DiscoverCars terminal karşılaştırması, Yolcu360 TRY filoları, BikesBooking ve HGS."
             },
             yacht_rental: {
                 title: "Yat Kiralama",
                 description: "Göcek ve Fethiye koylarında unutulmaz bir tatil için geleneksel Türk guletleri, yelkenli ve motorlu yat kiralama."
             },
             excursions: {
-                title: "Geziler ve Turlar",
-                description: "Grup ve bireysel programlar: Likya'nın antik kentleri, Dalyan çayı, Saklıkent kanyonu ve yamaç paraşütü uçuşları."
-            },
-            diving: {
-                title: "Dalış",
-                description: "Türkiye'nin en iyi dalış noktası olan Kaş'ın kristal berraklığındaki sularında yeni başlayanlar ve sertifikalı dalgıçlar için dalışlar."
+                title: "Turlar ve Özel Rehberler",
+                description: "Kokartlı özel rehberler (ToursByLocals, Tripster) ve grup/aktivite turları (GetYourGuide, Viator, Sputnik8)."
             },
             tuna_fishing: {
-                title: "Orkinos Balıkçılığı",
-                description: "İzmir açıklarındaki orkinos çiftlikleri çevresinde gözlem ve sportif derin deniz avı (iş ortağı vitrini)."
+                title: "Orkinos Balıkçılığı ve Dalış",
+                description: "İzmir orkinos çiftlikleri çevresinde av/gözlem turları ile Kaş ve Fethiye dalış merkezleri (iş ortağı vitrini)."
             },
             hotels: {
                 title: "Oteller ve Tatil Villaları",
-                description: "Türkiye içinde Otelz.com (otelde ödeme) ve uluslararası Booking.com üzerinden yasal kısa dönem konaklama."
+                description: "6 tatil beldesi için bütçe hesaplayıcı: Türkiye içi Otelz.com ve Trip.com (VPN’siz) ile Booking.com."
             },
             real_estate: {
                 title: "Emlak ve Konut",

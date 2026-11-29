@@ -428,7 +428,7 @@ export default function ContactsClient({ locale }: { locale?: string }) {
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-900 text-white">
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-cyan-600 text-white">
                       {line.badge[activeLocale]}
                     </span>
                     <span className="text-xl md:text-2xl font-black tracking-tight text-slate-900">
@@ -463,7 +463,7 @@ export default function ContactsClient({ locale }: { locale?: string }) {
                   <div className="flex flex-wrap items-center gap-2">
                     <a
                       href={line.telHref}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-cyan-700 text-white text-xs font-extrabold transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-extrabold transition-colors"
                     >
                       <FaPhoneAlt size={11} />
                       <span>
@@ -585,7 +585,7 @@ export default function ContactsClient({ locale }: { locale?: string }) {
                 href={activeDistrict.primaryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-emerald-700 text-white text-xs font-extrabold transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition-colors"
               >
                 <span>{activeDistrict.primaryLabel[activeLocale]}</span>
                 <FaExternalLinkAlt size={10} />
@@ -602,12 +602,12 @@ export default function ContactsClient({ locale }: { locale?: string }) {
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-2xl bg-slate-900 text-white p-5 md:p-6 flex flex-col justify-center">
-            <div className="flex items-center gap-2 text-emerald-300 text-xs font-extrabold uppercase tracking-wider mb-2">
+          <div className="lg:col-span-5 rounded-2xl bg-sky-50/90 border border-sky-200/80 text-slate-900 p-5 md:p-6 flex flex-col justify-center">
+            <div className="flex items-center gap-2 text-emerald-700 text-xs font-extrabold uppercase tracking-wider mb-2">
               <FaClock size={12} />
               <span>{t.pharmHoursTitle}</span>
             </div>
-            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
               {t.pharmHoursBody}
             </p>
           </div>
@@ -643,7 +643,7 @@ export default function ContactsClient({ locale }: { locale?: string }) {
                 onClick={() => setConsulateTab(tab.id)}
                 className={`px-4 py-2.5 rounded-xl text-xs font-extrabold border transition-all ${
                   active
-                    ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                    ? 'bg-cyan-600 text-white border-cyan-600 shadow-sm'
                     : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-cyan-400 hover:bg-white'
                 }`}
               >
@@ -781,7 +781,7 @@ export default function ContactsClient({ locale }: { locale?: string }) {
                   href={portal.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-cyan-700 text-white text-xs font-extrabold transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-extrabold transition-colors"
                 >
                   <span>{t.visitPortalLabel}</span>
                   <FaExternalLinkAlt size={9} />
@@ -804,17 +804,17 @@ export default function ContactsClient({ locale }: { locale?: string }) {
       {/* SECTION 5: Essential Apps + Related Planning Links */}
       <section
         id="apps-to-download"
-        className="scroll-mt-24 rounded-3xl bg-slate-900 text-white p-6 md:p-8"
+        className="scroll-mt-24 rounded-3xl bg-gradient-to-br from-sky-50/90 via-white to-cyan-50/70 border border-sky-200/80 text-slate-900 shadow-sm p-6 md:p-8"
       >
         <div className="max-w-3xl mb-6">
-          <div className="flex items-center gap-2 text-cyan-300 text-xs font-extrabold uppercase tracking-widest mb-1.5">
+          <div className="flex items-center gap-2 text-cyan-700 text-xs font-extrabold uppercase tracking-widest mb-1.5">
             <FaMobileAlt size={13} />
             <span>{t.appsEyebrow}</span>
           </div>
-          <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-2">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
             {t.appsTitle}
           </h2>
-          <p className="text-sm md:text-base text-slate-300 leading-relaxed">
+          <p className="text-sm md:text-base text-slate-600 leading-relaxed">
             {t.appsSubtitle}
           </p>
         </div>
@@ -823,26 +823,26 @@ export default function ContactsClient({ locale }: { locale?: string }) {
           {ESSENTIAL_APPS.map((app) => (
             <div
               key={app.id}
-              className="rounded-2xl bg-white/5 border border-white/10 p-4 flex flex-col justify-between"
+              className="rounded-2xl bg-white border border-slate-200 p-4 flex flex-col justify-between shadow-sm"
             >
               <div>
-                <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider text-amber-300 mb-1.5">
+                <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider text-amber-700 mb-1.5">
                   {app.badge[activeLocale]}
                 </span>
-                <h3 className="text-base font-extrabold text-white mb-2">{app.name}</h3>
-                <p className="text-xs text-slate-300 leading-relaxed mb-3">
+                <h3 className="text-base font-extrabold text-slate-900 mb-2">{app.name}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed mb-3">
                   {app.description[activeLocale]}
                 </p>
               </div>
-              <p className="text-[11px] text-cyan-200 bg-white/5 rounded-lg px-2.5 py-2 leading-relaxed">
+              <p className="text-[11px] text-cyan-900 bg-sky-50 border border-sky-100 rounded-lg px-2.5 py-2 leading-relaxed">
                 {app.tip[activeLocale]}
               </p>
             </div>
           ))}
         </div>
 
-        <div className="pt-5 border-t border-white/10">
-          <span className="block text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">
+        <div className="pt-5 border-t border-sky-200/70">
+          <span className="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">
             {t.relatedTitle}
           </span>
           <div className="flex flex-wrap gap-2">
@@ -850,7 +850,7 @@ export default function ContactsClient({ locale }: { locale?: string }) {
               <Link
                 key={item.href}
                 href={`/${activeLocale}${item.href}`}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-cyan-600 text-xs font-bold text-white transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-cyan-600 text-xs font-bold text-slate-700 hover:text-white border border-slate-200 hover:border-cyan-600 transition-colors"
               >
                 <span>{item.label}</span>
                 <FaArrowRight size={10} />

@@ -732,19 +732,19 @@ export default function ConnectivityClient({ locale: rawLocale }: { locale: stri
           </div>
 
           {/* Live Recommendation Card */}
-          <div className="xl:col-span-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950 text-white p-6 md:p-7 space-y-4 shadow-lg border border-cyan-800/40">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] font-extrabold uppercase">
+          <div className="xl:col-span-5 rounded-3xl bg-gradient-to-br from-sky-50 via-white to-cyan-50 text-slate-900 p-6 md:p-7 space-y-4 shadow-sm border border-sky-200/80">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-extrabold uppercase">
               <FaCheckCircle size={11} />
               <span>{t.recBadge}</span>
             </span>
 
-            <h3 className="text-lg font-extrabold leading-snug">{wizardResult.headline}</h3>
+            <h3 className="text-lg font-extrabold text-slate-900 leading-snug">{wizardResult.headline}</h3>
 
-            <div className="inline-block px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs font-extrabold text-amber-300">
+            <div className="inline-block px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-extrabold text-amber-800">
               {t.recBudgetPrefix} {wizardResult.budget}
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               {wizardResult.reason}
             </p>
 
@@ -754,7 +754,7 @@ export default function ConnectivityClient({ locale: rawLocale }: { locale: stri
                   href={getAiraloTurkeyUrl({ subId: 'connectivity_hub_wizard' })}
                   target="_blank"
                   rel={AFFILIATE_LINK_REL}
-                  className="w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold inline-flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold inline-flex items-center justify-center gap-2 transition-colors shadow-sm"
                 >
                   <span>{t.btnAiralo}</span>
                   <FaExternalLinkAlt size={10} />
@@ -762,7 +762,7 @@ export default function ConnectivityClient({ locale: rawLocale }: { locale: stri
               )}
               <a
                 href="#carriers-compare"
-                className="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold inline-flex items-center justify-center transition-colors"
+                className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-cyan-800 text-xs font-bold inline-flex items-center justify-center transition-colors"
               >
                 {t.btnSeeCarriers}
               </a>
@@ -804,7 +804,7 @@ export default function ConnectivityClient({ locale: rawLocale }: { locale: stri
               className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-3"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="w-8 h-8 rounded-full bg-slate-900 text-white text-xs font-extrabold inline-flex items-center justify-center">
+                <span className="w-8 h-8 rounded-full bg-cyan-600 text-white text-xs font-extrabold inline-flex items-center justify-center">
                   {st.stepNumber}
                 </span>
                 <span className="px-2.5 py-1 rounded-full bg-cyan-50 border border-cyan-200 text-cyan-800 text-[10px] font-extrabold uppercase">
@@ -841,7 +841,7 @@ export default function ConnectivityClient({ locale: rawLocale }: { locale: stri
         <div className="overflow-x-auto rounded-2xl border border-slate-200">
           <table className="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr className="bg-slate-900 text-white">
+              <tr className="bg-sky-50 text-slate-800 border-b border-slate-200">
                 <th className="py-3 px-4 font-bold">{t.colOperator}</th>
                 <th className="py-3 px-4 font-bold whitespace-nowrap">{t.colCityPrice}</th>
                 <th className="py-3 px-4 font-bold">{t.colMountains}</th>
@@ -921,7 +921,7 @@ export default function ConnectivityClient({ locale: rawLocale }: { locale: stri
                   onClick={() => setDualSim(false)}
                   className={`p-3 rounded-xl border text-left text-xs font-extrabold transition-colors ${
                     !dualSim
-                      ? 'border-slate-900 bg-slate-900 text-white'
+                      ? 'border-cyan-600 bg-cyan-600 text-white'
                       : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
                   }`}
                 >
@@ -996,11 +996,11 @@ export default function ConnectivityClient({ locale: rawLocale }: { locale: stri
               <p className="text-xs sm:text-sm leading-relaxed">{imeiStatus.desc}</p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-slate-900 text-white p-4 flex items-start gap-3 text-xs leading-relaxed">
-              <FaShieldAlt className="text-cyan-400 mt-0.5 flex-shrink-0" size={15} />
+            <div className="rounded-2xl border border-sky-200 bg-sky-50/80 text-slate-800 p-4 flex items-start gap-3 text-xs leading-relaxed">
+              <FaShieldAlt className="text-cyan-600 mt-0.5 flex-shrink-0" size={15} />
               <div className="space-y-1">
                 <div>{t.imeiEsimNote}</div>
-                <div className="text-amber-300 font-bold">
+                <div className="text-amber-700 font-bold">
                   IMEI Tax 2026: {IMEI_TAX_2026_TRY.toLocaleString('en-US')} ₺ (~€
                   {IMEI_TAX_2026_EUR_APPROX})
                 </div>

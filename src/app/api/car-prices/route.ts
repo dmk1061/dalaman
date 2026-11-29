@@ -1,5 +1,48 @@
 import { NextResponse } from 'next/server';
 
+const FALLBACK_EUR_TO_TRY = 50.0;
+const FX_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+
+const globalForCarFx = globalThis as unknown as {
+    __dalamanCarFxCache?: { rate: number; timestamp: number };
+};
+
+async function getEurToTryRate(): Promise<{ rate: number; isLiveFx: boolean }> {
+    const now = Date.now();
+    const cached = globalForCarFx.__dalamanCarFxCache;
+    if (cached && now - cached.timestamp < FX_CACHE_TTL_MS) {
+        return { rate: cached.rate, isLiveFx: true };
+    }
+
+    try {
+        const res = await fetch('https://open.er-api.com/v6/latest/EUR', {
+            next: { revalidate: 21600 },
+        });
+        if (res.ok) {
+            const json = await res.json();
+            const tryRate = json?.rates?.TRY;
+            if (typeof tryRate === 'number' && Number.isFinite(tryRate) && tryRate > 1) {
+                globalForCarFx.__dalamanCarFxCache = { rate: tryRate, timestamp: now };
+                return { rate: tryRate, isLiveFx: true };
+            }
+        }
+    } catch {
+        // Fallback to safe 2026 benchmark
+    }
+
+    return { rate: cached?.rate || FALLBACK_EUR_TO_TRY, isLiveFx: false };
+}
+
+const IMAGE_BY_ID: Record<string, string> = {
+    clio_manual: '/images/cars/clio-economy.jpg',
+    egea_auto: '/images/cars/egea-comfort.jpg',
+    megane_auto: '/images/cars/megane-comfort.jpg',
+    duster_suv: '/images/cars/duster-suv.jpg',
+    '2008_suv': '/images/cars/peugeot-2008-suv.jpg',
+    cabrio_cooper: '/images/cars/cabrio-cooper.jpg',
+    tourneo_minivan: '/images/cars/tourneo-minivan.jpg',
+};
+
 export interface CarRentalOption {
     id: string;
     tier: 'economy' | 'comfort' | 'suv' | 'cabrio' | 'minivan';
@@ -77,7 +120,7 @@ export async function GET(request: Request) {
         locationSurchargeEur = 5;
     }
 
-    const eurToTryRate = 34.5; // Live exchange rate ratio benchmark
+    const { rate: eurToTryRate, isLiveFx } = await getEurToTryRate();
 
     // Base fleet definitions with accurate Turkish market baseline rates (in EUR/day before seasonal adjustments)
     const baseFleet: Array<{
@@ -244,13 +287,15 @@ export async function GET(request: Request) {
                 specsEn: car.specsEn,
                 recommendedForRu: car.recommendedForRu,
                 recommendedForEn: car.recommendedForEn,
-                imageUrl: `/images/cars/${car.id}.webp` // fallback CSS/icon display if image not present
+                imageUrl: IMAGE_BY_ID[car.id] || '/images/cars/clio-economy.jpg'
             };
         });
 
     return NextResponse.json({
         isLiveApi: false,
-        source: "Algorithmic Market Spot Engine (Real-time TRY/EUR seasonal indexing)",
+        isLiveFx,
+        eurToTryRate: Math.round(eurToTryRate * 100) / 100,
+        source: "DLM 2026 Seasonal Benchmark",
         timestamp: new Date().toISOString(),
         location,
         dateFrom: dateFromStr,

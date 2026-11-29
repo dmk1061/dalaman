@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { FaCar, FaCalendarAlt, FaMapMarkerAlt, FaShieldAlt, FaCog, FaSearch, FaWhatsapp, FaMotorcycle, FaExternalLinkAlt } from 'react-icons/fa';
+import { FaCar, FaCalendarAlt, FaMapMarkerAlt, FaShieldAlt, FaCog, FaSearch, FaMotorcycle, FaExternalLinkAlt } from 'react-icons/fa';
 import { getLocalrentUrl, getBikesBookingUrl, AFFILIATE_LINK_REL } from '@/lib/affiliates';
 
 export interface CarOption {
@@ -116,20 +116,6 @@ export default function CarRentalSmartHub({ locale = "ru" }: { locale?: string }
     };
 
     const bikesBookingUrl = getBikesBookingUrl({ locale, subId: "car_hub_bikes" });
-
-    const handleWhatsAppBooking = (car: CarOption) => {
-        const text = encodeURIComponent(
-            `Hello from Dalaman Guide (dalaman.info)!\nI want to request exact availability for Car Rental:\n` +
-            `- Model / Tier: ${car.modelName} (${car.tier.toUpperCase()})\n` +
-            `- Pickup Location: ${pickupLocation.toUpperCase()}\n` +
-            `- Pickup Date: ${dateFrom}\n` +
-            `- Duration: ${daysCount} days\n` +
-            `- Estimated Live Rate: €${car.pricePerDayEur}/day (Total: €${car.totalPriceEur})\n` +
-            `- Deposit Terms Requested: ${car.depositTextEn}\n\n` +
-            `Please confirm exact vehicle availability and locking this rate!`
-        );
-        window.open(`https://wa.me/905300000000?text=${text}`, "_blank");
-    };
 
     return (
         <section className="w-full space-y-12 my-8">
@@ -358,7 +344,7 @@ export default function CarRentalSmartHub({ locale = "ru" }: { locale?: string }
                                 </div>
 
                                 {/* Booking Call To Actions */}
-                                <div className="space-y-2 pt-2">
+                                <div className="pt-2">
                                     <a
                                         href={getLocalrentUrl({
                                             location: pickupLocation,
@@ -372,14 +358,6 @@ export default function CarRentalSmartHub({ locale = "ru" }: { locale?: string }
                                         <FaSearch size={14} />
                                         <span>{t.btnAggregator} (Localrent)</span>
                                     </a>
-                                    
-                                    <button
-                                        onClick={() => handleWhatsAppBooking(car)}
-                                        className="w-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold py-3 px-4 rounded-2xl text-xs flex items-center justify-center space-x-2 hover:scale-[1.01] transition-all"
-                                    >
-                                        <FaWhatsapp className="text-emerald-600" size={16} />
-                                        <span>{t.btnWhatsApp}</span>
-                                    </button>
                                 </div>
                             </div>
                         ))}
@@ -405,9 +383,9 @@ export default function CarRentalSmartHub({ locale = "ru" }: { locale?: string }
                         href={bikesBookingUrl}
                         target="_blank"
                         rel={AFFILIATE_LINK_REL}
-                        className="flex-shrink-0 bg-slate-900 hover:bg-slate-800 text-white font-black py-3.5 px-5 rounded-2xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md hover:scale-[1.01] transition-all"
+                        className="flex-shrink-0 bg-amber-500 hover:bg-amber-600 text-white font-black py-3.5 px-5 rounded-2xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md hover:scale-[1.01] transition-all"
                     >
-                        <FaExternalLinkAlt size={12} className="text-amber-400" />
+                        <FaExternalLinkAlt size={12} className="text-white" />
                         <span>{t.bikesBtn}</span>
                     </a>
                 </div>

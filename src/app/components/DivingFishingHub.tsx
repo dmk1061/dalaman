@@ -1454,7 +1454,7 @@ export default function DivingFishingHub({ locale }: { locale: LocaleCode }) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-shrink-0">
             <Link
-              href={`/${activeLocale}/services/diving`}
+              href={`/${activeLocale}/services/tuna-fishing#diving-services`}
               className="px-4 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold text-center transition-colors"
             >
               {t.btnServiceDiving}

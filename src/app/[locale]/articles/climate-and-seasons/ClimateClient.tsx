@@ -284,12 +284,12 @@ export default function ClimateClient({ locale: rawLocale }: { locale: string })
                   onClick={() => setSelectedMonth(m.monthIndex)}
                   className={`flex flex-col items-center gap-1.5 p-2 rounded-xl border transition-all ${
                     active
-                      ? 'bg-slate-900 text-white border-slate-900 shadow-md scale-[1.03]'
+                      ? 'bg-cyan-600 text-white border-cyan-600 shadow-md scale-[1.03]'
                       : 'bg-white text-slate-700 border-slate-200 hover:bg-cyan-50'
                   }`}
                 >
                   <div className="text-[10px] font-extrabold">
-                    {m.dayTempC}° / <span className={active ? 'text-cyan-300' : 'text-cyan-700'}>{m.seaTempC}°</span>
+                    {m.dayTempC}° / <span className={active ? 'text-cyan-100' : 'text-cyan-700'}>{m.seaTempC}°</span>
                   </div>
                   <div className="w-full h-24 flex items-end justify-center gap-1 px-1">
                     <div
@@ -309,55 +309,55 @@ export default function ClimateClient({ locale: rawLocale }: { locale: string })
         </div>
 
         {/* Selected Month Detail Card */}
-        <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950 text-white p-6 md:p-7 space-y-5 shadow-lg">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+        <div className="rounded-3xl bg-gradient-to-br from-sky-50/90 via-white to-cyan-50/70 border border-sky-200/80 text-slate-900 p-6 md:p-7 space-y-5 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sky-200/80 pb-4">
             <div>
-              <h3 className="text-2xl font-extrabold">{activeMonthData.fullName[locale]}</h3>
-              <p className="text-xs sm:text-sm text-cyan-200 mt-1">{activeMonthData.vibe[locale]}</p>
+              <h3 className="text-2xl font-extrabold text-slate-900">{activeMonthData.fullName[locale]}</h3>
+              <p className="text-xs sm:text-sm text-cyan-800 font-medium mt-1">{activeMonthData.vibe[locale]}</p>
             </div>
-            <span className="px-3.5 py-1.5 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold">
+            <span className="px-3.5 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold">
               {t.priceTierLabel}: {activeMonthData.priceTier[locale]}
             </span>
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <div className="rounded-2xl bg-white/10 border border-white/15 p-4 space-y-1">
-              <div className="text-[11px] font-bold text-amber-300 flex items-center gap-1.5">
+            <div className="rounded-2xl bg-white border border-slate-200 p-4 space-y-1 shadow-sm">
+              <div className="text-[11px] font-bold text-amber-600 flex items-center gap-1.5">
                 <FaSun size={12} />
                 <span>{t.dayAirLabel}</span>
               </div>
-              <div className="text-2xl font-extrabold">+{activeMonthData.dayTempC} °C</div>
+              <div className="text-2xl font-extrabold text-slate-900">+{activeMonthData.dayTempC} °C</div>
             </div>
-            <div className="rounded-2xl bg-white/10 border border-white/15 p-4 space-y-1">
-              <div className="text-[11px] font-bold text-indigo-300 flex items-center gap-1.5">
+            <div className="rounded-2xl bg-white border border-slate-200 p-4 space-y-1 shadow-sm">
+              <div className="text-[11px] font-bold text-indigo-600 flex items-center gap-1.5">
                 <FaMoon size={11} />
                 <span>{t.nightAirLabel}</span>
               </div>
-              <div className="text-2xl font-extrabold">+{activeMonthData.nightTempC} °C</div>
+              <div className="text-2xl font-extrabold text-slate-900">+{activeMonthData.nightTempC} °C</div>
             </div>
-            <div className="rounded-2xl bg-white/10 border border-white/15 p-4 space-y-1">
-              <div className="text-[11px] font-bold text-cyan-300 flex items-center gap-1.5">
+            <div className="rounded-2xl bg-white border border-slate-200 p-4 space-y-1 shadow-sm">
+              <div className="text-[11px] font-bold text-cyan-700 flex items-center gap-1.5">
                 <FaWater size={12} />
                 <span>{t.seaTempLabel}</span>
               </div>
-              <div className="text-2xl font-extrabold">+{activeMonthData.seaTempC} °C</div>
+              <div className="text-2xl font-extrabold text-slate-900">+{activeMonthData.seaTempC} °C</div>
             </div>
-            <div className="rounded-2xl bg-white/10 border border-white/15 p-4 space-y-1">
-              <div className="text-[11px] font-bold text-sky-300 flex items-center gap-1.5">
+            <div className="rounded-2xl bg-white border border-slate-200 p-4 space-y-1 shadow-sm">
+              <div className="text-[11px] font-bold text-sky-700 flex items-center gap-1.5">
                 <FaCloudRain size={12} />
                 <span>{t.rainDaysLabel}</span>
               </div>
-              <div className="text-2xl font-extrabold">
+              <div className="text-2xl font-extrabold text-slate-900">
                 ~{activeMonthData.rainDays} {t.daysUnit}
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl bg-white/10 border border-white/15 p-4 flex items-start gap-3 text-xs sm:text-sm">
-            <FaSuitcaseRolling className="text-emerald-300 mt-0.5 flex-shrink-0" size={16} />
+          <div className="rounded-2xl bg-emerald-50/80 border border-emerald-200 p-4 flex items-start gap-3 text-xs sm:text-sm">
+            <FaSuitcaseRolling className="text-emerald-600 mt-0.5 flex-shrink-0" size={16} />
             <div>
-              <strong className="text-emerald-200">{t.packingLabel}</strong>{' '}
-              <span className="text-slate-100">{activeMonthData.packingTip[locale]}</span>
+              <strong className="text-emerald-900">{t.packingLabel}</strong>{' '}
+              <span className="text-slate-700">{activeMonthData.packingTip[locale]}</span>
             </div>
           </div>
         </div>
@@ -385,7 +385,7 @@ export default function ClimateClient({ locale: rawLocale }: { locale: string })
               onClick={() => setGoalFilter('all')}
               className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-colors ${
                 goalFilter === 'all'
-                  ? 'bg-slate-900 text-white border-slate-900'
+                  ? 'bg-cyan-600 text-white border-cyan-600'
                   : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
               }`}
             >
@@ -512,7 +512,7 @@ export default function ClimateClient({ locale: rawLocale }: { locale: string })
             >
               <div className="space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-slate-900 text-white text-[10px] font-extrabold uppercase">
+                  <span className="px-2.5 py-0.5 rounded-full bg-cyan-600 text-white text-[10px] font-extrabold uppercase">
                     {card.monthsBadge[locale]}
                   </span>
                   <span className="text-xs font-extrabold text-cyan-700">

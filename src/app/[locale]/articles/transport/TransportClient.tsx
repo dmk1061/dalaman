@@ -950,7 +950,7 @@ export default function TransportClient({ locale: rawLocale }: { locale: string 
                   onClick={() => setMapCategory(btn.id)}
                   className={`px-3.5 py-2 rounded-xl text-xs font-extrabold border transition-colors ${
                     active
-                      ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                      ? 'bg-cyan-600 text-white border-cyan-600 shadow-sm'
                       : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                   }`}
                 >
@@ -988,7 +988,7 @@ export default function TransportClient({ locale: rawLocale }: { locale: string 
                   ? 'bg-sky-600'
                   : node.category === 'ferry'
                   ? 'bg-teal-600'
-                  : 'bg-slate-900';
+                  : 'bg-cyan-600';
 
               return (
                 <div
@@ -1039,7 +1039,7 @@ export default function TransportClient({ locale: rawLocale }: { locale: string 
                       <button
                         type="button"
                         onClick={() => focusNodeOnMap(node.id)}
-                        className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition-colors"
+                        className="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white text-[11px] font-bold transition-colors"
                       >
                         {t.focusOnMapBtn}
                       </button>
@@ -1093,14 +1093,14 @@ export default function TransportClient({ locale: rawLocale }: { locale: string 
         </div>
 
         {/* Cross-link Banner to DLM Terminal Schematic */}
-        <div className="rounded-3xl bg-gradient-to-r from-cyan-950 via-slate-900 to-emerald-950 text-white p-6 md:p-7 border border-cyan-800/40 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-md">
+        <div className="rounded-3xl bg-gradient-to-r from-sky-50 via-white to-emerald-50 text-slate-900 p-6 md:p-7 border border-sky-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-sm">
           <div className="space-y-1.5 max-w-2xl">
-            <h3 className="text-lg md:text-xl font-extrabold">{t.dlmCtaTitle}</h3>
-            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">{t.dlmCtaDesc}</p>
+            <h3 className="text-lg md:text-xl font-extrabold text-slate-900">{t.dlmCtaTitle}</h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{t.dlmCtaDesc}</p>
           </div>
           <Link
             href={`/${locale}/articles/airport-dalaman#terminal-schematic`}
-            className="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-lg transition-colors flex-shrink-0"
+            className="px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-sm transition-colors flex-shrink-0"
           >
             <FaBus size={14} />
             <span>{t.dlmCtaBtn}</span>
@@ -1117,7 +1117,7 @@ export default function TransportClient({ locale: rawLocale }: { locale: string 
           <div className="overflow-x-auto rounded-2xl border border-slate-200">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="bg-slate-900 text-white">
+                <tr className="bg-sky-50 text-slate-800 border-b border-slate-200">
                   <th className="py-3 px-4 font-bold">{t.colRoute}</th>
                   <th className="py-3 px-4 font-bold whitespace-nowrap">{t.colMuglaKart}</th>
                   <th className="py-3 px-4 font-bold whitespace-nowrap">{t.col2Ride}</th>
@@ -1286,36 +1286,36 @@ export default function TransportClient({ locale: rawLocale }: { locale: string 
               </div>
             </div>
 
-            <div className="rounded-2xl bg-slate-900 text-white p-5 space-y-3">
-              <div className="text-xs font-bold uppercase tracking-wider text-amber-300">
+            <div className="rounded-2xl bg-gradient-to-br from-sky-50 to-white border border-sky-200/80 text-slate-900 p-5 space-y-3 shadow-sm">
+              <div className="text-xs font-bold uppercase tracking-wider text-amber-700">
                 {t.calcEstimateLabel}
               </div>
               <div className="flex flex-wrap items-baseline gap-3">
-                <span className="text-3xl font-extrabold text-white">
+                <span className="text-3xl font-extrabold text-cyan-700">
                   {formatNum(estimatedTry)} ₺
                 </span>
-                <span className="text-sm font-bold text-slate-300">
+                <span className="text-sm font-bold text-slate-600">
                   ≈ €{formatNum(estimatedEur)} · ${formatNum(estimatedUsd)} ·{' '}
                   {formatNum(estimatedRub)} ₽
                 </span>
               </div>
               {isMinApplied && (
-                <div className="text-xs font-semibold text-amber-300">{t.calcMinNotice}</div>
+                <div className="text-xs font-semibold text-amber-700">{t.calcMinNotice}</div>
               )}
-              <div className="text-[11px] text-slate-400">
+              <div className="text-[11px] text-slate-500">
                 {t.calcExchangeNote} 100 ₺ ≈ €{(100 * rates.EUR).toFixed(2)} (
                 {isLiveRates ? t.calcLiveSuffix : t.calcFallbackSuffix})
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-3xl bg-gradient-to-br from-cyan-950 to-slate-900 text-white p-6 md:p-8 border border-cyan-800/40 flex flex-col justify-between gap-5 shadow-sm">
+          <div className="lg:col-span-5 rounded-3xl bg-gradient-to-br from-sky-50/90 via-white to-cyan-50/80 text-slate-900 p-6 md:p-8 border border-sky-200/80 flex flex-col justify-between gap-5 shadow-sm">
             <div className="space-y-2.5">
-              <div className="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-300">
+              <div className="w-10 h-10 rounded-xl bg-cyan-50 border border-cyan-200 flex items-center justify-center text-cyan-700">
                 <FaCarSide size={18} />
               </div>
-              <h3 className="text-lg font-extrabold leading-snug">{t.compareTransfersTitle}</h3>
-              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              <h3 className="text-lg font-extrabold text-slate-900 leading-snug">{t.compareTransfersTitle}</h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 {t.compareTransfersDesc}
               </p>
             </div>
@@ -1323,7 +1323,7 @@ export default function TransportClient({ locale: rawLocale }: { locale: string 
             <div className="space-y-2.5">
               <Link
                 href={`/${locale}/services/transfers`}
-                className="w-full py-3 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold inline-flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-3 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-extrabold inline-flex items-center justify-center gap-2 transition-colors shadow-sm"
               >
                 <span>{t.btnPortalTransfer}</span>
                 <FaArrowRight size={11} />
@@ -1333,7 +1333,7 @@ export default function TransportClient({ locale: rawLocale }: { locale: string 
                   href={getKiwitaxiUrl({ subId: 'transport_hub_taxi' })}
                   target="_blank"
                   rel={AFFILIATE_LINK_REL}
-                  className="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold text-center transition-colors"
+                  className="py-2.5 px-3 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-slate-800 text-xs font-bold text-center transition-colors"
                 >
                   {t.btnKiwitaxi}
                 </a>
@@ -1341,7 +1341,7 @@ export default function TransportClient({ locale: rawLocale }: { locale: string 
                   href={getGetTransferUrl({ locale, subId: 'transport_hub_taxi' })}
                   target="_blank"
                   rel={AFFILIATE_LINK_REL}
-                  className="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold text-center transition-colors"
+                  className="py-2.5 px-3 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-slate-800 text-xs font-bold text-center transition-colors"
                 >
                   {t.btnGetTransfer}
                 </a>
@@ -1418,7 +1418,7 @@ export default function TransportClient({ locale: rawLocale }: { locale: string 
                 <button
                   type="button"
                   onClick={() => focusNodeOnMap(ferry.mapNodeId, true)}
-                  className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors"
+                  className="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold transition-colors"
                 >
                   {t.portOnMapBtn}
                 </button>
@@ -1571,7 +1571,7 @@ export default function TransportClient({ locale: rawLocale }: { locale: string 
                     onClick={() => setOverlandRegion(filter.id)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-colors ${
                       active
-                        ? 'bg-slate-900 text-white border-slate-900'
+                        ? 'bg-cyan-600 text-white border-cyan-600'
                         : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                     }`}
                   >
@@ -1627,7 +1627,7 @@ export default function TransportClient({ locale: rawLocale }: { locale: string 
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span className="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-extrabold">
+                      <span className="px-2.5 py-1 rounded-lg bg-cyan-600 text-white font-extrabold">
                         {t.totalEstimateLabel} {route.totalPriceEstimate[locale]}
                       </span>
                       <span className="px-2.5 py-1 rounded-lg bg-slate-200/80 text-slate-800 font-bold">
@@ -1648,7 +1648,7 @@ export default function TransportClient({ locale: rawLocale }: { locale: string 
                     {isInternalLink ? (
                       <Link
                         href={href}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition-colors"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-extrabold transition-colors"
                       >
                         <FaPlane size={11} />
                         <span>{route.bookingLabel[locale]}</span>
@@ -1727,7 +1727,7 @@ export default function TransportClient({ locale: rawLocale }: { locale: string 
               href={getBikesBookingUrl({ locale, subId: 'transport_hub_bikes' })}
               target="_blank"
               rel={AFFILIATE_LINK_REL}
-              className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold inline-flex items-center justify-center gap-1.5 transition-colors"
+              className="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold inline-flex items-center justify-center gap-1.5 transition-colors"
             >
               <span>{t.bikeRentalBtn}</span>
               <FaExternalLinkAlt size={10} />

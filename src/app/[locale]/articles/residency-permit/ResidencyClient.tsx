@@ -424,11 +424,11 @@ export default function ResidencyClient({ locale }: { locale?: string }) {
                 onClick={() => setSelectedPassport(rule.id)}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all border ${
                   active
-                    ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                    ? 'bg-cyan-600 text-white border-cyan-600 shadow-sm'
                     : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-cyan-400 hover:bg-white'
                 }`}
               >
-                <FaPassport size={12} className={active ? 'text-cyan-300' : 'text-slate-400'} />
+                <FaPassport size={12} className={active ? 'text-white' : 'text-slate-400'} />
                 <span>{rule.groupLabel[activeLocale]}</span>
               </button>
             );
@@ -621,20 +621,20 @@ export default function ResidencyClient({ locale }: { locale?: string }) {
             </div>
           </div>
 
-          <div className="rounded-2xl bg-slate-900 text-white p-5">
-            <div className="flex items-center gap-2 text-cyan-300 font-extrabold text-xs uppercase tracking-wider mb-3">
+          <div className="rounded-2xl bg-gradient-to-br from-sky-50 to-white border border-sky-200/80 text-slate-900 p-5 shadow-sm">
+            <div className="flex items-center gap-2 text-cyan-700 font-extrabold text-xs uppercase tracking-wider mb-3">
               <FaMapMarkerAlt size={12} />
               <span>{t.officesTitle}</span>
             </div>
             <ul className="space-y-2.5 text-xs mb-3.5">
               {t.officesList.map((office) => (
-                <li key={office.city} className="border-b border-white/10 pb-2 last:border-0 last:pb-0">
-                  <span className="block font-bold text-white">{office.city}</span>
-                  <span className="text-slate-300 leading-relaxed">{office.note}</span>
+                <li key={office.city} className="border-b border-sky-200/70 pb-2 last:border-0 last:pb-0">
+                  <span className="block font-bold text-slate-900">{office.city}</span>
+                  <span className="text-slate-600 leading-relaxed">{office.note}</span>
                 </li>
               ))}
             </ul>
-            <p className="text-[11px] text-amber-200/95 bg-white/10 rounded-lg px-3 py-2 leading-relaxed">
+            <p className="text-[11px] text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 leading-relaxed">
               {t.pttNote}
             </p>
           </div>
@@ -681,22 +681,22 @@ export default function ResidencyClient({ locale }: { locale?: string }) {
           </div>
         </div>
 
-        <div className="lg:col-span-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950 text-white p-6 md:p-8 flex flex-col justify-between">
+        <div className="lg:col-span-5 rounded-3xl bg-gradient-to-br from-sky-50 via-white to-cyan-50 border border-sky-200/80 text-slate-900 p-6 md:p-8 flex flex-col justify-between shadow-sm">
           <div>
-            <div className="w-11 h-11 rounded-2xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-300 mb-4">
+            <div className="w-11 h-11 rounded-2xl bg-sky-100 border border-sky-200 flex items-center justify-center text-sky-700 mb-4">
               <FaSnowflake size={18} />
             </div>
-            <h3 className="text-xl font-extrabold mb-3 leading-snug">
+            <h3 className="text-xl font-extrabold text-slate-900 mb-3 leading-snug">
               {t.winterBoxTitle}
             </h3>
-            <p className="text-sm text-slate-200 leading-relaxed mb-6">
+            <p className="text-sm text-slate-600 leading-relaxed mb-6">
               {t.winterBoxBody}
             </p>
           </div>
 
           <Link
             href={`/${activeLocale}/articles/climate-and-seasons`}
-            className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-extrabold transition-colors shadow-sm"
           >
             <span>{t.winterBoxCta}</span>
             <FaArrowRight size={11} />
