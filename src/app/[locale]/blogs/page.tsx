@@ -2,6 +2,8 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
+import VideoShowcaseSection from '@/app/components/VideoShowcaseSection';
+import { getVideosForLocale } from '@/lib/video-hub';
 import Image from 'next/image';
 import Link from 'next/link';
 import { FaCalendarAlt, FaUser, FaChevronRight } from 'react-icons/fa';
@@ -244,6 +246,8 @@ export async function generateMetadata({ params }: { params: { locale: string } 
 const BlogsPage = ({ params }: { params: { locale: string } }) => {
     const locale = params.locale || 'en';
     const t = blogsTranslations[locale] || blogsTranslations['en'];
+    const videos = getVideosForLocale(locale);
+    const featuredVideo = videos.find((v) => v.featured) || videos[0];
 
     const localize = (path: string) => {
         if (!path || path === '#' || path.startsWith('http') || path.startsWith('tel:')) return path;
@@ -251,11 +255,34 @@ const BlogsPage = ({ params }: { params: { locale: string } }) => {
         return `/${locale}${cleanPath}`;
     };
 
+    const videoJsonLd = featuredVideo
+        ? {
+              '@context': 'https://schema.org',
+              '@type': 'VideoObject',
+              name: featuredVideo.title,
+              description: featuredVideo.summary,
+              thumbnailUrl: `https://i.ytimg.com/vi/${featuredVideo.youtubeId}/hqdefault.jpg`,
+              embedUrl: `https://www.youtube-nocookie.com/embed/${featuredVideo.youtubeId}`,
+              contentUrl: `https://www.youtube.com/watch?v=${featuredVideo.youtubeId}`,
+              author: {
+                  '@type': 'Person',
+                  name: featuredVideo.channelName,
+                  url: featuredVideo.channelUrl,
+              },
+          }
+        : null;
+
     return (
         <div className="flex flex-col min-h-screen bg-slate-50">
+            {videoJsonLd && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(videoJsonLd) }}
+                />
+            )}
             <Header locale={locale} />
             <main className="flex-grow container mx-auto px-4 py-8 pb-20">
-                <div className="text-center max-w-2xl mx-auto mb-16">
+                <div className="text-center max-w-2xl mx-auto mb-12">
                     <span className="text-cyan-600 font-black text-xs uppercase tracking-[0.3em] mb-2 block">
                         {t.badge}
                     </span>
@@ -265,6 +292,10 @@ const BlogsPage = ({ params }: { params: { locale: string } }) => {
                     <p className="text-slate-500 font-medium">
                         {t.subtitle}
                     </p>
+                </div>
+
+                <div className="max-w-6xl mx-auto">
+                    <VideoShowcaseSection locale={locale} />
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-6xl mx-auto">

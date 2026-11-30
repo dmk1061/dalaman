@@ -242,7 +242,7 @@ const MainContent = ({ locale = 'ru', locationsPool = [] }: MainContentProps) =>
           : locale === 'tr'
           ? 'Bölgenin en iyi video incelemeleri: sahil yolları, Babadağ uçuşları, yat turları ve plajlar.'
           : 'Curated video reviews of the region: coastal drives, Babadağ paragliding, yachting, and beaches unfiltered.',
-      href: localize('/blogs'),
+      href: localize('/blogs#videos'),
       image: '/api/images/locations/fethiye/todo/babadag/babadag.jpg',
     },
     {
