@@ -2,13 +2,15 @@ import type { CuratedVideo, LocaleCode } from './types';
 
 export const CURATED_VIDEOS: CuratedVideo[] = [
   // ==========================================
-  // RUSSIAN (Flagship Video by Pink Alsu)
+  // RUSSIAN (All 8 Main Coastal Menu Cities)
   // ==========================================
   {
     id: 'ru-pink-alsu-dalaman',
     youtubeId: 'ZGb1zH_gaKk',
     locale: 'ru',
     featured: true,
+    cityId: 'dalaman',
+    cityLabel: 'Даламан',
     title: 'Даламан! Секретный курорт Турции',
     channelName: 'Pink Alsu',
     channelUrl: 'https://www.youtube.com/@PinkAlsu',
@@ -62,12 +64,12 @@ export const CURATED_VIDEOS: CuratedVideo[] = [
       {
         name: 'Дальян',
         mapsUrl: 'https://maps.app.goo.gl/DY81xnbcCXkHFHzu6?g_st=ipc',
-        internalHref: '/city-guide/dalyan',
+        internalHref: '/dalyan',
       },
       {
         name: 'Гёджек',
         mapsUrl: 'https://maps.app.goo.gl/ixhX2FrPSSPrCMN4A?g_st=ipc',
-        internalHref: '/city-guide/gocek',
+        internalHref: '/gocek',
       },
       {
         name: 'Кафе в Гёджеке',
@@ -83,6 +85,188 @@ export const CURATED_VIDEOS: CuratedVideo[] = [
       },
     ],
   },
+  {
+    id: 'ru-nezhny-datca',
+    youtubeId: 'HaUJU854POM',
+    locale: 'ru',
+    featured: false,
+    cityId: 'dacha',
+    cityLabel: 'Датча',
+    title: 'Датча и античный Книдос: бухты без толп и пляжи как на Мальдивах',
+    channelName: 'Нежный Travel',
+    channelUrl: 'https://www.youtube.com/watch?v=HaUJU854POM',
+    durationLabel: '1:03:51',
+    languageBadge: 'Русский',
+    uploadYear: '2026',
+    summary:
+      'Большой самостоятельный выпуск по полуострову Датча: бирюзовые бухты без массового туризма, руины античного Книдоса на стыке двух морей и атмосфера спокойной Эгейской Турции.',
+    highlights: [
+      'Скрытые бирюзовые пляжи полуострова Датча вдали от пакетных отелей',
+      'Античный порт Книдос на самом краю мыса',
+      'Реальные впечатления от дороги, цен и ритма жизни на полуострове',
+    ],
+    spots: [
+      { name: 'Гид по Датче', internalHref: '/dacha' },
+      { name: 'Лучшие пляжи', internalHref: '/beaches' },
+      { name: 'Античный Книдос', internalHref: '/ancient-cities' },
+    ],
+  },
+  {
+    id: 'ru-mira-marmaris',
+    youtubeId: 'XGEzQKrwM24',
+    locale: 'ru',
+    featured: false,
+    cityId: 'marmaris',
+    cityLabel: 'Мармарис',
+    title: 'Мармарис 2026: пляжи, цены, прогулки и достопримечательности',
+    channelName: 'Мира Мало',
+    channelUrl: 'https://www.youtube.com/watch?v=XGEzQKrwM24',
+    durationLabel: '43:38',
+    languageBadge: 'Русский',
+    uploadYear: '2026',
+    summary:
+      'Актуальный путеводитель по Мармарису и окрестностям: набережная, старый город и крепость, городские и загородные пляжи, цены сезона и лучшие прогулочные маршруты.',
+    highlights: [
+      'Актуальная обстановка и цены в Мармарисе',
+      'Прогулка по марине, крепости и пляжной полосе в сторону Ичмелера',
+      'Советы, какие районы и пляжи выбрать для отдыха',
+    ],
+    spots: [
+      { name: 'Гид по Мармарису', internalHref: '/marmaris' },
+      { name: 'Пляжи региона', internalHref: '/beaches' },
+      { name: 'Кайт и Акьяка рядом', internalHref: '/kitesurfing' },
+    ],
+  },
+  {
+    id: 'ru-instruktsiya-koycegiz',
+    youtubeId: 'BlxkFIMVemg',
+    locale: 'ru',
+    featured: false,
+    cityId: 'koycegiz',
+    cityLabel: 'Кёйджегиз',
+    title: 'Экзотический Кёйджегиз — тихий озерный курорт Турции (4K)',
+    channelName: 'Инструкция, которой не хватало!',
+    channelUrl: 'https://www.youtube.com/watch?v=BlxkFIMVemg',
+    durationLabel: '26:39',
+    languageBadge: 'Русский',
+    uploadYear: '2024',
+    summary:
+      'Спокойный 4K-обзор озерного города Кёйджегиз (статус Cittaslow): променад у пресноводного озера, реликтовые леса амбрового дерева, прогулочные катера и локальный колорит без толп.',
+    highlights: [
+      'Пресноводное озеро Кёйджегиз и набережная без туристической суеты',
+      'Выходы к термальным источникам Султание на лодке',
+      'Атмосферная 4K-съёмка улиц, кафе и природных зон вокруг города',
+    ],
+    spots: [
+      { name: 'Гид по Кёйджегизу', internalHref: '/koycegiz' },
+      { name: 'Термы Султание', internalHref: '/thermal-spa' },
+      { name: 'Природные парки', internalHref: '/nature-parks' },
+    ],
+  },
+  {
+    id: 'ru-vorona-dalyan',
+    youtubeId: 'QZjyjJkFDdY',
+    locale: 'ru',
+    featured: false,
+    cityId: 'dalyan',
+    cityLabel: 'Дальян',
+    title: 'Дальян: лодка по реке, ликийские гробницы, черепахи и голубые крабы',
+    channelName: 'Elena Vorona',
+    channelUrl: 'https://www.youtube.com/watch?v=QZjyjJkFDdY',
+    durationLabel: '41:06',
+    languageBadge: 'Русский',
+    uploadYear: '2026',
+    summary:
+      'Свежий подробный маршрут по Дальяну с таймкодами: прогулка на лодке через тростниковую дельту мимо скальных гробниц Кауноса, наблюдение за черепахами Caretta и выход на косу Изтузу.',
+    highlights: [
+      'Речной маршрут по дельте мимо ликийских гробниц в скалах',
+      'Черепахи Caretta-Caretta и песчаная коса Изтузу',
+      'Удобная разбивка с таймкодами по всем этапам поездки',
+    ],
+    spots: [
+      { name: 'Гид по Дальяну', internalHref: '/dalyan' },
+      { name: 'Пляж Изтузу', internalHref: '/beaches' },
+      { name: 'Грязевые ванны', internalHref: '/thermal-spa' },
+    ],
+  },
+  {
+    id: 'ru-sashalevi-gocek',
+    youtubeId: '2OQHKjd3828',
+    locale: 'ru',
+    featured: false,
+    cityId: 'gocek',
+    cityLabel: 'Гёджек',
+    title: 'Гёджек — яхтенный центр побережья: набережная, марины и цены',
+    channelName: 'sashalevi_live',
+    channelUrl: 'https://www.youtube.com/watch?v=2OQHKjd3828',
+    durationLabel: '18:50',
+    languageBadge: 'Русский',
+    uploadYear: '2025',
+    summary:
+      'Прогулка по самому камерному и респектабельному курорту залива Фетхие — Гёджеку: яхтенные марины, бульвар с ресторанами, пляжные выезды в окрестные бухты и актуальные цены.',
+    highlights: [
+      'Атмосфера набережной, марин и улочек Гёджека без высотных отелей',
+      'Обзор цен в кафе, на яхтенные прогулки и отдых в бухтах',
+      'Компактный 19-минутный формат для быстрого знакомства с курортом',
+    ],
+    spots: [
+      { name: 'Гид по Гёджеку', internalHref: '/gocek' },
+      { name: 'Яхтинг и марины', internalHref: '/yachting' },
+      { name: '12 островов Гёджека', internalHref: '/islands-bays' },
+    ],
+  },
+  {
+    id: 'ru-nezhny-fethiye',
+    youtubeId: 'Rx81USkwVyU',
+    locale: 'ru',
+    featured: false,
+    cityId: 'fethiye',
+    cityLabel: 'Фетхие',
+    title: 'Фетхие, Олюдениз и Ликийская тропа: большой самостоятельный обзор',
+    channelName: 'Нежный Travel',
+    channelUrl: 'https://www.youtube.com/watch?v=Rx81USkwVyU',
+    durationLabel: '1:03:46',
+    languageBadge: 'Русский',
+    uploadYear: '2025',
+    summary:
+      'Масштабный часовой путеводитель по агломерации Фетхие — Олюдениз: жильё и цены, прогулки по началу Ликийской тропы, Голубая лагуна, бухты и жизнь города без «всё включено».',
+    highlights: [
+      'Детальный разбор Олюдениза, Фетхие, жилья и реального бюджета',
+      'Видовые участки Ликийской тропы и дикие бухты',
+      'Практические ориентиры для самостоятельного путешествия',
+    ],
+    spots: [
+      { name: 'Гид по Фетхие', internalHref: '/fethiye' },
+      { name: 'Параглайдинг Бабадаг', internalHref: '/paragliding' },
+      { name: 'Атлас Ликийской тропы', internalHref: '/routes/trekking' },
+    ],
+  },
+  {
+    id: 'ru-nezhny-kas',
+    youtubeId: 'n54JQLz8Pmk',
+    locale: 'ru',
+    featured: false,
+    cityId: 'kas',
+    cityLabel: 'Каш',
+    title: 'Каш — секретный рай побережья: лучшие пляжи, яхты, дайвинг и Мейс',
+    channelName: 'Нежный Travel',
+    channelUrl: 'https://www.youtube.com/watch?v=n54JQLz8Pmk',
+    durationLabel: '1:02:07',
+    languageBadge: 'Русский',
+    uploadYear: '2025',
+    summary:
+      'Часовой фильм о самом богемном городке Ликийского побережья — Каше: бухты полуострова Чукурбаг, пляжи-платформы, дайвинг и яхты к Кекова, цены в ресторанах и паром на греческий Мейс.',
+    highlights: [
+      'Почему Каш больше похож на уютную Грецию, чем на типовые курорты',
+      'Обзор пляжей Каша, Капуташа, дайвинга и морских прогулок',
+      'Реальный бюджет на жильё, еду в кафе и активности на воде',
+    ],
+    spots: [
+      { name: 'Гид по Кашу', internalHref: '/kas' },
+      { name: 'Дайвинг и рыбалка', internalHref: '/diving-fishing' },
+      { name: 'Пляж Капуташ и бухты', internalHref: '/beaches' },
+    ],
+  },
 
   // ==========================================
   // ENGLISH (Verified Embeddable Travel Guides)
@@ -92,6 +276,8 @@ export const CURATED_VIDEOS: CuratedVideo[] = [
     youtubeId: 'XANTIaZp_aA',
     locale: 'en',
     featured: true,
+    cityId: 'dalaman',
+    cityLabel: 'Dalaman',
     title: 'DALAMAN, TURKEY (2026) | Best Things To Do In & Around Dalaman',
     channelName: 'Patrik Travel',
     channelUrl: 'https://www.youtube.com/watch?v=XANTIaZp_aA',
@@ -106,7 +292,7 @@ export const CURATED_VIDEOS: CuratedVideo[] = [
       'Clear 10-minute guide before picking up a rental car',
     ],
     spots: [
-      { name: 'Dalaman Hub Guide', internalHref: '/city-guide/dalaman' },
+      { name: 'Dalaman Hub Guide', internalHref: '/dalaman' },
       { name: 'Best Beaches Nearby', internalHref: '/beaches' },
       { name: 'Thermal & Mud Baths', internalHref: '/thermal-spa' },
     ],
@@ -116,6 +302,8 @@ export const CURATED_VIDEOS: CuratedVideo[] = [
     youtubeId: 'nhpzK3ujsto',
     locale: 'en',
     featured: false,
+    cityId: 'dalyan',
+    cityLabel: 'Dalyan',
     title: 'DALYAN TURKEY TRAVEL GUIDE (İztuzu Beach, Mud Baths, Kaunos) 4K',
     channelName: 'HolidayGoTV',
     channelUrl: 'https://www.youtube.com/watch?v=nhpzK3ujsto',
@@ -130,7 +318,7 @@ export const CURATED_VIDEOS: CuratedVideo[] = [
       'İztuzu Turtle Beach conservation overview',
     ],
     spots: [
-      { name: 'Dalyan City Guide', internalHref: '/city-guide/dalyan' },
+      { name: 'Dalyan City Guide', internalHref: '/dalyan' },
       { name: 'Thermal & Spa Guide', internalHref: '/thermal-spa' },
     ],
   },
@@ -139,6 +327,8 @@ export const CURATED_VIDEOS: CuratedVideo[] = [
     youtubeId: 'HdxrwA4KkB8',
     locale: 'en',
     featured: false,
+    cityId: 'kas',
+    cityLabel: 'Kaş & Ölüdeniz',
     title: 'KAŞ & ÖLÜDENİZ | Turkish Riviera — Turquoise Coast Guide',
     channelName: 'Reigne Or Shine',
     channelUrl: 'https://www.youtube.com/watch?v=HdxrwA4KkB8',
@@ -153,8 +343,8 @@ export const CURATED_VIDEOS: CuratedVideo[] = [
       'Real atmosphere and timing tips on the road',
     ],
     spots: [
-      { name: 'Kaş City Guide', internalHref: '/city-guide/kas' },
-      { name: 'Fethiye & Ölüdeniz', internalHref: '/city-guide/fethiye' },
+      { name: 'Kaş City Guide', internalHref: '/kas' },
+      { name: 'Fethiye & Ölüdeniz', internalHref: '/fethiye' },
     ],
   },
 
@@ -166,6 +356,8 @@ export const CURATED_VIDEOS: CuratedVideo[] = [
     youtubeId: 'ceADjJ6hX7o',
     locale: 'de',
     featured: true,
+    cityId: 'dalyan',
+    cityLabel: 'Dalyan & Göcek',
     title: 'Türkei Urlaub: Dalyan, Göcek, Marmaris, Akyaka, İztuzu & Basar',
     channelName: 'Mentventure',
     channelUrl: 'https://www.youtube.com/watch?v=ceADjJ6hX7o',
@@ -181,8 +373,8 @@ export const CURATED_VIDEOS: CuratedVideo[] = [
       'Ideal zur Planung individueller Tagesausflüge ab Dalaman',
     ],
     spots: [
-      { name: 'Dalyan Reiseführer', internalHref: '/city-guide/dalyan' },
-      { name: 'Göcek & Marinas', internalHref: '/city-guide/gocek' },
+      { name: 'Dalyan Reiseführer', internalHref: '/dalyan' },
+      { name: 'Göcek & Marinas', internalHref: '/gocek' },
       { name: 'Basare & Märkte', internalHref: '/markets-crafts' },
     ],
   },
@@ -191,6 +383,8 @@ export const CURATED_VIDEOS: CuratedVideo[] = [
     youtubeId: '9UAix8szUik',
     locale: 'de',
     featured: false,
+    cityId: 'fethiye',
+    cityLabel: 'Fethiye',
     title: 'Fethiye Vlog: Die schönsten Buchten & Eindrücke an der Lykischen Küste',
     channelName: 'Imsem Diary',
     channelUrl: 'https://www.youtube.com/watch?v=9UAix8szUik',
@@ -205,7 +399,7 @@ export const CURATED_VIDEOS: CuratedVideo[] = [
       'Kompakter Überblick in 18 Minuten auf Deutsch',
     ],
     spots: [
-      { name: 'Fethiye Stadtguide', internalHref: '/city-guide/fethiye' },
+      { name: 'Fethiye Stadtguide', internalHref: '/fethiye' },
       { name: 'Strände der Region', internalHref: '/beaches' },
     ],
   },
@@ -218,6 +412,8 @@ export const CURATED_VIDEOS: CuratedVideo[] = [
     youtubeId: 'khd3pKii_Zk',
     locale: 'tr',
     featured: true,
+    cityId: 'dalaman',
+    cityLabel: 'Dalaman',
     title: 'Dalaman Hakkında Tüm Bilgiler: Yaşam ve Gezi Rehberi',
     channelName: 'Gezginle Keşfet',
     channelUrl: 'https://www.youtube.com/watch?v=khd3pKii_Zk',
@@ -233,7 +429,7 @@ export const CURATED_VIDEOS: CuratedVideo[] = [
       'Bölgeye ilk kez gelecekler için 31 dakikalık detaylı keşif',
     ],
     spots: [
-      { name: 'Dalaman Şehir Rehberi', internalHref: '/city-guide/dalaman' },
+      { name: 'Dalaman Şehir Rehberi', internalHref: '/dalaman' },
       { name: 'Bölge Plajları', internalHref: '/beaches' },
     ],
   },
@@ -242,6 +438,8 @@ export const CURATED_VIDEOS: CuratedVideo[] = [
     youtubeId: 'D2uELFthD5Q',
     locale: 'tr',
     featured: false,
+    cityId: 'gocek',
+    cityLabel: 'Göcek & Dalyan',
     title: 'Göcek, İnlice, Dalyan, Köyceğiz Gezi Rehberi (Vlog)',
     channelName: 'Kendine Bir Yolcu ®',
     channelUrl: 'https://www.youtube.com/watch?v=D2uELFthD5Q',
@@ -256,8 +454,8 @@ export const CURATED_VIDEOS: CuratedVideo[] = [
       'Araba ile günübirlik kıyı turu ilhamı',
     ],
     spots: [
-      { name: 'Göcek Rehberi', internalHref: '/city-guide/gocek' },
-      { name: 'Dalyan Rehberi', internalHref: '/city-guide/dalyan' },
+      { name: 'Göcek Rehberi', internalHref: '/gocek' },
+      { name: 'Dalyan Rehberi', internalHref: '/dalyan' },
       { name: 'Doğa ve Milli Parklar', internalHref: '/nature-parks' },
     ],
   },
@@ -268,4 +466,11 @@ export function getVideosForLocale(locale: string): CuratedVideo[] {
     locale === 'ru' || locale === 'en' || locale === 'de' || locale === 'tr' ? locale : 'en';
   const matches = CURATED_VIDEOS.filter((v) => v.locale === activeLocale);
   return matches.length > 0 ? matches : CURATED_VIDEOS.filter((v) => v.locale === 'en');
+}
+
+export function getVideoForCity(locale: string, cityId: string): CuratedVideo | undefined {
+  const activeLocale: LocaleCode =
+    locale === 'ru' || locale === 'en' || locale === 'de' || locale === 'tr' ? locale : 'en';
+  const slug = cityId.toLowerCase();
+  return CURATED_VIDEOS.find((v) => v.locale === activeLocale && v.cityId === slug);
 }

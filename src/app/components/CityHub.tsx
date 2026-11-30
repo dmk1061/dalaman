@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { FaUmbrellaBeach, FaHistory, FaBus, FaChevronRight, FaPlaneArrival, FaSun, FaHeart, FaHome, FaCompass } from 'react-icons/fa';
 import { ALL_SATELLITES, type LocaleCode } from '@/lib/resorts-data';
+import { CityVideoCard } from './VideoShowcaseSection';
 
 import ru from '@/dictionaries/ru.json';
 import en from '@/dictionaries/en.json';
@@ -413,6 +414,11 @@ const CityHub = ({ location, locationName, info, beaches, images = [], locale = 
                             </div>
                         </div>
                     )}
+
+                    {/* City Video Guide */}
+                    <div className="mt-12">
+                        <CityVideoCard locale={activeLoc} cityId={location} />
+                    </div>
 
                     {/* Compare all resorts CTA strip */}
                     <div className="mt-12 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/70 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
