@@ -327,7 +327,7 @@ const PILOT_UI: Record<
 };
 
 const ACCESS_BADGE_CLASS: Record<ResourceAccessType, string> = {
-  official: 'bg-slate-900 text-sky-300',
+  official: 'bg-sky-100 text-sky-900 border border-sky-200',
   free: 'bg-emerald-100 text-emerald-900',
   freemium: 'bg-sky-100 text-sky-900',
   paid: 'bg-amber-100 text-amber-900',
@@ -466,7 +466,7 @@ export default function YachtingPilotHub({ locale }: YachtingPilotHubProps) {
                 onClick={() => setResourceCat(tab.id)}
                 className={`px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-2 border transition-all ${
                   active
-                    ? 'bg-slate-900 border-slate-900 text-white shadow'
+                    ? 'bg-sky-600 border-sky-600 text-white shadow'
                     : 'bg-white border-slate-200 text-slate-700 hover:border-sky-400'
                 }`}
               >
@@ -668,14 +668,14 @@ export default function YachtingPilotHub({ locale }: YachtingPilotHubProps) {
         </div>
 
         {/* Progress Card & Group Filter */}
-        <div className="rounded-3xl bg-slate-900 text-white p-5 space-y-4">
+        <div className="rounded-3xl bg-gradient-to-br from-emerald-50/90 via-white to-sky-50/70 border border-emerald-200/80 text-slate-900 shadow-sm p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-300">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-800">
               {ui.progressLabel} {checkedCount} / {totalCheckIn} ({progressPct}%)
             </span>
-            <div className="w-full sm:w-64 h-2.5 rounded-full bg-slate-800 overflow-hidden">
+            <div className="w-full sm:w-64 h-2.5 rounded-full bg-slate-200 overflow-hidden">
               <div
-                className="h-full bg-emerald-500 transition-all duration-300"
+                className="h-full bg-emerald-600 transition-all duration-300"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -685,10 +685,10 @@ export default function YachtingPilotHub({ locale }: YachtingPilotHubProps) {
             <button
               type="button"
               onClick={() => setCheckInGroup('all')}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-colors ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition-colors ${
                 checkInGroup === 'all'
-                  ? 'bg-emerald-500 text-white shadow'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                  ? 'bg-emerald-600 border-emerald-600 text-white shadow-sm'
+                  : 'bg-white border-slate-200 text-slate-700 hover:border-emerald-300'
               }`}
             >
               {ui.allGroupsBtn}
@@ -700,10 +700,10 @@ export default function YachtingPilotHub({ locale }: YachtingPilotHubProps) {
                   key={grp}
                   type="button"
                   onClick={() => setCheckInGroup(grp)}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5 transition-colors ${
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-extrabold border inline-flex items-center gap-1.5 transition-colors ${
                     active
-                      ? 'bg-emerald-500 text-white shadow'
-                      : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                      ? 'bg-emerald-600 border-emerald-600 text-white shadow-sm'
+                      : 'bg-white border-slate-200 text-slate-700 hover:border-emerald-300'
                   }`}
                 >
                   {GROUP_ICONS[grp]}
@@ -762,15 +762,15 @@ export default function YachtingPilotHub({ locale }: YachtingPilotHubProps) {
 
       {/* Cross-links & Bottom Reminder */}
       <section className="space-y-4">
-        <div className="rounded-3xl bg-slate-900 text-white p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div className="rounded-3xl bg-gradient-to-br from-sky-50/90 via-white to-cyan-50/70 border border-sky-200/80 text-slate-900 shadow-sm p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-1.5 max-w-xl">
-            <h3 className="text-lg font-extrabold text-sky-300">{ui.crossNavTitle}</h3>
-            <p className="text-xs sm:text-sm text-slate-300">{ui.crossNavDesc}</p>
+            <h3 className="text-lg font-extrabold text-sky-900">{ui.crossNavTitle}</h3>
+            <p className="text-xs sm:text-sm text-slate-600">{ui.crossNavDesc}</p>
           </div>
           <div className="flex flex-wrap gap-2.5">
             <Link
               href={`/${locale}/yachting/fleet`}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold transition-colors shadow-sm"
             >
               <FaShip size={12} />
               <span>{ui.fleetCta}</span>
@@ -778,9 +778,9 @@ export default function YachtingPilotHub({ locale }: YachtingPilotHubProps) {
             </Link>
             <Link
               href={`/${locale}/yachting`}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-extrabold transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-sky-50 border border-sky-200 text-slate-800 text-xs font-extrabold transition-colors"
             >
-              <FaCompass size={12} className="text-cyan-300" />
+              <FaCompass size={12} className="text-cyan-600" />
               <span>{ui.hubCta}</span>
             </Link>
           </div>

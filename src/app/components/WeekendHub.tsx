@@ -705,7 +705,7 @@ export default function WeekendHub({ locale = 'ru' }: { locale?: string }) {
                         return (
                             <div key={evIdx} className="relative group bg-white rounded-2xl p-6 shadow-md border border-slate-100 hover:shadow-xl transition-all">
                                 {/* Timeline Bullet Icon */}
-                                <div className="absolute -left-[35px] md:-left-[49px] top-5 w-8 h-8 rounded-full bg-slate-900 text-emerald-400 flex items-center justify-center text-xs shadow-lg border-2 border-white group-hover:scale-110 transition-transform">
+                                <div className="absolute -left-[35px] md:-left-[49px] top-5 w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs shadow-md border-2 border-white group-hover:scale-110 transition-transform">
                                     {ev.iconType === 'food' ? <FaUtensils /> : ev.iconType === 'hotel' ? <FaBed /> : ev.iconType === 'activity' ? <FaClock /> : <FaCamera />}
                                 </div>
 
@@ -755,16 +755,16 @@ export default function WeekendHub({ locale = 'ru' }: { locale?: string }) {
             </div>
 
             {/* Inflation Shield & Budget Banner */}
-            <div className="bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 rounded-[2.5rem] p-6 md:p-8 text-white mb-12 shadow-xl border border-emerald-500/30">
+            <div className="bg-gradient-to-r from-emerald-50 via-white to-teal-50 rounded-[2.5rem] p-6 md:p-8 text-slate-900 mb-12 shadow-sm border border-emerald-200/80">
                 <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
-                    <div className="p-4 rounded-2xl bg-emerald-500/20 text-emerald-400 text-3xl flex-shrink-0">
+                    <div className="p-4 rounded-2xl bg-emerald-100 border border-emerald-200 text-emerald-700 text-3xl flex-shrink-0">
                         <FaShieldAlt />
                     </div>
                     <div className="space-y-2">
-                        <h3 className="font-black text-lg md:text-xl uppercase italic tracking-wide text-emerald-300">
+                        <h3 className="font-black text-lg md:text-xl uppercase italic tracking-wide text-emerald-900">
                             {t.inflationShieldTitle}
                         </h3>
-                        <p className="text-slate-200/90 text-xs md:text-sm leading-relaxed font-medium">
+                        <p className="text-slate-600 text-xs md:text-sm leading-relaxed font-medium">
                             {t.inflationShieldDesc}
                         </p>
                     </div>
@@ -786,7 +786,7 @@ export default function WeekendHub({ locale = 'ru' }: { locale?: string }) {
                             onClick={() => setSelectedCategory(tab.id)}
                             className={`px-4 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-2 ${
                                 selectedCategory === tab.id
-                                    ? 'bg-slate-900 text-white shadow-lg shadow-slate-900/20 scale-105'
+                                    ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20 scale-105'
                                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                             }`}
                         >
@@ -809,7 +809,7 @@ export default function WeekendHub({ locale = 'ru' }: { locale?: string }) {
                             onClick={() => setActiveTab(item.id)}
                             className={`cursor-pointer rounded-3xl overflow-hidden transition-all duration-300 border flex flex-col justify-between ${
                                 isSelected
-                                    ? 'bg-slate-900 text-white border-emerald-500 shadow-2xl scale-105 ring-4 ring-emerald-500/20'
+                                    ? 'bg-emerald-50/70 text-slate-900 border-emerald-500 shadow-lg scale-105 ring-4 ring-emerald-500/20'
                                     : 'bg-white text-slate-800 border-slate-200/80 hover:shadow-xl hover:border-slate-300'
                             }`}
                         >
@@ -828,11 +828,11 @@ export default function WeekendHub({ locale = 'ru' }: { locale?: string }) {
                                 </span>
                             </div>
                             <div className="p-5 flex-grow flex flex-col justify-between space-y-3">
-                                <h4 className="font-black text-sm uppercase leading-snug">
+                                <h4 className="font-black text-sm uppercase leading-snug text-slate-900">
                                     {itemTitle}
                                 </h4>
-                                <div className="pt-3 border-t border-slate-700/30 flex items-center justify-between text-xs font-bold">
-                                    <span className={isSelected ? 'text-emerald-400' : 'text-emerald-600'}>
+                                <div className={`pt-3 border-t flex items-center justify-between text-xs font-bold ${isSelected ? 'border-emerald-200' : 'border-slate-100'}`}>
+                                    <span className={isSelected ? 'text-emerald-700' : 'text-emerald-600'}>
                                         {item.budgetEur}
                                     </span>
                                     <span className={`text-[10px] px-2 py-0.5 rounded uppercase font-black ${isSelected ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}`}>
@@ -918,7 +918,7 @@ export default function WeekendHub({ locale = 'ru' }: { locale?: string }) {
                     <div className="mt-10 pt-8 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
                         <Link
                             href={`/${locale}/routes/trekking`}
-                            className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-slate-900 text-white font-black text-xs uppercase tracking-widest hover:bg-slate-800 transition-all text-center flex items-center justify-center gap-2 shadow-lg"
+                            className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-cyan-600 text-white font-black text-xs uppercase tracking-widest hover:bg-cyan-700 transition-all text-center flex items-center justify-center gap-2 shadow-lg shadow-cyan-600/20"
                         >
                             🥾 Переключаться на треккинговые тропы →
                         </Link>

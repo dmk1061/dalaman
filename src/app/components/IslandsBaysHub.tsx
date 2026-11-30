@@ -281,31 +281,27 @@ export default function IslandsBaysHub({ locale }: IslandsBaysHubProps) {
                 }}
                 className={`text-left p-4 rounded-2xl border transition-all ${
                   isActive
-                    ? 'bg-cyan-950 text-white border-cyan-700 shadow-lg shadow-cyan-900/15'
+                    ? 'bg-cyan-50 text-slate-900 border-cyan-500 shadow-sm ring-2 ring-cyan-500/20'
                     : 'bg-white text-slate-800 border-slate-200 hover:border-cyan-300 hover:shadow-sm'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-1.5">
                   <span
                     className={`px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-wider ${
-                      isActive ? 'bg-cyan-500 text-white' : 'bg-cyan-50 text-cyan-800'
+                      isActive ? 'bg-cyan-600 text-white' : 'bg-cyan-50 text-cyan-800'
                     }`}
                   >
                     {zone.code}
                   </span>
                   <FaMapMarkedAlt
                     size={13}
-                    className={isActive ? 'text-cyan-300' : 'text-slate-400'}
+                    className={isActive ? 'text-cyan-600' : 'text-slate-400'}
                   />
                 </div>
-                <h3 className="text-sm font-extrabold leading-snug mb-1">
+                <h3 className="text-sm font-extrabold leading-snug mb-1 text-slate-900">
                   {zone.title[locale]}
                 </h3>
-                <p
-                  className={`text-xs leading-relaxed ${
-                    isActive ? 'text-cyan-100/90' : 'text-slate-500'
-                  }`}
-                >
+                <p className="text-xs leading-relaxed text-slate-600">
                   {zone.subtitle[locale]}
                 </p>
               </button>
@@ -355,7 +351,7 @@ export default function IslandsBaysHub({ locale }: IslandsBaysHubProps) {
                 onClick={() => setProfileFilter(id)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-extrabold border transition-colors ${
                   profileFilter === id
-                    ? 'bg-slate-900 border-slate-900 text-white shadow-sm'
+                    ? 'bg-cyan-600 border-cyan-600 text-white shadow-sm'
                     : 'bg-white border-slate-200 text-slate-700 hover:border-cyan-300'
                 }`}
               >
@@ -465,7 +461,7 @@ export default function IslandsBaysHub({ locale }: IslandsBaysHubProps) {
                   </a>
                   <Link
                     href={`/${locale}/articles/${profile.articleSlug}`}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold transition-colors"
                   >
                     <span>{ui.readGuide}</span>
                     <FaArrowRight size={10} />
@@ -493,9 +489,9 @@ export default function IslandsBaysHub({ locale }: IslandsBaysHubProps) {
         </div>
 
         <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-          <div className="px-6 py-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-4">
+          <div className="px-6 py-4 bg-cyan-50 border-b border-cyan-200/80 text-slate-900 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-2.5 text-sm font-extrabold">
-              <FaUsers className="text-cyan-400" size={16} />
+              <FaUsers className="text-cyan-600" size={16} />
               <span>{ui.partyLabel}</span>
               <span className="px-2.5 py-0.5 rounded-lg bg-cyan-600 text-white">
                 {partySize} {ui.paxUnit}
@@ -508,10 +504,10 @@ export default function IslandsBaysHub({ locale }: IslandsBaysHubProps) {
                   key={num}
                   type="button"
                   onClick={() => setPartySize(num)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition-colors ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-colors ${
                     partySize === num
-                      ? 'bg-cyan-500 text-white shadow'
-                      : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                      ? 'bg-cyan-600 border-cyan-600 text-white shadow-xs'
+                      : 'bg-white border-slate-200 text-slate-700 hover:border-cyan-400'
                   }`}
                 >
                   {num} {ui.paxUnit}
@@ -552,7 +548,7 @@ export default function IslandsBaysHub({ locale }: IslandsBaysHubProps) {
                 >
                   <div className="space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="px-2.5 py-0.5 rounded-full bg-slate-900 text-cyan-300 text-[10px] font-extrabold tracking-wider">
+                      <span className="px-2.5 py-0.5 rounded-full bg-cyan-50 border border-cyan-200 text-cyan-800 text-[10px] font-extrabold tracking-wider">
                         {tier.badge[locale]}
                       </span>
                       {recommended && (

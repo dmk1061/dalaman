@@ -146,11 +146,11 @@ export default function TrailDetailClient({
     <div className="space-y-10">
       {/* 1. Magazine Top Spread: TREK ESSENTIALS Box + Hero Photo */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        {/* Left: Razzetti-style TREK ESSENTIALS Card */}
-        <div className="lg:col-span-6 bg-white rounded-2xl border-2 border-slate-900 shadow-sm overflow-hidden flex flex-col justify-between">
+        {/* Left: TREK ESSENTIALS Card */}
+        <div className="lg:col-span-6 bg-white rounded-2xl border border-cyan-200/80 shadow-sm overflow-hidden flex flex-col justify-between">
           <div>
-            <div className="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between gap-3">
-              <span className="text-xs font-extrabold uppercase tracking-widest text-cyan-300">
+            <div className="bg-gradient-to-r from-cyan-50 to-sky-50 border-b border-cyan-200/80 text-slate-900 px-5 py-3.5 flex items-center justify-between gap-3">
+              <span className="text-xs font-extrabold uppercase tracking-widest text-cyan-800">
                 {guide.essentialsTitle}
               </span>
               <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-600 text-white">
@@ -280,7 +280,7 @@ export default function TrailDetailClient({
               >
                 <span
                   className={`w-4 h-4 rounded-full text-[10px] inline-flex items-center justify-center font-extrabold ${
-                    isSelected ? 'bg-white text-cyan-700' : 'bg-slate-900 text-white'
+                    isSelected ? 'bg-white text-cyan-700' : 'bg-cyan-100 text-cyan-900'
                   }`}
                 >
                   {idx + 1}
@@ -347,13 +347,13 @@ export default function TrailDetailClient({
           </div>
         </div>
 
-        {/* Right Column: Razzetti Boxed Callout (PACE) & Mini Photo Gallery */}
+        {/* Right Column: Boxed Callout (PACE) & Mini Photo Gallery */}
         <aside className="lg:col-span-4 space-y-5">
-          <div className="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 border border-slate-800 shadow-lg">
-            <div className="flex items-center gap-2 text-cyan-300 text-xs font-extrabold uppercase tracking-widest mb-2.5">
-              <FaExclamationCircle /> {guide.paceBoxTitle}
+          <div className="bg-gradient-to-br from-cyan-50/90 via-white to-sky-50/80 text-slate-900 rounded-2xl p-5 sm:p-6 border border-cyan-200/80 shadow-sm">
+            <div className="flex items-center gap-2 text-cyan-800 text-xs font-extrabold uppercase tracking-widest mb-2.5">
+              <FaExclamationCircle className="text-cyan-600" /> {guide.paceBoxTitle}
             </div>
-            <p className="text-sm text-slate-200 leading-relaxed font-medium">
+            <p className="text-sm text-slate-700 leading-relaxed font-medium">
               {guide.paceBoxBody}
             </p>
           </div>
@@ -428,7 +428,7 @@ export default function TrailDetailClient({
           </h2>
           <Link
             href={`/${locale}/routes/trekking`}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold transition-colors"
           >
             <FaArrowLeft size={10} /> {guide.backToAtlas}
           </Link>

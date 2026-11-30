@@ -576,9 +576,9 @@ export const PARENT_PHRASES: ParentPhrase[] = [
       tr: 'En yakın nöbetçi eczane nerede?',
     },
     context: {
-      ru: 'После 19:00 и по воскресеньям работает только 1 дежурная аптека на район (см. /pharmacies)',
-      en: 'After 19:00 and on Sundays only designated duty pharmacies stay open (see /pharmacies)',
-      de: 'Ab 19:00 Uhr und sonntags hat nur die Notdienst-Apotheke offen (siehe /pharmacies)',
+      ru: 'После 19:00 и по воскресеньям работает только 1 дежурная аптека на район (см. «Полезные контакты → Дежурные аптеки»)',
+      en: 'After 19:00 and on Sundays only designated duty pharmacies stay open (see Useful Contacts → Duty Pharmacies)',
+      de: 'Ab 19:00 Uhr und sonntags hat nur die Notdienst-Apotheke offen (siehe Nützliche Kontakte → Notapotheken)',
       tr: 'Akşam 19:00 sonrası ve Pazar günleri sadece Nöbetçi Eczaneler açıktır',
     },
   },
@@ -645,7 +645,7 @@ export const PARENT_RULES_2026: ParentRule2026[] = [
       de: 'Einheitliche türkische Notrufnummer für Rettung/Polizei: 112.',
       tr: 'Acil ambulans, polis ve sahil güvenlik için tek numara: 112.',
     },
-    linkHref: '/pharmacies',
+    linkHref: '/articles/useful-contacts#duty-pharmacies',
     linkLabel: {
       ru: 'Найти дежурные аптеки 24/7 →',
       en: 'Find 24/7 duty pharmacies →',

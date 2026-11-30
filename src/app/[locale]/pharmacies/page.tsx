@@ -1,27 +1,17 @@
-import ServiceLandingPage, { generateServiceMetadata } from "@/app/components/ServiceLandingPage";
-import type { Metadata } from "next";
-import React from "react";
-
-export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
-    return generateServiceMetadata("pharmacies", params.locale, "/pharmacies");
-}
-
-const ServiceRoutePage = ({ params }: { params: { locale: string } }) => {
-    return (
-        <ServiceLandingPage
-            serviceKey="pharmacies"
-            locale={params.locale}
-        />
-    );
-};
+import { permanentRedirect } from 'next/navigation';
 
 export async function generateStaticParams() {
-    return [
-        { locale: 'en' },
-        { locale: 'ru' },
-        { locale: 'de' },
-        { locale: 'tr' }
-    ];
+  return [{ locale: 'en' }, { locale: 'ru' }, { locale: 'de' }, { locale: 'tr' }];
 }
 
-export default ServiceRoutePage;
+export default function PharmaciesRedirectPage({ params }: { params: { locale: string } }) {
+  const activeLocale =
+    params.locale === 'ru' ||
+    params.locale === 'en' ||
+    params.locale === 'de' ||
+    params.locale === 'tr'
+      ? params.locale
+      : 'en';
+
+  permanentRedirect(`/${activeLocale}/articles/useful-contacts#duty-pharmacies`);
+}

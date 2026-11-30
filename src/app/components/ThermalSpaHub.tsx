@@ -573,7 +573,7 @@ function getRuleHeaderClass(tone: ThermalSafetyRule['tone']): string {
       return 'bg-rose-700 text-white';
     case 'slate':
     default:
-      return 'bg-slate-900 text-white';
+      return 'bg-amber-700 text-white';
   }
 }
 
@@ -871,7 +871,7 @@ export default function ThermalSpaHub({ locale }: { locale: string }) {
             }}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors border self-start md:self-auto ${
               activeRegionId === 'all'
-                ? 'bg-slate-900 text-amber-300 border-slate-900'
+                ? 'bg-amber-600 text-white border-amber-600 shadow-sm'
                 : 'bg-white text-slate-700 border-slate-200 hover:border-amber-400'
             }`}
           >
@@ -893,32 +893,24 @@ export default function ThermalSpaHub({ locale }: { locale: string }) {
                 }}
                 className={`text-left p-3.5 rounded-2xl border transition-all flex items-center justify-between gap-2.5 ${
                   isSelected
-                    ? 'bg-slate-900 text-white border-slate-900 shadow-md'
+                    ? 'bg-amber-50 text-slate-900 border-amber-500 shadow-sm ring-2 ring-amber-500/20'
                     : 'bg-white text-slate-800 border-slate-200/80 hover:border-amber-400 shadow-xs'
                 }`}
               >
                 <div className="min-w-0">
-                  <span
-                    className={`block text-[10px] font-extrabold uppercase tracking-wider truncate ${
-                      isSelected ? 'text-amber-300' : 'text-amber-700'
-                    }`}
-                  >
+                  <span className="block text-[10px] font-extrabold uppercase tracking-wider truncate text-amber-700">
                     {preset.code}
                   </span>
-                  <span className="block text-xs sm:text-sm font-extrabold truncate mt-0.5">
+                  <span className="block text-xs sm:text-sm font-extrabold truncate mt-0.5 text-slate-900">
                     {preset.title[activeLocale]}
                   </span>
-                  <span
-                    className={`block text-[10px] truncate mt-0.5 ${
-                      isSelected ? 'text-slate-300' : 'text-slate-500'
-                    }`}
-                  >
+                  <span className="block text-[10px] truncate mt-0.5 text-slate-500">
                     {preset.subtitle[activeLocale]}
                   </span>
                 </div>
                 <span
                   className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 ${
-                    isSelected ? 'bg-amber-500 text-slate-950' : 'bg-amber-50 text-amber-700'
+                    isSelected ? 'bg-amber-600 text-white' : 'bg-amber-50 text-amber-700'
                   }`}
                 >
                   <FaHotTub size={14} />
@@ -961,7 +953,7 @@ export default function ThermalSpaHub({ locale }: { locale: string }) {
                 onClick={() => setSpringFilter(fid)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition-colors ${
                   springFilter === fid
-                    ? 'bg-slate-900 text-amber-300'
+                    ? 'bg-amber-600 text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -1099,23 +1091,23 @@ export default function ThermalSpaHub({ locale }: { locale: string }) {
         </div>
 
         {/* Interactive Sultaniye & Dalyan Boat-Crowd Wave SVG */}
-        <div className="bg-slate-900 text-white rounded-3xl p-6 md:p-8 border border-slate-800 shadow-lg grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="bg-gradient-to-br from-amber-50/90 via-white to-orange-50/70 text-slate-900 rounded-3xl p-6 md:p-8 border border-amber-200/80 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-6 space-y-4">
             <div>
-              <h3 className="text-lg md:text-xl font-extrabold text-white flex items-center gap-2">
-                <FaClock className="text-amber-400" /> {t.crowdTitle}
+              <h3 className="text-lg md:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                <FaClock className="text-amber-600" /> {t.crowdTitle}
               </h3>
-              <p className="text-xs sm:text-sm text-slate-300 font-medium mt-1">
+              <p className="text-xs sm:text-sm text-slate-600 font-medium mt-1">
                 {t.crowdSubtitle}
               </p>
             </div>
 
             <div className="flex flex-wrap gap-3 text-[11px] font-bold">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" /> {t.crowdLowBadge}
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                <span className="w-2 h-2 rounded-full bg-emerald-600" /> {t.crowdLowBadge}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">
-                <span className="w-2 h-2 rounded-full bg-rose-400" /> {t.crowdPeakBadge}
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200">
+                <span className="w-2 h-2 rounded-full bg-rose-600" /> {t.crowdPeakBadge}
               </span>
             </div>
 
@@ -1135,10 +1127,10 @@ export default function ThermalSpaHub({ locale }: { locale: string }) {
                       y1={gy}
                       x2="515"
                       y2={gy}
-                      stroke="rgba(148,163,184,0.2)"
+                      stroke="rgba(148,163,184,0.35)"
                       strokeDasharray={pct === 0 ? undefined : '4 4'}
                     />
-                    <text x="6" y={gy + 4} fill="#94a3b8" fontSize="10" fontWeight="700">
+                    <text x="6" y={gy + 4} fill="#64748b" fontSize="10" fontWeight="700">
                       {pct}%
                     </text>
                   </g>
@@ -1172,15 +1164,15 @@ export default function ThermalSpaHub({ locale }: { locale: string }) {
                       height={barH}
                       rx="10"
                       fill={barFill}
-                      opacity={isSelected ? 1 : 0.65}
-                      stroke={isSelected ? '#ffffff' : 'transparent'}
-                      strokeWidth={isSelected ? 2.5 : 0}
+                      opacity={isSelected ? 1 : 0.72}
+                      stroke={isSelected ? '#0f172a' : 'transparent'}
+                      strokeWidth={isSelected ? 2 : 0}
                     />
                     <text
                       x={x + barWidth / 2}
                       y={y - 8}
                       textAnchor="middle"
-                      fill={isSelected ? '#fde047' : '#e2e8f0'}
+                      fill={isSelected ? '#92400e' : '#334155'}
                       fontSize="11"
                       fontWeight="800"
                     >
@@ -1190,7 +1182,7 @@ export default function ThermalSpaHub({ locale }: { locale: string }) {
                       x={x + barWidth / 2}
                       y="198"
                       textAnchor="middle"
-                      fill={isSelected ? '#fbbf24' : '#cbd5e1'}
+                      fill={isSelected ? '#b45309' : '#475569'}
                       fontSize="11"
                       fontWeight="800"
                     >
@@ -1200,48 +1192,48 @@ export default function ThermalSpaHub({ locale }: { locale: string }) {
                 );
               })}
             </svg>
-            <span className="block text-[11px] text-slate-400 font-semibold">
+            <span className="block text-[11px] text-slate-500 font-semibold">
               {t.crowdClickHint}
             </span>
           </div>
 
-          <div className="lg:col-span-6 bg-slate-800/80 rounded-2xl p-5 md:p-6 border border-slate-700/80 space-y-4">
+          <div className="lg:col-span-6 bg-white rounded-2xl p-5 md:p-6 border border-amber-200/80 shadow-xs space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
                 <span className="px-3 py-1 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold">
                   {activeCrowdSlot.timeLabel}
                 </span>
-                <h4 className="text-base md:text-lg font-extrabold text-white">
+                <h4 className="text-base md:text-lg font-extrabold text-slate-900">
                   {activeCrowdSlot.name[activeLocale]}
                 </h4>
               </div>
-              <span className="text-xs font-extrabold text-amber-300">
+              <span className="text-xs font-extrabold text-amber-600">
                 {'★'.repeat(activeCrowdSlot.quietScore)}
                 {'☆'.repeat(5 - activeCrowdSlot.quietScore)}
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="bg-slate-900/75 rounded-xl p-3 border border-slate-700/60">
-                <span className="text-[10px] font-bold uppercase text-slate-400 block">
+              <div className="bg-slate-50 rounded-xl p-3 border border-slate-200">
+                <span className="text-[10px] font-bold uppercase text-slate-500 block">
                   {t.crowdTempFeelLabel}
                 </span>
-                <span className="text-slate-100 font-semibold mt-0.5 block">
+                <span className="text-slate-900 font-semibold mt-0.5 block">
                   {activeCrowdSlot.tempFeel[activeLocale]}
                 </span>
               </div>
-              <div className="bg-slate-900/75 rounded-xl p-3 border border-slate-700/60">
-                <span className="text-[10px] font-bold uppercase text-slate-400 block">
+              <div className="bg-slate-50 rounded-xl p-3 border border-slate-200">
+                <span className="text-[10px] font-bold uppercase text-slate-500 block">
                   {t.crowdBoatLabel}
                 </span>
-                <span className="text-amber-300 font-bold mt-0.5 block">
+                <span className="text-amber-800 font-bold mt-0.5 block">
                   {activeCrowdSlot.boatTraffic[activeLocale]}
                 </span>
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-medium">
-              <strong className="text-amber-300">{t.crowdTipLabel}</strong>{' '}
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+              <strong className="text-amber-800">{t.crowdTipLabel}</strong>{' '}
               {activeCrowdSlot.insiderTip[activeLocale]}
             </p>
           </div>
@@ -1264,8 +1256,8 @@ export default function ThermalSpaHub({ locale }: { locale: string }) {
 
         <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           {/* Left: 5-Stage Interactive Hammam Dome Walkthrough */}
-          <div className="lg:col-span-6 p-6 md:p-7 bg-slate-900 text-white flex flex-col justify-between space-y-5">
-            <div className="relative h-44 sm:h-48 rounded-2xl overflow-hidden border border-slate-700/80">
+          <div className="lg:col-span-6 p-6 md:p-7 bg-gradient-to-br from-cyan-50/80 via-white to-amber-50/70 border-b lg:border-b-0 lg:border-r border-slate-200/80 text-slate-900 flex flex-col justify-between space-y-5">
+            <div className="relative h-44 sm:h-48 rounded-2xl overflow-hidden border border-slate-200">
               <img
                 src="/images/thermal-spa/hammam-dome.jpg"
                 alt={t.ritualStageImgAlt}
@@ -1294,8 +1286,8 @@ export default function ThermalSpaHub({ locale }: { locale: string }) {
                     onClick={() => setActiveStage(st.step)}
                     className={`py-2 px-1.5 rounded-xl border text-center transition-colors ${
                       isSel
-                        ? 'bg-cyan-500 text-slate-950 border-cyan-400 font-extrabold'
-                        : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:border-cyan-400 font-bold'
+                        ? 'bg-cyan-600 text-white border-cyan-600 font-extrabold shadow-xs'
+                        : 'bg-white text-slate-700 border-slate-200 hover:border-cyan-400 font-bold'
                     }`}
                   >
                     <span className="block text-[10px]">{st.step}.</span>
@@ -1307,15 +1299,15 @@ export default function ThermalSpaHub({ locale }: { locale: string }) {
               })}
             </div>
 
-            <div className="bg-slate-800/75 rounded-2xl p-4 border border-slate-700/80 space-y-2.5">
-              <h3 className="text-base sm:text-lg font-extrabold text-white">
+            <div className="bg-white rounded-2xl p-4 border border-cyan-200/80 shadow-xs space-y-2.5">
+              <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
                 {currentStageObj.title[activeLocale]}
               </h3>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-medium">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
                 {currentStageObj.summary[activeLocale]}
               </p>
-              <div className="pt-2 border-t border-slate-700/70 text-xs text-amber-300 font-semibold">
-                <strong className="uppercase text-[10px] tracking-wider block text-amber-400 mb-0.5">
+              <div className="pt-2 border-t border-slate-100 text-xs text-amber-900 font-semibold">
+                <strong className="uppercase text-[10px] tracking-wider block text-amber-700 mb-0.5">
                   {t.ritualTipLabel}
                 </strong>
                 {currentStageObj.etiquetteTip[activeLocale]}
@@ -1353,7 +1345,7 @@ export default function ThermalSpaHub({ locale }: { locale: string }) {
                         onClick={() => setGoal(opt.id)}
                         className={`px-2.5 py-2 rounded-xl font-bold border text-center transition-colors ${
                           goal === opt.id
-                            ? 'bg-slate-900 text-amber-300 border-slate-900'
+                            ? 'bg-amber-600 text-white border-amber-600 shadow-xs'
                             : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-400'
                         }`}
                       >
@@ -1377,7 +1369,7 @@ export default function ThermalSpaHub({ locale }: { locale: string }) {
                           skin === opt.id
                             ? opt.id === 'sunburned'
                               ? 'bg-rose-700 text-white border-rose-700'
-                              : 'bg-slate-900 text-cyan-300 border-slate-900'
+                              : 'bg-cyan-600 text-white border-cyan-600'
                             : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-400'
                         }`}
                       >
@@ -1403,7 +1395,7 @@ export default function ThermalSpaHub({ locale }: { locale: string }) {
                               ? 'bg-rose-700 text-white border-rose-700'
                               : opt.id === 'bp-varicose'
                               ? 'bg-amber-500 text-slate-950 border-amber-500'
-                              : 'bg-slate-900 text-cyan-300 border-slate-900'
+                              : 'bg-cyan-600 text-white border-cyan-600'
                             : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-400'
                         }`}
                       >
@@ -1425,7 +1417,7 @@ export default function ThermalSpaHub({ locale }: { locale: string }) {
                         onClick={() => setTransport(opt.id)}
                         className={`px-2.5 py-2 rounded-xl font-bold border text-center transition-colors ${
                           transport === opt.id
-                            ? 'bg-slate-900 text-white border-slate-900'
+                            ? 'bg-amber-600 text-white border-amber-600 shadow-xs'
                             : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-400'
                         }`}
                       >
@@ -1469,7 +1461,7 @@ export default function ThermalSpaHub({ locale }: { locale: string }) {
                     setActiveRegionId(checkerResult.targetRegionId);
                     setFocusedPointId(checkerResult.targetPointId);
                   }}
-                  className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-extrabold transition-colors"
+                  className="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition-colors"
                 >
                   {t.checkerFocusBtn}
                 </a>
@@ -1500,7 +1492,7 @@ export default function ThermalSpaHub({ locale }: { locale: string }) {
               onClick={() => setPkgTab('thermal-mud')}
               className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-colors ${
                 pkgTab === 'thermal-mud'
-                  ? 'bg-slate-900 text-amber-300'
+                  ? 'bg-amber-600 text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -1511,7 +1503,7 @@ export default function ThermalSpaHub({ locale }: { locale: string }) {
               onClick={() => setPkgTab('hammam-spa')}
               className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-colors ${
                 pkgTab === 'hammam-spa'
-                  ? 'bg-slate-900 text-cyan-300'
+                  ? 'bg-cyan-600 text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -1538,11 +1530,11 @@ export default function ThermalSpaHub({ locale }: { locale: string }) {
                   {pkg.title[activeLocale]}
                 </h3>
 
-                <div className="p-3.5 rounded-xl bg-slate-900 text-white">
-                  <span className="block text-xl font-extrabold text-amber-300">
+                <div className="p-3.5 rounded-xl bg-gradient-to-br from-amber-50 to-orange-50/70 border border-amber-200/80 text-slate-900">
+                  <span className="block text-xl font-extrabold text-amber-800">
                     {pkg.priceBenchmark}
                   </span>
-                  <span className="block text-[11px] text-slate-300 mt-0.5">
+                  <span className="block text-[11px] text-slate-600 mt-0.5">
                     {pkg.priceNote[activeLocale]}
                   </span>
                 </div>
@@ -1653,7 +1645,7 @@ export default function ThermalSpaHub({ locale }: { locale: string }) {
                   onClick={() => setActiveMonth(entry.month)}
                   className={`p-2.5 rounded-xl border text-center transition-all ${
                     isActive
-                      ? 'bg-slate-900 text-white border-slate-900 shadow-sm scale-[1.03]'
+                      ? 'bg-amber-600 text-white border-amber-600 shadow-sm scale-[1.03]'
                       : 'bg-slate-50 text-slate-700 border-slate-200/80 hover:border-amber-400'
                   }`}
                 >
@@ -1662,12 +1654,12 @@ export default function ThermalSpaHub({ locale }: { locale: string }) {
                   </span>
                   <span
                     className={`block text-[10px] font-bold mt-0.5 ${
-                      isActive ? 'text-amber-300' : 'text-orange-700'
+                      isActive ? 'text-amber-100' : 'text-orange-700'
                     }`}
                   >
                     {entry.airTempC}
                   </span>
-                  <span className="block text-[9px] mt-0.5 text-amber-500">
+                  <span className={`block text-[9px] mt-0.5 ${isActive ? 'text-amber-100' : 'text-amber-500'}`}>
                     {'★'.repeat(entry.comfortScore)}
                   </span>
                 </button>
@@ -1678,7 +1670,7 @@ export default function ThermalSpaHub({ locale }: { locale: string }) {
           <div className="bg-slate-50 rounded-2xl p-4 md:p-5 border border-slate-200/80 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="px-3 py-1 rounded-xl bg-slate-900 text-amber-300 text-xs font-extrabold uppercase">
+                <span className="px-3 py-1 rounded-xl bg-amber-600 text-white text-xs font-extrabold uppercase">
                   {t.monthNames[activeCalMonth.month - 1]}
                 </span>
                 <span className="px-3 py-1 rounded-xl bg-orange-100 text-orange-900 text-xs font-extrabold">
@@ -1712,14 +1704,14 @@ export default function ThermalSpaHub({ locale }: { locale: string }) {
         </div>
       </section>
 
-      {/* Dark Interlinking Banner */}
-      <div className="bg-slate-900 text-white rounded-2xl p-6 md:p-8 shadow-lg border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      {/* Light Interlinking Banner */}
+      <div className="bg-gradient-to-br from-amber-50/90 via-white to-orange-50/70 text-slate-900 rounded-2xl p-6 md:p-8 shadow-sm border border-amber-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-extrabold uppercase tracking-wider border border-amber-500/30">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold uppercase tracking-wider border border-amber-200">
             <FaRoute size={10} /> {t.bannerEyebrow}
           </span>
-          <h3 className="text-xl md:text-2xl font-extrabold tracking-tight">{t.bannerTitle}</h3>
-          <p className="text-xs md:text-sm text-slate-300 font-medium leading-relaxed">
+          <h3 className="text-xl md:text-2xl font-extrabold tracking-tight text-slate-900">{t.bannerTitle}</h3>
+          <p className="text-xs md:text-sm text-slate-600 font-medium leading-relaxed">
             {t.bannerDesc}
           </p>
         </div>
@@ -1727,27 +1719,27 @@ export default function ThermalSpaHub({ locale }: { locale: string }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-shrink-0">
           <Link
             href={`/${activeLocale}/services/car-rental`}
-            className="px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold text-center transition-colors inline-flex items-center justify-center gap-1.5"
+            className="px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold text-center transition-colors inline-flex items-center justify-center gap-1.5 shadow-xs"
           >
             <FaCar size={11} /> {t.btnCarRental}
           </Link>
           <Link
             href={`/${activeLocale}/paragliding`}
-            className="px-4 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold text-center transition-colors inline-flex items-center justify-center gap-1.5"
+            className="px-4 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold text-center transition-colors inline-flex items-center justify-center gap-1.5 shadow-xs"
           >
             <FaSun size={11} /> {t.btnParagliding}
           </Link>
           <Link
             href={`/${activeLocale}/articles/koycegiz-lake`}
-            className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold text-center border border-white/15 transition-colors inline-flex items-center justify-center gap-1.5"
+            className="px-4 py-2.5 rounded-xl bg-white hover:bg-amber-50 text-slate-800 text-xs font-semibold text-center border border-amber-200 transition-colors inline-flex items-center justify-center gap-1.5"
           >
-            <FaBookOpen size={11} className="text-amber-300" /> {t.btnKoycegizArticle}
+            <FaBookOpen size={11} className="text-amber-600" /> {t.btnKoycegizArticle}
           </Link>
           <Link
             href={`/${activeLocale}/articles/pamukkale-guide`}
-            className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold text-center border border-white/15 transition-colors inline-flex items-center justify-center gap-1.5"
+            className="px-4 py-2.5 rounded-xl bg-white hover:bg-cyan-50 text-slate-800 text-xs font-semibold text-center border border-cyan-200 transition-colors inline-flex items-center justify-center gap-1.5"
           >
-            <FaWater size={11} className="text-cyan-300" /> {t.btnPamukkaleArticle}
+            <FaWater size={11} className="text-cyan-600" /> {t.btnPamukkaleArticle}
           </Link>
         </div>
       </div>

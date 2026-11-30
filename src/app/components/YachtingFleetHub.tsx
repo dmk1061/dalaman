@@ -380,13 +380,13 @@ export default function YachtingFleetHub({ locale }: YachtingFleetHubProps) {
     <div className="portal-container py-10 md:py-14 space-y-16">
       {/* 1. Side-by-Side Comparison Tray */}
       {compareModels.length > 0 && (
-        <section className="bg-slate-900 text-white rounded-3xl border border-slate-700 shadow-lg overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <section className="bg-gradient-to-br from-sky-50/90 via-white to-cyan-50/70 text-slate-900 rounded-3xl border border-sky-200/80 shadow-sm overflow-hidden">
+          <div className="px-5 py-4 border-b border-sky-200/80 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2.5">
-              <FaBalanceScale size={15} className="text-sky-400" />
-              <h2 className="text-sm sm:text-base font-extrabold">{ui.compareTitle}</h2>
+              <FaBalanceScale size={15} className="text-sky-600" />
+              <h2 className="text-sm sm:text-base font-extrabold text-slate-900">{ui.compareTitle}</h2>
               {compareModels.length >= 3 && (
-                <span className="text-[11px] font-bold text-amber-300 bg-amber-950/60 px-2.5 py-0.5 rounded-full border border-amber-700/50">
+                <span className="text-[11px] font-bold text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
                   {ui.compareMaxNote}
                 </span>
               )}
@@ -394,98 +394,98 @@ export default function YachtingFleetHub({ locale }: YachtingFleetHubProps) {
             <button
               type="button"
               onClick={() => setCompareIds([])}
-              className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 inline-flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700 inline-flex items-center gap-1.5"
             >
               <FaTimes size={10} />
               <span>{ui.compareClear}</span>
             </button>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto bg-white">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-slate-800 bg-slate-950/60">
-                  <th className="py-3 px-4 text-slate-400 font-bold uppercase tracking-wider w-36">
+                <tr className="border-b border-slate-200 bg-sky-50/70">
+                  <th className="py-3 px-4 text-slate-500 font-bold uppercase tracking-wider w-36">
                     Specs
                   </th>
                   {compareModels.map((m) => (
                     <th key={m.id} className="py-3 px-4 min-w-[210px]">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-extrabold text-white">{m.name}</span>
+                        <span className="text-sm font-extrabold text-slate-900">{m.name}</span>
                         <button
                           type="button"
                           aria-label={`Remove ${m.name}`}
                           onClick={() => toggleCompare(m.id)}
-                          className="text-slate-400 hover:text-rose-400"
+                          className="text-slate-400 hover:text-rose-600"
                         >
                           <FaTimes size={12} />
                         </button>
                       </div>
-                      <span className="text-[10px] font-bold text-sky-400 uppercase tracking-wider">
+                      <span className="text-[10px] font-bold text-sky-700 uppercase tracking-wider">
                         {m.brand} · {CATEGORY_LABELS[m.category][locale]}
                       </span>
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800">
+              <tbody className="divide-y divide-slate-200">
                 <tr>
-                  <td className="py-2.5 px-4 font-bold text-slate-400">
+                  <td className="py-2.5 px-4 font-bold text-slate-500">
                     {ui.loaLabel} / {ui.beamLabel}
                   </td>
                   {compareModels.map((m) => (
-                    <td key={m.id} className="py-2.5 px-4 font-extrabold text-slate-100">
+                    <td key={m.id} className="py-2.5 px-4 font-extrabold text-slate-900">
                       {m.loaMeters.toFixed(2)} m × {m.beamMeters.toFixed(2)} m
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <td className="py-2.5 px-4 font-bold text-slate-400">{ui.draftLabel}</td>
+                  <td className="py-2.5 px-4 font-bold text-slate-500">{ui.draftLabel}</td>
                   {compareModels.map((m) => (
-                    <td key={m.id} className="py-2.5 px-4 font-semibold text-slate-200">
+                    <td key={m.id} className="py-2.5 px-4 font-semibold text-slate-700">
                       {m.draftMeters.toFixed(2)} m
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <td className="py-2.5 px-4 font-bold text-slate-400">
+                  <td className="py-2.5 px-4 font-bold text-slate-500">
                     {ui.cabinsHeadsLabel} / {ui.guestsLabel}
                   </td>
                   {compareModels.map((m) => (
-                    <td key={m.id} className="py-2.5 px-4 font-semibold text-slate-200">
+                    <td key={m.id} className="py-2.5 px-4 font-semibold text-slate-700">
                       {m.cabinsLabel} · {m.heads} WC · max {m.maxGuests}
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <td className="py-2.5 px-4 font-bold text-slate-400">2026 Budget</td>
+                  <td className="py-2.5 px-4 font-bold text-slate-500">2026 Budget</td>
                   {compareModels.map((m) => (
-                    <td key={m.id} className="py-2.5 px-4 font-extrabold text-sky-400">
+                    <td key={m.id} className="py-2.5 px-4 font-extrabold text-sky-700">
                       €{m.weeklyPriceMinEur.toLocaleString()}–{m.weeklyPriceMaxEur.toLocaleString()}{' '}
                       {m.isDailyRate ? ui.priceDaySuffix : ui.priceWkSuffix}
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <td className="py-2.5 px-4 font-bold text-slate-400">{ui.sailScoreLabel}</td>
+                  <td className="py-2.5 px-4 font-bold text-slate-500">{ui.sailScoreLabel}</td>
                   {compareModels.map((m) => (
                     <td key={m.id} className="py-2.5 px-4">
-                      <ScoreBars value={m.sailingScore} colorClass="bg-sky-400" />
+                      <ScoreBars value={m.sailingScore} colorClass="bg-sky-500" />
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <td className="py-2.5 px-4 font-bold text-slate-400">{ui.comfortScoreLabel}</td>
+                  <td className="py-2.5 px-4 font-bold text-slate-500">{ui.comfortScoreLabel}</td>
                   {compareModels.map((m) => (
                     <td key={m.id} className="py-2.5 px-4">
-                      <ScoreBars value={m.comfortScore} colorClass="bg-emerald-400" />
+                      <ScoreBars value={m.comfortScore} colorClass="bg-emerald-500" />
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <td className="py-2.5 px-4 font-bold text-slate-400">Best For</td>
+                  <td className="py-2.5 px-4 font-bold text-slate-500">Best For</td>
                   {compareModels.map((m) => (
-                    <td key={m.id} className="py-2.5 px-4 text-slate-300 leading-relaxed">
+                    <td key={m.id} className="py-2.5 px-4 text-slate-600 leading-relaxed">
                       {m.bestFor[locale]}
                     </td>
                   ))}
@@ -518,7 +518,7 @@ export default function YachtingFleetHub({ locale }: YachtingFleetHubProps) {
                 onClick={() => setCategory('all')}
                 className={`px-3.5 py-2 rounded-xl text-xs font-extrabold border transition-colors ${
                   category === 'all'
-                    ? 'bg-slate-900 border-slate-900 text-white'
+                    ? 'bg-sky-600 border-sky-600 text-white'
                     : 'bg-white border-slate-200 text-slate-700 hover:border-sky-300'
                 }`}
               >
@@ -834,7 +834,7 @@ export default function YachtingFleetHub({ locale }: YachtingFleetHubProps) {
 
                     <Link
                       href={`/${locale}/services/yacht-rental`}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-sky-700 text-white text-xs font-extrabold transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold transition-colors"
                     >
                       <span>{ui.rentCta}</span>
                       <FaArrowRight size={10} />
@@ -874,7 +874,7 @@ export default function YachtingFleetHub({ locale }: YachtingFleetHubProps) {
 
           <Link
             href={`/${locale}/yachting`}
-            className="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-sky-700 text-white text-xs font-extrabold transition-colors"
+            className="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold transition-colors"
           >
             <FaCompass size={11} />
             <span>{ui.backToHubCta}</span>

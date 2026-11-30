@@ -447,7 +447,7 @@ export default function YachtingHub({ locale }: YachtingHubProps) {
                 }}
                 className={`text-left p-4 rounded-2xl border transition-all ${
                   isActive
-                    ? 'bg-slate-900 text-white border-sky-600 shadow-lg shadow-sky-900/15'
+                    ? 'bg-sky-600 text-white border-sky-600 shadow-lg shadow-sky-600/15'
                     : 'bg-white text-slate-800 border-slate-200 hover:border-sky-300 hover:shadow-sm'
                 }`}
               >
@@ -521,21 +521,21 @@ export default function YachtingHub({ locale }: YachtingHubProps) {
                 onClick={() => setSelectedRouteId(route.id)}
                 className={`text-left p-4 rounded-2xl border transition-all ${
                   active
-                    ? 'bg-cyan-950 text-white border-cyan-600 shadow-lg'
+                    ? 'bg-cyan-50 text-slate-900 border-cyan-500 shadow-sm ring-2 ring-cyan-500/20'
                     : 'bg-white text-slate-800 border-slate-200 hover:border-cyan-300'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-1.5">
                   <span
                     className={`px-2 py-0.5 rounded text-[10px] font-extrabold ${
-                      active ? 'bg-cyan-500 text-white' : 'bg-cyan-50 text-cyan-800'
+                      active ? 'bg-cyan-600 text-white' : 'bg-cyan-50 text-cyan-800'
                     }`}
                   >
                     {route.durationBadge[locale]}
                   </span>
                   <span
                     className={`text-[11px] font-bold ${
-                      active ? 'text-cyan-200' : 'text-slate-500'
+                      active ? 'text-cyan-700' : 'text-slate-500'
                     }`}
                   >
                     {route.milesBadge}
@@ -597,7 +597,7 @@ export default function YachtingHub({ locale }: YachtingHubProps) {
                     key={idx}
                     className="text-xs sm:text-sm text-slate-700 leading-relaxed flex items-start gap-2.5"
                   >
-                    <span className="w-5 h-5 rounded-full bg-slate-900 text-cyan-300 text-[10px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-5 h-5 rounded-full bg-cyan-600 text-white text-[10px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">
                       {idx + 1}
                     </span>
                     <span>{renderBoldMarkdown(dayText)}</span>
@@ -621,7 +621,7 @@ export default function YachtingHub({ locale }: YachtingHubProps) {
           </div>
           <Link
             href={`/${locale}/yachting/pilot`}
-            className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-900 hover:bg-slate-900 text-white text-xs font-extrabold transition-colors"
+            className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition-colors"
           >
             <span>{ui.openPilotGuideCta}</span>
             <FaArrowRight size={10} />
@@ -644,9 +644,9 @@ export default function YachtingHub({ locale }: YachtingHubProps) {
 
         <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
           {/* Controls Header */}
-          <div className="px-6 py-4 bg-slate-900 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="px-6 py-4 bg-sky-50 border-b border-sky-200/80 text-slate-900 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-2 text-xs font-extrabold text-sky-300 mr-1">
+              <span className="inline-flex items-center gap-2 text-xs font-extrabold text-sky-800 mr-1">
                 <FaUsers size={14} />
                 <span>{ui.crewSizeLabel}</span>
               </span>
@@ -655,10 +655,10 @@ export default function YachtingHub({ locale }: YachtingHubProps) {
                   key={num}
                   type="button"
                   onClick={() => setCrewCount(num)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition-colors ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition-colors border ${
                     crewCount === num
-                      ? 'bg-sky-500 text-white shadow'
-                      : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                      ? 'bg-sky-600 border-sky-600 text-white shadow-sm'
+                      : 'bg-white border-slate-200 text-slate-700 hover:border-sky-300'
                   }`}
                 >
                   {num} {ui.paxUnit}
@@ -667,19 +667,19 @@ export default function YachtingHub({ locale }: YachtingHubProps) {
             </div>
 
             {selectedVessel.skipperPerDayEur > 0 ? (
-              <label className="inline-flex items-center gap-2.5 text-xs font-bold cursor-pointer bg-slate-800 px-3.5 py-2 rounded-xl border border-slate-700">
+              <label className="inline-flex items-center gap-2.5 text-xs font-bold cursor-pointer bg-white px-3.5 py-2 rounded-xl border border-slate-200 text-slate-800 shadow-xs">
                 <input
                   type="checkbox"
                   checked={hireSkipper}
                   onChange={(e) => setHireSkipper(e.target.checked)}
-                  className="rounded text-sky-500 focus:ring-sky-500"
+                  className="rounded text-sky-600 focus:ring-sky-500"
                 />
                 <span>
                   {ui.hireSkipperLabel} (+€{selectedVessel.skipperPerDayEur}/day)
                 </span>
               </label>
             ) : (
-              <span className="text-xs font-bold text-emerald-300 bg-emerald-950/60 px-3.5 py-2 rounded-xl border border-emerald-700/40">
+              <span className="text-xs font-bold text-emerald-800 bg-emerald-50 px-3.5 py-2 rounded-xl border border-emerald-200">
                 {ui.crewIncludedNote}
               </span>
             )}
@@ -749,62 +749,62 @@ export default function YachtingHub({ locale }: YachtingHubProps) {
               </div>
             </div>
 
-            <div className="lg:col-span-5 rounded-2xl bg-slate-900 text-white p-5 space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-700 pb-3">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-sky-300">
+            <div className="lg:col-span-5 rounded-2xl bg-gradient-to-br from-sky-50/90 via-white to-cyan-50/70 border border-sky-200/80 text-slate-900 shadow-sm p-5 space-y-4">
+              <div className="flex items-center justify-between border-b border-sky-200/80 pb-3">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-sky-800">
                   {ui.breakdownTitle}
                 </span>
-                <FaShip size={15} className="text-sky-400" />
+                <FaShip size={15} className="text-sky-600" />
               </div>
 
               <div className="space-y-2 text-xs">
                 <div className="flex justify-between">
-                  <span className="text-slate-300">{ui.baseCharterRow}:</span>
-                  <span className="font-bold">
+                  <span className="text-slate-600">{ui.baseCharterRow}:</span>
+                  <span className="font-bold text-slate-900">
                     €{calcTotals.baseMin.toLocaleString()}–{calcTotals.baseMax.toLocaleString()}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-300">{ui.transitLogRow}:</span>
-                  <span className="font-bold">
+                  <span className="text-slate-600">{ui.transitLogRow}:</span>
+                  <span className="font-bold text-slate-900">
                     {selectedVessel.transitLogEur > 0 ? `€${selectedVessel.transitLogEur}` : '€0'}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-300">{ui.cleaningRow}:</span>
-                  <span className="font-bold">
+                  <span className="text-slate-600">{ui.cleaningRow}:</span>
+                  <span className="font-bold text-slate-900">
                     {selectedVessel.cleaningEur > 0 ? `€${selectedVessel.cleaningEur}` : '€0'}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-300">{ui.skipperRow}:</span>
-                  <span className="font-bold">
+                  <span className="text-slate-600">{ui.skipperRow}:</span>
+                  <span className="font-bold text-slate-900">
                     {calcTotals.skipperCost > 0 ? `€${calcTotals.skipperCost}` : '€0'}
                   </span>
                 </div>
               </div>
 
-              <div className="border-t border-slate-700 pt-3 space-y-1.5">
+              <div className="border-t border-sky-200/80 pt-3 space-y-1.5">
                 <div className="flex justify-between items-baseline text-sm">
-                  <span className="text-slate-200 font-bold">{ui.totalEstimateRow}:</span>
-                  <span className="font-extrabold text-white">
+                  <span className="text-slate-700 font-bold">{ui.totalEstimateRow}:</span>
+                  <span className="font-extrabold text-slate-900">
                     €{calcTotals.totalMin.toLocaleString()}–{calcTotals.totalMax.toLocaleString()}
                   </span>
                 </div>
                 <div className="flex justify-between items-baseline">
-                  <span className="text-sky-300 font-bold text-xs">
+                  <span className="text-sky-700 font-bold text-xs">
                     {ui.perPersonRow} ({calcTotals.pax} {ui.paxUnit}):
                   </span>
-                  <span className="text-xl font-extrabold text-sky-400">
+                  <span className="text-xl font-extrabold text-sky-700">
                     ~€{calcTotals.perPaxMin.toLocaleString()}–{calcTotals.perPaxMax.toLocaleString()}
                   </span>
                 </div>
               </div>
 
               {selectedVessel.refundableDepositEur > 0 && (
-                <div className="rounded-xl bg-slate-800 px-3 py-2 text-[11px] text-amber-200 font-semibold">
+                <div className="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-[11px] text-amber-900 font-semibold">
                   {ui.depositNote}{' '}
-                  <strong className="text-white">
+                  <strong className="text-amber-950">
                     €{selectedVessel.refundableDepositEur.toLocaleString()}
                   </strong>
                 </div>
@@ -813,14 +813,14 @@ export default function YachtingHub({ locale }: YachtingHubProps) {
               <div className="space-y-2">
                 <Link
                   href={`/${locale}/services/yacht-rental`}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold transition-colors shadow-sm"
                 >
                   <span>{ui.bookCharterCta}</span>
                   <FaArrowRight size={10} />
                 </Link>
                 <Link
                   href={`/${locale}/yachting/fleet`}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 text-xs font-extrabold transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-sky-50 border border-sky-200 text-sky-700 text-xs font-extrabold transition-colors"
                 >
                   <FaShip size={12} />
                   <span>{ui.compareFleetCta}</span>
@@ -871,7 +871,7 @@ export default function YachtingHub({ locale }: YachtingHubProps) {
               onClick={() => setSupplierTab(cat)}
               className={`px-4 py-2.5 rounded-xl text-xs font-extrabold border inline-flex items-center gap-2 transition-colors ${
                 supplierTab === cat
-                  ? 'bg-slate-900 border-slate-900 text-white shadow'
+                  ? 'bg-sky-600 border-sky-600 text-white shadow'
                   : 'bg-white border-slate-200 text-slate-700 hover:border-sky-400'
               }`}
             >
@@ -926,7 +926,7 @@ export default function YachtingHub({ locale }: YachtingHubProps) {
                   href={sup.websiteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-sky-700 text-white text-xs font-extrabold transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold transition-colors"
                 >
                   <span>{ui.visitStoreBtn}</span>
                   <FaExternalLinkAlt size={10} />
@@ -1013,55 +1013,55 @@ export default function YachtingHub({ locale }: YachtingHubProps) {
         </div>
 
         {/* Deep Reference Roadmap Strip */}
-        <div className="rounded-3xl bg-slate-900 text-white p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div className="rounded-3xl bg-gradient-to-br from-sky-50/90 via-white to-cyan-50/70 border border-sky-200/80 text-slate-900 shadow-sm p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-1.5 max-w-2xl">
-            <h3 className="text-base sm:text-lg font-extrabold text-sky-300">
+            <h3 className="text-base sm:text-lg font-extrabold text-sky-900">
               {ui.roadmapTitle}
             </h3>
-            <p className="text-xs sm:text-sm text-slate-300">{ui.roadmapDesc}</p>
+            <p className="text-xs sm:text-sm text-slate-600">{ui.roadmapDesc}</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full lg:w-auto">
             <Link
               href={`/${locale}/yachting/pilot`}
-              className="group rounded-2xl bg-sky-950/70 hover:bg-sky-900/80 border border-sky-400/60 px-3.5 py-2.5 text-xs font-bold text-white transition-colors flex flex-col justify-between gap-1.5"
+              className="group rounded-2xl bg-white hover:bg-sky-50 border border-sky-200 px-3.5 py-2.5 text-xs font-bold text-slate-900 transition-colors flex flex-col justify-between gap-1.5 shadow-xs"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-500 text-white text-[10px] font-extrabold uppercase tracking-wide">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-extrabold uppercase tracking-wide">
                   {ui.fleetLiveBadge}
                 </span>
                 <FaArrowRight
                   size={10}
-                  className="text-sky-300 group-hover:translate-x-0.5 transition-transform"
+                  className="text-sky-600 group-hover:translate-x-0.5 transition-transform"
                 />
               </div>
               <span>{ui.roadmapPilot}</span>
             </Link>
             <Link
               href={`/${locale}/yachting/fleet`}
-              className="group rounded-2xl bg-sky-950/70 hover:bg-sky-900/80 border border-sky-400/60 px-3.5 py-2.5 text-xs font-bold text-white transition-colors flex flex-col justify-between gap-1.5"
+              className="group rounded-2xl bg-white hover:bg-sky-50 border border-sky-200 px-3.5 py-2.5 text-xs font-bold text-slate-900 transition-colors flex flex-col justify-between gap-1.5 shadow-xs"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-sky-500 text-white text-[10px] font-extrabold uppercase tracking-wide">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-sky-600 text-white text-[10px] font-extrabold uppercase tracking-wide">
                   {ui.fleetLiveBadge}
                 </span>
                 <FaArrowRight
                   size={10}
-                  className="text-sky-300 group-hover:translate-x-0.5 transition-transform"
+                  className="text-sky-600 group-hover:translate-x-0.5 transition-transform"
                 />
               </div>
               <span>{ui.roadmapFleet}</span>
             </Link>
             <Link
               href={`/${locale}/yachting/school`}
-              className="group rounded-2xl bg-sky-950/70 hover:bg-sky-900/80 border border-indigo-400/60 px-3.5 py-2.5 text-xs font-bold text-white transition-colors flex flex-col justify-between gap-1.5"
+              className="group rounded-2xl bg-white hover:bg-indigo-50/70 border border-indigo-200 px-3.5 py-2.5 text-xs font-bold text-slate-900 transition-colors flex flex-col justify-between gap-1.5 shadow-xs"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-indigo-500 text-white text-[10px] font-extrabold uppercase tracking-wide">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[10px] font-extrabold uppercase tracking-wide">
                   {ui.fleetLiveBadge}
                 </span>
                 <FaArrowRight
                   size={10}
-                  className="text-indigo-300 group-hover:translate-x-0.5 transition-transform"
+                  className="text-indigo-600 group-hover:translate-x-0.5 transition-transform"
                 />
               </div>
               <span>{ui.roadmapSchool}</span>

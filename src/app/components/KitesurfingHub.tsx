@@ -713,7 +713,7 @@ function getRuleHeaderClass(tone: WindSafetyRule['tone']): string {
       return 'bg-rose-700 text-white';
     case 'slate':
     default:
-      return 'bg-slate-900 text-white';
+      return 'bg-cyan-700 text-white';
   }
 }
 
@@ -820,7 +820,7 @@ export default function KitesurfingHub({ locale }: { locale: string }) {
             }}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors border self-start md:self-auto ${
               activeSpotId === 'all'
-                ? 'bg-slate-900 text-cyan-300 border-slate-900'
+                ? 'bg-cyan-600 text-white border-cyan-600 shadow-sm'
                 : 'bg-white text-slate-700 border-slate-200 hover:border-cyan-400'
             }`}
           >
@@ -842,32 +842,24 @@ export default function KitesurfingHub({ locale }: { locale: string }) {
                 }}
                 className={`text-left p-4 rounded-2xl border transition-all flex items-center justify-between gap-3 ${
                   isSelected
-                    ? 'bg-slate-900 text-white border-slate-900 shadow-md'
+                    ? 'bg-cyan-50 text-slate-900 border-cyan-500 shadow-sm ring-2 ring-cyan-500/20'
                     : 'bg-white text-slate-800 border-slate-200/80 hover:border-cyan-400 shadow-xs'
                 }`}
               >
                 <div className="min-w-0">
-                  <span
-                    className={`block text-[10px] font-extrabold uppercase tracking-wider truncate ${
-                      isSelected ? 'text-cyan-300' : 'text-cyan-700'
-                    }`}
-                  >
+                  <span className="block text-[10px] font-extrabold uppercase tracking-wider truncate text-cyan-700">
                     {spot.code} · {spot.windKnots}
                   </span>
-                  <span className="block text-sm font-extrabold truncate mt-0.5">
+                  <span className="block text-sm font-extrabold truncate mt-0.5 text-slate-900">
                     {spot.title[activeLocale]}
                   </span>
-                  <span
-                    className={`block text-[11px] truncate mt-0.5 ${
-                      isSelected ? 'text-slate-300' : 'text-slate-500'
-                    }`}
-                  >
+                  <span className="block text-[11px] truncate mt-0.5 text-slate-500">
                     {spot.levelBadge[activeLocale]}
                   </span>
                 </div>
                 <span
                   className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${
-                    isSelected ? 'bg-cyan-500 text-slate-950' : 'bg-cyan-50 text-cyan-700'
+                    isSelected ? 'bg-cyan-600 text-white' : 'bg-cyan-50 text-cyan-700'
                   }`}
                 >
                   <FaWind />
@@ -902,12 +894,12 @@ export default function KitesurfingHub({ locale }: { locale: string }) {
 
         <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           {/* Interactive SVG Thermal Profile */}
-          <div className="lg:col-span-6 p-6 md:p-7 bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950 text-white flex flex-col justify-between space-y-4">
+          <div className="lg:col-span-6 p-6 md:p-7 bg-gradient-to-br from-cyan-50/90 via-white to-sky-50/80 border-b lg:border-b-0 lg:border-r border-cyan-200/80 text-slate-900 flex flex-col justify-between space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-cyan-300">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-cyan-800">
                 {t.svgCurveTitle}
               </span>
-              <span className="text-[11px] font-bold text-slate-300">{t.svgClickHint}</span>
+              <span className="text-[11px] font-bold text-slate-500">{t.svgClickHint}</span>
             </div>
 
             <div className="w-full">
@@ -919,8 +911,8 @@ export default function KitesurfingHub({ locale }: { locale: string }) {
               >
                 <defs>
                   <linearGradient id="thermalAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.55" />
-                    <stop offset="100%" stopColor="#0891b2" stopOpacity="0.06" />
+                    <stop offset="0%" stopColor="#0891b2" stopOpacity="0.32" />
+                    <stop offset="100%" stopColor="#0891b2" stopOpacity="0.03" />
                   </linearGradient>
                 </defs>
 
@@ -939,10 +931,10 @@ export default function KitesurfingHub({ locale }: { locale: string }) {
                         y1={gy}
                         x2="575"
                         y2={gy}
-                        stroke={grid.kt === 15 ? 'rgba(34,211,238,0.35)' : 'rgba(148,163,184,0.18)'}
+                        stroke={grid.kt === 15 ? 'rgba(8,145,178,0.45)' : 'rgba(148,163,184,0.35)'}
                         strokeDasharray={grid.kt === 0 ? undefined : '4 4'}
                       />
-                      <text x="8" y={gy + 4} fill="#94a3b8" fontSize="10" fontWeight="700">
+                      <text x="8" y={gy + 4} fill="#64748b" fontSize="10" fontWeight="700">
                         {grid.label}
                       </text>
                     </g>
@@ -954,17 +946,17 @@ export default function KitesurfingHub({ locale }: { locale: string }) {
                 <path
                   d={linePath}
                   fill="none"
-                  stroke="#22d3ee"
+                  stroke="#0891b2"
                   strokeWidth="3.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
 
                 {/* Morning vs Peak Badges */}
-                <text x="72" y="28" fill="#cbd5e1" fontSize="10" fontWeight="700">
+                <text x="72" y="28" fill="#475569" fontSize="10" fontWeight="700">
                   {t.svgMorningNote}
                 </text>
-                <text x="315" y="28" fill="#67e8f9" fontSize="10" fontWeight="800">
+                <text x="315" y="28" fill="#0e7490" fontSize="10" fontWeight="800">
                   {t.svgThermalNote}
                 </text>
 
@@ -982,7 +974,7 @@ export default function KitesurfingHub({ locale }: { locale: string }) {
                         y1={y}
                         x2={x}
                         y2="195"
-                        stroke={isActive ? '#fde047' : 'rgba(255,255,255,0.12)'}
+                        stroke={isActive ? '#d97706' : 'rgba(148,163,184,0.45)'}
                         strokeWidth={isActive ? '2' : '1'}
                         strokeDasharray="3 3"
                       />
@@ -998,7 +990,7 @@ export default function KitesurfingHub({ locale }: { locale: string }) {
                         x={x}
                         y={y - 14}
                         textAnchor="middle"
-                        fill={isActive ? '#fde047' : '#e2e8f0'}
+                        fill={isActive ? '#b45309' : '#334155'}
                         fontSize="11"
                         fontWeight="800"
                       >
@@ -1008,7 +1000,7 @@ export default function KitesurfingHub({ locale }: { locale: string }) {
                         x={x}
                         y="220"
                         textAnchor="middle"
-                        fill={isActive ? '#22d3ee' : '#cbd5e1'}
+                        fill={isActive ? '#0e7490' : '#475569'}
                         fontSize="11"
                         fontWeight="800"
                       >
@@ -1021,42 +1013,42 @@ export default function KitesurfingHub({ locale }: { locale: string }) {
             </div>
 
             {/* Hourly Detail Readout */}
-            <div className="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 space-y-2.5">
+            <div className="bg-white border border-cyan-200/80 shadow-xs rounded-2xl p-4 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-lg bg-cyan-500 text-slate-950 text-xs font-extrabold">
+                  <span className="px-2.5 py-1 rounded-lg bg-cyan-600 text-white text-xs font-extrabold">
                     {activeSlot.timeLabel}
                   </span>
-                  <span className="text-sm font-extrabold text-white">
+                  <span className="text-sm font-extrabold text-slate-900">
                     {activeSlot.name[activeLocale]}
                   </span>
                 </div>
-                <span className="text-xs font-extrabold text-amber-300">
+                <span className="text-xs font-extrabold text-amber-700">
                   {activeSlot.knotsMin}–{activeSlot.knotsMax} kt
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                <div className="bg-slate-900/70 rounded-xl px-3 py-2 border border-slate-700/60">
-                  <span className="text-slate-400 block text-[10px] font-bold uppercase">
+                <div className="bg-slate-50 rounded-xl px-3 py-2 border border-slate-200">
+                  <span className="text-slate-500 block text-[10px] font-bold uppercase">
                     {t.metricSurface}
                   </span>
-                  <span className="text-slate-100 font-semibold">
+                  <span className="text-slate-900 font-semibold">
                     {activeSlot.waterSurface[activeLocale]}
                   </span>
                 </div>
-                <div className="bg-slate-900/70 rounded-xl px-3 py-2 border border-slate-700/60">
-                  <span className="text-slate-400 block text-[10px] font-bold uppercase">
+                <div className="bg-slate-50 rounded-xl px-3 py-2 border border-slate-200">
+                  <span className="text-slate-500 block text-[10px] font-bold uppercase">
                     {t.metricCraft}
                   </span>
-                  <span className="text-cyan-300 font-bold">
+                  <span className="text-cyan-700 font-bold">
                     {activeSlot.bestCraft[activeLocale]}
                   </span>
                 </div>
               </div>
 
-              <p className="text-xs text-slate-300 leading-relaxed">
-                <strong className="text-cyan-300">{t.tipLabel}</strong>{' '}
+              <p className="text-xs text-slate-600 leading-relaxed">
+                <strong className="text-cyan-700">{t.tipLabel}</strong>{' '}
                 {activeSlot.insiderTip[activeLocale]}
               </p>
             </div>
@@ -1091,7 +1083,7 @@ export default function KitesurfingHub({ locale }: { locale: string }) {
                         onClick={() => setWeight(opt.id)}
                         className={`px-2 py-2 rounded-xl font-bold border text-center transition-colors ${
                           weight === opt.id
-                            ? 'bg-slate-900 text-cyan-300 border-slate-900'
+                            ? 'bg-cyan-600 text-white border-cyan-600 shadow-xs'
                             : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-cyan-400'
                         }`}
                       >
@@ -1113,7 +1105,7 @@ export default function KitesurfingHub({ locale }: { locale: string }) {
                         onClick={() => setWind(opt.id)}
                         className={`px-2.5 py-2 rounded-xl font-bold border text-center transition-colors ${
                           wind === opt.id
-                            ? 'bg-slate-900 text-cyan-300 border-slate-900'
+                            ? 'bg-cyan-600 text-white border-cyan-600 shadow-xs'
                             : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-cyan-400'
                         }`}
                       >
@@ -1157,7 +1149,7 @@ export default function KitesurfingHub({ locale }: { locale: string }) {
                         onClick={() => setSeason(opt.id)}
                         className={`px-2.5 py-2 rounded-xl font-bold border text-center transition-colors ${
                           season === opt.id
-                            ? 'bg-slate-900 text-amber-300 border-slate-900'
+                            ? 'bg-amber-600 text-white border-amber-600 shadow-xs'
                             : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-cyan-400'
                         }`}
                       >
@@ -1206,7 +1198,7 @@ export default function KitesurfingHub({ locale }: { locale: string }) {
                     setFocusedPointId(null);
                     setActiveSpotId(advice.spotId);
                   }}
-                  className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-300 text-xs font-extrabold transition-colors flex-shrink-0"
+                  className="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-extrabold transition-colors flex-shrink-0"
                 >
                   {t.calcFocusMapBtn}
                 </a>
@@ -1270,48 +1262,48 @@ export default function KitesurfingHub({ locale }: { locale: string }) {
         </div>
 
         {/* IKO Progression Strip */}
-        <div className="bg-slate-900 text-white rounded-3xl p-6 md:p-8 shadow-lg border border-slate-800 space-y-6">
+        <div className="bg-gradient-to-br from-cyan-50/90 via-white to-sky-50/80 text-slate-900 rounded-3xl p-6 md:p-8 shadow-sm border border-cyan-200/80 space-y-6">
           <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-[11px] font-extrabold uppercase tracking-wider border border-cyan-500/30 mb-2">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-100 text-cyan-800 text-[11px] font-extrabold uppercase tracking-wider border border-cyan-200 mb-2">
               <FaAward /> IKO CERTIFICATION
             </span>
-            <h3 className="text-xl md:text-2xl font-extrabold">{t.ikoTitle}</h3>
-            <p className="text-xs sm:text-sm text-slate-300 font-medium mt-1">{t.ikoSubtitle}</p>
+            <h3 className="text-xl md:text-2xl font-extrabold text-slate-900">{t.ikoTitle}</h3>
+            <p className="text-xs sm:text-sm text-slate-600 font-medium mt-1">{t.ikoSubtitle}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {IKO_STAGES.map((stage) => (
               <div
                 key={stage.level}
-                className="bg-slate-800/80 rounded-2xl p-5 border border-slate-700/80 flex flex-col justify-between space-y-4"
+                className="bg-white rounded-2xl p-5 border border-cyan-200/80 shadow-xs flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="px-2.5 py-1 rounded-lg bg-cyan-500 text-slate-950 text-[11px] font-extrabold">
+                    <span className="px-2.5 py-1 rounded-lg bg-cyan-600 text-white text-[11px] font-extrabold">
                       {stage.code}
                     </span>
-                    <span className="text-[11px] font-bold text-slate-300">
+                    <span className="text-[11px] font-bold text-slate-500">
                       {stage.hoursLabel[activeLocale]}
                     </span>
                   </div>
-                  <h4 className="text-base font-extrabold text-white">
+                  <h4 className="text-base font-extrabold text-slate-900">
                     {stage.title[activeLocale]}
                   </h4>
-                  <ul className="space-y-1.5 text-xs text-slate-300">
+                  <ul className="space-y-1.5 text-xs text-slate-600">
                     {stage.skills[activeLocale].map((sk, idx) => (
                       <li key={idx} className="flex items-start gap-2">
-                        <FaCheckCircle className="text-cyan-400 flex-shrink-0 mt-0.5 text-[11px]" />
+                        <FaCheckCircle className="text-cyan-600 flex-shrink-0 mt-0.5 text-[11px]" />
                         <span>{sk}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="pt-3 border-t border-slate-700/80 text-xs">
-                  <span className="text-[10px] font-bold uppercase text-amber-300 block">
+                <div className="pt-3 border-t border-slate-100 text-xs">
+                  <span className="text-[10px] font-bold uppercase text-amber-700 block">
                     {t.ikoUnlocksLabel}
                   </span>
-                  <span className="font-bold text-white">{stage.unlocks[activeLocale]}</span>
+                  <span className="font-bold text-slate-900">{stage.unlocks[activeLocale]}</span>
                 </div>
               </div>
             ))}
@@ -1340,7 +1332,7 @@ export default function KitesurfingHub({ locale }: { locale: string }) {
               onClick={() => setPkgTab('courses')}
               className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-colors ${
                 pkgTab === 'courses'
-                  ? 'bg-slate-900 text-cyan-300'
+                  ? 'bg-cyan-600 text-white'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -1351,7 +1343,7 @@ export default function KitesurfingHub({ locale }: { locale: string }) {
               onClick={() => setPkgTab('rental-storage')}
               className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-colors ${
                 pkgTab === 'rental-storage'
-                  ? 'bg-slate-900 text-cyan-300'
+                  ? 'bg-cyan-600 text-white'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -1381,11 +1373,11 @@ export default function KitesurfingHub({ locale }: { locale: string }) {
                   {pkg.title[activeLocale]}
                 </h3>
 
-                <div className="p-3.5 rounded-xl bg-slate-900 text-white">
-                  <span className="block text-xl font-extrabold text-cyan-300">
+                <div className="p-3.5 rounded-xl bg-gradient-to-br from-cyan-50 to-sky-50 border border-cyan-200/80 text-slate-900">
+                  <span className="block text-xl font-extrabold text-cyan-800">
                     {pkg.priceBenchmark}
                   </span>
-                  <span className="block text-[11px] text-slate-300 mt-0.5">
+                  <span className="block text-[11px] text-slate-600 mt-0.5">
                     {pkg.priceNote[activeLocale]}
                   </span>
                 </div>
@@ -1490,7 +1482,7 @@ export default function KitesurfingHub({ locale }: { locale: string }) {
                   onClick={() => setActiveMonth(entry.month)}
                   className={`p-2.5 rounded-xl border text-center transition-all ${
                     isActive
-                      ? 'bg-slate-900 text-white border-slate-900 shadow-sm scale-[1.03]'
+                      ? 'bg-cyan-600 text-white border-cyan-600 shadow-sm scale-[1.03]'
                       : 'bg-slate-50 text-slate-700 border-slate-200/80 hover:border-cyan-400'
                   }`}
                 >
@@ -1499,12 +1491,16 @@ export default function KitesurfingHub({ locale }: { locale: string }) {
                   </span>
                   <span
                     className={`block text-[10px] font-bold mt-0.5 ${
-                      isActive ? 'text-cyan-300' : 'text-cyan-700'
+                      isActive ? 'text-cyan-100' : 'text-cyan-700'
                     }`}
                   >
                     {entry.windDaysPct}%
                   </span>
-                  <span className="block text-[9px] mt-0.5 text-amber-500">
+                  <span
+                    className={`block text-[9px] mt-0.5 ${
+                      isActive ? 'text-amber-100' : 'text-amber-600'
+                    }`}
+                  >
                     {entry.waterTempC}
                   </span>
                 </button>
@@ -1515,7 +1511,7 @@ export default function KitesurfingHub({ locale }: { locale: string }) {
           <div className="bg-slate-50 rounded-2xl p-4 md:p-5 border border-slate-200/80 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <span className="px-3 py-1 rounded-xl bg-slate-900 text-cyan-300 text-xs font-extrabold uppercase">
+                <span className="px-3 py-1 rounded-xl bg-cyan-600 text-white text-xs font-extrabold uppercase">
                   {t.monthNames[activeCalendarEntry.month - 1]}
                 </span>
                 <span className="px-3 py-1 rounded-xl bg-cyan-100 text-cyan-900 text-xs font-extrabold">
@@ -1732,7 +1728,7 @@ export default function KitesurfingHub({ locale }: { locale: string }) {
                   </a>
                   <Link
                     href={`/${activeLocale}${zone.alternativeHref}`}
-                    className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-300 text-xs font-extrabold text-center transition-colors"
+                    className="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-extrabold text-center transition-colors"
                   >
                     {zone.alternativeLabel[activeLocale]}
                   </Link>
@@ -1742,14 +1738,14 @@ export default function KitesurfingHub({ locale }: { locale: string }) {
           </div>
         </div>
 
-        {/* Interlinking Dark Banner */}
-        <div className="bg-slate-900 text-white rounded-2xl p-6 md:p-8 shadow-lg border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        {/* Interlinking Light Banner */}
+        <div className="bg-gradient-to-br from-cyan-50/90 via-white to-sky-50/80 text-slate-900 rounded-2xl p-6 md:p-8 shadow-sm border border-cyan-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-[11px] font-extrabold uppercase tracking-wider border border-cyan-500/30">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-100 text-cyan-800 text-[11px] font-extrabold uppercase tracking-wider border border-cyan-200">
               <FaSuitcase size={10} /> {t.bannerEyebrow}
             </span>
-            <h3 className="text-xl md:text-2xl font-extrabold tracking-tight">{t.bannerTitle}</h3>
-            <p className="text-xs md:text-sm text-slate-300 font-medium leading-relaxed">
+            <h3 className="text-xl md:text-2xl font-extrabold tracking-tight text-slate-900">{t.bannerTitle}</h3>
+            <p className="text-xs md:text-sm text-slate-600 font-medium leading-relaxed">
               {t.bannerDesc}
             </p>
           </div>
@@ -1757,27 +1753,27 @@ export default function KitesurfingHub({ locale }: { locale: string }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-shrink-0">
             <Link
               href={`/${activeLocale}/services/transfers`}
-              className="px-4 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold text-center transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold text-center transition-colors inline-flex items-center justify-center gap-1.5 shadow-xs"
             >
               <FaRoute size={11} /> {t.btnTransfer}
             </Link>
             <Link
               href={`/${activeLocale}/paragliding`}
-              className="px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold text-center transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold text-center transition-colors inline-flex items-center justify-center gap-1.5 shadow-xs"
             >
               <FaSun size={11} /> {t.btnParagliding}
             </Link>
             <Link
               href={`/${activeLocale}/articles/akyaka-azmak`}
-              className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold text-center border border-white/15 transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-2.5 rounded-xl bg-white hover:bg-cyan-50 text-slate-800 text-xs font-semibold text-center border border-cyan-200 transition-colors inline-flex items-center justify-center gap-1.5"
             >
-              <FaBookOpen size={11} className="text-cyan-300" /> {t.btnAkyakaArticle}
+              <FaBookOpen size={11} className="text-cyan-600" /> {t.btnAkyakaArticle}
             </Link>
             <Link
               href={`/${activeLocale}/diving-fishing`}
-              className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold text-center border border-white/15 transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-2.5 rounded-xl bg-white hover:bg-amber-50 text-slate-800 text-xs font-semibold text-center border border-amber-200 transition-colors inline-flex items-center justify-center gap-1.5"
             >
-              <FaLifeRing size={11} className="text-amber-300" /> {t.btnDivingFishing}
+              <FaLifeRing size={11} className="text-amber-600" /> {t.btnDivingFishing}
             </Link>
           </div>
         </div>

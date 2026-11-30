@@ -848,7 +848,7 @@ export default function FamilyHub({ locale }: { locale: LocaleCode }) {
             onClick={() => setAgeFilter('all')}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors ${
               ageFilter === 'all'
-                ? 'bg-slate-900 text-white shadow-sm'
+                ? 'bg-sky-600 text-white shadow-sm'
                 : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
             }`}
           >
@@ -953,25 +953,25 @@ export default function FamilyHub({ locale }: { locale: LocaleCode }) {
                     }
                     className={`w-full text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 ${
                       isSelected
-                        ? 'bg-slate-900 text-white border-sky-500 shadow-md'
+                        ? 'bg-sky-50 text-slate-900 border-sky-500 shadow-sm ring-2 ring-sky-500/20'
                         : 'bg-white text-slate-800 border-slate-200/80 hover:border-sky-400'
                     }`}
                   >
                     <span
                       className={`px-2 py-1 rounded-md text-xs font-extrabold flex-shrink-0 ${
-                        isSelected ? 'bg-sky-500 text-slate-950' : 'bg-slate-900 text-sky-300'
+                        isSelected ? 'bg-sky-600 text-white' : 'bg-sky-50 text-sky-800 border border-sky-200'
                       }`}
                     >
                       {zone.order}
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <strong className="text-xs sm:text-sm font-extrabold truncate">
+                        <strong className="text-xs sm:text-sm font-extrabold truncate text-slate-900">
                           {zone.name[activeLocale]}
                         </strong>
                         <span
                           className={`text-[11px] font-bold flex-shrink-0 ${
-                            isSelected ? 'text-sky-300' : 'text-sky-700'
+                            isSelected ? 'text-sky-700' : 'text-sky-700'
                           }`}
                         >
                           {t.spotsCount(spotCountByZone[zone.id])}
@@ -1386,7 +1386,7 @@ export default function FamilyHub({ locale }: { locale: LocaleCode }) {
                   <button
                     type="button"
                     onClick={() => setModalActivity(act)}
-                    className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-sky-600 text-white text-xs font-bold transition-colors flex items-center justify-center gap-2"
+                    className="w-full py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-colors flex items-center justify-center gap-2"
                   >
                     <FaCalendarAlt size={11} />
                     <span>{t.openCardBtn}</span>
@@ -1424,7 +1424,7 @@ export default function FamilyHub({ locale }: { locale: LocaleCode }) {
               }}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                 !resortNearDlm && !resortCalmSand && !resortStrollerOk && !resortQuiet
-                  ? 'bg-slate-900 text-white'
+                  ? 'bg-sky-600 text-white'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
             >
@@ -1487,7 +1487,7 @@ export default function FamilyHub({ locale }: { locale: LocaleCode }) {
             <div className="hidden lg:block bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-slate-900 text-white">
+                  <tr className="bg-sky-50 text-slate-800 border-b border-slate-200">
                     <th className="py-3.5 px-4 font-extrabold">{t.colResort}</th>
                     <th className="py-3.5 px-3 font-extrabold">{t.colDlm}</th>
                     <th className="py-3.5 px-3 font-extrabold">{t.colShore}</th>
@@ -1644,7 +1644,7 @@ export default function FamilyHub({ locale }: { locale: LocaleCode }) {
               onClick={() => setGuideTab('heat-rules')}
               className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-colors ${
                 guideTab === 'heat-rules'
-                  ? 'bg-slate-900 text-white shadow-sm'
+                  ? 'bg-sky-600 text-white shadow-sm'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
             >
@@ -1655,7 +1655,7 @@ export default function FamilyHub({ locale }: { locale: LocaleCode }) {
               onClick={() => setGuideTab('phrases')}
               className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-colors ${
                 guideTab === 'phrases'
-                  ? 'bg-slate-900 text-white shadow-sm'
+                  ? 'bg-sky-600 text-white shadow-sm'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
             >
@@ -1707,14 +1707,14 @@ export default function FamilyHub({ locale }: { locale: LocaleCode }) {
                 {PARENT_RULES_2026.map((rule) => (
                   <div
                     key={rule.id}
-                    className="bg-white rounded-2xl border-2 border-slate-900 shadow-sm overflow-hidden flex flex-col justify-between"
+                    className="bg-white rounded-2xl border border-sky-200/80 shadow-sm overflow-hidden flex flex-col justify-between"
                   >
                     <div>
-                      <div className="px-5 py-3.5 bg-slate-900 text-white">
-                        <span className="block text-[10px] font-extrabold uppercase tracking-widest text-sky-300">
+                      <div className="px-5 py-3.5 bg-gradient-to-r from-sky-50 to-cyan-50/70 border-b border-sky-200/80 text-slate-900">
+                        <span className="block text-[10px] font-extrabold uppercase tracking-widest text-sky-700">
                           {rule.badge[activeLocale]}
                         </span>
-                        <h4 className="text-sm sm:text-base font-extrabold leading-snug mt-0.5">
+                        <h4 className="text-sm sm:text-base font-extrabold leading-snug mt-0.5 text-slate-900">
                           {rule.title[activeLocale]}
                         </h4>
                       </div>
@@ -1777,14 +1777,14 @@ export default function FamilyHub({ locale }: { locale: LocaleCode }) {
       </section>
 
       {/* Cross-Link Portal CTA Banner */}
-      <section className="bg-slate-900 text-white rounded-3xl p-6 md:p-8 shadow-lg border border-slate-800">
+      <section className="bg-gradient-to-br from-sky-50/90 via-white to-cyan-50/80 text-slate-900 rounded-3xl p-6 md:p-8 shadow-sm border border-sky-200/80">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-sky-300">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-sky-700">
               <FaCheckCircle /> {t.crossEyebrow}
             </span>
-            <h3 className="text-xl md:text-2xl font-extrabold">{t.crossTitle}</h3>
-            <p className="text-xs md:text-sm text-slate-300 font-medium leading-relaxed">
+            <h3 className="text-xl md:text-2xl font-extrabold text-slate-900">{t.crossTitle}</h3>
+            <p className="text-xs md:text-sm text-slate-600 font-medium leading-relaxed">
               {t.crossDesc}
             </p>
           </div>
@@ -1792,33 +1792,33 @@ export default function FamilyHub({ locale }: { locale: LocaleCode }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-shrink-0">
             <Link
               href={`/${activeLocale}/gastronomy`}
-              className="px-4 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold text-center transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold text-center transition-colors inline-flex items-center justify-center gap-1.5 shadow-xs"
             >
               <FaUtensils size={11} /> {t.btnGastro}
             </Link>
             <Link
               href={`/${activeLocale}/diving-fishing`}
-              className="px-4 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold text-center transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold text-center transition-colors inline-flex items-center justify-center gap-1.5 shadow-xs"
             >
               <FaFish size={11} /> {t.btnFish}
             </Link>
             <Link
               href={`/${activeLocale}/services/transfers`}
-              className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold text-center border border-white/15 transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-2.5 rounded-xl bg-white hover:bg-sky-50 text-slate-800 text-xs font-semibold text-center border border-sky-200 transition-colors inline-flex items-center justify-center gap-1.5"
             >
-              <FaCarSide size={11} className="text-sky-300" /> {t.btnTransfers}
+              <FaCarSide size={11} className="text-sky-600" /> {t.btnTransfers}
             </Link>
             <Link
-              href={`/${activeLocale}/pharmacies`}
-              className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold text-center border border-white/15 transition-colors inline-flex items-center justify-center gap-1.5"
+              href={`/${activeLocale}/articles/useful-contacts#duty-pharmacies`}
+              className="px-4 py-2.5 rounded-xl bg-white hover:bg-emerald-50 text-slate-800 text-xs font-semibold text-center border border-emerald-200 transition-colors inline-flex items-center justify-center gap-1.5"
             >
-              <FaBookOpen size={11} className="text-emerald-300" /> {t.btnPharmacies}
+              <FaBookOpen size={11} className="text-emerald-600" /> {t.btnPharmacies}
             </Link>
             <Link
               href={`/${activeLocale}/articles/family-vacation-kids-entertainment`}
-              className="sm:col-span-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-200 text-xs font-semibold text-center border border-white/10 transition-colors inline-flex items-center justify-center gap-1.5"
+              className="sm:col-span-2 px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold text-center border border-slate-200 transition-colors inline-flex items-center justify-center gap-1.5"
             >
-              <FaChevronRight size={9} className="text-sky-300" /> {t.btnArticleFamily}
+              <FaChevronRight size={9} className="text-sky-600" /> {t.btnArticleFamily}
             </Link>
           </div>
         </div>
@@ -1984,9 +1984,9 @@ export default function FamilyHub({ locale }: { locale: LocaleCode }) {
                           key={spotId}
                           type="button"
                           onClick={() => handleJumpFromModalToSpot(spot.id)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-sky-600 text-white text-xs font-bold transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold transition-colors"
                         >
-                          <FaMapMarkerAlt size={10} className="text-sky-300" />
+                          <FaMapMarkerAlt size={10} className="text-sky-600" />
                           <span>{spot.name[activeLocale]}</span>
                         </button>
                       );
@@ -2007,7 +2007,7 @@ export default function FamilyHub({ locale }: { locale: LocaleCode }) {
                 <button
                   type="button"
                   onClick={() => setModalActivity(null)}
-                  className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-sky-600 text-white font-bold text-xs transition-colors"
+                  className="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs transition-colors"
                 >
                   {t.modalClose}
                 </button>

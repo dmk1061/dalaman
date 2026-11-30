@@ -26,6 +26,7 @@ const STATIC_ARTICLE_ROUTES = new Set([
   'residency-permit',
   'useful-contacts',
   'real-estate',
+  'photo-guide-best-instagram-spots',
 ]);
 
 const slugImages: Record<string, string> = {
@@ -397,7 +398,7 @@ const ArticlePage = async ({ params }: ArticlePageProps) => {
                                                 {activeLocale === 'ru' ? 'Список аптек ↗' : activeLocale === 'de' ? 'Apothekenliste ↗' : activeLocale === 'tr' ? 'Nöbetçi Eczaneler ↗' : 'Pharmacy Roster ↗'}
                                             </a>
                                             <Link
-                                                href={localize('/pharmacies')}
+                                                href={localize('/articles/useful-contacts#duty-pharmacies')}
                                                 className="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider border border-white/20 transition-all text-center block"
                                             >
                                                 {activeLocale === 'ru' ? 'Гид по аптекам →' : activeLocale === 'de' ? 'Apotheken Guide →' : activeLocale === 'tr' ? 'İlaç Rehberi →' : 'Medicine Guide →'}

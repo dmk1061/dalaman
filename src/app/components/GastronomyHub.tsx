@@ -528,13 +528,13 @@ function getVenueBadgeClass(cat: VenueCategory): string {
 function getRuleHeaderClass(tone: 'amber' | 'cyan' | 'rose' | 'slate'): string {
   switch (tone) {
     case 'amber':
-      return 'bg-amber-950 text-amber-100';
+      return 'bg-amber-50 border-b border-amber-200/80 text-amber-950';
     case 'cyan':
-      return 'bg-cyan-950 text-cyan-100';
+      return 'bg-cyan-50 border-b border-cyan-200/80 text-cyan-950';
     case 'rose':
-      return 'bg-rose-950 text-rose-100';
+      return 'bg-rose-50 border-b border-rose-200/80 text-rose-950';
     default:
-      return 'bg-slate-900 text-white';
+      return 'bg-slate-50 border-b border-slate-200 text-slate-900';
   }
 }
 
@@ -755,7 +755,7 @@ export default function GastronomyHub({ locale }: { locale: string }) {
                   onClick={() => setDietFilter(dt.id)}
                   className={`px-3 py-2 rounded-xl text-xs font-bold transition-colors ${
                     dietFilter === dt.id
-                      ? 'bg-slate-900 text-white'
+                      ? 'bg-amber-600 text-white shadow-sm'
                       : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                   }`}
                 >
@@ -925,7 +925,7 @@ export default function GastronomyHub({ locale }: { locale: string }) {
                       <button
                         type="button"
                         onClick={() => setModalDish(dish)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-amber-600 text-white text-xs font-bold transition-colors flex-shrink-0"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition-colors flex-shrink-0"
                       >
                         <span>{t.openCardBtn}</span>
                         <FaChevronRight size={9} />
@@ -1006,26 +1006,24 @@ export default function GastronomyHub({ locale }: { locale: string }) {
                     }
                     className={`w-full text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 ${
                       isSelected
-                        ? 'bg-slate-900 text-white border-amber-500 shadow-md'
+                        ? 'bg-amber-50 text-slate-900 border-amber-500 shadow-sm ring-2 ring-amber-500/20'
                         : 'bg-white text-slate-800 border-slate-200/80 hover:border-amber-400'
                     }`}
                   >
                     <span
                       className={`px-2 py-1 rounded-md text-xs font-extrabold flex-shrink-0 ${
-                        isSelected ? 'bg-amber-500 text-slate-950' : 'bg-slate-900 text-amber-300'
+                        isSelected ? 'bg-amber-600 text-white' : 'bg-amber-50 text-amber-800 border border-amber-200'
                       }`}
                     >
                       {zone.code}
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <strong className="text-xs sm:text-sm font-extrabold truncate">
+                        <strong className="text-xs sm:text-sm font-extrabold truncate text-slate-900">
                           {zone.title[activeLocale]}
                         </strong>
                         <span
-                          className={`text-[11px] font-bold flex-shrink-0 ${
-                            isSelected ? 'text-amber-300' : 'text-amber-700'
-                          }`}
+                          className="text-[11px] font-bold flex-shrink-0 text-amber-700"
                         >
                           {t.spotsCount(spotCountByZone[zone.id])}
                         </span>
@@ -1384,13 +1382,13 @@ export default function GastronomyHub({ locale }: { locale: string }) {
         </div>
 
         {/* Cross-Hub Navigation Banner */}
-        <div className="bg-slate-900 text-white rounded-2xl p-6 md:p-7 border border-slate-800 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div className="bg-gradient-to-br from-amber-50/90 via-white to-orange-50/70 text-slate-900 rounded-2xl p-6 md:p-7 border border-amber-200/80 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-1.5 max-w-2xl">
-            <span className="text-[11px] font-extrabold uppercase tracking-widest text-amber-300 block">
+            <span className="text-[11px] font-extrabold uppercase tracking-widest text-amber-700 block">
               {t.crossBannerEyebrow}
             </span>
-            <h3 className="text-lg md:text-xl font-extrabold">{t.crossBannerTitle}</h3>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <h3 className="text-lg md:text-xl font-extrabold text-slate-900">{t.crossBannerTitle}</h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               {t.crossBannerDesc}
             </p>
           </div>
@@ -1398,27 +1396,27 @@ export default function GastronomyHub({ locale }: { locale: string }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-shrink-0">
             <Link
               href={`/${activeLocale}/markets-crafts`}
-              className="px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold text-center transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold text-center transition-colors inline-flex items-center justify-center gap-1.5 shadow-xs"
             >
               <FaShoppingBag size={11} /> {t.btnMarkets}
             </Link>
             <Link
               href={`/${activeLocale}/diving-fishing`}
-              className="px-4 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold text-center transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold text-center transition-colors inline-flex items-center justify-center gap-1.5 shadow-xs"
             >
               <FaFish size={11} /> {t.btnDivingFishing}
             </Link>
             <Link
               href={`/${activeLocale}/articles/gastronomy`}
-              className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold text-center border border-white/15 transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-2.5 rounded-xl bg-white hover:bg-amber-50 text-slate-800 text-xs font-semibold text-center border border-amber-200 transition-colors inline-flex items-center justify-center gap-1.5"
             >
-              <FaBookOpen size={11} className="text-amber-300" /> {t.btnArticleGastro}
+              <FaBookOpen size={11} className="text-amber-600" /> {t.btnArticleGastro}
             </Link>
             <Link
               href={`/${activeLocale}/articles/alkogol-v-turtsii-chto-pit-i-gde-pokupat`}
-              className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold text-center border border-white/15 transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-2.5 rounded-xl bg-white hover:bg-amber-50 text-slate-800 text-xs font-semibold text-center border border-amber-200 transition-colors inline-flex items-center justify-center gap-1.5"
             >
-              <FaWineGlassAlt size={11} className="text-amber-300" /> {t.btnArticleDrinks}
+              <FaWineGlassAlt size={11} className="text-amber-600" /> {t.btnArticleDrinks}
             </Link>
           </div>
         </div>
@@ -1619,9 +1617,9 @@ export default function GastronomyHub({ locale }: { locale: string }) {
                           key={spotId}
                           type="button"
                           onClick={() => handleJumpFromModalToSpot(spot.id)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-amber-600 text-white text-xs font-bold transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold transition-colors"
                         >
-                          <FaMapMarkerAlt size={10} className="text-amber-300" />
+                          <FaMapMarkerAlt size={10} className="text-amber-600" />
                           <span>{spot.title[activeLocale]}</span>
                         </button>
                       );
@@ -1648,7 +1646,7 @@ export default function GastronomyHub({ locale }: { locale: string }) {
                 <button
                   type="button"
                   onClick={() => setModalDish(null)}
-                  className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-amber-600 text-white font-bold text-xs transition-colors"
+                  className="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition-colors"
                 >
                   {t.modalClose}
                 </button>

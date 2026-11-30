@@ -39,7 +39,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/kitesurfing',
     '/map',
     '/paragliding',
-    '/pharmacies',
     '/privacy',
     '/routes',
     '/routes/trekking',

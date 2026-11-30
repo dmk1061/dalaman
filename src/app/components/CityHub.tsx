@@ -216,32 +216,32 @@ const CityHub = ({ location, locationName, info, beaches, images = [], locale = 
                     const st = statsObj[locale] || statsObj['en'];
                     const ui = statsUiLabels[locale] || statsUiLabels['en'];
                     return (
-                        <div className="bg-slate-900/95 backdrop-blur-xl text-white rounded-2xl p-6 md:p-7 shadow-xl border border-white/15 mb-10 grid grid-cols-1 md:grid-cols-3 gap-6 divide-y md:divide-y-0 md:divide-x divide-white/10">
+                        <div className="bg-white/95 backdrop-blur-xl text-slate-900 rounded-2xl p-6 md:p-7 shadow-lg border border-sky-200/80 mb-10 grid grid-cols-1 md:grid-cols-3 gap-6 divide-y md:divide-y-0 md:divide-x divide-slate-200">
                             <div className="flex items-center space-x-4 pt-2 md:pt-0">
-                                <div className="w-11 h-11 rounded-xl bg-cyan-500/20 flex items-center justify-center text-cyan-400 flex-shrink-0">
+                                <div className="w-11 h-11 rounded-xl bg-cyan-50 border border-cyan-200/80 flex items-center justify-center text-cyan-600 flex-shrink-0">
                                     <FaPlaneArrival size={20} />
                                 </div>
                                 <div>
-                                    <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block mb-0.5">{ui.airport}</span>
-                                    <span className="text-sm font-bold text-white">{st.airport}</span>
+                                    <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">{ui.airport}</span>
+                                    <span className="text-sm font-bold text-slate-900">{st.airport}</span>
                                 </div>
                             </div>
                             <div className="flex items-center space-x-4 pt-4 md:pt-0 md:pl-8">
-                                <div className="w-11 h-11 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-400 flex-shrink-0">
+                                <div className="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200/80 flex items-center justify-center text-amber-600 flex-shrink-0">
                                     <FaSun size={20} />
                                 </div>
                                 <div>
-                                    <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block mb-0.5">{ui.season}</span>
-                                    <span className="text-sm font-bold text-white">{st.season}</span>
+                                    <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">{ui.season}</span>
+                                    <span className="text-sm font-bold text-slate-900">{st.season}</span>
                                 </div>
                             </div>
                             <div className="flex items-center space-x-4 pt-4 md:pt-0 md:pl-8">
-                                <div className="w-11 h-11 rounded-xl bg-rose-500/20 flex items-center justify-center text-rose-400 flex-shrink-0">
+                                <div className="w-11 h-11 rounded-xl bg-rose-50 border border-rose-200/80 flex items-center justify-center text-rose-600 flex-shrink-0">
                                     <FaHeart size={20} />
                                 </div>
                                 <div>
-                                    <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block mb-0.5">{ui.vibe}</span>
-                                    <span className="text-xs md:text-sm font-bold text-white leading-snug block">{st.vibe}</span>
+                                    <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block mb-0.5">{ui.vibe}</span>
+                                    <span className="text-xs md:text-sm font-bold text-slate-900 leading-snug block">{st.vibe}</span>
                                 </div>
                             </div>
                         </div>

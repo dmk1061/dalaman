@@ -694,15 +694,11 @@ export default function NatureParksHub({ locale }: { locale: LocaleCode }) {
                 }}
                 className={`text-left p-3 rounded-2xl border transition-all ${
                   active
-                    ? 'bg-slate-900 text-white border-slate-900 shadow-md'
+                    ? 'bg-emerald-50 text-slate-900 border-emerald-500 shadow-sm ring-2 ring-emerald-500/20'
                     : 'bg-white text-slate-800 border-slate-200/90 hover:border-emerald-400'
                 }`}
               >
-                <span
-                  className={`block text-[10px] font-black uppercase tracking-wider mb-0.5 ${
-                    active ? 'text-emerald-300' : 'text-emerald-700'
-                  }`}
-                >
+                <span className="block text-[10px] font-black uppercase tracking-wider mb-0.5 text-emerald-700">
                   {preset.code}
                 </span>
                 <span className="block text-xs font-extrabold leading-tight">
@@ -761,7 +757,7 @@ export default function NatureParksHub({ locale }: { locale: LocaleCode }) {
                   }}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all inline-flex items-center gap-2 text-left ${
                     isSelected
-                      ? 'bg-slate-900 text-emerald-300 border-slate-900 shadow-sm'
+                      ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
                       : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/50'
                   }`}
                 >
@@ -771,7 +767,7 @@ export default function NatureParksHub({ locale }: { locale: LocaleCode }) {
                   </span>
                   <span
                     className={`text-[10px] font-semibold opacity-75 hidden sm:inline ${
-                      isSelected ? 'text-emerald-200' : 'text-slate-500'
+                      isSelected ? 'text-emerald-100' : 'text-slate-500'
                     }`}
                   >
                     · {pt.statusBadge[activeLocale]}
@@ -787,7 +783,7 @@ export default function NatureParksHub({ locale }: { locale: LocaleCode }) {
           <div className="bg-white rounded-2xl p-5 md:p-6 border-2 border-emerald-400 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="space-y-2 max-w-3xl">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-200 text-[10px] font-extrabold uppercase tracking-wider">
                   <span className={`w-2 h-2 rounded-full ${MAP_PIN_DOT[focusedPoint.kind]}`} />
                   {t.mapKindLabels[focusedPoint.kind]}
                 </span>
@@ -864,7 +860,7 @@ export default function NatureParksHub({ locale }: { locale: LocaleCode }) {
                   onClick={() => setProfileFilter(pf)}
                   className={`px-3 py-2 rounded-xl text-xs font-extrabold transition-colors ${
                     profileFilter === pf
-                      ? 'bg-slate-900 text-emerald-300'
+                      ? 'bg-emerald-600 text-white shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -1042,7 +1038,7 @@ export default function NatureParksHub({ locale }: { locale: LocaleCode }) {
                       onClick={() => setGoal(opt.id)}
                       className={`px-3 py-2.5 rounded-xl font-bold border text-center transition-colors ${
                         goal === opt.id
-                          ? 'bg-slate-900 text-emerald-300 border-slate-900'
+                          ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
                           : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-emerald-400'
                       }`}
                     >
@@ -1064,7 +1060,7 @@ export default function NatureParksHub({ locale }: { locale: LocaleCode }) {
                       onClick={() => setSeason(opt.id)}
                       className={`px-3 py-2.5 rounded-xl font-bold border text-center transition-colors ${
                         season === opt.id
-                          ? 'bg-slate-900 text-emerald-300 border-slate-900'
+                          ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
                           : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-emerald-400'
                       }`}
                     >
@@ -1086,7 +1082,7 @@ export default function NatureParksHub({ locale }: { locale: LocaleCode }) {
                       onClick={() => setGroup(opt.id)}
                       className={`px-3 py-2.5 rounded-xl font-bold border text-center transition-colors ${
                         group === opt.id
-                          ? 'bg-slate-900 text-white border-slate-900'
+                          ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
                           : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-emerald-400'
                       }`}
                     >
@@ -1127,7 +1123,7 @@ export default function NatureParksHub({ locale }: { locale: LocaleCode }) {
                     setActiveZoneId(pickerVerdict.zone);
                     setFocusedPointId(pickerVerdict.point);
                   }}
-                  className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-300 text-xs font-extrabold transition-colors"
+                  className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition-colors"
                 >
                   {t.pickerFocusBtn}
                 </a>
@@ -1137,31 +1133,31 @@ export default function NatureParksHub({ locale }: { locale: LocaleCode }) {
 
           {/* Right 6 cols: Water Temperature Spectrum + Wildlife Seasons */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="bg-slate-900 text-white rounded-2xl p-5 md:p-6 border border-slate-800 shadow-sm space-y-4">
+            <div className="bg-gradient-to-br from-sky-50/90 via-white to-emerald-50/70 text-slate-900 rounded-2xl p-5 md:p-6 border border-sky-200/80 shadow-sm space-y-4">
               <div>
-                <h3 className="text-base md:text-lg font-extrabold flex items-center gap-2">
-                  <FaTint className="text-sky-400" />
+                <h3 className="text-base md:text-lg font-extrabold flex items-center gap-2 text-slate-900">
+                  <FaTint className="text-sky-600" />
                   <span>{t.waterScaleTitle}</span>
                 </h3>
-                <p className="text-xs text-slate-300 font-medium mt-0.5">{t.waterScaleSubtitle}</p>
+                <p className="text-xs text-slate-600 font-medium mt-0.5">{t.waterScaleSubtitle}</p>
               </div>
 
               <div className="space-y-3">
                 {WATER_TEMP_CONTRASTS.map((wt) => (
                   <div key={wt.id} className="space-y-1">
                     <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="font-bold text-slate-100">{wt.place[activeLocale]}</span>
-                      <span className="px-2 py-0.5 rounded-md bg-slate-800 text-sky-300 font-extrabold">
+                      <span className="font-bold text-slate-900">{wt.place[activeLocale]}</span>
+                      <span className="px-2 py-0.5 rounded-md bg-sky-50 border border-sky-200 text-sky-800 font-extrabold">
                         {wt.tempLabel}
                       </span>
                     </div>
-                    <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                    <div className="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
                       <div
                         className={`h-full rounded-full ${wt.barClass}`}
                         style={{ width: `${wt.fillPct}%` }}
                       />
                     </div>
-                    <p className="text-[11px] text-slate-400 font-medium">{wt.note[activeLocale]}</p>
+                    <p className="text-[11px] text-slate-600 font-medium">{wt.note[activeLocale]}</p>
                   </div>
                 ))}
               </div>
@@ -1241,14 +1237,14 @@ export default function NatureParksHub({ locale }: { locale: LocaleCode }) {
           </div>
         </div>
 
-        {/* Dark Interlinking Banner */}
-        <div className="bg-slate-900 text-white rounded-2xl p-6 md:p-8 shadow-lg border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        {/* Light Interlinking Banner */}
+        <div className="bg-gradient-to-br from-emerald-50/90 via-white to-sky-50/80 text-slate-900 rounded-2xl p-6 md:p-8 shadow-sm border border-emerald-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-extrabold uppercase tracking-wider border border-emerald-500/30">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold uppercase tracking-wider border border-emerald-200">
               <FaRoute size={10} /> {t.bannerEyebrow}
             </span>
-            <h3 className="text-xl md:text-2xl font-extrabold tracking-tight">{t.bannerTitle}</h3>
-            <p className="text-xs md:text-sm text-slate-300 font-medium leading-relaxed">
+            <h3 className="text-xl md:text-2xl font-extrabold tracking-tight text-slate-900">{t.bannerTitle}</h3>
+            <p className="text-xs md:text-sm text-slate-600 font-medium leading-relaxed">
               {t.bannerDesc}
             </p>
           </div>
@@ -1256,27 +1252,27 @@ export default function NatureParksHub({ locale }: { locale: LocaleCode }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-shrink-0">
             <Link
               href={`/${activeLocale}/routes/trekking`}
-              className="px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold text-center transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold text-center transition-colors inline-flex items-center justify-center gap-1.5 shadow-xs"
             >
               <FaMountain size={11} /> {t.btnTrekking}
             </Link>
             <Link
               href={`/${activeLocale}/beaches`}
-              className="px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold text-center transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold text-center transition-colors inline-flex items-center justify-center gap-1.5 shadow-xs"
             >
               <FaUmbrellaBeach size={11} /> {t.btnBeaches}
             </Link>
             <Link
               href={`/${activeLocale}/thermal-spa`}
-              className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold text-center border border-white/15 transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-2.5 rounded-xl bg-white hover:bg-emerald-50 text-slate-800 text-xs font-semibold text-center border border-emerald-200 transition-colors inline-flex items-center justify-center gap-1.5"
             >
-              <FaBookOpen size={11} className="text-teal-300" /> {t.btnThermal}
+              <FaBookOpen size={11} className="text-teal-600" /> {t.btnThermal}
             </Link>
             <Link
               href={`/${activeLocale}/ancient-cities`}
-              className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold text-center border border-white/15 transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-2.5 rounded-xl bg-white hover:bg-amber-50 text-slate-800 text-xs font-semibold text-center border border-amber-200 transition-colors inline-flex items-center justify-center gap-1.5"
             >
-              <FaLandmark size={11} className="text-amber-300" /> {t.btnAncient}
+              <FaLandmark size={11} className="text-amber-600" /> {t.btnAncient}
             </Link>
           </div>
         </div>

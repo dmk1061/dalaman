@@ -673,7 +673,7 @@ function getRuleHeaderClass(tone: 'cyan' | 'amber' | 'rose' | 'slate') {
     case 'rose':
       return 'bg-rose-700 text-white';
     case 'slate':
-      return 'bg-slate-900 text-white';
+      return 'bg-cyan-700 text-white';
   }
 }
 
@@ -858,26 +858,22 @@ export default function ParaglidingHub({ locale }: { locale: LocaleCode }) {
                     }}
                     className={`w-full text-left p-4 rounded-xl border transition-all flex items-start gap-3 ${
                       isSelected
-                        ? 'bg-slate-900 text-white border-cyan-500 shadow-md'
+                        ? 'bg-cyan-50 text-slate-900 border-cyan-500 shadow-sm ring-2 ring-cyan-500/20'
                         : 'bg-white text-slate-800 border-slate-200/80 hover:border-cyan-400'
                     }`}
                   >
                     <span
                       className={`px-2 py-1 rounded-md text-[10px] font-extrabold flex-shrink-0 ${
-                        isSelected ? 'bg-cyan-500 text-white' : 'bg-slate-900 text-cyan-300'
+                        isSelected ? 'bg-cyan-600 text-white' : 'bg-cyan-50 text-cyan-800 border border-cyan-200'
                       }`}
                     >
                       {site.takeoffAltM}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <strong className="text-xs sm:text-sm font-extrabold block leading-snug">
+                      <strong className="text-xs sm:text-sm font-extrabold block leading-snug text-slate-900">
                         {site.title[activeLocale]}
                       </strong>
-                      <p
-                        className={`text-[11px] mt-1 leading-snug ${
-                          isSelected ? 'text-slate-300' : 'text-slate-500'
-                        }`}
-                      >
+                      <p className="text-[11px] mt-1 leading-snug text-slate-600">
                         {site.subtitle[activeLocale]}
                       </p>
                     </div>
@@ -943,7 +939,7 @@ export default function ParaglidingHub({ locale }: { locale: LocaleCode }) {
               </div>
 
               {/* Mountain Profile SVG */}
-              <div className="rounded-2xl bg-slate-950 p-3 sm:p-4 border border-slate-800 overflow-x-auto">
+              <div className="rounded-2xl bg-sky-50/80 p-3 sm:p-4 border border-sky-200 overflow-x-auto">
                 <svg
                   viewBox="0 0 860 250"
                   className="w-full min-w-[540px] h-auto select-none"
@@ -952,25 +948,25 @@ export default function ParaglidingHub({ locale }: { locale: LocaleCode }) {
                 >
                   <defs>
                     <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#0f172a" />
-                      <stop offset="100%" stopColor="#1e293b" />
+                      <stop offset="0%" stopColor="#bae6fd" />
+                      <stop offset="100%" stopColor="#f0f9ff" />
                     </linearGradient>
                     <linearGradient id="rockGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#334155" />
-                      <stop offset="100%" stopColor="#0f172a" />
+                      <stop offset="0%" stopColor="#cbd5e1" />
+                      <stop offset="100%" stopColor="#94a3b8" />
                     </linearGradient>
                   </defs>
 
                   <rect x="0" y="0" width="860" height="250" rx="12" fill="url(#skyGrad)" />
 
                   {/* Turquoise Sea floor on left */}
-                  <path d="M0,215 L145,215 L145,250 L0,250 Z" fill="#0e7490" opacity="0.55" />
+                  <path d="M0,215 L145,215 L145,250 L0,250 Z" fill="#0891b2" opacity="0.82" />
 
                   {/* Mountain slope silhouette */}
                   <path
                     d="M145,215 L220,192 L385,125 L525,74 L645,58 L780,36 L860,55 L860,250 L145,250 Z"
                     fill="url(#rockGrad)"
-                    stroke="#475569"
+                    stroke="#64748b"
                     strokeWidth="2"
                   />
 
@@ -978,10 +974,10 @@ export default function ParaglidingHub({ locale }: { locale: LocaleCode }) {
                   <polyline
                     points="220,192 385,125 525,74 645,58 780,36"
                     fill="none"
-                    stroke="#f59e0b"
+                    stroke="#d97706"
                     strokeWidth="2"
                     strokeDasharray="5,4"
-                    opacity="0.75"
+                    opacity="0.85"
                   />
 
                   {/* Active Glide Path Arc from selected runway to Belcekız LZ */}
@@ -991,7 +987,7 @@ export default function ParaglidingHub({ locale }: { locale: LocaleCode }) {
                       activeSvgNode.y - 30
                     )} 78,215`}
                     fill="none"
-                    stroke="#22d3ee"
+                    stroke="#0284c7"
                     strokeWidth="3"
                     strokeDasharray="7,5"
                   />
@@ -1019,7 +1015,7 @@ export default function ParaglidingHub({ locale }: { locale: LocaleCode }) {
                           cx={node.x}
                           cy={node.y}
                           r={isSelected ? 11 : isRunway ? 8 : 6}
-                          fill={isSelected ? '#22d3ee' : node.color}
+                          fill={isSelected ? '#0284c7' : node.color}
                           stroke="#ffffff"
                           strokeWidth={isSelected ? 3 : 2}
                         />
@@ -1027,7 +1023,7 @@ export default function ParaglidingHub({ locale }: { locale: LocaleCode }) {
                           x={node.x}
                           y={node.id === 'lz' || node.id === 'base' ? node.y - 14 : node.y - 15}
                           textAnchor="middle"
-                          fill={isSelected ? '#67e8f9' : '#f8fafc'}
+                          fill={isSelected ? '#0369a1' : '#0f172a'}
                           fontSize={isSelected ? '13' : '11'}
                           fontWeight="800"
                         >
@@ -1148,7 +1144,7 @@ export default function ParaglidingHub({ locale }: { locale: LocaleCode }) {
             <div className="p-5 pt-0">
               <Link
                 href={`/${activeLocale}/articles/babadag`}
-                className="block w-full text-center py-3 px-4 rounded-xl bg-slate-900 hover:bg-cyan-700 text-white text-xs font-bold transition-colors"
+                className="block w-full text-center py-3 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold transition-colors"
               >
                 {t.teleferikLinkLabel}
               </Link>
@@ -1183,19 +1179,19 @@ export default function ParaglidingHub({ locale }: { locale: LocaleCode }) {
                   onClick={() => setSelectedSlotId(slot.id)}
                   className={`p-3.5 rounded-xl border text-left transition-all ${
                     active
-                      ? 'bg-slate-900 text-white border-cyan-500 shadow-md'
+                      ? 'bg-cyan-600 text-white border-cyan-600 shadow-sm'
                       : 'bg-slate-50 text-slate-800 border-slate-200/80 hover:border-cyan-400'
                   }`}
                 >
-                  <div className="text-lg font-extrabold text-cyan-400">
-                    {active ? slot.timeRange : <span className="text-slate-900">{slot.timeRange}</span>}
+                  <div className="text-lg font-extrabold text-slate-900">
+                    {active ? <span className="text-white">{slot.timeRange}</span> : slot.timeRange}
                   </div>
                   <div className="text-xs font-bold mt-0.5 line-clamp-2">
                     {slot.name[activeLocale]}
                   </div>
                   <div
                     className={`text-[10px] font-semibold mt-1 ${
-                      active ? 'text-amber-300' : 'text-slate-500'
+                      active ? 'text-cyan-100' : 'text-slate-500'
                     }`}
                   >
                     {slot.demandLevel[activeLocale]}
@@ -1323,7 +1319,7 @@ export default function ParaglidingHub({ locale }: { locale: LocaleCode }) {
                     onClick={() => setDivedLast24h(false)}
                     className={`px-2.5 py-1.5 rounded-lg font-bold transition-colors ${
                       !divedLast24h
-                        ? 'bg-slate-900 text-white'
+                        ? 'bg-emerald-600 text-white shadow-xs'
                         : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                     }`}
                   >
@@ -1424,11 +1420,11 @@ export default function ParaglidingHub({ locale }: { locale: LocaleCode }) {
                     <h3 className="text-lg font-extrabold text-slate-900 leading-snug">
                       {pkg.title[activeLocale]}
                     </h3>
-                    <div className="mt-3 p-3.5 rounded-xl bg-slate-900 text-white">
-                      <div className="text-xl font-extrabold text-cyan-300">
+                    <div className="mt-3 p-3.5 rounded-xl bg-gradient-to-br from-cyan-50 to-sky-50 border border-cyan-200/80 text-slate-900">
+                      <div className="text-xl font-extrabold text-cyan-800">
                         {pkg.priceBenchmark}
                       </div>
-                      <div className="text-[11px] text-slate-300 font-medium mt-0.5">
+                      <div className="text-[11px] text-slate-600 font-medium mt-0.5">
                         {pkg.priceNote[activeLocale]}
                       </div>
                     </div>
@@ -1506,7 +1502,7 @@ export default function ParaglidingHub({ locale }: { locale: LocaleCode }) {
                       href={op.mapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-cyan-700 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors flex-shrink-0"
+                      className="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors flex-shrink-0"
                     >
                       <FaExternalLinkAlt size={9} /> Maps
                     </a>
@@ -1536,7 +1532,7 @@ export default function ParaglidingHub({ locale }: { locale: LocaleCode }) {
                     onClick={() => setActiveMonth(entry.month)}
                     className={`p-2.5 rounded-xl border text-center transition-all ${
                       isActive
-                        ? 'bg-slate-900 text-white border-cyan-500 shadow-md'
+                        ? 'bg-cyan-600 text-white border-cyan-600 shadow-sm'
                         : 'bg-slate-50 text-slate-700 border-slate-200/80 hover:border-cyan-400'
                     }`}
                   >
@@ -1545,12 +1541,12 @@ export default function ParaglidingHub({ locale }: { locale: LocaleCode }) {
                     </span>
                     <span
                       className={`block text-[10px] font-bold mt-0.5 ${
-                        isActive ? 'text-cyan-300' : 'text-cyan-700'
+                        isActive ? 'text-cyan-100' : 'text-cyan-700'
                       }`}
                     >
                       {entry.beachTempC}
                     </span>
-                    <span className="block text-[9px] mt-0.5 text-amber-500">
+                    <span className={`block text-[9px] mt-0.5 ${isActive ? 'text-amber-100' : 'text-amber-500'}`}>
                       {entry.isAirGames ? '🎪' : `${'★'.repeat(entry.flyabilityScore)}`}
                     </span>
                   </button>
@@ -1561,7 +1557,7 @@ export default function ParaglidingHub({ locale }: { locale: LocaleCode }) {
             <div className="bg-slate-50 rounded-2xl p-4 md:p-5 border border-slate-200/80 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="px-3 py-1 rounded-xl bg-slate-900 text-cyan-300 text-xs font-extrabold uppercase">
+                  <span className="px-3 py-1 rounded-xl bg-cyan-600 text-white text-xs font-extrabold uppercase">
                     {t.monthNames[activeCalendarEntry.month - 1]}
                   </span>
                   {activeCalendarEntry.isAirGames && (
@@ -1736,14 +1732,14 @@ export default function ParaglidingHub({ locale }: { locale: LocaleCode }) {
           ))}
         </div>
 
-        {/* Interlinking Dark Banner */}
-        <div className="bg-slate-900 text-white rounded-2xl p-6 md:p-8 shadow-lg border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        {/* Interlinking Light Banner */}
+        <div className="bg-gradient-to-br from-sky-50/90 via-white to-cyan-50/80 text-slate-900 rounded-2xl p-6 md:p-8 shadow-sm border border-sky-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-[11px] font-extrabold uppercase tracking-wider border border-cyan-500/30">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-100 text-cyan-800 text-[11px] font-extrabold uppercase tracking-wider border border-cyan-200">
               <FaCube size={10} /> {t.bannerEyebrow}
             </span>
-            <h3 className="text-xl md:text-2xl font-extrabold tracking-tight">{t.bannerTitle}</h3>
-            <p className="text-xs md:text-sm text-slate-300 font-medium leading-relaxed">
+            <h3 className="text-xl md:text-2xl font-extrabold tracking-tight text-slate-900">{t.bannerTitle}</h3>
+            <p className="text-xs md:text-sm text-slate-600 font-medium leading-relaxed">
               {t.bannerDesc}
             </p>
           </div>
@@ -1751,27 +1747,27 @@ export default function ParaglidingHub({ locale }: { locale: LocaleCode }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-shrink-0">
             <Link
               href={`/${activeLocale}/services/excursions-tours`}
-              className="px-4 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold text-center transition-colors"
+              className="px-4 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold text-center transition-colors shadow-xs"
             >
               {t.btnServiceExcursions}
             </Link>
             <Link
               href={`/${activeLocale}/diving-fishing`}
-              className="px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold text-center transition-colors"
+              className="px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold text-center transition-colors shadow-xs"
             >
               {t.btnDivingFishing}
             </Link>
             <Link
               href={`/${activeLocale}/articles/babadag`}
-              className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold text-center border border-white/15 transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-2.5 rounded-xl bg-white hover:bg-cyan-50 text-slate-800 text-xs font-semibold text-center border border-cyan-200 transition-colors inline-flex items-center justify-center gap-1.5"
             >
-              <FaBookOpen size={11} className="text-cyan-300" /> {t.btnArticleBabadag}
+              <FaBookOpen size={11} className="text-cyan-600" /> {t.btnArticleBabadag}
             </Link>
             <Link
               href={`/${activeLocale}/articles/oludeniz`}
-              className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold text-center border border-white/15 transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-2.5 rounded-xl bg-white hover:bg-amber-50 text-slate-800 text-xs font-semibold text-center border border-amber-200 transition-colors inline-flex items-center justify-center gap-1.5"
             >
-              <FaBookOpen size={11} className="text-amber-300" /> {t.btnArticleOludeniz}
+              <FaBookOpen size={11} className="text-amber-600" /> {t.btnArticleOludeniz}
             </Link>
           </div>
         </div>

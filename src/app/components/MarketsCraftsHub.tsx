@@ -614,7 +614,7 @@ function getRuleHeaderClass(tone: CustomsSafetyRule['tone']): string {
     case 'cyan':
       return 'bg-cyan-700 text-white';
     default:
-      return 'bg-slate-900 text-white';
+      return 'bg-amber-700 text-white';
   }
 }
 
@@ -864,15 +864,11 @@ export default function MarketsCraftsHub({ locale }: { locale: LocaleCode }) {
                 }}
                 className={`text-left p-3 rounded-2xl border transition-all ${
                   active
-                    ? 'bg-slate-900 text-white border-slate-900 shadow-md'
+                    ? 'bg-amber-50 text-slate-900 border-amber-500 shadow-sm ring-2 ring-amber-500/20'
                     : 'bg-white text-slate-800 border-slate-200/90 hover:border-amber-400'
                 }`}
               >
-                <span
-                  className={`block text-[10px] font-black uppercase tracking-wider mb-0.5 ${
-                    active ? 'text-amber-300' : 'text-amber-700'
-                  }`}
-                >
+                <span className="block text-[10px] font-black uppercase tracking-wider mb-0.5 text-amber-700">
                   {preset.code}
                 </span>
                 <span className="block text-xs font-extrabold leading-tight">
@@ -931,7 +927,7 @@ export default function MarketsCraftsHub({ locale }: { locale: LocaleCode }) {
                   }}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all inline-flex items-center gap-2 text-left ${
                     isSelected
-                      ? 'bg-slate-900 text-amber-300 border-slate-900 shadow-sm'
+                      ? 'bg-amber-600 text-white border-amber-600 shadow-sm'
                       : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-400 hover:bg-amber-50/50'
                   }`}
                 >
@@ -941,7 +937,7 @@ export default function MarketsCraftsHub({ locale }: { locale: LocaleCode }) {
                   </span>
                   <span
                     className={`text-[10px] font-semibold opacity-75 hidden sm:inline ${
-                      isSelected ? 'text-amber-200' : 'text-slate-500'
+                      isSelected ? 'text-amber-100' : 'text-slate-500'
                     }`}
                   >
                     · {pt.openDaysBadge[activeLocale]}
@@ -957,7 +953,7 @@ export default function MarketsCraftsHub({ locale }: { locale: LocaleCode }) {
           <div className="bg-white rounded-2xl p-5 md:p-6 border-2 border-amber-400 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="space-y-2 max-w-3xl">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-200 text-[10px] font-extrabold uppercase tracking-wider">
                   <span className={`w-2 h-2 rounded-full ${MAP_PIN_DOT[focusedPoint.kind]}`} />
                   {t.mapKindLabels[focusedPoint.kind]}
                 </span>
@@ -1037,7 +1033,7 @@ export default function MarketsCraftsHub({ locale }: { locale: LocaleCode }) {
                 onClick={() => setSelectedDay(day.id)}
                 className={`px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition-all flex items-center gap-2 border ${
                   isActive
-                    ? 'bg-slate-900 text-amber-300 border-slate-900 shadow-sm'
+                    ? 'bg-amber-600 text-white border-amber-600 shadow-sm'
                     : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-400'
                 }`}
               >
@@ -1045,7 +1041,7 @@ export default function MarketsCraftsHub({ locale }: { locale: LocaleCode }) {
                 <span className="hidden sm:inline">{day.full[activeLocale]}</span>
                 <span
                   className={`px-1.5 py-0.5 rounded-full text-[10px] font-black ${
-                    isActive ? 'bg-amber-500 text-slate-950' : 'bg-slate-200 text-slate-700'
+                    isActive ? 'bg-white text-amber-700' : 'bg-slate-200 text-slate-700'
                   }`}
                 >
                   {dayCounts[day.id]}
@@ -1166,7 +1162,7 @@ export default function MarketsCraftsHub({ locale }: { locale: LocaleCode }) {
                     onClick={() => setCraftFilter(cat)}
                     className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition-colors ${
                       craftFilter === cat
-                        ? 'bg-slate-900 text-amber-300'
+                        ? 'bg-amber-600 text-white shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
@@ -1188,7 +1184,7 @@ export default function MarketsCraftsHub({ locale }: { locale: LocaleCode }) {
                     <span className="px-2.5 py-1 rounded-full bg-violet-50 text-violet-900 border border-violet-200 text-[10px] font-extrabold uppercase tracking-wider">
                       {craft.badge[activeLocale]}
                     </span>
-                    <span className="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-300 text-xs font-extrabold">
+                    <span className="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 text-xs font-extrabold">
                       {craft.priceRange}
                     </span>
                   </div>
@@ -1393,7 +1389,7 @@ export default function MarketsCraftsHub({ locale }: { locale: LocaleCode }) {
             </div>
 
             {/* Interactive SVG Chart */}
-            <div className="bg-slate-950 rounded-2xl p-4 text-white">
+            <div className="bg-gradient-to-br from-amber-50/70 via-slate-50 to-emerald-50/60 border border-amber-200/80 rounded-2xl p-4 text-slate-900">
               <svg viewBox="0 0 600 220" className="w-full h-44 overflow-visible">
                 {[0, 25, 50, 75, 100].map((pct) => {
                   const y = 180 - pct * 1.45;
@@ -1404,14 +1400,14 @@ export default function MarketsCraftsHub({ locale }: { locale: LocaleCode }) {
                         y1={y}
                         x2="560"
                         y2={y}
-                        stroke="rgba(148,163,184,0.18)"
+                        stroke="rgba(148,163,184,0.35)"
                         strokeDasharray="4 4"
                       />
                       <text
                         x="38"
                         y={y + 4}
                         textAnchor="end"
-                        fill="#94a3b8"
+                        fill="#64748b"
                         fontSize="10"
                         fontWeight="600"
                       >
@@ -1424,7 +1420,7 @@ export default function MarketsCraftsHub({ locale }: { locale: LocaleCode }) {
                 {/* Freshness curve line (Emerald) */}
                 <polyline
                   fill="none"
-                  stroke="#10b981"
+                  stroke="#059669"
                   strokeWidth="3.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -1438,7 +1434,7 @@ export default function MarketsCraftsHub({ locale }: { locale: LocaleCode }) {
                 {/* Bargaining flexibility curve line (Amber) */}
                 <polyline
                   fill="none"
-                  stroke="#f59e0b"
+                  stroke="#d97706"
                   strokeWidth="3.5"
                   strokeDasharray="6 4"
                   strokeLinecap="round"
@@ -1467,7 +1463,7 @@ export default function MarketsCraftsHub({ locale }: { locale: LocaleCode }) {
                           y1="25"
                           x2={x}
                           y2="184"
-                          stroke="rgba(255,255,255,0.28)"
+                          stroke="rgba(217,119,6,0.35)"
                           strokeWidth="2"
                         />
                       )}
@@ -1475,7 +1471,7 @@ export default function MarketsCraftsHub({ locale }: { locale: LocaleCode }) {
                         cx={x}
                         cy={yFresh}
                         r={active ? 7 : 5}
-                        fill="#10b981"
+                        fill="#059669"
                         stroke="#ffffff"
                         strokeWidth={active ? 2.5 : 1.5}
                       />
@@ -1483,7 +1479,7 @@ export default function MarketsCraftsHub({ locale }: { locale: LocaleCode }) {
                         cx={x}
                         cy={yDrop}
                         r={active ? 7 : 5}
-                        fill="#f59e0b"
+                        fill="#d97706"
                         stroke="#ffffff"
                         strokeWidth={active ? 2.5 : 1.5}
                       />
@@ -1491,7 +1487,7 @@ export default function MarketsCraftsHub({ locale }: { locale: LocaleCode }) {
                         x={x}
                         y="204"
                         textAnchor="middle"
-                        fill={active ? '#fcd34d' : '#cbd5e1'}
+                        fill={active ? '#b45309' : '#475569'}
                         fontSize="12"
                         fontWeight={active ? '800' : '600'}
                       >
@@ -1502,18 +1498,18 @@ export default function MarketsCraftsHub({ locale }: { locale: LocaleCode }) {
                 })}
               </svg>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800 text-[11px] text-slate-300">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200 text-[11px] text-slate-600">
                 <div className="flex flex-wrap items-center gap-4">
                   <span className="inline-flex items-center gap-1.5 font-semibold">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
                     {t.curveFreshLegend}
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-semibold">
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-600" />
                     {t.curveDiscountLegend}
                   </span>
                 </div>
-                <span className="text-slate-400">{t.curveClickHint}</span>
+                <span className="text-slate-500">{t.curveClickHint}</span>
               </div>
             </div>
 
@@ -1526,7 +1522,7 @@ export default function MarketsCraftsHub({ locale }: { locale: LocaleCode }) {
                   onClick={() => setActiveSlotId(slot.id)}
                   className={`py-2 px-2 rounded-xl text-xs font-extrabold border transition-colors ${
                     slot.id === activeSlot.id
-                      ? 'bg-slate-900 text-amber-300 border-slate-900'
+                      ? 'bg-amber-600 text-white border-amber-600'
                       : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-400'
                   }`}
                 >
@@ -1578,7 +1574,7 @@ export default function MarketsCraftsHub({ locale }: { locale: LocaleCode }) {
                       onClick={() => setItem(opt.id)}
                       className={`px-3 py-2.5 rounded-xl font-bold border text-center transition-colors ${
                         item === opt.id
-                          ? 'bg-slate-900 text-amber-300 border-slate-900'
+                          ? 'bg-amber-600 text-white border-amber-600 shadow-xs'
                           : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-400'
                       }`}
                     >
@@ -1600,7 +1596,7 @@ export default function MarketsCraftsHub({ locale }: { locale: LocaleCode }) {
                       onClick={() => setVenue(opt.id)}
                       className={`px-3 py-2.5 rounded-xl font-bold border text-center transition-colors ${
                         venue === opt.id
-                          ? 'bg-slate-900 text-amber-300 border-slate-900'
+                          ? 'bg-amber-600 text-white border-amber-600 shadow-xs'
                           : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-400'
                       }`}
                     >
@@ -1623,7 +1619,7 @@ export default function MarketsCraftsHub({ locale }: { locale: LocaleCode }) {
                       onClick={() => setLuggage(opt.id)}
                       className={`px-3 py-2.5 rounded-xl font-bold border text-center transition-colors ${
                         luggage === opt.id
-                          ? 'bg-slate-900 text-white border-slate-900'
+                          ? 'bg-amber-600 text-white border-amber-600 shadow-xs'
                           : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-400'
                       }`}
                     >
@@ -1673,7 +1669,7 @@ export default function MarketsCraftsHub({ locale }: { locale: LocaleCode }) {
                     setActiveZoneId(checkerResult.targetZoneId);
                     setFocusedPointId(checkerResult.targetPointId);
                   }}
-                  className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-extrabold transition-colors"
+                  className="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition-colors"
                 >
                   {t.checkerFocusBtn}
                 </a>
@@ -1683,14 +1679,14 @@ export default function MarketsCraftsHub({ locale }: { locale: LocaleCode }) {
         </div>
       </section>
 
-      {/* Dark Interlinking Banner */}
-      <div className="bg-slate-900 text-white rounded-2xl p-6 md:p-8 shadow-lg border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      {/* Light Interlinking Banner */}
+      <div className="bg-gradient-to-br from-amber-50/90 via-white to-orange-50/70 text-slate-900 rounded-2xl p-6 md:p-8 shadow-sm border border-amber-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-extrabold uppercase tracking-wider border border-amber-500/30">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold uppercase tracking-wider border border-amber-200">
             <FaRoute size={10} /> {t.bannerEyebrow}
           </span>
-          <h3 className="text-xl md:text-2xl font-extrabold tracking-tight">{t.bannerTitle}</h3>
-          <p className="text-xs md:text-sm text-slate-300 font-medium leading-relaxed">
+          <h3 className="text-xl md:text-2xl font-extrabold tracking-tight text-slate-900">{t.bannerTitle}</h3>
+          <p className="text-xs md:text-sm text-slate-600 font-medium leading-relaxed">
             {t.bannerDesc}
           </p>
         </div>
@@ -1698,27 +1694,27 @@ export default function MarketsCraftsHub({ locale }: { locale: LocaleCode }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-shrink-0">
           <Link
             href={`/${activeLocale}/articles/currency-exchange-and-payments`}
-            className="px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold text-center transition-colors inline-flex items-center justify-center gap-1.5"
+            className="px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold text-center transition-colors inline-flex items-center justify-center gap-1.5 shadow-xs"
           >
             <FaMoneyBillWave size={11} /> {t.btnCurrency}
           </Link>
           <Link
             href={`/${activeLocale}/gastronomy`}
-            className="px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold text-center transition-colors inline-flex items-center justify-center gap-1.5"
+            className="px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold text-center transition-colors inline-flex items-center justify-center gap-1.5 shadow-xs"
           >
             <FaUtensils size={11} /> {t.btnGastronomy}
           </Link>
           <Link
             href={`/${activeLocale}/articles/turkish-cultural-glossary`}
-            className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold text-center border border-white/15 transition-colors inline-flex items-center justify-center gap-1.5"
+            className="px-4 py-2.5 rounded-xl bg-white hover:bg-amber-50 text-slate-800 text-xs font-semibold text-center border border-amber-200 transition-colors inline-flex items-center justify-center gap-1.5"
           >
-            <FaBookOpen size={11} className="text-amber-300" /> {t.btnGlossary}
+            <FaBookOpen size={11} className="text-amber-600" /> {t.btnGlossary}
           </Link>
           <Link
             href={`/${activeLocale}/thermal-spa`}
-            className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold text-center border border-white/15 transition-colors inline-flex items-center justify-center gap-1.5"
+            className="px-4 py-2.5 rounded-xl bg-white hover:bg-cyan-50 text-slate-800 text-xs font-semibold text-center border border-cyan-200 transition-colors inline-flex items-center justify-center gap-1.5"
           >
-            <FaShieldAlt size={11} className="text-cyan-300" /> {t.btnThermal}
+            <FaShieldAlt size={11} className="text-cyan-600" /> {t.btnThermal}
           </Link>
         </div>
       </div>

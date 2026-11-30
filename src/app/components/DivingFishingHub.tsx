@@ -581,10 +581,10 @@ function getStatusStyles(status: FishingLegalityStatus) {
       };
     case 'toxic':
       return {
-        badge: 'bg-slate-900 text-amber-300 border-amber-400/60',
+        badge: 'bg-rose-700 text-white border-rose-500/40',
         border: 'border-rose-300',
-        banner: 'bg-rose-950 text-amber-200 border-rose-800',
-        icon: <FaSkullCrossbones className="text-amber-400 flex-shrink-0" />,
+        banner: 'bg-rose-100 text-rose-950 border-rose-300',
+        icon: <FaSkullCrossbones className="text-rose-700 flex-shrink-0" />,
       };
   }
 }
@@ -611,7 +611,7 @@ function getLawCardHeaderClass(tone: 'cyan' | 'amber' | 'rose' | 'slate') {
     case 'rose':
       return 'bg-rose-700 text-white';
     case 'slate':
-      return 'bg-slate-900 text-white';
+      return 'bg-sky-700 text-white';
   }
 }
 
@@ -850,35 +850,31 @@ export default function DivingFishingHub({ locale }: { locale: LocaleCode }) {
                     }
                     className={`w-full text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 ${
                       isSelected
-                        ? 'bg-slate-900 text-white border-cyan-500 shadow-md'
+                        ? 'bg-cyan-50 text-slate-900 border-cyan-500 shadow-sm ring-2 ring-cyan-500/20'
                         : 'bg-white text-slate-800 border-slate-200/80 hover:border-cyan-400'
                     }`}
                   >
                     <span
                       className={`px-2 py-1 rounded-md text-xs font-extrabold flex-shrink-0 ${
-                        isSelected ? 'bg-cyan-500 text-white' : 'bg-slate-900 text-cyan-300'
+                        isSelected ? 'bg-cyan-600 text-white' : 'bg-cyan-50 text-cyan-800 border border-cyan-200'
                       }`}
                     >
                       {zone.code}
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <strong className="text-xs sm:text-sm font-extrabold truncate">
+                        <strong className="text-xs sm:text-sm font-extrabold truncate text-slate-900">
                           {zone.title[activeLocale]}
                         </strong>
                         <span
                           className={`text-[11px] font-bold flex-shrink-0 ${
-                            isSelected ? 'text-cyan-300' : 'text-cyan-700'
+                            isSelected ? 'text-cyan-700' : 'text-cyan-700'
                           }`}
                         >
                           {t.spotsCount(spotCountByZone[zone.id])}
                         </span>
                       </div>
-                      <p
-                        className={`text-[11px] mt-1 leading-snug ${
-                          isSelected ? 'text-slate-300' : 'text-slate-500'
-                        }`}
-                      >
+                      <p className="text-[11px] mt-1 leading-snug text-slate-600">
                         {zone.subtitle[activeLocale]}
                       </p>
                     </div>
@@ -957,7 +953,7 @@ export default function DivingFishingHub({ locale }: { locale: LocaleCode }) {
                   onClick={() => setActivityFilter(act.id)}
                   className={`px-3 py-2 rounded-xl text-xs font-bold transition-colors ${
                     activityFilter === act.id
-                      ? 'bg-slate-900 text-white'
+                      ? 'bg-cyan-600 text-white shadow-sm'
                       : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                   }`}
                 >
@@ -1119,7 +1115,7 @@ export default function DivingFishingHub({ locale }: { locale: LocaleCode }) {
                       <button
                         type="button"
                         onClick={() => setModalSpecies(sp)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-cyan-700 text-white text-xs font-bold transition-colors flex-shrink-0"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold transition-colors flex-shrink-0"
                       >
                         <span>{t.openCardBtn}</span>
                         <FaChevronRight size={9} />
@@ -1152,7 +1148,7 @@ export default function DivingFishingHub({ locale }: { locale: LocaleCode }) {
                   onClick={() => setActiveMonth(entry.month)}
                   className={`p-2.5 rounded-xl border text-center transition-all ${
                     isActive
-                      ? 'bg-slate-900 text-white border-cyan-500 shadow-md'
+                      ? 'bg-cyan-600 text-white border-cyan-600 shadow-sm'
                       : 'bg-slate-50 text-slate-700 border-slate-200/80 hover:border-cyan-400'
                   }`}
                 >
@@ -1161,7 +1157,7 @@ export default function DivingFishingHub({ locale }: { locale: LocaleCode }) {
                   </span>
                   <span
                     className={`block text-[10px] font-bold mt-0.5 ${
-                      isActive ? 'text-cyan-300' : 'text-cyan-700'
+                      isActive ? 'text-cyan-100' : 'text-cyan-700'
                     }`}
                   >
                     {entry.waterTempC}
@@ -1177,7 +1173,7 @@ export default function DivingFishingHub({ locale }: { locale: LocaleCode }) {
           <div className="bg-slate-50 rounded-2xl p-4 md:p-5 border border-slate-200/80 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <span className="px-3 py-1 rounded-xl bg-slate-900 text-cyan-300 text-xs font-extrabold uppercase">
+                <span className="px-3 py-1 rounded-xl bg-cyan-600 text-white text-xs font-extrabold uppercase">
                   {t.monthNames[selectedMonthEntry.month - 1]}
                 </span>
                 <span
@@ -1294,9 +1290,9 @@ export default function DivingFishingHub({ locale }: { locale: LocaleCode }) {
                   <h3 className="text-lg font-extrabold text-slate-900 leading-snug">
                     {opt.title[activeLocale]}
                   </h3>
-                  <div className="mt-3 p-3.5 rounded-xl bg-slate-900 text-white">
-                    <div className="text-2xl font-extrabold text-cyan-300">{opt.priceRangeEur}</div>
-                    <div className="text-[11px] text-slate-300 font-medium mt-0.5">
+                  <div className="mt-3 p-3.5 rounded-xl bg-gradient-to-br from-cyan-50 to-sky-50 border border-cyan-200/80 text-slate-900">
+                    <div className="text-2xl font-extrabold text-cyan-800">{opt.priceRangeEur}</div>
+                    <div className="text-[11px] text-slate-600 font-medium mt-0.5">
                       {opt.priceUnit[activeLocale]}
                     </div>
                   </div>
@@ -1429,7 +1425,7 @@ export default function DivingFishingHub({ locale }: { locale: LocaleCode }) {
                   href={hub.mapsQueryUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-cyan-700 text-white text-xs font-bold transition-colors"
+                  className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold transition-colors"
                 >
                   <FaExternalLinkAlt size={10} /> {t.openAllOnMap}
                 </a>
@@ -1438,16 +1434,16 @@ export default function DivingFishingHub({ locale }: { locale: LocaleCode }) {
           </div>
         </div>
 
-        {/* Interlinking Dark Banner to Service Hubs & Articles */}
-        <div className="bg-slate-900 text-white rounded-2xl p-6 md:p-8 shadow-lg border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        {/* Interlinking Light Banner to Service Hubs & Articles */}
+        <div className="bg-gradient-to-br from-cyan-50/90 via-white to-sky-50/80 text-slate-900 rounded-2xl p-6 md:p-8 shadow-sm border border-cyan-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-[11px] font-extrabold uppercase tracking-wider border border-cyan-500/30">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-100 text-cyan-800 text-[11px] font-extrabold uppercase tracking-wider border border-cyan-200">
               <FaAnchor size={10} /> {t.servicesBannerEyebrow}
             </span>
-            <h3 className="text-xl md:text-2xl font-extrabold tracking-tight">
+            <h3 className="text-xl md:text-2xl font-extrabold tracking-tight text-slate-900">
               {t.servicesBannerTitle}
             </h3>
-            <p className="text-xs md:text-sm text-slate-300 font-medium leading-relaxed">
+            <p className="text-xs md:text-sm text-slate-600 font-medium leading-relaxed">
               {t.servicesBannerDesc}
             </p>
           </div>
@@ -1455,27 +1451,27 @@ export default function DivingFishingHub({ locale }: { locale: LocaleCode }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-shrink-0">
             <Link
               href={`/${activeLocale}/services/tuna-fishing#diving-services`}
-              className="px-4 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold text-center transition-colors"
+              className="px-4 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold text-center transition-colors shadow-xs"
             >
               {t.btnServiceDiving}
             </Link>
             <Link
               href={`/${activeLocale}/services/tuna-fishing`}
-              className="px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold text-center transition-colors"
+              className="px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold text-center transition-colors shadow-xs"
             >
               {t.btnServiceFishing}
             </Link>
             <Link
               href={`/${activeLocale}/articles/diving`}
-              className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold text-center border border-white/15 transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-2.5 rounded-xl bg-white hover:bg-cyan-50 text-slate-800 text-xs font-semibold text-center border border-cyan-200 transition-colors inline-flex items-center justify-center gap-1.5"
             >
-              <FaBookOpen size={11} className="text-cyan-300" /> {t.btnArticleDiving}
+              <FaBookOpen size={11} className="text-cyan-600" /> {t.btnArticleDiving}
             </Link>
             <Link
               href={`/${activeLocale}/articles/diving-and-tuna-fishing`}
-              className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold text-center border border-white/15 transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-2.5 rounded-xl bg-white hover:bg-amber-50 text-slate-800 text-xs font-semibold text-center border border-amber-200 transition-colors inline-flex items-center justify-center gap-1.5"
             >
-              <FaBookOpen size={11} className="text-amber-300" /> {t.btnArticleLaws}
+              <FaBookOpen size={11} className="text-amber-600" /> {t.btnArticleLaws}
             </Link>
           </div>
         </div>
@@ -1907,7 +1903,7 @@ export default function DivingFishingHub({ locale }: { locale: LocaleCode }) {
                 <button
                   type="button"
                   onClick={() => setModalSpecies(null)}
-                  className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-cyan-700 text-white font-bold text-xs transition-colors"
+                  className="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs transition-colors"
                 >
                   {t.modalClose}
                 </button>

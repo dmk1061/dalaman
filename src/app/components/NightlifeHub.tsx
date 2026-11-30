@@ -679,18 +679,18 @@ function getRuleHeaderClass(tone: NightSafetyRule['tone']): string {
     case 'cyan':
       return 'bg-cyan-700 text-white';
     default:
-      return 'bg-slate-900 text-white';
+      return 'bg-rose-700 text-white';
   }
 }
 
 function getHolidayAccentClass(tone: TurkeyHolidayNotice['tone']): string {
   switch (tone) {
     case 'rose':
-      return 'bg-rose-500/20 text-rose-300 border-rose-500/35';
+      return 'bg-rose-50 text-rose-800 border-rose-200';
     case 'amber':
-      return 'bg-amber-500/20 text-amber-300 border-amber-500/35';
+      return 'bg-amber-50 text-amber-800 border-amber-200';
     default:
-      return 'bg-cyan-500/20 text-cyan-300 border-cyan-500/35';
+      return 'bg-cyan-50 text-cyan-800 border-cyan-200';
   }
 }
 
@@ -1025,15 +1025,11 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
                 }}
                 className={`text-left p-3 rounded-2xl border transition-all ${
                   active
-                    ? 'bg-slate-900 text-white border-slate-900 shadow-md'
+                    ? 'bg-rose-50 text-slate-900 border-rose-500 shadow-sm ring-2 ring-rose-500/20'
                     : 'bg-white text-slate-800 border-slate-200/90 hover:border-rose-400'
                 }`}
               >
-                <span
-                  className={`block text-[10px] font-black uppercase tracking-wider mb-0.5 ${
-                    active ? 'text-rose-300' : 'text-rose-700'
-                  }`}
-                >
+                <span className="block text-[10px] font-black uppercase tracking-wider mb-0.5 text-rose-700">
                   {preset.code}
                 </span>
                 <span className="block text-xs font-extrabold leading-tight">
@@ -1092,7 +1088,7 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
                   }}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all inline-flex items-center gap-2 text-left ${
                     isSelected
-                      ? 'bg-slate-900 text-rose-300 border-slate-900 shadow-sm'
+                      ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
                       : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-rose-400 hover:bg-rose-50/50'
                   }`}
                 >
@@ -1102,7 +1098,7 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
                   </span>
                   <span
                     className={`text-[10px] font-semibold opacity-75 hidden sm:inline ${
-                      isSelected ? 'text-rose-200' : 'text-slate-500'
+                      isSelected ? 'text-rose-100' : 'text-slate-500'
                     }`}
                   >
                     · {pt.hoursBadge[activeLocale]}
@@ -1118,7 +1114,7 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
           <div className="bg-white rounded-2xl p-5 md:p-6 border-2 border-rose-400 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="space-y-2 max-w-3xl">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 text-rose-300 text-[10px] font-extrabold uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-100 text-rose-900 border border-rose-200 text-[10px] font-extrabold uppercase tracking-wider">
                   <span className={`w-2 h-2 rounded-full ${MAP_PIN_DOT[focusedPoint.kind]}`} />
                   {t.mapKindLabels[focusedPoint.kind]}
                 </span>
@@ -1195,7 +1191,7 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
                   onClick={() => setVibeFilter(vf)}
                   className={`px-3 py-2 rounded-xl text-xs font-extrabold transition-colors ${
                     vibeFilter === vf
-                      ? 'bg-slate-900 text-rose-300'
+                      ? 'bg-rose-600 text-white shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -1352,7 +1348,7 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
               </span>
             </div>
 
-            <div className="bg-slate-950 rounded-2xl p-4 text-white">
+            <div className="bg-gradient-to-br from-rose-50/70 via-slate-50 to-violet-50/60 border border-rose-200/80 rounded-2xl p-4 text-slate-900">
               <svg viewBox="0 0 600 220" className="w-full h-44 overflow-visible">
                 {[0, 25, 50, 75, 100].map((pct) => {
                   const y = 180 - pct * 1.45;
@@ -1363,14 +1359,14 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
                         y1={y}
                         x2="560"
                         y2={y}
-                        stroke="rgba(148,163,184,0.18)"
+                        stroke="rgba(148,163,184,0.35)"
                         strokeDasharray="4 4"
                       />
                       <text
                         x="38"
                         y={y + 4}
                         textAnchor="end"
-                        fill="#94a3b8"
+                        fill="#64748b"
                         fontSize="10"
                         fontWeight="600"
                       >
@@ -1383,7 +1379,7 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
                 {/* Club energy curve line (Rose) */}
                 <polyline
                   fill="none"
-                  stroke="#f43f5e"
+                  stroke="#e11d48"
                   strokeWidth="3.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -1397,7 +1393,7 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
                 {/* Lounge/rooftop vibe curve line (Violet dashed) */}
                 <polyline
                   fill="none"
-                  stroke="#a78bfa"
+                  stroke="#7c3aed"
                   strokeWidth="3.5"
                   strokeDasharray="6 4"
                   strokeLinecap="round"
@@ -1426,7 +1422,7 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
                           y1="25"
                           x2={x}
                           y2="184"
-                          stroke="rgba(255,255,255,0.28)"
+                          stroke="rgba(225,29,72,0.35)"
                           strokeWidth="2"
                         />
                       )}
@@ -1434,7 +1430,7 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
                         cx={x}
                         cy={yClub}
                         r={active ? 7 : 5}
-                        fill="#f43f5e"
+                        fill="#e11d48"
                         stroke="#ffffff"
                         strokeWidth={active ? 2.5 : 1.5}
                       />
@@ -1442,7 +1438,7 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
                         cx={x}
                         cy={yLounge}
                         r={active ? 7 : 5}
-                        fill="#a78bfa"
+                        fill="#7c3aed"
                         stroke="#ffffff"
                         strokeWidth={active ? 2.5 : 1.5}
                       />
@@ -1450,7 +1446,7 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
                         x={x}
                         y="204"
                         textAnchor="middle"
-                        fill={active ? '#fda4af' : '#cbd5e1'}
+                        fill={active ? '#be123c' : '#475569'}
                         fontSize="12"
                         fontWeight={active ? '800' : '600'}
                       >
@@ -1461,18 +1457,18 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
                 })}
               </svg>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800 text-[11px] text-slate-300">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200 text-[11px] text-slate-600">
                 <div className="flex flex-wrap items-center gap-4">
                   <span className="inline-flex items-center gap-1.5 font-semibold">
-                    <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-rose-600" />
                     {t.curveClubLegend}
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-semibold">
-                    <span className="w-2.5 h-2.5 rounded-full bg-violet-400" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-violet-600" />
                     {t.curveLoungeLegend}
                   </span>
                 </div>
-                <span className="text-slate-400">{t.curveClickHint}</span>
+                <span className="text-slate-500">{t.curveClickHint}</span>
               </div>
             </div>
 
@@ -1484,7 +1480,7 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
                   onClick={() => setActiveSlotId(slot.id)}
                   className={`py-2 px-2 rounded-xl text-xs font-extrabold border transition-colors ${
                     slot.id === activeSlot.id
-                      ? 'bg-slate-900 text-rose-300 border-slate-900'
+                      ? 'bg-rose-600 text-white border-rose-600'
                       : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-rose-400'
                   }`}
                 >
@@ -1536,7 +1532,7 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
                       onClick={() => setVibe(opt.id)}
                       className={`px-3 py-2.5 rounded-xl font-bold border text-center transition-colors ${
                         vibe === opt.id
-                          ? 'bg-slate-900 text-rose-300 border-slate-900'
+                          ? 'bg-rose-600 text-white border-rose-600 shadow-xs'
                           : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-rose-400'
                       }`}
                     >
@@ -1558,7 +1554,7 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
                       onClick={() => setBase(opt.id)}
                       className={`px-3 py-2.5 rounded-xl font-bold border text-center transition-colors ${
                         base === opt.id
-                          ? 'bg-slate-900 text-rose-300 border-slate-900'
+                          ? 'bg-rose-600 text-white border-rose-600 shadow-xs'
                           : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-rose-400'
                       }`}
                     >
@@ -1581,7 +1577,7 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
                       onClick={() => setReturnTime(opt.id)}
                       className={`px-3 py-2.5 rounded-xl font-bold border text-center transition-colors ${
                         returnTime === opt.id
-                          ? 'bg-slate-900 text-white border-slate-900'
+                          ? 'bg-rose-600 text-white border-rose-600 shadow-xs'
                           : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-rose-400'
                       }`}
                     >
@@ -1623,7 +1619,7 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
                     setActiveZoneId(matcherResult.targetZoneId);
                     setFocusedPointId(matcherResult.targetPointId);
                   }}
-                  className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-rose-300 text-xs font-extrabold transition-colors"
+                  className="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold transition-colors"
                 >
                   {t.matcherFocusBtn}
                 </a>
@@ -1675,7 +1671,7 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
                     onClick={() => setFestivalCatFilter(cf)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition-colors ${
                       festivalCatFilter === cf
-                        ? 'bg-slate-900 text-emerald-300'
+                        ? 'bg-emerald-600 text-white shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
@@ -1714,7 +1710,7 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
                       <FaCalendarAlt size={10} className="text-emerald-700" />
                       {fest.monthBadge[activeLocale]}
                     </span>
-                    <span className="px-2.5 py-1 rounded-lg bg-slate-900 text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider">
+                    <span className="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider">
                       {t.festCategoryLabels[fest.category]}
                     </span>
                   </div>
@@ -1761,7 +1757,7 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
                       setActiveZoneId(fest.zoneId);
                       setFocusedPointId(fest.mapPointId);
                     }}
-                    className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-300 text-xs font-extrabold inline-flex items-center gap-1.5 transition-colors"
+                    className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 transition-colors"
                   >
                     <FaMapMarkedAlt size={11} />
                     <span>{t.showOnMapBtn}</span>
@@ -1773,16 +1769,16 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
         )}
 
         {/* 2027 Turkish National & Lunar Holiday Surges */}
-        <div className="bg-slate-900 text-white rounded-2xl p-6 md:p-8 border border-slate-800 shadow-lg space-y-6">
+        <div className="bg-gradient-to-br from-amber-50/90 via-white to-rose-50/60 text-slate-900 rounded-2xl p-6 md:p-8 border border-amber-200/80 shadow-sm space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div className="space-y-1.5 max-w-3xl">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-extrabold uppercase tracking-wider border border-amber-500/30">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold uppercase tracking-wider border border-amber-200">
                 <FaFlag size={10} /> {t.holidaysEyebrow}
               </span>
-              <h3 className="text-xl md:text-2xl font-extrabold tracking-tight">
+              <h3 className="text-xl md:text-2xl font-extrabold tracking-tight text-slate-900">
                 {t.holidaysTitle}
               </h3>
-              <p className="text-xs md:text-sm text-slate-300 font-medium leading-relaxed">
+              <p className="text-xs md:text-sm text-slate-600 font-medium leading-relaxed">
                 {t.holidaysDesc}
               </p>
             </div>
@@ -1790,13 +1786,13 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
             <div className="flex flex-wrap gap-2 flex-shrink-0">
               <Link
                 href={`/${activeLocale}/articles/events-and-festivals-calendar`}
-                className="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition-colors"
+                className="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition-colors shadow-xs"
               >
                 {t.btnFullCalendar}
               </Link>
               <Link
                 href={`/${activeLocale}/articles/events-festivals`}
-                className="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-bold border border-white/15 transition-colors"
+                className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-amber-50 text-slate-800 text-xs font-bold border border-amber-200 transition-colors"
               >
                 {t.btnHolidayGuide}
               </Link>
@@ -1807,7 +1803,7 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
             {TURKEY_HOLIDAYS_2027.map((hol) => (
               <div
                 key={hol.id}
-                className="rounded-xl bg-slate-800/80 border border-slate-700/80 p-4 space-y-2.5"
+                className="rounded-xl bg-white border border-amber-200/80 shadow-xs p-4 space-y-2.5"
               >
                 <span
                   className={`inline-block px-2.5 py-1 rounded-full border text-[10px] font-extrabold uppercase tracking-wider ${getHolidayAccentClass(
@@ -1816,10 +1812,10 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
                 >
                   {hol.dateBadge[activeLocale]}
                 </span>
-                <h4 className="text-sm font-extrabold text-white leading-snug">
+                <h4 className="text-sm font-extrabold text-slate-900 leading-snug">
                   {hol.title[activeLocale]}
                 </h4>
-                <p className="text-xs text-slate-300 font-medium leading-relaxed">
+                <p className="text-xs text-slate-600 font-medium leading-relaxed">
                   {renderFormattedText(hol.impactNote[activeLocale])}
                 </p>
               </div>
@@ -1828,7 +1824,7 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
         </div>
       </section>
 
-      {/* 4. 2026 Drink & Taxi Budget Cards + Dark Interlinking Banner + Safety Rules */}
+      {/* 4. 2026 Drink & Taxi Budget Cards + Light Interlinking Banner + Safety Rules */}
       <section id="prices-rules" className="scroll-mt-28 space-y-12">
         <div className="space-y-6">
           <div>
@@ -1855,7 +1851,7 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
                       <FaGlassCheers size={10} className="text-rose-600" />
                       {tier.categoryBadge[activeLocale]}
                     </span>
-                    <span className="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-300 text-xs font-extrabold">
+                    <span className="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs font-extrabold">
                       {tier.priceRange}
                     </span>
                   </div>
@@ -1887,14 +1883,14 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
           </div>
         </div>
 
-        {/* Dark Interlinking Banner */}
-        <div className="bg-slate-900 text-white rounded-2xl p-6 md:p-8 shadow-lg border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        {/* Light Interlinking Banner */}
+        <div className="bg-gradient-to-br from-rose-50/90 via-white to-amber-50/70 text-slate-900 rounded-2xl p-6 md:p-8 shadow-sm border border-rose-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 text-[11px] font-extrabold uppercase tracking-wider border border-rose-500/30">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 text-[11px] font-extrabold uppercase tracking-wider border border-rose-200">
               <FaRoute size={10} /> {t.bannerEyebrow}
             </span>
-            <h3 className="text-xl md:text-2xl font-extrabold tracking-tight">{t.bannerTitle}</h3>
-            <p className="text-xs md:text-sm text-slate-300 font-medium leading-relaxed">
+            <h3 className="text-xl md:text-2xl font-extrabold tracking-tight text-slate-900">{t.bannerTitle}</h3>
+            <p className="text-xs md:text-sm text-slate-600 font-medium leading-relaxed">
               {t.bannerDesc}
             </p>
           </div>
@@ -1902,27 +1898,27 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-shrink-0">
             <Link
               href={`/${activeLocale}/gastronomy`}
-              className="px-4 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold text-center transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold text-center transition-colors inline-flex items-center justify-center gap-1.5 shadow-xs"
             >
               <FaUtensils size={11} /> {t.btnGastronomy}
             </Link>
             <Link
               href={`/${activeLocale}/articles/alkogol-v-turtsii-chto-pit-i-gde-pokupat`}
-              className="px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold text-center transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold text-center transition-colors inline-flex items-center justify-center gap-1.5 shadow-xs"
             >
               <FaWineGlassAlt size={11} /> {t.btnAlcoholArticle}
             </Link>
             <Link
               href={`/${activeLocale}/articles/transport`}
-              className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold text-center border border-white/15 transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-2.5 rounded-xl bg-white hover:bg-cyan-50 text-slate-800 text-xs font-semibold text-center border border-cyan-200 transition-colors inline-flex items-center justify-center gap-1.5"
             >
-              <FaTaxi size={11} className="text-cyan-300" /> {t.btnTransport}
+              <FaTaxi size={11} className="text-cyan-600" /> {t.btnTransport}
             </Link>
             <Link
               href={`/${activeLocale}/markets-crafts`}
-              className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold text-center border border-white/15 transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-2.5 rounded-xl bg-white hover:bg-amber-50 text-slate-800 text-xs font-semibold text-center border border-amber-200 transition-colors inline-flex items-center justify-center gap-1.5"
             >
-              <FaBookOpen size={11} className="text-amber-300" /> {t.btnMarkets}
+              <FaBookOpen size={11} className="text-amber-600" /> {t.btnMarkets}
             </Link>
           </div>
         </div>

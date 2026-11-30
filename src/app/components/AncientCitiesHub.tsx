@@ -465,7 +465,7 @@ function getRuleHeaderClass(tone: AncientVisitRule['tone']): string {
     case 'cyan':
       return 'bg-cyan-700 text-white';
     default:
-      return 'bg-slate-900 text-white';
+      return 'bg-amber-700 text-white';
   }
 }
 
@@ -606,15 +606,11 @@ export default function AncientCitiesHub({ locale }: { locale: LocaleCode }) {
                 }}
                 className={`text-left p-3 rounded-2xl border transition-all ${
                   active
-                    ? 'bg-slate-900 text-white border-slate-900 shadow-md'
+                    ? 'bg-amber-50 text-slate-900 border-amber-500 shadow-sm ring-2 ring-amber-500/20'
                     : 'bg-white text-slate-800 border-slate-200/90 hover:border-amber-400'
                 }`}
               >
-                <span
-                  className={`block text-[10px] font-black uppercase tracking-wider mb-0.5 ${
-                    active ? 'text-amber-300' : 'text-amber-700'
-                  }`}
-                >
+                <span className="block text-[10px] font-black uppercase tracking-wider mb-0.5 text-amber-700">
                   {preset.code}
                 </span>
                 <span className="block text-xs font-extrabold leading-tight">
@@ -673,7 +669,7 @@ export default function AncientCitiesHub({ locale }: { locale: LocaleCode }) {
                   }}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all inline-flex items-center gap-2 text-left ${
                     isSelected
-                      ? 'bg-slate-900 text-amber-300 border-slate-900 shadow-sm'
+                      ? 'bg-amber-600 text-white border-amber-600 shadow-sm'
                       : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-400 hover:bg-amber-50/50'
                   }`}
                 >
@@ -683,7 +679,7 @@ export default function AncientCitiesHub({ locale }: { locale: LocaleCode }) {
                   </span>
                   <span
                     className={`text-[10px] font-semibold opacity-75 hidden sm:inline ${
-                      isSelected ? 'text-amber-200' : 'text-slate-500'
+                      isSelected ? 'text-amber-100' : 'text-slate-500'
                     }`}
                   >
                     · {pt.ticketBadge[activeLocale]}
@@ -699,7 +695,7 @@ export default function AncientCitiesHub({ locale }: { locale: LocaleCode }) {
           <div className="bg-white rounded-2xl p-5 md:p-6 border-2 border-amber-400 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="space-y-2 max-w-3xl">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-200 text-[10px] font-extrabold uppercase tracking-wider">
                   <span className={`w-2 h-2 rounded-full ${MAP_PIN_DOT[focusedPoint.kind]}`} />
                   {t.mapKindLabels[focusedPoint.kind]}
                 </span>
@@ -776,7 +772,7 @@ export default function AncientCitiesHub({ locale }: { locale: LocaleCode }) {
                   onClick={() => setProfileFilter(pf)}
                   className={`px-3 py-2 rounded-xl text-xs font-extrabold transition-colors ${
                     profileFilter === pf
-                      ? 'bg-slate-900 text-amber-300'
+                      ? 'bg-amber-600 text-white shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -999,25 +995,21 @@ export default function AncientCitiesHub({ locale }: { locale: LocaleCode }) {
                         onClick={() => toggleCalcSite(site.id)}
                         className={`p-2.5 rounded-xl border text-left transition-all flex items-center justify-between gap-2 ${
                           checked
-                            ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
+                            ? 'bg-amber-50 text-slate-900 border-amber-500 shadow-xs'
                             : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-400'
                         }`}
                       >
                         <div className="min-w-0">
-                          <span className="block text-xs font-extrabold truncate">
+                          <span className="block text-xs font-extrabold truncate text-slate-900">
                             {site.title[activeLocale]}
                           </span>
-                          <span
-                            className={`block text-[10px] truncate ${
-                              checked ? 'text-slate-300' : 'text-slate-500'
-                            }`}
-                          >
+                          <span className="block text-[10px] truncate text-slate-500">
                             {site.note[activeLocale]}
                           </span>
                         </div>
                         <span
                           className={`px-2 py-0.5 rounded-lg text-xs font-extrabold flex-shrink-0 ${
-                            checked ? 'bg-amber-500 text-slate-950' : 'bg-white text-slate-800 border border-slate-200'
+                            checked ? 'bg-amber-600 text-white' : 'bg-white text-slate-800 border border-slate-200'
                           }`}
                         >
                           {site.priceEur} €
@@ -1042,25 +1034,21 @@ export default function AncientCitiesHub({ locale }: { locale: LocaleCode }) {
                         onClick={() => toggleCalcSite(site.id)}
                         className={`p-2.5 rounded-xl border text-left transition-all flex items-center justify-between gap-2 ${
                           checked
-                            ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
+                            ? 'bg-amber-50 text-slate-900 border-amber-500 shadow-xs'
                             : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-400'
                         }`}
                       >
                         <div className="min-w-0">
-                          <span className="block text-xs font-extrabold truncate">
+                          <span className="block text-xs font-extrabold truncate text-slate-900">
                             {site.title[activeLocale]}
                           </span>
-                          <span
-                            className={`block text-[10px] truncate ${
-                              checked ? 'text-slate-300' : 'text-slate-500'
-                            }`}
-                          >
+                          <span className="block text-[10px] truncate text-slate-500">
                             {site.note[activeLocale]}
                           </span>
                         </div>
                         <span
                           className={`px-2 py-0.5 rounded-lg text-xs font-extrabold flex-shrink-0 ${
-                            checked ? 'bg-amber-500 text-slate-950' : 'bg-white text-slate-800 border border-slate-200'
+                            checked ? 'bg-amber-600 text-white' : 'bg-white text-slate-800 border border-slate-200'
                           }`}
                         >
                           {site.priceEur} €
@@ -1073,25 +1061,25 @@ export default function AncientCitiesHub({ locale }: { locale: LocaleCode }) {
             </div>
 
             {/* Live Calculation Summary */}
-            <div className="rounded-2xl bg-slate-900 text-white p-4 md:p-5 space-y-3">
+            <div className="rounded-2xl bg-gradient-to-br from-amber-50/90 via-white to-sky-50/70 border border-amber-200/80 text-slate-900 p-4 md:p-5 space-y-3 shadow-xs">
               <div className="grid grid-cols-3 gap-3 text-center">
-                <div className="rounded-xl bg-slate-800/90 p-2.5">
-                  <span className="block text-[10px] font-bold text-slate-400 uppercase">
+                <div className="rounded-xl bg-white border border-sky-200/80 p-2.5">
+                  <span className="block text-[10px] font-bold text-slate-500 uppercase">
                     Muğla (Ege)
                   </span>
-                  <strong className="text-base md:text-lg font-extrabold text-sky-300">
+                  <strong className="text-base md:text-lg font-extrabold text-sky-700">
                     {calcStats.egeSum} €
                   </strong>
                 </div>
-                <div className="rounded-xl bg-slate-800/90 p-2.5">
-                  <span className="block text-[10px] font-bold text-slate-400 uppercase">
+                <div className="rounded-xl bg-white border border-amber-200/80 p-2.5">
+                  <span className="block text-[10px] font-bold text-slate-500 uppercase">
                     Antalya (Akdeniz)
                   </span>
-                  <strong className="text-base md:text-lg font-extrabold text-amber-300">
+                  <strong className="text-base md:text-lg font-extrabold text-amber-700">
                     {calcStats.akdenizSum} €
                   </strong>
                 </div>
-                <div className="rounded-xl bg-amber-500 text-slate-950 p-2.5">
+                <div className="rounded-xl bg-amber-500 text-slate-950 p-2.5 shadow-xs">
                   <span className="block text-[10px] font-black uppercase">
                     {t.calcSingleTotalLabel}
                   </span>
@@ -1101,8 +1089,8 @@ export default function AncientCitiesHub({ locale }: { locale: LocaleCode }) {
                 </div>
               </div>
 
-              <div className="text-xs text-slate-200 leading-relaxed pt-1 border-t border-slate-800">
-                <span className="font-extrabold text-amber-300 block mb-1">
+              <div className="text-xs text-slate-700 leading-relaxed pt-2 border-t border-amber-200/80">
+                <span className="font-extrabold text-amber-800 block mb-1">
                   {t.calcComparePassLabel}:
                 </span>
                 {calcStats.pickedCount === 0 ? (
@@ -1110,8 +1098,8 @@ export default function AncientCitiesHub({ locale }: { locale: LocaleCode }) {
                     0 € — {t.calcSubtitle}
                   </span>
                 ) : calcStats.hasMixedProvinces ? (
-                  <div className="flex items-start gap-2 text-amber-200">
-                    <FaExclamationTriangle className="flex-shrink-0 mt-0.5 text-amber-400" />
+                  <div className="flex items-start gap-2 text-amber-900 bg-amber-50 rounded-xl p-2.5 border border-amber-200">
+                    <FaExclamationTriangle className="flex-shrink-0 mt-0.5 text-amber-600" />
                     <span>
                       <strong>{t.calcBorderAlertTitle}</strong> {t.calcBorderAlertDesc} (
                       {calcStats.egeSum} € + {calcStats.akdenizSum} € ={' '}
@@ -1120,8 +1108,8 @@ export default function AncientCitiesHub({ locale }: { locale: LocaleCode }) {
                     </span>
                   </div>
                 ) : (
-                  <div className="flex items-start gap-2 text-emerald-300">
-                    <FaCheckCircle className="flex-shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2 text-emerald-900 bg-emerald-50 rounded-xl p-2.5 border border-emerald-200">
+                    <FaCheckCircle className="flex-shrink-0 mt-0.5 text-emerald-600" />
                     <span>
                       {calcStats.totalSum} € &lt;{' '}
                       {calcStats.akdenizSum > 0
@@ -1159,7 +1147,7 @@ export default function AncientCitiesHub({ locale }: { locale: LocaleCode }) {
                   onClick={() => setActiveComboId(combo.id)}
                   className={`p-3 rounded-xl text-left border transition-all ${
                     combo.id === activeCombo.id
-                      ? 'bg-slate-900 text-amber-300 border-slate-900 shadow-sm'
+                      ? 'bg-amber-600 text-white border-amber-600 shadow-sm'
                       : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-400'
                   }`}
                 >
@@ -1214,7 +1202,7 @@ export default function AncientCitiesHub({ locale }: { locale: LocaleCode }) {
                     setActiveZoneId(activeCombo.zoneId);
                     setFocusedPointId(activeCombo.focusPointId);
                   }}
-                  className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-extrabold transition-colors"
+                  className="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition-colors"
                 >
                   {t.routesShowMapBtn}
                 </a>
@@ -1321,14 +1309,14 @@ export default function AncientCitiesHub({ locale }: { locale: LocaleCode }) {
           </div>
         </div>
 
-        {/* Dark Interlinking Banner */}
-        <div className="bg-slate-900 text-white rounded-2xl p-6 md:p-8 shadow-lg border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        {/* Light Interlinking Banner */}
+        <div className="bg-gradient-to-br from-amber-50/90 via-white to-sky-50/80 text-slate-900 rounded-2xl p-6 md:p-8 shadow-sm border border-amber-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-extrabold uppercase tracking-wider border border-amber-500/30">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold uppercase tracking-wider border border-amber-200">
               <FaRoute size={10} /> {t.bannerEyebrow}
             </span>
-            <h3 className="text-xl md:text-2xl font-extrabold tracking-tight">{t.bannerTitle}</h3>
-            <p className="text-xs md:text-sm text-slate-300 font-medium leading-relaxed">
+            <h3 className="text-xl md:text-2xl font-extrabold tracking-tight text-slate-900">{t.bannerTitle}</h3>
+            <p className="text-xs md:text-sm text-slate-600 font-medium leading-relaxed">
               {t.bannerDesc}
             </p>
           </div>
@@ -1336,27 +1324,27 @@ export default function AncientCitiesHub({ locale }: { locale: LocaleCode }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-shrink-0">
             <Link
               href={`/${activeLocale}/routes/trekking`}
-              className="px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold text-center transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold text-center transition-colors inline-flex items-center justify-center gap-1.5 shadow-xs"
             >
               <FaMountain size={11} /> {t.btnTrekking}
             </Link>
             <Link
               href={`/${activeLocale}/beaches`}
-              className="px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold text-center transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold text-center transition-colors inline-flex items-center justify-center gap-1.5 shadow-xs"
             >
               <FaUmbrellaBeach size={11} /> {t.btnBeaches}
             </Link>
             <Link
               href={`/${activeLocale}/thermal-spa`}
-              className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold text-center border border-white/15 transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-2.5 rounded-xl bg-white hover:bg-emerald-50 text-slate-800 text-xs font-semibold text-center border border-emerald-200 transition-colors inline-flex items-center justify-center gap-1.5"
             >
-              <FaInfoCircle size={11} className="text-emerald-300" /> {t.btnThermal}
+              <FaInfoCircle size={11} className="text-emerald-600" /> {t.btnThermal}
             </Link>
             <Link
               href={`/${activeLocale}/articles/history`}
-              className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold text-center border border-white/15 transition-colors inline-flex items-center justify-center gap-1.5"
+              className="px-4 py-2.5 rounded-xl bg-white hover:bg-amber-50 text-slate-800 text-xs font-semibold text-center border border-amber-200 transition-colors inline-flex items-center justify-center gap-1.5"
             >
-              <FaBookOpen size={11} className="text-amber-300" /> {t.btnHistory}
+              <FaBookOpen size={11} className="text-amber-600" /> {t.btnHistory}
             </Link>
           </div>
         </div>

@@ -456,35 +456,27 @@ export default function TrekkingAtlas({ locale = 'ru' }: { locale?: string }) {
                     onClick={() => toggleZone(zone.id)}
                     className={`w-full text-left p-3 rounded-xl border transition-all flex items-start gap-3 ${
                       isSelected
-                        ? 'bg-slate-900 text-white border-cyan-500 shadow-md'
+                        ? 'bg-cyan-50 text-slate-900 border-cyan-500 shadow-sm ring-2 ring-cyan-500/20'
                         : 'bg-white text-slate-800 border-slate-200/80 hover:border-cyan-400'
                     }`}
                   >
                     <span
                       className={`px-2 py-1 rounded-md text-xs font-extrabold flex-shrink-0 ${
-                        isSelected ? 'bg-cyan-500 text-white' : 'bg-slate-900 text-cyan-300'
+                        isSelected ? 'bg-cyan-600 text-white' : 'bg-cyan-50 text-cyan-800 border border-cyan-200'
                       }`}
                     >
                       {zone.code}
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <strong className="text-xs sm:text-sm font-extrabold truncate">
+                        <strong className="text-xs sm:text-sm font-extrabold truncate text-slate-900">
                           {zone.title[activeLocale]}
                         </strong>
-                        <span
-                          className={`text-[11px] font-bold flex-shrink-0 ${
-                            isSelected ? 'text-cyan-300' : 'text-cyan-700'
-                          }`}
-                        >
+                        <span className="text-[11px] font-bold flex-shrink-0 text-cyan-700">
                           {t.trailsCountSuffix(count)}
                         </span>
                       </div>
-                      <p
-                        className={`text-[11px] mt-0.5 leading-snug ${
-                          isSelected ? 'text-slate-300' : 'text-slate-500'
-                        }`}
-                      >
+                      <p className="text-[11px] mt-0.5 leading-snug text-slate-600">
                         {zone.subtitle[activeLocale]}
                       </p>
                     </div>
@@ -509,22 +501,22 @@ export default function TrekkingAtlas({ locale = 'ru' }: { locale?: string }) {
       </section>
 
       {/* 2. Featured Detailed 3D Spread Banner (TREK 07) */}
-      <section className="bg-slate-900 text-white rounded-2xl p-5 md:p-7 shadow-lg border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+      <section className="bg-gradient-to-br from-cyan-50/90 via-white to-sky-50/80 text-slate-900 rounded-2xl p-5 md:p-7 shadow-sm border border-cyan-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div className="space-y-1.5 max-w-3xl">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-[11px] font-extrabold uppercase tracking-wider border border-cyan-500/30">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-100 text-cyan-800 text-[11px] font-extrabold uppercase tracking-wider border border-cyan-200">
             <FaCube size={11} /> {t.featuredEyebrow}
           </span>
-          <h3 className="text-lg md:text-2xl font-extrabold tracking-tight text-white">
+          <h3 className="text-lg md:text-2xl font-extrabold tracking-tight text-slate-900">
             {t.featuredTitle}
           </h3>
-          <p className="text-xs md:text-sm text-slate-300 leading-relaxed font-medium">
+          <p className="text-xs md:text-sm text-slate-600 leading-relaxed font-medium">
             {t.featuredDesc}
           </p>
         </div>
 
         <Link
           href={`/${activeLocale}/routes/trekking/kayakoy-oludeniz`}
-          className="flex-shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs sm:text-sm font-bold tracking-wide transition-colors shadow-lg shadow-cyan-600/25"
+          className="flex-shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs sm:text-sm font-bold tracking-wide transition-colors shadow-sm"
         >
           {t.featuredCta}
         </Link>
@@ -560,7 +552,7 @@ export default function TrekkingAtlas({ locale = 'ru' }: { locale?: string }) {
             onClick={() => setSelectedZone('all')}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors ${
               selectedZone === 'all'
-                ? 'bg-slate-900 text-white'
+                ? 'bg-cyan-600 text-white shadow-sm'
                 : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
             }`}
           >
@@ -613,7 +605,7 @@ export default function TrekkingAtlas({ locale = 'ru' }: { locale?: string }) {
             onClick={() => setSelectedDifficulty('all')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
               selectedDifficulty === 'all'
-                ? 'bg-slate-900 text-white'
+                ? 'bg-cyan-600 text-white shadow-sm'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
