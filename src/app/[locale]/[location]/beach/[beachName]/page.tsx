@@ -12,6 +12,7 @@ import { buildPageMetadata } from '@/lib/seo';
 
 import { remark } from 'remark';
 import html from 'remark-html';
+import { localizeMarkdownLinks } from '@/lib/legacy-redirects';
 
 async function getBeachData(location: string, beachName: string, locale: string) {
     const beachDirectory = path.join(process.cwd(), 'content', 'locations', location, 'beach', beachName);
@@ -42,7 +43,7 @@ async function getBeachData(location: string, beachName: string, locale: string)
             const processedContent = await remark()
                 .use(html as any)
                 .process(rawDescription);
-            description = processedContent.toString();
+            description = localizeMarkdownLinks(processedContent.toString(), locale);
         }
 
         const images = files

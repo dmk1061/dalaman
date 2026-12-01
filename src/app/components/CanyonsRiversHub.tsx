@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import ContextualMonetizationBar from './ContextualMonetizationBar';
 import {
   FaArrowRight,
   FaCheckCircle,
@@ -722,6 +723,8 @@ export default function CanyonsRiversHub({ locale }: CanyonsRiversHubProps) {
           })}
         </div>
       </section>
+
+      <ContextualMonetizationBar locale={locale} preset="canyons" />
     </div>
   );
 }

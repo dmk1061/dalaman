@@ -1,3 +1,5 @@
+// SOURCE [01.12.2026]: Кадастровая и рыночная справка по недвижимости провинции Мугла: официальный портал Земельного кадастра Турции TKGM Parsel Sorgu (URL: https://parselsorgu.tkgm.gov.tr/), площадки Hepsiemlak (URL: https://www.hepsiemlak.com/) и Sahibinden (URL: https://www.sahibinden.com/).
+
 import {
   DueDiligenceCheckItem,
   LocaleCode,

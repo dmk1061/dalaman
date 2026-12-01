@@ -12,6 +12,7 @@ import { buildPageMetadata } from '@/lib/seo';
 
 import { remark } from 'remark';
 import html from 'remark-html';
+import { localizeMarkdownLinks } from '@/lib/legacy-redirects';
 
 async function getSightData(location: string, sightName: string, locale: string) {
     const possiblePaths = [
@@ -56,7 +57,7 @@ async function getSightData(location: string, sightName: string, locale: string)
             const processedContent = await remark()
                 .use(html as any)
                 .process(rawDescription);
-            description = processedContent.toString();
+            description = localizeMarkdownLinks(processedContent.toString(), locale);
         }
 
         const pathSegment = sightDirectory.includes('ruine') ? 'ruine' :

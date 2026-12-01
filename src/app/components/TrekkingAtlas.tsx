@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import ContextualMonetizationBar from './ContextualMonetizationBar';
 import {
   FaChevronRight,
   FaClock,
@@ -124,7 +125,7 @@ const ATLAS_UI_BY_LOCALE: Record<LocaleCode, AtlasUiCopy> = {
     waterLabel: '💧 Вода (Çeşme):',
     highlightsLabel: '✨ Главные впечатления этапа:',
     gearLabel: '🎒 Экипировка и безопасность:',
-    readGuideBtn: 'Общий гид по однодневным тропам',
+    readGuideBtn: 'Все маршруты и автопоездки по региону',
     detailedGuideBadge: '3D-карта · Профиль высот · GPX',
     detailedGuideBtn: 'Открыть 3D-гид и GPX',
     openMapBtn: 'Google Maps',
@@ -180,7 +181,7 @@ const ATLAS_UI_BY_LOCALE: Record<LocaleCode, AtlasUiCopy> = {
     waterLabel: '💧 Water (Çeşme):',
     highlightsLabel: '✨ Stage Highlights:',
     gearLabel: '🎒 Gear & Safety Advice:',
-    readGuideBtn: 'Coastal day-hikes overview',
+    readGuideBtn: 'All regional routes & day trips',
     detailedGuideBadge: '3D Map · Elevation Profile · GPX',
     detailedGuideBtn: 'Open 3D Guide & GPX',
     openMapBtn: 'Google Maps',
@@ -236,7 +237,7 @@ const ATLAS_UI_BY_LOCALE: Record<LocaleCode, AtlasUiCopy> = {
     waterLabel: '💧 Wasser (Çeşme):',
     highlightsLabel: '✨ Höhepunkte:',
     gearLabel: '🎒 Ausrüstung & Sicherheit:',
-    readGuideBtn: 'Tagestouren-Übersicht lesen',
+    readGuideBtn: 'Alle Routen & Tagestouren ansehen',
     detailedGuideBadge: '3D-Karte · Höhenprofil · GPX',
     detailedGuideBtn: '3D-Guide & GPX öffnen',
     openMapBtn: 'Google Maps',
@@ -292,7 +293,7 @@ const ATLAS_UI_BY_LOCALE: Record<LocaleCode, AtlasUiCopy> = {
     waterLabel: '💧 Su (Çeşme):',
     highlightsLabel: '✨ Öne Çıkanlar:',
     gearLabel: '🎒 Ekipman ve Güvenlik:',
-    readGuideBtn: 'Günübirlik rota rehberini oku',
+    readGuideBtn: 'Tüm bölge rotaları ve günübirlik geziler',
     detailedGuideBadge: '3D Harita · Rakım Profili · GPX',
     detailedGuideBtn: '3D Rehber ve GPX’i Aç',
     openMapBtn: 'Google Maps',
@@ -815,7 +816,7 @@ export default function TrekkingAtlas({ locale = 'ru' }: { locale?: string }) {
                   {/* Action Footer */}
                   <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center gap-3 justify-between">
                     <Link
-                      href={`/${activeLocale}/articles/trekking-routes-lycian-coast`}
+                      href={`/${activeLocale}/routes`}
                       className="text-xs font-bold text-cyan-700 hover:text-cyan-800 uppercase tracking-wider flex items-center gap-1.5 transition-colors"
                     >
                       <span>{t.readGuideBtn}</span> <FaChevronRight size={10} />
@@ -850,6 +851,8 @@ export default function TrekkingAtlas({ locale = 'ru' }: { locale?: string }) {
           })}
         </div>
       )}
+
+      <ContextualMonetizationBar locale={activeLocale} preset="trekking" />
     </div>
   );
 }

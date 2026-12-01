@@ -1,3 +1,5 @@
+// SOURCE [01.12.2026]: Официальные источники экстренных служб, дежурных аптек и госорганов Турции: Палата фармацевтов Муглы (URL: https://www.muglaeo.org.tr/nobetci-eczaneler/), Миграционная служба e-İkamet (URL: https://e-ikamet.goc.gov.tr/), шаттлы Havaş (URL: https://havas.net/) и Muttaş (URL: https://muttas.com.tr/), Музейная карта Турции (URL: https://muze.gov.tr/).
+
 import {
   ConsulateEntry,
   ContactsFaq,

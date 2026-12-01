@@ -1,3 +1,5 @@
+// SOURCE [01.12.2026]: Направления и расписание аэропорта Даламан DLM: официальный сайт YDA Dalaman Airport (URL: https://www.dalamanairport.aero/en/flights) и агрегатор авиабилетов Aviasales (URL: https://www.aviasales.com/).
+
 import {
   AirportChoiceItem,
   FlightsFaq,

@@ -7,7 +7,6 @@ import {
   FaAnchor,
   FaArrowRight,
   FaCalculator,
-  FaCheckCircle,
   FaCompass,
   FaExclamationTriangle,
   FaExternalLinkAlt,
@@ -17,18 +16,15 @@ import {
   FaRoute,
   FaShip,
   FaTools,
-  FaUsers,
   FaWind,
   FaWrench,
 } from 'react-icons/fa';
 import Yachting3DMap from './Yachting3DMap';
 import {
   BLUE_CRUISE_ROUTES,
-  CHARTER_VESSEL_PRESETS,
   MARINE_SUPPLIERS_DIRECTORY,
   SKIPPER_KNOWLEDGE_CARDS,
   YACHTING_ZONE_PRESETS,
-  type CharterVesselPreset,
   type LocaleCode,
   type MarineSupplierEntry,
   type YachtingZoneId,
@@ -56,20 +52,11 @@ const HUB_UI: Record<
     calcEyebrow: string;
     calcTitle: string;
     calcDesc: string;
-    crewSizeLabel: string;
-    paxUnit: string;
-    hireSkipperLabel: string;
-    crewIncludedNote: string;
-    breakdownTitle: string;
-    baseCharterRow: string;
-    transitLogRow: string;
-    cleaningRow: string;
-    skipperRow: string;
-    totalEstimateRow: string;
-    perPersonRow: string;
-    depositNote: string;
+    calcBullets: string[];
     bookCharterCta: string;
     compareFleetCta: string;
+    calcPilotCta: string;
+    calcSchoolCta: string;
     shopsEyebrow: string;
     shopsTitle: string;
     shopsDesc: string;
@@ -105,24 +92,19 @@ const HUB_UI: Record<
     routesNavDisclaimer:
       'НЕ ДЛЯ НАВИГАЦИИ: маршруты и заметки подобраны ИИ исключительно для берегового планирования отпуска. Прокладку курса и заходы проверяйте по официальным картам SHOD, Navily и картплоттеру.',
     openPilotGuideCta: 'Официальные лоции, Mavi Kart и Check-in',
-    calcEyebrow: 'ЧЕСТНАЯ СМЕТА ЧАРТЕРА 2026',
-    calcTitle: 'Сколько на самом деле стоит неделя на яхте с учётом всех доплат?',
+    calcEyebrow: 'СМЕТА ЧАРТЕРА И АРЕНДА ЯХТ 2026',
+    calcTitle: 'Сколько на самом деле стоит день или неделя на яхте с учётом всех доплат?',
     calcDesc:
-      'К базовой аренде лодки в марине почти всегда добавляются обязательный турецкий Transitlog (~130 €), финальная уборка и опционально наёмный шкипер. Посчитайте реальный бюджет на человека.',
-    crewSizeLabel: 'Экипаж / гостей:',
-    paxUnit: 'чел.',
-    hireSkipperLabel: 'Нужен наёмный шкипер (нет лицензии IYT/RYA)',
-    crewIncludedNote: 'Команда/капитан уже в стоимости',
-    breakdownTitle: 'Детализация недельной сметы',
-    baseCharterRow: 'Базовый фрахт / каюты (7 дн.)',
-    transitLogRow: 'Турецкий Transitlog (обяз.)',
-    cleaningRow: 'Финальная уборка (End cleaning)',
-    skipperRow: 'Услуги шкипера (7 дней)',
-    totalEstimateRow: 'Итого за выход (без еды и дизеля)',
-    perPersonRow: 'На 1 человека при экипаже',
-    depositNote: 'Возвратный страховой депозит в марине (блокируется на карте при check-in):',
-    bookCharterCta: 'Подобрать судно и забронировать чартер',
-    compareFleetCta: 'Сравнить 26 моделей в энциклопедии флота',
+      'К базовой аренде лодки в марине почти всегда добавляются обязательный турецкий Transitlog (~130 €), финальная уборка, питание (APA/Full Board) и опционально наёмный шкипер. Точный калькулятор на вашу компанию и подбор лодки вынесены в сервисный раздел аренды яхт.',
+    calcBullets: [
+      '3 формата: дневная прогулка, недельный чартер (bareboat/шкипер) и гулет «под ключ»',
+      'Прозрачный расчёт обязательных сборов марин Гёчека, Фетхие и Мармариса',
+      'Подбор 26 моделей флота и официальные правила Check-in / Mavi Kart',
+    ],
+    bookCharterCta: 'Открыть калькулятор и подобрать яхту →',
+    compareFleetCta: 'Энциклопедия флота (26 моделей)',
+    calcPilotCta: 'Лоции, Mavi Kart и Check-in',
+    calcSchoolCta: 'Школы шкиперов и COLREGs',
     shopsEyebrow: 'СУДОВЫЕ МАСТЕРСКИЕ, ВЕРФИ И МАГАЗИНЫ',
     shopsTitle: 'Где купить запчасти, отремонтировать яхту и взять снасти для рыбалки / ПО',
     shopsDesc:
@@ -160,24 +142,19 @@ const HUB_UI: Record<
     routesNavDisclaimer:
       'NOT FOR NAVIGATION: sample itineraries are AI-curated strictly for trip planning ashore. Verify depths, hazards and harbor approaches on official SHOD charts, Navily and your onboard plotter.',
     openPilotGuideCta: 'Official Pilots, Mavi Kart & Check-In',
-    calcEyebrow: 'REALISTIC 2026 CHARTER BUDGET CALCULATOR',
-    calcTitle: 'What a charter week actually costs after Transitlog, cleaning & skipper',
+    calcEyebrow: '2026 CHARTER BUDGET & YACHT RENTAL',
+    calcTitle: 'What a day or week at sea actually costs after Transitlog, cleaning & skipper',
     calcDesc:
-      'Base yacht rates never tell the whole story. Toggle vessel class, crew count and skipper option to reveal real per-person weekly totals plus security deposits.',
-    crewSizeLabel: 'Crew size:',
-    paxUnit: 'guests',
-    hireSkipperLabel: 'Hire professional skipper (no IYT/RYA license)',
-    crewIncludedNote: 'Captain / crew included in rate',
-    breakdownTitle: 'Weekly Cost Breakdown',
-    baseCharterRow: 'Base charter / cabin rate',
-    transitLogRow: 'Mandatory Turkish Transitlog',
-    cleaningRow: 'Mandatory final cleaning',
-    skipperRow: 'Skipper fee (7 days)',
-    totalEstimateRow: 'Estimated weekly total (excl. food/fuel)',
-    perPersonRow: 'Estimated cost per person',
-    depositNote: 'Refundable marina security deposit (pre-authorized at check-in):',
-    bookCharterCta: 'Browse fleet & book yacht charter',
-    compareFleetCta: 'Compare 26 Charter Models Side-by-Side',
+      'Base charter rates never tell the full story. Mandatory Turkish Transitlog (~€130), end cleaning, provisions, and optional skipper fees are calculated cleanly inside our dedicated Yacht Rental calculator.',
+    calcBullets: [
+      '3 charter formats: private day cruise, bareboat/skippered week, and crewed gulet',
+      'Full breakdown of Göcek, Fethiye & Marmaris marina extras and deposits',
+      'Direct bridges to the 26-model fleet guide, official pilotage & sailing schools',
+    ],
+    bookCharterCta: 'Open Calculator & Find a Yacht →',
+    compareFleetCta: 'Fleet Encyclopedia (26 Models)',
+    calcPilotCta: 'Official Pilots & Mavi Kart',
+    calcSchoolCta: 'Skipper Schools & COLREGs',
     shopsEyebrow: 'CHANDLERIES, BOATYARDS & FISHING SHOPS',
     shopsTitle: 'Marine parts, 330 t refit yards, offshore fishing & spearfishing gear',
     shopsDesc:
@@ -215,24 +192,19 @@ const HUB_UI: Record<
     routesNavDisclaimer:
       'NICHT FÜR NAVIGATION: Törnvorschläge wurden KI-gestützt nur zur Urlaubsvorplanung erstellt. Ansteuerungen und Tiefen stets über amtliche SHOD-Seekarten, Navily und Plotter prüfen.',
     openPilotGuideCta: 'Revier-Quellen, Mavi Kart & Check-in',
-    calcEyebrow: 'EHRLICHER CHARTER-KOSTENRECHNER 2026',
-    calcTitle: 'Was kostet eine Charterwoche wirklich inkl. Transitlog & Skipper?',
+    calcEyebrow: 'CHARTER-BUDGET & YACHTVERMIETUNG 2026',
+    calcTitle: 'Was kostet ein Segeltörn wirklich inkl. Transitlog, Reinigung & Skipper?',
     calcDesc:
-      'Zusätzlich zum Wochenpreis fallen vor Ort meist Transitlog (~130 €), Endreinigung und ggf. Skipper-Gage an.',
-    crewSizeLabel: 'Crew-Größe:',
-    paxUnit: 'Pers.',
-    hireSkipperLabel: 'Profiskipper zubuchen (kein Schein vorhanden)',
-    crewIncludedNote: 'Crew/Kapitän bereits inklusive',
-    breakdownTitle: 'Wochenkosten-Übersicht',
-    baseCharterRow: 'Basis-Charter / Kabinenpreis',
-    transitLogRow: 'Pflicht-Transitlog Türkei',
-    cleaningRow: 'Endreinigung',
-    skipperRow: 'Skipper (7 Tage)',
-    totalEstimateRow: 'Gesamtbetrag (zzgl. Diesel/Proviant)',
-    perPersonRow: 'Pro Person bei dieser Crew',
-    depositNote: 'Rückzahlbare Kaution beim Check-in in der Marina:',
-    bookCharterCta: 'Yachten vergleichen & chartern',
-    compareFleetCta: 'Alle 26 Charter-Modelle im Flotten-Lexikon',
+      'Zusätzlich zum Basispreis fallen vor Ort Transitlog (~130 €), Endreinigung und ggf. Skipper-Gage an. Den vollständigen Rechner nach Gruppengröße und Saison finden Sie im Yachtcharter-Servicebereich.',
+    calcBullets: [
+      '3 Formate: Tagestour, Wochencharter (Bareboat/Skipper) & Gulet mit Crew',
+      'Transparente Nebenkosten für die Marinas Göcek, Fethiye und Marmaris',
+      'Direktzugang zum Flotten-Lexikon, Revierführer & Segelschulen',
+    ],
+    bookCharterCta: 'Zum Rechner & Yachtcharter →',
+    compareFleetCta: 'Flotten-Lexikon (26 Modelle)',
+    calcPilotCta: 'Revier-Quellen & Mavi Kart',
+    calcSchoolCta: 'Segelschulen & KVR-Spickzettel',
     shopsEyebrow: 'SCHIFFSAUSRÜSTER, WERFTEN & ANGELSHOPS',
     shopsTitle: 'Ersatzteile, Refit-Werften bis 330 t & Shops für Hochseeangeln / Harpunen',
     shopsDesc:
@@ -269,24 +241,19 @@ const HUB_UI: Record<
     routesNavDisclaimer:
       'SEYİR AMAÇLI DEĞİLDİR: rotalar yapay zekâ desteğiyle yalnızca kıyıdan tatil planlaması içindir. Gerçek seyirde mutlaka resmî SHOD haritalarını, Navily ve chartplotter’ı kullanın.',
     openPilotGuideCta: 'Resmî Kılavuzlar, Mavi Kart & Check-in',
-    calcEyebrow: '2026 GERÇEKÇİ TEKNE KİRALAMA BÜTÇESİ',
-    calcTitle: 'Transitlog, son temizlik ve kaptan dahil 1 haftalık toplam maliyet nedir?',
+    calcEyebrow: '2026 TEKNE KİRALAMA VE BÜTÇE REHBERİ',
+    calcTitle: 'Transitlog, son temizlik ve kaptan dahil tekne kiralama maliyeti nedir?',
     calcDesc:
-      'Liste fiyatının üzerine eklenen zorunlu giderleri ve kişi sayısına göre gerçek kişi başı bütçeyi anında hesaplayın.',
-    crewSizeLabel: 'Ekip / misafir:',
-    paxUnit: 'kişi',
-    hireSkipperLabel: 'Profesyonel kaptan ekle (Ehliyet yok)',
-    crewIncludedNote: 'Kaptan / ekip fiyata dahil',
-    breakdownTitle: 'Haftalık Maliyet Dökümü',
-    baseCharterRow: 'Tekne / kabin baz ücreti',
-    transitLogRow: 'Zorunlu Transitlog belgesi',
-    cleaningRow: 'Son temizlik ücreti',
-    skipperRow: 'Kaptan ücreti (7 gün)',
-    totalEstimateRow: 'Haftalık toplam tahmin (yakıt/kumanya hariç)',
-    perPersonRow: 'Kişi başı düşen tutar',
-    depositNote: 'Marinada check-in sırasında alınan iade edilebilir hasar depozitosu:',
-    bookCharterCta: 'Tekne modellerini gör ve teklif al',
-    compareFleetCta: '26 Tekne Modelini Ansiklopedide Karşılaştır',
+      'Liste fiyatının üzerine eklenen zorunlu giderleri ve kişi sayısına göre gerçek kişi başı bütçeyi özel Tekne Kiralama sayfamızdaki interaktif hesaplayıcıda görebilirsiniz.',
+    calcBullets: [
+      '3 format: günlük tekne turu, haftalık bareboat/kaptanlı yat ve tam donanımlı gulet',
+      'Göcek, Fethiye ve Marmaris marinalarındaki zorunlu evrak ve depozito detayları',
+      '26 tekne modeli ansiklopedisi, seyir kılavuzu ve yelken okullarına geçiş',
+    ],
+    bookCharterCta: 'Hesaplayıcıyı Aç ve Tekne Seç →',
+    compareFleetCta: 'Filo Ansiklopedisi (26 Model)',
+    calcPilotCta: 'Seyir Kılavuzları & Mavi Kart',
+    calcSchoolCta: 'Yelken Okulları & COLREG',
     shopsEyebrow: 'YAT MARKETLERİ, TERSANELER VE BALIKÇILIK',
     shopsTitle: 'Tekne malzemesi, 330 tonluk çekek sahaları ve olta/zıpkın mağazaları',
     shopsDesc:
@@ -338,11 +305,6 @@ export default function YachtingHub({ locale }: YachtingHubProps) {
   const [focusedPointId, setFocusedPointId] = useState<string | null>(null);
   const [selectedRouteId, setSelectedRouteId] = useState<string>(BLUE_CRUISE_ROUTES[0].id);
 
-  // Charter Calculator State
-  const [vesselId, setVesselId] = useState<CharterVesselPreset['id']>('monohull-42');
-  const [crewCount, setCrewCount] = useState<number>(6);
-  const [hireSkipper, setHireSkipper] = useState<boolean>(true);
-
   // Workshops & Stores Tabs
   const [supplierTab, setSupplierTab] =
     useState<MarineSupplierEntry['category']>('chandlery');
@@ -351,50 +313,6 @@ export default function YachtingHub({ locale }: YachtingHubProps) {
     () => BLUE_CRUISE_ROUTES.find((r) => r.id === selectedRouteId) || BLUE_CRUISE_ROUTES[0],
     [selectedRouteId]
   );
-
-  const selectedVessel = useMemo(
-    () => CHARTER_VESSEL_PRESETS.find((v) => v.id === vesselId) || CHARTER_VESSEL_PRESETS[1],
-    [vesselId]
-  );
-
-  const calcTotals = useMemo(() => {
-    const pax = Math.min(crewCount, selectedVessel.maxGuests);
-    const skipperCost =
-      !selectedVessel.perPersonCabin && selectedVessel.skipperPerDayEur > 0 && hireSkipper
-        ? selectedVessel.skipperPerDayEur * 7
-        : 0;
-
-    if (selectedVessel.perPersonCabin) {
-      const minTotal = selectedVessel.weeklyBaseMinEur * pax;
-      const maxTotal = selectedVessel.weeklyBaseMaxEur * pax;
-      return {
-        pax,
-        baseMin: minTotal,
-        baseMax: maxTotal,
-        skipperCost: 0,
-        totalMin: minTotal,
-        totalMax: maxTotal,
-        perPaxMin: selectedVessel.weeklyBaseMinEur,
-        perPaxMax: selectedVessel.weeklyBaseMaxEur,
-      };
-    }
-
-    const fixedExtras =
-      selectedVessel.transitLogEur + selectedVessel.cleaningEur + skipperCost;
-    const totalMin = selectedVessel.weeklyBaseMinEur + fixedExtras;
-    const totalMax = selectedVessel.weeklyBaseMaxEur + fixedExtras;
-
-    return {
-      pax,
-      baseMin: selectedVessel.weeklyBaseMinEur,
-      baseMax: selectedVessel.weeklyBaseMaxEur,
-      skipperCost,
-      totalMin,
-      totalMax,
-      perPaxMin: Math.round(totalMin / pax),
-      perPaxMax: Math.round(totalMax / pax),
-    };
-  }, [selectedVessel, crewCount, hireSkipper]);
 
   const filteredSuppliers = useMemo(
     () => MARINE_SUPPLIERS_DIRECTORY.filter((s) => s.category === supplierTab),
@@ -629,205 +547,66 @@ export default function YachtingHub({ locale }: YachtingHubProps) {
         </div>
       </section>
 
-      {/* 3. Realistic 2026 Charter Budget Calculator */}
-      <section id="charter-calculator" className="scroll-mt-24 space-y-6">
-        <div className="space-y-2 max-w-3xl">
-          <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-indigo-700">
-            <FaCalculator size={12} />
-            <span>{ui.calcEyebrow}</span>
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            {ui.calcTitle}
-          </h2>
-          <p className="text-sm sm:text-base text-slate-600 font-medium">{ui.calcDesc}</p>
-        </div>
-
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-          {/* Controls Header */}
-          <div className="px-6 py-4 bg-sky-50 border-b border-sky-200/80 text-slate-900 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-2 text-xs font-extrabold text-sky-800 mr-1">
-                <FaUsers size={14} />
-                <span>{ui.crewSizeLabel}</span>
-              </span>
-              {[2, 4, 6, 8, 10].map((num) => (
-                <button
-                  key={num}
-                  type="button"
-                  onClick={() => setCrewCount(num)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition-colors border ${
-                    crewCount === num
-                      ? 'bg-sky-600 border-sky-600 text-white shadow-sm'
-                      : 'bg-white border-slate-200 text-slate-700 hover:border-sky-300'
-                  }`}
-                >
-                  {num} {ui.paxUnit}
-                </button>
+      {/* 3. Bridge to Dedicated Yacht Rental Calculator & Deep Sub-Hubs */}
+      <section id="charter-calculator" className="scroll-mt-24">
+        <div className="bg-gradient-to-br from-sky-50 via-white to-cyan-50 border border-sky-200/80 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-3 max-w-2xl">
+            <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-indigo-700">
+              <FaCalculator size={12} />
+              <span>{ui.calcEyebrow}</span>
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              {ui.calcTitle}
+            </h2>
+            <p className="text-sm text-slate-600 font-medium leading-relaxed">{ui.calcDesc}</p>
+            <ul className="space-y-1.5 pt-1">
+              {ui.calcBullets.map((item, idx) => (
+                <li key={idx} className="text-xs sm:text-sm text-slate-700 font-semibold flex items-start gap-2">
+                  <span className="text-sky-600 mt-0.5">•</span>
+                  <span>{item}</span>
+                </li>
               ))}
-            </div>
+            </ul>
+          </div>
 
-            {selectedVessel.skipperPerDayEur > 0 ? (
-              <label className="inline-flex items-center gap-2.5 text-xs font-bold cursor-pointer bg-white px-3.5 py-2 rounded-xl border border-slate-200 text-slate-800 shadow-xs">
-                <input
-                  type="checkbox"
-                  checked={hireSkipper}
-                  onChange={(e) => setHireSkipper(e.target.checked)}
-                  className="rounded text-sky-600 focus:ring-sky-500"
-                />
-                <span>
-                  {ui.hireSkipperLabel} (+€{selectedVessel.skipperPerDayEur}/day)
-                </span>
-              </label>
-            ) : (
-              <span className="text-xs font-bold text-emerald-800 bg-emerald-50 px-3.5 py-2 rounded-xl border border-emerald-200">
-                {ui.crewIncludedNote}
+          <div className="flex flex-col gap-2.5 w-full lg:w-[340px] flex-shrink-0">
+            <Link
+              href={`/${locale}/services/yacht-rental`}
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold uppercase tracking-wider transition-colors shadow-sm text-center"
+            >
+              <FaCalculator size={13} />
+              <span>{ui.bookCharterCta}</span>
+            </Link>
+            <Link
+              href={`/${locale}/yachting/fleet`}
+              className="w-full inline-flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-sky-50 border border-sky-200 text-sky-800 text-xs font-bold transition-colors"
+            >
+              <span className="inline-flex items-center gap-2">
+                <FaShip size={12} className="text-sky-600" />
+                <span>{ui.compareFleetCta}</span>
               </span>
-            )}
-          </div>
-
-          {/* 4 Vessel Format Selector Cards */}
-          <div className="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 border-b border-slate-200">
-            {CHARTER_VESSEL_PRESETS.map((vessel) => {
-              const selected = vessel.id === selectedVessel.id;
-              return (
-                <button
-                  key={vessel.id}
-                  type="button"
-                  onClick={() => setVesselId(vessel.id)}
-                  className={`text-left p-4 rounded-2xl border transition-all flex flex-col justify-between ${
-                    selected
-                      ? 'bg-sky-50 border-sky-600 shadow-md shadow-sky-500/10'
-                      : 'bg-white border-slate-200 hover:border-sky-300'
-                  }`}
-                >
-                  <div>
-                    <span
-                      className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold tracking-wider mb-2 ${
-                        selected
-                          ? 'bg-sky-600 text-white'
-                          : 'bg-slate-100 text-slate-700'
-                      }`}
-                    >
-                      {vessel.badge[locale]}
-                    </span>
-                    <h3 className="text-sm font-extrabold text-slate-900 leading-snug mb-2">
-                      {vessel.title[locale]}
-                    </h3>
-                  </div>
-                  <div className="text-xs font-extrabold text-sky-800">
-                    €{vessel.weeklyBaseMinEur.toLocaleString()}–
-                    {vessel.weeklyBaseMaxEur.toLocaleString()}
-                    {vessel.perPersonCabin ? ` / ${ui.paxUnit}` : ' / wk'}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Active Vessel Breakdown & Summary */}
-          <div className="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div className="lg:col-span-7 space-y-4">
-              <h3 className="text-lg font-extrabold text-slate-900">
-                {selectedVessel.title[locale]}
-              </h3>
-              <ul className="space-y-2">
-                {selectedVessel.highlights[locale].map((hl, i) => (
-                  <li
-                    key={i}
-                    className="text-xs sm:text-sm text-slate-700 flex items-start gap-2.5 leading-relaxed"
-                  >
-                    <FaCheckCircle
-                      size={13}
-                      className="text-emerald-600 mt-0.5 shrink-0"
-                    />
-                    <span>{hl}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3 text-xs font-bold text-slate-700">
-                {selectedVessel.bestFor[locale]}
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 rounded-2xl bg-gradient-to-br from-sky-50/90 via-white to-cyan-50/70 border border-sky-200/80 text-slate-900 shadow-sm p-5 space-y-4">
-              <div className="flex items-center justify-between border-b border-sky-200/80 pb-3">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-sky-800">
-                  {ui.breakdownTitle}
-                </span>
-                <FaShip size={15} className="text-sky-600" />
-              </div>
-
-              <div className="space-y-2 text-xs">
-                <div className="flex justify-between">
-                  <span className="text-slate-600">{ui.baseCharterRow}:</span>
-                  <span className="font-bold text-slate-900">
-                    €{calcTotals.baseMin.toLocaleString()}–{calcTotals.baseMax.toLocaleString()}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-600">{ui.transitLogRow}:</span>
-                  <span className="font-bold text-slate-900">
-                    {selectedVessel.transitLogEur > 0 ? `€${selectedVessel.transitLogEur}` : '€0'}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-600">{ui.cleaningRow}:</span>
-                  <span className="font-bold text-slate-900">
-                    {selectedVessel.cleaningEur > 0 ? `€${selectedVessel.cleaningEur}` : '€0'}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-600">{ui.skipperRow}:</span>
-                  <span className="font-bold text-slate-900">
-                    {calcTotals.skipperCost > 0 ? `€${calcTotals.skipperCost}` : '€0'}
-                  </span>
-                </div>
-              </div>
-
-              <div className="border-t border-sky-200/80 pt-3 space-y-1.5">
-                <div className="flex justify-between items-baseline text-sm">
-                  <span className="text-slate-700 font-bold">{ui.totalEstimateRow}:</span>
-                  <span className="font-extrabold text-slate-900">
-                    €{calcTotals.totalMin.toLocaleString()}–{calcTotals.totalMax.toLocaleString()}
-                  </span>
-                </div>
-                <div className="flex justify-between items-baseline">
-                  <span className="text-sky-700 font-bold text-xs">
-                    {ui.perPersonRow} ({calcTotals.pax} {ui.paxUnit}):
-                  </span>
-                  <span className="text-xl font-extrabold text-sky-700">
-                    ~€{calcTotals.perPaxMin.toLocaleString()}–{calcTotals.perPaxMax.toLocaleString()}
-                  </span>
-                </div>
-              </div>
-
-              {selectedVessel.refundableDepositEur > 0 && (
-                <div className="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-[11px] text-amber-900 font-semibold">
-                  {ui.depositNote}{' '}
-                  <strong className="text-amber-950">
-                    €{selectedVessel.refundableDepositEur.toLocaleString()}
-                  </strong>
-                </div>
-              )}
-
-              <div className="space-y-2">
-                <Link
-                  href={`/${locale}/services/yacht-rental`}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold transition-colors shadow-sm"
-                >
-                  <span>{ui.bookCharterCta}</span>
-                  <FaArrowRight size={10} />
-                </Link>
-                <Link
-                  href={`/${locale}/yachting/fleet`}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-sky-50 border border-sky-200 text-sky-700 text-xs font-extrabold transition-colors"
-                >
-                  <FaShip size={12} />
-                  <span>{ui.compareFleetCta}</span>
-                  <FaArrowRight size={10} />
-                </Link>
-              </div>
-            </div>
+              <FaArrowRight size={10} />
+            </Link>
+            <Link
+              href={`/${locale}/yachting/pilot`}
+              className="w-full inline-flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-sky-50 border border-sky-200 text-slate-700 text-xs font-bold transition-colors"
+            >
+              <span className="inline-flex items-center gap-2">
+                <FaCompass size={12} className="text-emerald-600" />
+                <span>{ui.calcPilotCta}</span>
+              </span>
+              <FaArrowRight size={10} />
+            </Link>
+            <Link
+              href={`/${locale}/yachting/school`}
+              className="w-full inline-flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-indigo-50/70 border border-indigo-200 text-slate-700 text-xs font-bold transition-colors"
+            >
+              <span className="inline-flex items-center gap-2">
+                <FaGraduationCap size={12} className="text-indigo-600" />
+                <span>{ui.calcSchoolCta}</span>
+              </span>
+              <FaArrowRight size={10} />
+            </Link>
           </div>
         </div>
       </section>

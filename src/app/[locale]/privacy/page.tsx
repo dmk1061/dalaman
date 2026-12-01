@@ -48,7 +48,7 @@ const privacyTranslations: Record<string, PrivacyLocaleContent> = {
       affiliate: {
         title: '2. Раскрытие партнёрских ссылок (Affiliate Disclosure)',
         paragraphs: [
-          'Портал dalaman.info участвует в партнёрских программах (включая международную сеть Travelpayouts) и содержит партнёрские ссылки на туристические сервисы: Aviasales, Localrent, BikesBooking, Kiwitaxi, GetTransfer, Airalo, Compensair, а также отельные и экскурсионные агрегаторы (Booking.com, Otelz.com, Trip.com, Ostrovok, GetYourGuide, Sputnik8, Tripster, Click&Boat, Viravira).',
+          'Портал dalaman.info участвует в партнёрских программах (включая международную сеть Travelpayouts) и содержит партнёрские ссылки на туристические сервисы: Aviasales, Localrent, BikesBooking, Kiwitaxi, GetTransfer, Airalo, Compensair, а также отельные, экскурсионные, яхтенные, страховые и паромные агрегаторы (Booking.com, Otelz.com, Trip.com, Ostrovok, GetYourGuide, Viator, Sputnik8, Tripster, Click&Boat, Boataround, Viravira, Cherehapa, EKTA, Ferryhopper).',
           'При переходе по партнёрской ссылке и оформлении заказа или бронирования портал dalaman.info может получать небольшое вознаграждение (комиссию) от сервиса-партнёра. Для вас цена билета, отеля, авто, трансфера или eSIM остаётся абсолютно такой же — без каких-либо наценок и скрытых доплат.',
           'Полученные партнёрские комиссии позволяют нам поддерживать сайт, актуализировать расписания транспорта и цены в регионе «От Датчи до Каша» и развивать бесплатные интерактивные сервисы для путешественников.',
         ],
@@ -86,7 +86,7 @@ const privacyTranslations: Record<string, PrivacyLocaleContent> = {
       affiliate: {
         title: '2. Affiliate Disclosure',
         paragraphs: [
-          'dalaman.info participates in affiliate marketing programs, including the Travelpayouts partnership network, and contains affiliate links to trusted travel providers such as Aviasales, Localrent, BikesBooking, Kiwitaxi, GetTransfer, Airalo, Compensair, as well as accommodation and activity aggregators (Booking.com, Otelz.com, Trip.com, Ostrovok, GetYourGuide, Sputnik8, Tripster, Click&Boat, Viravira).',
+          'dalaman.info participates in affiliate marketing programs, including the Travelpayouts partnership network, and contains affiliate links to trusted travel providers such as Aviasales, Localrent, BikesBooking, Kiwitaxi, GetTransfer, Airalo, Compensair, as well as accommodation, tour, yachting, insurance, and ferry aggregators (Booking.com, Otelz.com, Trip.com, Ostrovok, GetYourGuide, Viator, Sputnik8, Tripster, Click&Boat, Boataround, Viravira, Cherehapa, EKTA, Ferryhopper).',
           'When you click an affiliate link on our portal and make a qualifying booking or purchase, we may earn a referral commission from the partner provider at strictly no extra cost to you.',
           'Affiliate revenue helps fund independent editorial research, verified regional transport schedules, and free interactive tools covering Datça, Marmaris, Dalaman, Göcek, Fethiye, and Kaş.',
         ],
@@ -124,7 +124,7 @@ const privacyTranslations: Record<string, PrivacyLocaleContent> = {
       affiliate: {
         title: '2. Affiliate-Hinweis (Affiliate Disclosure)',
         paragraphs: [
-          'dalaman.info nimmt an Partnerprogrammen (u. a. über das Netzwerk Travelpayouts) teil und enthält Affiliate-Links zu Anbietern wie Aviasales, Localrent, BikesBooking, Kiwitaxi, GetTransfer, Airalo, Compensair sowie Hotel- und Tourenplattformen (Booking.com, Otelz.com, Trip.com, Ostrovok, GetYourGuide, Sputnik8, Tripster, Click&Boat, Viravira).',
+          'dalaman.info nimmt an Partnerprogrammen (u. a. über das Netzwerk Travelpayouts) teil und enthält Affiliate-Links zu Anbietern wie Aviasales, Localrent, BikesBooking, Kiwitaxi, GetTransfer, Airalo, Compensair sowie Hotel-, Touren-, Yacht-, Versicherungs- und Fährplattformen (Booking.com, Otelz.com, Trip.com, Ostrovok, GetYourGuide, Viator, Sputnik8, Tripster, Click&Boat, Boataround, Viravira, Cherehapa, EKTA, Ferryhopper).',
           'Wenn Sie über einen Partnerlink auf dalaman.info buchen, erhalten wir unter Umständen eine Vermittlungsprovision. Für Sie entstehen dadurch keinerlei Mehrkosten – die Preise bleiben identisch.',
           'Diese Einnahmen ermöglichen es uns, den Reiseführer für die Region von Datça bis Kaş kostenlos, aktuell und unabhängig zu betreiben.',
         ],
@@ -162,7 +162,7 @@ const privacyTranslations: Record<string, PrivacyLocaleContent> = {
       affiliate: {
         title: '2. İş Ortaklığı (Affiliate) Bildirimi',
         paragraphs: [
-          'dalaman.info, Travelpayouts ağı dahil olmak üzere çeşitli seyahat iş ortaklığı programlarına katılmaktadır ve Aviasales, Localrent, BikesBooking, Kiwitaxi, GetTransfer, Airalo, Compensair ile konaklama/tur platformlarına (Booking.com, Otelz.com, Trip.com, Ostrovok, GetYourGuide, Sputnik8, Tripster, Click&Boat, Viravira) yönlendiren iş ortaklığı bağlantıları içerir.',
+          'dalaman.info, Travelpayouts ağı dahil olmak üzere çeşitli seyahat iş ortaklığı programlarına katılmaktadır ve Aviasales, Localrent, BikesBooking, Kiwitaxi, GetTransfer, Airalo, Compensair ile konaklama, tur, yat kiralama, sigorta ve feribot platformlarına (Booking.com, Otelz.com, Trip.com, Ostrovok, GetYourGuide, Viator, Sputnik8, Tripster, Click&Boat, Boataround, Viravira, Cherehapa, EKTA, Ferryhopper) yönlendiren iş ortaklığı bağlantıları içerir.',
           'Sitemizdeki bir iş ortaklığı bağlantısı üzerinden rezervasyon veya satın alma yaptığınızda, size hiçbir ek maliyet yansıtılmadan ilgili platformdan yönlendirme komisyonu kazanabiliriz.',
           'Bu gelirler, Datça’dan Kaş’a uzanan bölge rehberimizi, güncel ulaşım bilgilerini ve ücretsiz planlama araçlarını sürdürmemize katkı sağlar.',
         ],

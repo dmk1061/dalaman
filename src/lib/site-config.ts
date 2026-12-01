@@ -4,8 +4,8 @@ export const SITE_CONFIG = {
     process.env.NEXT_PUBLIC_CONTACT_EMAIL && process.env.NEXT_PUBLIC_CONTACT_EMAIL !== 'info@dalaman.info'
       ? process.env.NEXT_PUBLIC_CONTACT_EMAIL
       : 'dmk1061@gmail.com',
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '905300000000',
-  telegramBot: process.env.NEXT_PUBLIC_TELEGRAM_BOT || 'dalaman_concierge_bot',
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '',
+  telegramBot: process.env.NEXT_PUBLIC_TELEGRAM_BOT || '',
   affiliates: {
     enabled: process.env.NEXT_PUBLIC_AFFILIATES_ENABLED !== 'false',
     travelpayoutsMarker: process.env.NEXT_PUBLIC_TP_MARKER || '809006',
@@ -28,9 +28,11 @@ export const SITE_CONFIG = {
 };
 
 export function getWhatsAppUrl(text: string): string {
+  if (!SITE_CONFIG.whatsappNumber) return '';
   return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
 
 export function getTelegramUrl(text: string): string {
+  if (!SITE_CONFIG.telegramBot) return '';
   return `https://t.me/${SITE_CONFIG.telegramBot}?start=${encodeURIComponent(text)}`;
 }

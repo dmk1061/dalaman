@@ -1,27 +1,17 @@
-import ServiceLandingPage, { generateServiceMetadata } from "@/app/components/ServiceLandingPage";
-import type { Metadata } from "next";
-import React from "react";
+import { permanentRedirect } from 'next/navigation';
 
-export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
-    return generateServiceMetadata("dalaman-guide", params.locale, "/dalaman-guide");
+export function generateStaticParams() {
+  return ['en', 'ru', 'de', 'tr'].map((locale) => ({ locale }));
 }
 
-const ServiceRoutePage = ({ params }: { params: { locale: string } }) => {
-    return (
-        <ServiceLandingPage
-            serviceKey="dalaman-guide"
-            locale={params.locale}
-        />
-    );
-};
+export default function DalamanGuideRedirectPage({
+  params,
+}: {
+  params: { locale: string };
+}) {
+  const activeLocale = ['en', 'ru', 'de', 'tr'].includes(params.locale)
+    ? params.locale
+    : 'en';
 
-export async function generateStaticParams() {
-    return [
-        { locale: 'en' },
-        { locale: 'ru' },
-        { locale: 'de' },
-        { locale: 'tr' }
-    ];
+  permanentRedirect(`/${activeLocale}/dalaman`);
 }
-
-export default ServiceRoutePage;

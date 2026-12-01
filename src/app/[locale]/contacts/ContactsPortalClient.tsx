@@ -16,6 +16,7 @@ import {
   FaShieldAlt,
 } from 'react-icons/fa';
 import { SITE_CONFIG } from '@/lib/site-config';
+import LeadRequestForm from '@/app/components/LeadRequestForm';
 
 type LocaleCode = 'ru' | 'en' | 'de' | 'tr';
 
@@ -455,6 +456,9 @@ export default function ContactsPortalClient({ locale }: ContactsPortalClientPro
           </div>
         </div>
       </section>
+
+      {/* DIRECT ONLINE INQUIRY FORM */}
+      <LeadRequestForm locale={activeLocale} category="general" />
 
       {/* EDITORIAL POLICY + TOURIST EMERGENCY BRIDGE */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

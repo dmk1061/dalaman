@@ -1,3 +1,5 @@
+// SOURCE [01.12.2026]: Рыночные ориентиры тарифов, залогов и правил проката в регионе Даламан: Localrent (URL: https://localrent.com/en/turkey/dalaman/), DiscoverCars (URL: https://www.discovercars.com/turkey/dalaman/dlm), Yolcu360 (URL: https://yolcu360.com/en/) и кросс-курс EUR/TRY ExchangeRate-API (URL: https://open.er-api.com/v6/latest/EUR).
+
 import type {
   CarOfferItem,
   CarPlatformItem,

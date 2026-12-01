@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { getSiteUrl, SUPPORTED_LOCALES } from '@/lib/seo';
 import { DETAILED_TRAIL_SLUGS } from '@/lib/trekking-data';
+import { LEGACY_ARTICLE_REDIRECTS, STATIC_ARTICLE_ROUTES } from '@/lib/legacy-redirects';
 
 const locations = ['dacha', 'marmaris', 'koycegiz', 'dalyan', 'dalaman', 'gocek', 'fethiye', 'kas'];
 
@@ -34,7 +35,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/city-guide',
     '/collections',
     '/contacts',
-    '/dalaman-guide',
     '/diving-fishing',
     '/kitesurfing',
     '/map',
@@ -66,8 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/yachting/fleet',
     '/yachting/pilot',
     '/yachting/school',
-    '/articles/airport-dalaman',
-    '/articles/transport',
+    ...Array.from(STATIC_ARTICLE_ROUTES).map((s) => `/articles/${s}`),
   ];
 
   for (const locale of SUPPORTED_LOCALES) {
@@ -101,6 +100,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
 
     for (const slug of Array.from(baseSlugs)) {
+      if (STATIC_ARTICLE_ROUTES.has(slug) || slug in LEGACY_ARTICLE_REDIRECTS) {
+        continue;
+      }
       const routePath = `/articles/${slug}`;
       for (const locale of SUPPORTED_LOCALES) {
         routes.push({

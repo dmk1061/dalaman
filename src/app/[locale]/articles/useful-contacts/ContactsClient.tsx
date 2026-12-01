@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
+import ContextualMonetizationBar from '@/app/components/ContextualMonetizationBar';
 import {
   FaArrowRight,
   FaCheck,
@@ -902,6 +903,8 @@ export default function ContactsClient({ locale }: { locale?: string }) {
           })}
         </div>
       </section>
+
+      <ContextualMonetizationBar locale={activeLocale} preset="contacts" />
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
+import ContextualMonetizationBar from '@/app/components/ContextualMonetizationBar';
 import {
   FaArrowRight,
   FaCalendarAlt,
@@ -582,6 +583,8 @@ export default function ClimateClient({ locale: rawLocale }: { locale: string })
           })}
         </div>
       </section>
+
+      <ContextualMonetizationBar locale={locale} preset="climate" />
     </div>
   );
 }

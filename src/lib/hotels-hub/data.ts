@@ -1,3 +1,5 @@
+// SOURCE [01.12.2026]: Ориентиры форматов размещения, сезонности и условий бронирования на платформах Booking.com (URL: https://www.booking.com/), турецком шлюзе Otelz.com (URL: https://www.otelz.com/) и Trip.com (URL: https://www.trip.com/).
+
 import {
   HotelGatewayCard,
   HotelsFaq,

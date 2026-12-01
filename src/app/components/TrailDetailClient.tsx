@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import ContextualMonetizationBar from './ContextualMonetizationBar';
 import {
   FaArrowLeft,
   FaBookOpen,
@@ -462,6 +463,8 @@ export default function TrailDetailClient({
           ))}
         </div>
       </section>
+
+      <ContextualMonetizationBar locale={locale} preset="trekking" />
     </div>
   );
 }

@@ -3,6 +3,7 @@ import path from 'path';
 import matter from 'gray-matter';
 import { remark } from 'remark';
 import html from 'remark-html';
+import { localizeMarkdownLinks } from '@/lib/legacy-redirects';
 
 export async function getMarkdownData(filePath: string, locale?: string) {
     let targetPath = filePath;
@@ -26,7 +27,7 @@ export async function getMarkdownData(filePath: string, locale?: string) {
     const processedContent = await remark()
         .use(html as any)
         .process(content);
-    const contentHtml = processedContent.toString();
+    const contentHtml = localizeMarkdownLinks(processedContent.toString(), locale || 'ru');
 
     return {
         ...data,

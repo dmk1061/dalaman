@@ -24,6 +24,7 @@ import {
   getGetTransferUrl,
   getKiwitaxiUrl,
 } from '@/lib/affiliates';
+import LeadRequestForm from '@/app/components/LeadRequestForm';
 import {
   TRANSFER_DESTINATIONS,
   TRANSFER_FAQS,
@@ -978,6 +979,8 @@ export default function TransfersClient({ locale }: TransfersClientProps) {
           </Link>
         </div>
       </section>
+
+      <LeadRequestForm locale={activeLocale} category="transfer" defaultResort="dalaman" />
 
       {/* SECTION 5: FAQ ACCORDION (LIGHT PALETTE) */}
       <section id="transfers-faq" className="scroll-mt-24 space-y-5">

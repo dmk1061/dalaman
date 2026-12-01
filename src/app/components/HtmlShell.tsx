@@ -1,20 +1,15 @@
-import type { Metadata } from "next";
+import React from "react";
 import { Inter } from "next/font/google";
-import "./globals.css";
+import "@/app/globals.css";
 import { SITE_CONFIG } from "@/lib/site-config";
 import GoogleAnalytics from "@/app/components/GoogleAnalytics";
+import CookieConsentBanner from "@/app/components/CookieConsentBanner";
 
 const inter = Inter({
   subsets: ["latin", "cyrillic", "latin-ext"],
   display: "swap",
   variable: "--font-inter",
 });
-
-export const metadata: Metadata = {
-  metadataBase: new URL("https://dalaman.info"),
-  title: "Dalaman.info — Путеводитель от Датчи до Каша",
-  description: "Ваш экспертный гид по Бирюзовому побережью Турции: Датча, Мармарис, Кёйджегиз, Дальян, Даламан, Гёджек, Фетхие и Каш.",
-};
 
 const travelpayoutsDriveUrl = SITE_CONFIG.affiliates.travelpayoutsDriveScript;
 const travelpayoutsDriveInlineCode = `(function () {
@@ -25,13 +20,15 @@ const travelpayoutsDriveInlineCode = `(function () {
   document.head.appendChild(script);
 })();`;
 
-export default function RootLayout({
+export default function HtmlShell({
+  lang,
   children,
-}: Readonly<{
+}: {
+  lang: string;
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="ru" suppressHydrationWarning className={inter.variable}>
+    <html lang={lang} suppressHydrationWarning className={inter.variable}>
       <head>
         {travelpayoutsDriveUrl ? (
           <script
@@ -44,9 +41,12 @@ export default function RootLayout({
           />
         ) : null}
       </head>
-      <body className={`${inter.className} antialiased text-slate-800 bg-slate-50 selection:bg-cyan-100 selection:text-cyan-900`}>
+      <body
+        className={`${inter.className} antialiased text-slate-800 bg-slate-50 selection:bg-cyan-100 selection:text-cyan-900`}
+      >
         <GoogleAnalytics />
         {children}
+        <CookieConsentBanner />
       </body>
     </html>
   );

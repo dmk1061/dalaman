@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
+import ContextualMonetizationBar from '@/app/components/ContextualMonetizationBar';
 import Link from 'next/link';
 import { FaCar, FaCalendarAlt, FaInfoCircle, FaMapMarkerAlt, FaClock, FaRoute, FaCompass } from 'react-icons/fa';
 import { buildPageMetadata } from '@/lib/seo';
@@ -597,6 +598,10 @@ const RoutesPage = ({ params }: RoutesPageProps) => {
                             ))}
                         </div>
                     </div>
+                </div>
+
+                <div className="portal-container pb-14">
+                    <ContextualMonetizationBar locale={locale} preset="weekends" />
                 </div>
             </main>
 

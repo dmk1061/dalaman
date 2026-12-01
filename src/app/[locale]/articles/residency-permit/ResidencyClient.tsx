@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import ContextualMonetizationBar from '@/app/components/ContextualMonetizationBar';
 import {
   FaArrowRight,
   FaBuilding,
@@ -803,6 +804,8 @@ export default function ResidencyClient({ locale }: { locale?: string }) {
           </div>
         </div>
       </section>
+
+      <ContextualMonetizationBar locale={activeLocale} preset="residency" />
     </div>
   );
 }

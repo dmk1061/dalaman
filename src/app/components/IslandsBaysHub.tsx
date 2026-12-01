@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import ContextualMonetizationBar from './ContextualMonetizationBar';
 import {
   FaAnchor,
   FaArrowRight,
@@ -691,6 +692,8 @@ export default function IslandsBaysHub({ locale }: IslandsBaysHubProps) {
           })}
         </div>
       </section>
+
+      <ContextualMonetizationBar locale={locale} preset="islands" />
     </div>
   );
 }

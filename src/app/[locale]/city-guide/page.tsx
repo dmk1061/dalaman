@@ -8,6 +8,7 @@ import { FaHome, FaChevronRight } from 'react-icons/fa';
 import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
 import CityGuideClient, { type EnrichedResortItem } from './CityGuideClient';
+import ContextualMonetizationBar from '@/app/components/ContextualMonetizationBar';
 import { RESORTS_CATALOG, type LocaleCode } from '@/lib/resorts-data';
 import { buildPageMetadata, getSiteUrl } from '@/lib/seo';
 
@@ -209,6 +210,10 @@ export default function CityGuidePage({ params }: { params: { locale: string } }
 
         {/* Interactive Explorer, Cards, Comparison Table & Interlinking */}
         <CityGuideClient locale={activeLocale} resorts={enrichedResorts} />
+
+        <div className="portal-container pb-14">
+          <ContextualMonetizationBar locale={activeLocale} preset="weekends" />
+        </div>
       </main>
 
       <Footer locale={activeLocale} />

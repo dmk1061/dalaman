@@ -3,6 +3,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import ContextualMonetizationBar from './ContextualMonetizationBar';
 import {
   FaAward,
   FaBalanceScale,
@@ -1772,6 +1773,8 @@ export default function MarketsCraftsHub({ locale }: { locale: LocaleCode }) {
           ))}
         </div>
       </section>
+
+      <ContextualMonetizationBar locale={activeLocale} preset="lifestyle" />
     </div>
   );
 }

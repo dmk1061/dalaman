@@ -245,7 +245,7 @@ const HUB_COPY: Record<LocaleCode, FamilyHubCopy> = {
     btnFish: 'Рыбалка и морские обитатели →',
     btnPharmacies: 'Дежурные аптеки 24/7',
     btnTransfers: 'Трансфер с автокреслом',
-    btnArticleFamily: 'Статья: Семейный гид',
+    btnArticleFamily: 'Лучшие песчаные пляжи с пологим входом',
     modalSeasonTitle: 'Сезонность по месяцам (погода, вода, работа парков)',
     seasonLegendPeak: 'Пик сезона',
     seasonLegendGood: 'Комфортно',
@@ -364,7 +364,7 @@ const HUB_COPY: Record<LocaleCode, FamilyHubCopy> = {
     btnFish: '23 Marine Species & Reefs →',
     btnPharmacies: '24/7 Duty Pharmacies',
     btnTransfers: 'DLM Child-Seat Transfers',
-    btnArticleFamily: 'Editorial: Family Guide',
+    btnArticleFamily: 'Best Shallow Sandy Beaches for Kids',
     modalSeasonTitle: 'Month-by-Month Availability (Sea Temp & Parks)',
     seasonLegendPeak: 'Peak season',
     seasonLegendGood: 'Comfortable',
@@ -483,7 +483,7 @@ const HUB_COPY: Record<LocaleCode, FamilyHubCopy> = {
     btnFish: '23 Fischarten & Schnorcheln →',
     btnPharmacies: 'Notapotheken 24/7',
     btnTransfers: 'Transfer mit Kindersitz',
-    btnArticleFamily: 'Artikel: Familienurlaub',
+    btnArticleFamily: 'Flache Sandstrände für Familien',
     modalSeasonTitle: 'Saison nach Monaten (Wassertemperatur & Parks)',
     seasonLegendPeak: 'Hauptsaison',
     seasonLegendGood: 'Angenehm',
@@ -602,7 +602,7 @@ const HUB_COPY: Record<LocaleCode, FamilyHubCopy> = {
     btnFish: '23 Deniz Türü Ansiklopedisi →',
     btnPharmacies: 'Nöbetçi Eczaneler 24/7',
     btnTransfers: 'Bebek Koltuklu Transfer',
-    btnArticleFamily: 'Makale: Aile Tatili',
+    btnArticleFamily: 'Çocuklara Uygun Sığ Kumlu Plajlar',
     modalSeasonTitle: 'Aylara Göre Uygunluk (Deniz Suyu & Açık Sezon)',
     seasonLegendPeak: 'Zirve sezon',
     seasonLegendGood: 'İdeal / Ilık',
@@ -1815,7 +1815,7 @@ export default function FamilyHub({ locale }: { locale: LocaleCode }) {
               <FaBookOpen size={11} className="text-emerald-600" /> {t.btnPharmacies}
             </Link>
             <Link
-              href={`/${activeLocale}/articles/family-vacation-kids-entertainment`}
+              href={`/${activeLocale}/beaches`}
               className="sm:col-span-2 px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold text-center border border-slate-200 transition-colors inline-flex items-center justify-center gap-1.5"
             >
               <FaChevronRight size={9} className="text-sky-600" /> {t.btnArticleFamily}

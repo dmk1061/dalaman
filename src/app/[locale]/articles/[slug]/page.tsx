@@ -7,8 +7,13 @@ import remarkHtml from 'remark-html';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { buildPageMetadata } from '@/lib/seo';
+import {
+    LEGACY_ARTICLE_REDIRECTS,
+    STATIC_ARTICLE_ROUTES,
+    localizeMarkdownLinks,
+} from '@/lib/legacy-redirects';
 
 import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
@@ -16,18 +21,6 @@ import Sidebar from '@/app/components/Sidebar';
 import ArticleActions from '@/app/components/ArticleActions';
 
 const articlesDirectory = path.join(process.cwd(), 'content/articles');
-const STATIC_ARTICLE_ROUTES = new Set([
-  'airport-dalaman',
-  'transport',
-  'travel-budget-and-money-saving-tips',
-  'currency-exchange-and-payments',
-  'mobile-connection-and-internet-sim-cards',
-  'climate-and-seasons',
-  'residency-permit',
-  'useful-contacts',
-  'real-estate',
-  'photo-guide-best-instagram-spots',
-]);
 
 const slugImages: Record<string, string> = {
     'history': '/api/images/locations/dacha/ruine/knidos/knidos.jpg',
@@ -119,7 +112,7 @@ function getRecommendedArticles(currentSlug: string, locale: string) {
         try {
             const fileContents = fs.readFileSync(filePath, 'utf8');
             const { data } = matter(fileContents);
-            if (data.title && data.slug && data.slug !== currentSlug) {
+            if (data.title && data.slug && data.slug !== currentSlug && !(data.slug in LEGACY_ARTICLE_REDIRECTS)) {
                 list.push({
                     title: data.title,
                     slug: data.slug,
@@ -174,7 +167,7 @@ async function getArticleData(slug: string, locale: string) {
     const processedContent = await remark()
         .use(remarkHtml, { sanitize: false })
         .process(matterResult.content);
-    const rawHtml = processedContent.toString();
+    const rawHtml = localizeMarkdownLinks(processedContent.toString(), locale);
 
     const toc: { id: string; text: string; level: number }[] = [];
     let counter = 0;
@@ -187,21 +180,24 @@ async function getArticleData(slug: string, locale: string) {
     });
 
     const image = matterResult.data.image || slugImages[slug] || '/hero-bg.jpg';
+    const rawUpdatedAt = matterResult.data.updatedAt || matterResult.data.date;
+    const updatedAt = typeof rawUpdatedAt === 'string' && rawUpdatedAt.trim() ? rawUpdatedAt.trim() : undefined;
 
     return {
         title: matterResult.data.title || 'Статья',
         description: matterResult.data.description || '',
         image,
+        updatedAt,
         contentHtml,
         toc
     };
 }
 
 const articleUiByLocale: Record<string, any> = {
-    ru: { badge: 'ЭКСПЕРТНЫЙ ГАЙД', toc: 'Содержание статьи', rec: 'Рекомендуем прочитать', home: 'На главную', allArticles: 'Все статьи', not_found: 'Статья не найдена', verified: "Проверено редакцией Датча — Каш", updated: "Актуально: сезон 2026", authority: "Экспертный гид по Бирюзовому побережью" },
-    en: { badge: 'EXPERT GUIDE', toc: 'Table of Contents', rec: 'Recommended Reading', home: 'Go Home', allArticles: 'All Guides', not_found: 'Article Not Found', verified: "Verified by Local Editorial Team", updated: "Season 2026 Verified", authority: "Turquoise Coast Authority Guide" },
-    de: { badge: 'EXPERTEN-GUIDE', toc: 'Inhalt', rec: 'Empfohlene Artikel', home: 'Zur Startseite', allArticles: 'Alle Artikel', not_found: 'Artikel nicht gefunden', verified: "Geprüft von der lokalen Redaktion", updated: "Saison 2026 Aktuell", authority: "Expertenführer Türkische Riviera" },
-    tr: { badge: 'UZMAN REHBERİ', toc: 'İçindekiler', rec: 'Önerilen Makaleler', home: 'Ana Sayfa', allArticles: 'Tüm Rehberler', not_found: 'Makale Bulunamadı', verified: "Yerel Editör Ekibi Doğruladı", updated: "2026 Sezonu Güncel", authority: "Turkuaz Kıyılar Resmi Rehberi" }
+    ru: { badge: 'ЭКСПЕРТНЫЙ ГАЙД', toc: 'Содержание статьи', rec: 'Рекомендуем прочитать', home: 'На главную', allArticles: 'Все статьи', not_found: 'Статья не найдена', verified: "Редакция Датча — Каш", updated: "Ориентиры: сезон 2026", updatedPrefix: "Обновлено:", authority: "Экспертный гид по Бирюзовому побережью" },
+    en: { badge: 'EXPERT GUIDE', toc: 'Table of Contents', rec: 'Recommended Reading', home: 'Go Home', allArticles: 'All Guides', not_found: 'Article Not Found', verified: "Local Editorial Desk", updated: "Season 2026 Reference", updatedPrefix: "Updated:", authority: "Turquoise Coast Authority Guide" },
+    de: { badge: 'EXPERTEN-GUIDE', toc: 'Inhalt', rec: 'Empfohlene Artikel', home: 'Zur Startseite', allArticles: 'Alle Artikel', not_found: 'Artikel nicht gefunden', verified: "Lokale Redaktion", updated: "Richtwerte: Saison 2026", updatedPrefix: "Aktualisiert:", authority: "Expertenführer Türkische Riviera" },
+    tr: { badge: 'UZMAN REHBERİ', toc: 'İçindekiler', rec: 'Önerilen Makaleler', home: 'Ana Sayfa', allArticles: 'Tüm Rehberler', not_found: 'Makale Bulunamadı', verified: "Yerel Editör Masası", updated: "2026 Sezon Referansı", updatedPrefix: "Güncellendi:", authority: "Turkuaz Kıyılar Resmi Rehberi" }
 };
 
 type ArticlePageProps = {
@@ -213,7 +209,12 @@ type ArticlePageProps = {
 
 const ArticlePage = async ({ params }: ArticlePageProps) => {
     const { locale, slug } = params;
-    const activeLocale = locale || 'en';
+    const activeLocale = ['ru', 'en', 'de', 'tr'].includes(locale) ? locale : 'en';
+
+    if (slug in LEGACY_ARTICLE_REDIRECTS) {
+        permanentRedirect(`/${activeLocale}${LEGACY_ARTICLE_REDIRECTS[slug]}`);
+    }
+
     const articleData = await getArticleData(slug, activeLocale);
     const ui = articleUiByLocale[activeLocale] || articleUiByLocale['en'];
 
@@ -287,7 +288,7 @@ const ArticlePage = async ({ params }: ArticlePageProps) => {
                                         ✍️ {ui.verified}
                                     </span>
                                     <span className="flex items-center gap-1 bg-slate-100 text-slate-700 px-3 py-1 rounded-full">
-                                        🔄 {ui.updated}
+                                        🔄 {articleData.updatedAt ? `${ui.updatedPrefix} ${articleData.updatedAt}` : ui.updated}
                                     </span>
                                     <div className="ml-auto pt-2 sm:pt-0">
                                         <ArticleActions locale={activeLocale} title={articleData.title} />
@@ -492,7 +493,9 @@ export async function generateStaticParams() {
         }
     }).filter(item => item);
 
-    const uniqueSlugs = Array.from(new Set(slugs)).filter(slug => !STATIC_ARTICLE_ROUTES.has(slug));
+    const uniqueSlugs = Array.from(new Set(slugs)).filter(
+        (slug) => !STATIC_ARTICLE_ROUTES.has(slug) && !(slug in LEGACY_ARTICLE_REDIRECTS)
+    );
     const paths = [];
     const locales = ['en', 'ru', 'de', 'tr'];
 

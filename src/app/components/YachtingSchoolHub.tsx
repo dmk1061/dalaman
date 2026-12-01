@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
+import ContextualMonetizationBar from './ContextualMonetizationBar';
 import {
   FaAnchor,
   FaArrowRight,
@@ -1084,6 +1085,8 @@ export default function YachtingSchoolHub({ locale }: YachtingSchoolHubProps) {
           </div>
         </div>
       </section>
+
+      <ContextualMonetizationBar locale={locale} preset="yachting_deep" />
     </div>
   );
 }

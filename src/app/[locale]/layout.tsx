@@ -1,13 +1,22 @@
+import type { Metadata } from 'next';
 import React from 'react';
 import FloatingMenu from '../components/FloatingMenu';
+import HtmlShell from '../components/HtmlShell';
 import { SUPPORTED_LOCALES } from '@/lib/seo';
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://dalaman.info'),
+  title: 'Dalaman.info — Путеводитель от Датчи до Каша',
+  description:
+    'Ваш экспертный гид по Бирюзовому побережью Турции: Датча, Мармарис, Кёйджегиз, Дальян, Даламан, Гёджек, Фетхие и Каш.',
+};
 
 export async function generateStaticParams() {
   return [
     { locale: 'en' },
     { locale: 'ru' },
     { locale: 'de' },
-    { locale: 'tr' }
+    { locale: 'tr' },
   ];
 }
 
@@ -23,14 +32,9 @@ export default function LocaleLayout({
     : 'ru';
 
   return (
-    <>
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `try{document.documentElement.lang=${JSON.stringify(activeLocale)};}catch(e){}`,
-        }}
-      />
+    <HtmlShell lang={activeLocale}>
       {children}
       <FloatingMenu />
-    </>
+    </HtmlShell>
   );
 }

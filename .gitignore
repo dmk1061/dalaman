@@ -12,6 +12,7 @@
 
 # Runtime data
 /data/analytics.json
+/data/leads.jsonl
 /tmp/
 
 # Log files

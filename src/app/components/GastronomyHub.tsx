@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import ContextualMonetizationBar from './ContextualMonetizationBar';
 import {
   FaBookOpen,
   FaCalendarAlt,
@@ -176,7 +177,7 @@ const HUB_UI: Record<LocaleCode, GastroHubCopy> = {
       'Изучите расписание фермерских рынков (Пн–Вс), посмотрите определитель 23 видов морских рыб или прочитайте подробные гиды по местным напиткам и этикету.',
     btnMarkets: 'Рынки Пн–Вс (3D-карта) →',
     btnDivingFishing: 'Рыбы региона (23 вида) →',
-    btnArticleGastro: 'Статья: Гастрономический гид',
+    btnArticleGastro: 'Шпаргалка по блюдам: от мезе до кебабов',
     btnArticleDrinks: 'Статья: Ракы, вина и крафт',
     spotsEyebrow: 'КАТАЛОГ ПОБЕРЕЖЬЯ · 16 ЛОКАЦИЙ',
     spotsTitle: 'Где именно пробовать региональную кухню: улицы, рынки и террасы',
@@ -266,7 +267,7 @@ const HUB_UI: Record<LocaleCode, GastroHubCopy> = {
       'Pair your culinary itinerary with our Mon–Sun Farmers’ Market 3D calendar, the 23-species fish encyclopedia, or full editorial guides on regional wines and rakı.',
     btnMarkets: 'Mon–Sun Markets (3D Map) →',
     btnDivingFishing: '23 Local Fish Species →',
-    btnArticleGastro: 'Article: Gastronomy Guide',
+    btnArticleGastro: 'Dish Glossary: Meze, Kebabs & Seafood',
     btnArticleDrinks: 'Article: Rakı, Wines & Craft',
     spotsEyebrow: 'COASTAL DINING DIRECTORY · 16 QUARTERS',
     spotsTitle: 'Exact Streets, Markets & Waterfronts to Try Each Dish',
@@ -356,7 +357,7 @@ const HUB_UI: Record<LocaleCode, GastroHubCopy> = {
       'Kombinieren Sie Ihre Restaurant-Tour mit dem Mo–So Marktkalender auf der 3D-Karte, dem Fisch-Lexikon oder unseren Artikeln zu Weinen & Rakı.',
     btnMarkets: 'Märkte Mo–So (3D-Karte) →',
     btnDivingFishing: '23 Fischarten der Küste →',
-    btnArticleGastro: 'Artikel: Kulinarik-Guide',
+    btnArticleGastro: 'Gerichte-Lexikon: Meze bis Kebap',
     btnArticleDrinks: 'Artikel: Rakı, Wein & Craft',
     spotsEyebrow: 'RESTAURANT- & VIERTEL-KATALOG · 16 ORTE',
     spotsTitle: 'Straßen, Märkte & Terrassen für authentische regionale Küche',
@@ -446,7 +447,7 @@ const HUB_UI: Record<LocaleCode, GastroHubCopy> = {
       'Gastronomi turunuzu Pazartesi–Pazar halk pazarları 3D haritamızla, 23 kıyı balığı ansiklopedisiyle veya şarap/rakı yazılarımızla birleştirin.',
     btnMarkets: 'Pazarlar & El Sanatları (3D) →',
     btnDivingFishing: '23 Kıyı Balığı Türü →',
-    btnArticleGastro: 'Yazı: Gastronomi Rehberi',
+    btnArticleGastro: 'Yemek Sözlüğü: Mezeden Kebaba',
     btnArticleDrinks: 'Yazı: Rakı, Şarap & Kraft',
     spotsEyebrow: 'KIYI MEKÂN REHBERİ · 16 NOKTA',
     spotsTitle: 'Bölge Lezzetlerini Tadabileceğiniz Sokaklar, Çarşılar ve Teraslar',
@@ -1407,7 +1408,7 @@ export default function GastronomyHub({ locale }: { locale: string }) {
               <FaFish size={11} /> {t.btnDivingFishing}
             </Link>
             <Link
-              href={`/${activeLocale}/articles/gastronomy`}
+              href={`/${activeLocale}/articles/local-cuisine-traditional-turkish-dishes`}
               className="px-4 py-2.5 rounded-xl bg-white hover:bg-amber-50 text-slate-800 text-xs font-semibold text-center border border-amber-200 transition-colors inline-flex items-center justify-center gap-1.5"
             >
               <FaBookOpen size={11} className="text-amber-600" /> {t.btnArticleGastro}
@@ -1655,6 +1656,8 @@ export default function GastronomyHub({ locale }: { locale: string }) {
           </div>
         </div>
       )}
+
+      <ContextualMonetizationBar locale={activeLocale} preset="lifestyle" />
     </div>
   );
 }

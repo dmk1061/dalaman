@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { FaUmbrellaBeach, FaHistory, FaBus, FaChevronRight, FaPlaneArrival, FaSun, FaHeart, FaHome, FaCompass } from 'react-icons/fa';
 import { ALL_SATELLITES, type LocaleCode } from '@/lib/resorts-data';
 import { CityVideoCard } from './VideoShowcaseSection';
+import ContextualMonetizationBar from './ContextualMonetizationBar';
 
 import ru from '@/dictionaries/ru.json';
 import en from '@/dictionaries/en.json';
@@ -442,6 +443,10 @@ const CityHub = ({ location, locationName, info, beaches, images = [], locale = 
                             <span>{navUi.compareBtn}</span>
                             <FaChevronRight size={10} />
                         </Link>
+                    </div>
+
+                    <div className="mt-10">
+                        <ContextualMonetizationBar locale={activeLoc} preset="resort" resortSlug={location} />
                     </div>
                 </div>
             </div>

@@ -1,3 +1,5 @@
+// SOURCE [01.12.2026]: Ориентиры цен и форматов экскурсий побережья Даламана и Фетхие: GetYourGuide (URL: https://www.getyourguide.com/fethiye-l1373/), Sputnik8 (URL: https://www.sputnik8.com/ru/fethiye) и Tripster (URL: https://experience.tripster.ru/experience/Fethiye/).
+
 import {
   ExcursionCardItem,
   ExcursionsFaq,

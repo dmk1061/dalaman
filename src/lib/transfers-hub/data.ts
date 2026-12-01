@@ -1,3 +1,5 @@
+// SOURCE [01.12.2026]: Официальная тарифная сетка кооператива такси аэропорта Даламан (URL: https://www.dalamanairporttaxi.com/tr/fiyat-listesi/), а также ориентиры агрегаторов трансферов Kiwitaxi (URL: https://kiwitaxi.com/turkey/dalaman+airport) и GetTransfer (URL: https://gettransfer.com/en/transfers/dalaman-airport) на сезон 2026.
+
 import type {
   LocaleCode,
   TransferDestination,

@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import ContextualMonetizationBar from '@/app/components/ContextualMonetizationBar';
 import {
   FaArrowRight,
   FaBaby,
@@ -879,6 +880,8 @@ export default function BeachesClient({ beaches, locale = 'en' }: BeachesClientP
           })}
         </div>
       </section>
+
+      <ContextualMonetizationBar locale={locale} preset="beaches" />
     </div>
   );
 }

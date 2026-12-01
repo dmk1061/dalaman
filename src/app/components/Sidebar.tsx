@@ -11,8 +11,17 @@ import {
   FaCalendarAlt,
   FaCompass,
   FaChevronRight,
+  FaTaxi,
+  FaCarSide,
+  FaHotel,
+  FaExternalLinkAlt,
 } from 'react-icons/fa';
 import { getDictionary, Locale } from '@/lib/dictionary';
+import {
+  AFFILIATE_LINK_REL,
+  getAiraloTurkeyUrl,
+  getTravelInsuranceUrl,
+} from '@/lib/affiliates';
 
 type SidebarProps = {
   locale?: string;
@@ -51,6 +60,10 @@ const Sidebar = async ({ locale = 'ru' }: SidebarProps) => {
       subtitle:
         locale === 'ru'
           ? 'Где менять валюту и как платить без комиссий'
+          : locale === 'de'
+          ? 'Geldwechsel & Kartenzahlung ohne versteckte Gebühren'
+          : locale === 'tr'
+          ? 'Döviz bozdurma ve komisyonsuz ödeme rehberi'
           : 'Where to exchange money & avoid ATM traps',
       href: '/articles/currency-exchange-and-payments',
     },
@@ -68,6 +81,10 @@ const Sidebar = async ({ locale = 'ru' }: SidebarProps) => {
       subtitle:
         locale === 'ru'
           ? 'Как обойти блокировку BTK и выбрать тариф'
+          : locale === 'de'
+          ? 'BTK-Regeln beachten & vor Ankunft eSIM einrichten'
+          : locale === 'tr'
+          ? 'BTK kuralları, eSIM ve turist paketleri'
           : 'How to set up eSIM before arrival in Turkey',
       href: '/articles/mobile-connection-and-internet-sim-cards',
     },
@@ -85,6 +102,10 @@ const Sidebar = async ({ locale = 'ru' }: SidebarProps) => {
       subtitle:
         locale === 'ru'
           ? 'Ориентиры цен на кафе, жильё и транспорт'
+          : locale === 'de'
+          ? 'Aktuelle Preisrichtwerte für Essen, Hotels & Bus'
+          : locale === 'tr'
+          ? 'Yeme-içme, konaklama ve ulaşım maliyetleri'
           : 'Realistic daily costs for dining, stays & transport',
       href: '/articles/travel-budget-and-money-saving-tips',
     },
@@ -102,6 +123,10 @@ const Sidebar = async ({ locale = 'ru' }: SidebarProps) => {
       subtitle:
         locale === 'ru'
           ? 'Календарь погоды с апреля по ноябрь'
+          : locale === 'de'
+          ? 'Wetter- und Badekalender von April bis November'
+          : locale === 'tr'
+          ? 'Nisan-Kasım arası hava ve deniz suyu takvimi'
           : 'Month-by-month weather & swimming guide',
       href: '/articles/climate-and-seasons',
     },
@@ -119,6 +144,10 @@ const Sidebar = async ({ locale = 'ru' }: SidebarProps) => {
       subtitle:
         locale === 'ru'
           ? 'Практические советы и страховка в регионе'
+          : locale === 'de'
+          ? 'Verkehrsregeln, Notfalltipps & Versicherung'
+          : locale === 'tr'
+          ? 'Pratik kurallar, sürüş ve seyahat sigortası'
           : 'Practical rules, driving tips & insurance',
       href: '/articles/useful-tips',
     },
@@ -232,6 +261,118 @@ const Sidebar = async ({ locale = 'ru' }: SidebarProps) => {
           >
             {dict.sidebar.view_all}
           </Link>
+        </div>
+      </div>
+
+      {/* 3. Useful Trip Services (Monetization & Logistics Bridge) */}
+      <div className="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-200/70">
+        <div className="bg-slate-900 text-white px-5 py-3.5">
+          <h3 className="font-bold text-xs uppercase tracking-wider">
+            {locale === 'ru'
+              ? 'Полезные сервисы поездки'
+              : locale === 'de'
+              ? 'Nützliche Reise-Services'
+              : locale === 'tr'
+              ? 'Faydalı Seyahat Hizmetleri'
+              : 'Useful Trip Services'}
+          </h3>
+        </div>
+        <div className="p-3.5 space-y-1.5">
+          {[
+            {
+              href: localize('/services/transfers'),
+              external: false,
+              icon: <FaTaxi className="text-amber-600" size={13} />,
+              label:
+                locale === 'ru'
+                  ? 'Трансфер из аэропорта DLM'
+                  : locale === 'de'
+                  ? 'DLM Flughafentransfer'
+                  : locale === 'tr'
+                  ? 'DLM Havalimanı Transferi'
+                  : 'DLM Airport Transfer',
+            },
+            {
+              href: localize('/services/car-rental'),
+              external: false,
+              icon: <FaCarSide className="text-emerald-600" size={13} />,
+              label:
+                locale === 'ru'
+                  ? 'Аренда авто без залога'
+                  : locale === 'de'
+                  ? 'Mietwagen ohne Kaution'
+                  : locale === 'tr'
+                  ? 'Depozitosuz Araç Kiralama'
+                  : 'Car Rental (No Deposit)',
+            },
+            {
+              href: localize('/services/hotels'),
+              external: false,
+              icon: <FaHotel className="text-cyan-600" size={13} />,
+              label:
+                locale === 'ru'
+                  ? 'Отели, апартаменты и виллы'
+                  : locale === 'de'
+                  ? 'Hotels, Apartments & Villen'
+                  : locale === 'tr'
+                  ? 'Oteller, Apartlar ve Villalar'
+                  : 'Hotels, Apartments & Villas',
+            },
+            {
+              href: getAiraloTurkeyUrl({ subId: `sidebar_${locale}` }),
+              external: true,
+              icon: <FaWifi className="text-sky-600" size={13} />,
+              label:
+                locale === 'ru'
+                  ? 'Туристическая eSIM (Airalo)'
+                  : locale === 'de'
+                  ? 'Türkei-eSIM (Airalo)'
+                  : locale === 'tr'
+                  ? 'Türkiye eSIM (Airalo)'
+                  : 'Turkey eSIM (Airalo)',
+            },
+            {
+              href: getTravelInsuranceUrl({ locale, subId: `sidebar_${locale}` }),
+              external: true,
+              icon: <FaShieldAlt className="text-rose-600" size={13} />,
+              label:
+                locale === 'ru'
+                  ? 'Страховка в Турцию'
+                  : locale === 'de'
+                  ? 'Auslands-Reiseschutz'
+                  : locale === 'tr'
+                  ? 'Seyahat Sağlık Sigortası'
+                  : 'Travel Insurance',
+            },
+          ].map((svc) =>
+            svc.external ? (
+              <a
+                key={svc.label}
+                href={svc.href}
+                target="_blank"
+                rel={AFFILIATE_LINK_REL}
+                className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-cyan-50/70 text-xs font-bold text-slate-700 hover:text-cyan-700 transition-colors"
+              >
+                <span className="flex items-center gap-2.5 truncate pr-2">
+                  {svc.icon}
+                  <span className="truncate">{svc.label}</span>
+                </span>
+                <FaExternalLinkAlt size={9} className="text-slate-400 flex-shrink-0" />
+              </a>
+            ) : (
+              <Link
+                key={svc.label}
+                href={svc.href}
+                className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-cyan-50/70 text-xs font-bold text-slate-700 hover:text-cyan-700 transition-colors"
+              >
+                <span className="flex items-center gap-2.5 truncate pr-2">
+                  {svc.icon}
+                  <span className="truncate">{svc.label}</span>
+                </span>
+                <FaChevronRight size={9} className="text-slate-400 flex-shrink-0" />
+              </Link>
+            )
+          )}
         </div>
       </div>
     </div>

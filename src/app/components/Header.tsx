@@ -183,7 +183,7 @@ const Header = async ({ locale = 'ru' }: HeaderProps) => {
           href: '/articles/photo-guide-best-instagram-spots',
         },
         {
-          name: locale === 'ru' ? 'Кураторские подборки отдыха' : locale === 'de' ? 'Kuratierte Urlaubsideen' : locale === 'tr' ? 'Özel Tatil Koleksiyonları' : 'Curated Travel Collections',
+          name: locale === 'ru' ? 'Подборки и идеи отдыха' : locale === 'de' ? 'Urlaubsideen & Themen' : locale === 'tr' ? 'Özel Tatil Koleksiyonları' : 'Travel Collections & Ideas',
           href: '/collections',
         },
         {

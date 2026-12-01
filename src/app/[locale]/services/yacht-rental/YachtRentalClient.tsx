@@ -33,6 +33,8 @@ import {
   type SeasonTierId,
 } from '@/lib/yacht-rental-hub';
 import { SITE_CONFIG } from '@/lib/site-config';
+import { AFFILIATE_LINK_REL, getYachtPlatformUrl } from '@/lib/affiliates';
+import LeadRequestForm from '@/app/components/LeadRequestForm';
 
 interface YachtRentalUiCopy {
   fmtEyebrow: string;
@@ -930,9 +932,13 @@ export default function YachtRentalClient({ locale }: { locale?: string }) {
               </div>
 
               <a
-                href={plat.urlByLocale[activeLocale]}
+                href={getYachtPlatformUrl(
+                  plat.id,
+                  plat.urlByLocale[activeLocale],
+                  `yacht_rental_${activeLocale}_${plat.id}`
+                )}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel={AFFILIATE_LINK_REL}
                 className="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-extrabold transition-colors"
               >
                 <span>{t.openPlatformBtn}</span>
@@ -965,6 +971,8 @@ export default function YachtRentalClient({ locale }: { locale?: string }) {
             </span>
           </div>
         </div>
+
+        <LeadRequestForm locale={activeLocale} category="yacht" defaultResort="gocek" />
       </section>
 
       {/* SECTION 5: Bridge to Yachting Encyclopedia */}

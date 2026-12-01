@@ -10,6 +10,7 @@ import { FaBookOpen, FaChevronRight, FaHome } from 'react-icons/fa';
 import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
 import { buildPageMetadata } from '@/lib/seo';
+import { LEGACY_ARTICLE_REDIRECTS } from '@/lib/legacy-redirects';
 
 const articlesDirectory = path.join(process.cwd(), 'content/articles');
 
@@ -112,7 +113,7 @@ function getAllArticlesForLocale(locale: string): ArticleSummary[] {
         try {
             const fileContents = fs.readFileSync(filePath, 'utf8');
             const { data } = matter(fileContents);
-            if (data.title && data.slug) {
+            if (data.title && data.slug && !(data.slug in LEGACY_ARTICLE_REDIRECTS)) {
                 const relDir = path.relative(articlesDirectory, path.dirname(filePath));
                 items.push({
                     slug: data.slug,

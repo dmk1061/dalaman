@@ -38,7 +38,20 @@ const PARTNER_DOMAIN_RULES: Array<[string, string]> = [
   ['sputnik8', 'sputnik8'],
   ['tripster', 'tripster'],
   ['getyourguide', 'getyourguide'],
+  ['viator.com', 'viator'],
   ['trip.com', 'tripcom'],
+  ['ostrovok.ru', 'ostrovok'],
+  ['zenhotels.com', 'ostrovok'],
+  ['discovercars.com', 'discovercars'],
+  ['yolcu360.com', 'yolcu360'],
+  ['clickandboat.com', 'clickandboat'],
+  ['boataround.com', 'boataround'],
+  ['viravira.co', 'viravira'],
+  ['searadar.com', 'searadar'],
+  ['cherehapa.ru', 'cherehapa'],
+  ['ektatraveling.com', 'ekta'],
+  ['ferryhopper.com', 'ferryhopper'],
+  ['toursbylocals.com', 'toursbylocals'],
   ['klook', 'klook'],
 ];
 
@@ -117,6 +130,32 @@ export default function GoogleAnalytics() {
           window.dataLayer?.push(arguments);
         };
       }
+
+      // Инициализация Google Consent Mode v2 до первого page_view
+      let storedConsent = '';
+      try {
+        storedConsent = window.localStorage.getItem('dalaman_cookie_consent') || '';
+      } catch {
+        storedConsent = '';
+      }
+
+      if (storedConsent === 'accepted') {
+        window.gtag('consent', 'default', {
+          analytics_storage: 'granted',
+          ad_storage: 'granted',
+          ad_user_data: 'granted',
+          ad_personalization: 'granted',
+        });
+      } else {
+        window.gtag('consent', 'default', {
+          analytics_storage: 'denied',
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          wait_for_update: 500,
+        });
+      }
+
       window.gtag('js', new Date());
       window.gtag('config', ga4Id, { send_page_view: false });
       initializedRef.current = true;
@@ -191,11 +230,15 @@ export default function GoogleAnalytics() {
 
       if (!isSponsored && !isKnownDomain) return;
 
+      const localeMatch = currentPath.match(/^\/(ru|en|de|tr)(?:\/|$)/);
+      const locale = localeMatch ? localeMatch[1] : undefined;
+
       window.gtag?.('event', 'affiliate_click', {
         partner,
         link_domain: host,
         link_url: parsed.href.slice(0, 200),
         sub_id: subId || undefined,
+        locale,
         page_path: currentPath,
       });
     };

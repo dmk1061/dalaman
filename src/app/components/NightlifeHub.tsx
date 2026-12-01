@@ -3,6 +3,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import ContextualMonetizationBar from './ContextualMonetizationBar';
 import {
   FaBookOpen,
   FaCalendarAlt,
@@ -1977,6 +1978,8 @@ export default function NightlifeHub({ locale }: { locale: LocaleCode }) {
           </div>
         </div>
       </section>
+
+      <ContextualMonetizationBar locale={activeLocale} preset="lifestyle" />
     </div>
   );
 }

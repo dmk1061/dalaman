@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import ContextualMonetizationBar from './ContextualMonetizationBar';
 import { 
     FaCalendarAlt, 
     FaClock, 
@@ -931,6 +932,8 @@ export default function WeekendHub({ locale = 'ru' }: { locale?: string }) {
                     </div>
                 </div>
             )}
+
+            <ContextualMonetizationBar locale={locale} preset="weekends" />
         </div>
     );
 }

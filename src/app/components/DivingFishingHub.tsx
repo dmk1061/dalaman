@@ -210,8 +210,8 @@ const HUB_UI: Record<LocaleCode, HubUiCopy> = {
       'Переходите на сервисные страницы портала или изучите наши подробные текстовые обзоры про самолёт C-47 Dakota и правила подводной охоты.',
     btnServiceDiving: 'Сервис-хаб: Дайвинг →',
     btnServiceFishing: 'Сервис-хаб: Морская рыбалка →',
-    btnArticleDiving: 'Статья: Подводный мир Каша и Фетхие',
-    btnArticleLaws: 'Статья: Дайвинг, тунец и охота 2026',
+    btnArticleDiving: 'Острова, бухты и якорные стоянки',
+    btnArticleLaws: 'Яхтенный гид: марины Гёчека и Фетхие',
     spotsEyebrow: 'КАТАЛОГ ПОБЕРЕЖЬЯ · 16 СПОТОВ',
     spotsTitle: 'Лучшие дайв-сайты, точки для рыбалки и охраняемые зоны',
     spotsSubtitle:
@@ -315,8 +315,8 @@ const HUB_UI: Record<LocaleCode, HubUiCopy> = {
       'Jump straight to our dedicated service hubs or read our editorial articles on Kaş wreck diving and Turkish spearfishing statutes.',
     btnServiceDiving: 'Service Hub: Diving →',
     btnServiceFishing: 'Service Hub: Tuna Fishing →',
-    btnArticleDiving: 'Guide: Kaş & Fethiye Dive Sites',
-    btnArticleLaws: 'Guide: Diving, Tuna & Spearfishing 2026',
+    btnArticleDiving: 'Islands, Bays & Anchorages Guide',
+    btnArticleLaws: 'Yachting Hub: Göcek & Fethiye Marinas',
     spotsEyebrow: 'COASTAL DIRECTORY · 16 SPOTS',
     spotsTitle: 'Top Dive Sites, Shore/Boat Fishing Marks & Protected Sanctuaries',
     spotsSubtitle:
@@ -420,8 +420,8 @@ const HUB_UI: Record<LocaleCode, HubUiCopy> = {
       'Besuchen Sie unsere Service-Übersichten oder lesen Sie die ausführlichen Hintergrundartikel zu Wracks in Kaş und den türkischen Gesetzen.',
     btnServiceDiving: 'Service-Hub: Tauchen →',
     btnServiceFishing: 'Service-Hub: Hochseeangeln →',
-    btnArticleDiving: 'Artikel: Tauchspots Kaş & Fethiye',
-    btnArticleLaws: 'Artikel: Tauchen, Thunfisch & Gesetze 2026',
+    btnArticleDiving: 'Guide: Inseln, Buchten & Ankerplätze',
+    btnArticleLaws: 'Segel-Guide: Marinas in Göcek & Fethiye',
     spotsEyebrow: 'KÜSTENKATALOG · 16 SPOTS',
     spotsTitle: 'Die besten Tauchspots, Angelplätze und Schutzgebiete',
     spotsSubtitle:
@@ -525,8 +525,8 @@ const HUB_UI: Record<LocaleCode, HubUiCopy> = {
       'Doğrudan hizmet sayfalarımıza geçebilir veya Kaş batıkları ile 2026 zıpkın/orkinos mevzuatı rehberlerimizi okuyabilirsiniz.',
     btnServiceDiving: 'Hizmetler: Dalış Turları →',
     btnServiceFishing: 'Hizmetler: Açık Deniz Balıkçılığı →',
-    btnArticleDiving: 'Rehber: Kaş ve Fethiye Dalışı',
-    btnArticleLaws: 'Rehber: Dalış, Orkinos ve Yasalar 2026',
+    btnArticleDiving: 'Rehber: Adalar ve Bakir Koylar',
+    btnArticleLaws: 'Yatçılık Rehberi: Göcek ve Fethiye',
     spotsEyebrow: 'KIYI REHBERİ · 16 NOKTA',
     spotsTitle: 'En İyi Dalış Noktaları, Balık Meraları ve Koruma Alanları',
     spotsSubtitle:
@@ -1462,13 +1462,13 @@ export default function DivingFishingHub({ locale }: { locale: LocaleCode }) {
               {t.btnServiceFishing}
             </Link>
             <Link
-              href={`/${activeLocale}/articles/diving`}
+              href={`/${activeLocale}/islands-bays`}
               className="px-4 py-2.5 rounded-xl bg-white hover:bg-cyan-50 text-slate-800 text-xs font-semibold text-center border border-cyan-200 transition-colors inline-flex items-center justify-center gap-1.5"
             >
               <FaBookOpen size={11} className="text-cyan-600" /> {t.btnArticleDiving}
             </Link>
             <Link
-              href={`/${activeLocale}/articles/diving-and-tuna-fishing`}
+              href={`/${activeLocale}/yachting`}
               className="px-4 py-2.5 rounded-xl bg-white hover:bg-amber-50 text-slate-800 text-xs font-semibold text-center border border-amber-200 transition-colors inline-flex items-center justify-center gap-1.5"
             >
               <FaBookOpen size={11} className="text-amber-600" /> {t.btnArticleLaws}

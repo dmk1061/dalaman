@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { FaChevronRight, FaHome, FaCity } from 'react-icons/fa';
 import ArticleActions from './ArticleActions';
+import ContextualMonetizationBar from './ContextualMonetizationBar';
 
 interface CityArticleProps {
     title: string;
@@ -188,6 +189,10 @@ const CityArticle = ({ title, description, contentHtml, location, locationName, 
                             </div>
                         </div>
                     </aside>
+                </div>
+
+                <div className="mt-10">
+                    <ContextualMonetizationBar locale={activeLocale} preset="resort" resortSlug={location} />
                 </div>
             </div>
         </div>

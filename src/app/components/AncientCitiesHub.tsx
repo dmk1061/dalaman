@@ -3,6 +3,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import ContextualMonetizationBar from './ContextualMonetizationBar';
 import {
   FaBookOpen,
   FaCalculator,
@@ -1403,6 +1404,8 @@ export default function AncientCitiesHub({ locale }: { locale: LocaleCode }) {
           </div>
         </div>
       </section>
+
+      <ContextualMonetizationBar locale={activeLocale} preset="ancient" />
     </div>
   );
 }

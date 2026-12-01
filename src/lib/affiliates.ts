@@ -31,9 +31,16 @@ export const TP_PROGRAMS = {
   tripcom: { campaignId: '', p: '' },
   ostrovok: { campaignId: '', p: '' },
   getyourguide: { campaignId: '', p: '' },
+  viator: { campaignId: '', p: '' },
   sputnik8: { campaignId: '', p: '' },
   tripster: { campaignId: '', p: '' },
   discovercars: { campaignId: '', p: '' },
+  clickandboat: { campaignId: '', p: '' },
+  boataround: { campaignId: '', p: '' },
+  viravira: { campaignId: '', p: '' },
+  cherehapa: { campaignId: '', p: '' },
+  ekta: { campaignId: '', p: '' },
+  ferryhopper: { campaignId: '', p: '' },
 } as const satisfies Record<string, TravelpayoutsProgramConfig>;
 
 export type TravelpayoutsProgramKey = keyof typeof TP_PROGRAMS;
@@ -272,7 +279,7 @@ export function getViatorUrl(resort: string = 'all', subId?: string): string {
           ? 'Dalyan'
           : 'Fethiye';
   const targetUrl = `https://www.viator.com/searchResults/all?text=${encodeURIComponent(query + ' Turkey')}`;
-  return buildTravelpayoutsLink('getyourguide', targetUrl, subId);
+  return buildTravelpayoutsLink('viator', targetUrl, subId);
 }
 
 /**
@@ -315,4 +322,63 @@ export function getDiscoverCarsUrl({
  */
 export function getYolcu360Url({ locale = 'en' }: { locale?: string } = {}): string {
   return locale === 'tr' ? 'https://yolcu360.com/' : 'https://yolcu360.com/en/';
+}
+
+/**
+ * Оборачивает ссылку яхтенного агрегатора (Click&Boat, Boataround, Viravira) в партнёрский шлюз.
+ */
+export function getYachtPlatformUrl(
+  platformId: string,
+  targetUrl: string,
+  subId?: string
+): string {
+  if (
+    platformId === 'clickandboat' ||
+    platformId === 'boataround' ||
+    platformId === 'viravira'
+  ) {
+    return buildTravelpayoutsLink(platformId, targetUrl, subId);
+  }
+  return targetUrl;
+}
+
+/**
+ * Возвращает партнёрскую ссылку на туристическую страховку для Турции (Cherehapa для RU, EKTA для остальных).
+ */
+export function getTravelInsuranceUrl({
+  locale = 'en',
+  subId,
+}: {
+  locale?: string;
+  subId?: string;
+} = {}): string {
+  if (locale === 'ru') {
+    return buildTravelpayoutsLink('cherehapa', 'https://cherehapa.ru/?country=turciya', subId);
+  }
+  return buildTravelpayoutsLink('ekta', 'https://ektatraveling.com/', subId);
+}
+
+/**
+ * Возвращает партнёрскую ссылку на морские паромы Турция ↔ Греция (Ferryhopper).
+ */
+export function getFerryhopperUrl({
+  route = 'turkey-greece',
+  locale = 'en',
+  subId,
+}: {
+  route?: 'marmaris-rhodes' | 'fethiye-rhodes' | 'kas-kastellorizo' | 'turkey-greece';
+  locale?: string;
+  subId?: string;
+} = {}): string {
+  const lang = locale === 'de' ? 'de' : 'en';
+  const targetUrl =
+    route === 'marmaris-rhodes'
+      ? `https://www.ferryhopper.com/${lang}/ferry-routes/direct/marmaris-rhodes`
+      : route === 'fethiye-rhodes'
+        ? `https://www.ferryhopper.com/${lang}/ferry-routes/direct/fethiye-rhodes`
+        : route === 'kas-kastellorizo'
+          ? `https://www.ferryhopper.com/${lang}/ferry-routes/direct/kas-kastellorizo`
+          : `https://www.ferryhopper.com/${lang}/ferries-turkey`;
+
+  return buildTravelpayoutsLink('ferryhopper', targetUrl, subId);
 }

@@ -23,7 +23,7 @@ const globalForPulse = globalThis as unknown as {
 const STOP_WORDS = [
   'погиб', 'смерт', 'убийств', 'дтп', 'авари', 'арест', 'суд ', 'полици', 'теракт', 'пожар', 'труп',
   'killed', 'murder', 'dead', 'death', 'crash', 'accident', 'arrest', 'court', 'crime', 'stabbing',
-  'cinayet', 'öldü', 'yaralı', 'kaza', 'tutukлан', 'gözaltı', 'intihar',
+  'cinayet', 'öldü', 'yaralı', 'kaza', 'tutuklan', 'gözaltı', 'intihar',
   'unfall', 'getötet', 'mord', 'verhaftet',
 ];
 
@@ -150,7 +150,7 @@ function getEditorialFallbacks(locale: string): PulseNewsItem[] {
         locale === 'ru'
           ? 'Главные культурные праздники, гастрономические ярмарки, заплывы и регаты по месяцам года.'
           : 'Key cultural festivals, culinary fairs, open-water swims, and international yacht regattas month by month.',
-      href: `${prefix}/articles/events-and-festivals-calendar`,
+      href: `${prefix}/nightlife`,
       image: '/api/images/locations/gocek/beach/tersane/tersane.jpg',
       isExternal: false,
       sourceName: 'Dalaman.info',
