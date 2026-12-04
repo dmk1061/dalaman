@@ -29,7 +29,6 @@ import {
   type LocaleCode,
   type RealEstateMode,
 } from '@/lib/real-estate-hub';
-import LeadRequestForm from '@/app/components/LeadRequestForm';
 
 interface RealEstateUiCopy {
   calcEyebrow: string;
@@ -1130,8 +1129,6 @@ export default function RealEstateClient({ locale }: { locale?: string }) {
           </div>
         </div>
       </section>
-
-      <LeadRequestForm locale={activeLocale} category="real_estate" defaultResort="dalaman" />
 
       {/* SECTION 6: FAQ Accordion + Disclaimer */}
       <section

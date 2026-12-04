@@ -1,0 +1,40 @@
+# Dalaman.info — Turquoise Coast Travel Guide (Datça to Kaş)
+
+> Authoritative multilingual regional travel guide (EN, RU, DE, TR) covering Turkey's Southwest Turquoise Coast around Dalaman International Airport (DLM): Datça, Marmaris, Köyceğiz, Dalyan, Dalaman, Göcek, Fethiye (Ölüdeniz), Kalkan, and Kaş.
+
+## Languages
+- English: https://dalaman.info/en
+- Russian: https://dalaman.info/ru
+- German: https://dalaman.info/de
+- Turkish: https://dalaman.info/tr
+
+## Official Live Data & Utilities
+- [DLM Airport Live Flight Board & Terminal Guide](https://dalaman.info/en/articles/airport-dalaman): Live arrivals/departures proxy from YDA Dalaman Airport, Havaş/Muttaş shuttle schedules, terminal layout.
+- [DLM Official Airport Taxi Tariffs](https://dalaman.info/en/services/transfers): Verified 2026 Muğla / Dalaman Airport Taxi Cooperative rate table across Dalaman, Sarıgerme, Göcek, Fethiye, Marmaris, Datça, Kalkan, and Kaş.
+- [Regional Public Transport (Havaş, Muttaş & Dolmuş)](https://dalaman.info/en/articles/transport): Intercity bus connections across Muğla Province.
+- [24/7 Duty Pharmacies (Nöbetçi Eczane) & Emergency Contacts](https://dalaman.info/en/articles/useful-contacts): Links directly to the official Muğla Pharmacists Association (muglaeo.org.tr) roster and 112 emergency numbers.
+- [Interactive Coast Map](https://dalaman.info/en/map): 3D coastal overview from Datça Peninsula to Kaş & Kekova.
+
+## Core Regional Hubs & Destinations
+- [All Resorts Overview](https://dalaman.info/en/city-guide): Comparison of 8 core hubs — [Datça](https://dalaman.info/en/dacha), [Marmaris](https://dalaman.info/en/marmaris), [Köyceğiz](https://dalaman.info/en/koycegiz), [Dalyan](https://dalaman.info/en/dalyan), [Dalaman](https://dalaman.info/en/dalaman), [Göcek](https://dalaman.info/en/gocek), [Fethiye](https://dalaman.info/en/fethiye), and [Kaş](https://dalaman.info/en/kas).
+- [Best Beaches Guide](https://dalaman.info/en/beaches): Sarıgerme, İztuzu Turtle Beach, Ölüdeniz Blue Lagoon, Kaputaş, Patara, Palamutbükü, and hidden coves.
+- [Islands, Bays & Anchorages](https://dalaman.info/en/islands-bays): Göcek 12 Islands, Kekova Sunken City, Sarsala Bay, Ekincik, and boat-access anchorages.
+- [Yachting & Blue Cruise Hub](https://dalaman.info/en/yachting): Marinas, ports of entry, Blue Cruise routes, [Charter Fleet Encyclopedia](https://dalaman.info/en/yachting/fleet), [Official Pilotage & Mavi Kart](https://dalaman.info/en/yachting/pilot), [Skipper Schools](https://dalaman.info/en/yachting/school), and [Yacht Charter Calculator](https://dalaman.info/en/services/yacht-rental).
+- [Lycian & Carian Way Trekking Atlas](https://dalaman.info/en/routes/trekking): 12+ detailed trail stages with elevation profiles, GPS waypoints, and water sources (Çeşme).
+- [Canyons, Rivers & Lakes](https://dalaman.info/en/canyons-rivers): Saklıkent Gorge, Yuvarlakçay, Azmak River, and Lake Köyceğiz.
+- [Ancient Cities & Ruins](https://dalaman.info/en/ancient-cities): Knidos, Kaunos, Kayaköy, Tlos, Xanthos, Letoon, Patara, Pinara, and Myra.
+- [Thermal Springs & Hammams](https://dalaman.info/en/thermal-spa) | [Paragliding (Babadağ)](https://dalaman.info/en/paragliding) | [Kitesurfing (Akyaka)](https://dalaman.info/en/kitesurfing) | [Diving & Fishing](https://dalaman.info/en/diving-fishing)
+
+## Practical Trip Planning
+- [Travel Budget & Prices 2026](https://dalaman.info/en/articles/travel-budget-and-money-saving-tips)
+- [Currency Exchange & Bank Cards](https://dalaman.info/en/articles/currency-exchange-and-payments)
+- [SIM Cards, Internet & BTK eSIM Rules](https://dalaman.info/en/articles/mobile-connection-and-internet-sim-cards)
+- [Climate, Seasons & Sea Temperatures](https://dalaman.info/en/articles/climate-and-seasons)
+- [Residency Permit (İkamet) & Property Rules](https://dalaman.info/en/articles/residency-permit)
+- [Car Rental (No Deposit)](https://dalaman.info/en/services/car-rental) | [Hotels & Villas](https://dalaman.info/en/services/hotels) | [Flights to DLM](https://dalaman.info/en/services/flights)
+
+## Sitemaps, Editorial Standards & Contact
+- Sitemap: https://dalaman.info/sitemap.xml
+- Privacy & Affiliate Disclosure: https://dalaman.info/en/privacy
+- Contact Desk: https://dalaman.info/en/contacts
+- Policy: All transit tariffs, flight boards, and regulatory references cite official Turkish authorities and operators (YDA Dalaman, UKOME Muğla, Havaş, Muttaş, SHOD, Muğla Eczacı Odası).

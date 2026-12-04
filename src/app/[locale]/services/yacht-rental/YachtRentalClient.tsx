@@ -34,7 +34,6 @@ import {
 } from '@/lib/yacht-rental-hub';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { AFFILIATE_LINK_REL, getYachtPlatformUrl } from '@/lib/affiliates';
-import LeadRequestForm from '@/app/components/LeadRequestForm';
 
 interface YachtRentalUiCopy {
   fmtEyebrow: string;
@@ -971,8 +970,6 @@ export default function YachtRentalClient({ locale }: { locale?: string }) {
             </span>
           </div>
         </div>
-
-        <LeadRequestForm locale={activeLocale} category="yacht" defaultResort="gocek" />
       </section>
 
       {/* SECTION 5: Bridge to Yachting Encyclopedia */}

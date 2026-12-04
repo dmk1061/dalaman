@@ -19,7 +19,6 @@ import {
 } from 'react-icons/fa';
 import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
-import LeadRequestForm from '@/app/components/LeadRequestForm';
 import {
   AFFILIATE_LINK_REL,
   getGetYourGuideUrl,
@@ -1013,7 +1012,6 @@ export default function TunaFishingPage({
                 </div>
               </div>
             </section>
-            <LeadRequestForm locale={activeLocale} category="fishing" defaultResort="fethiye" />
           </div>
         </section>
       </main>

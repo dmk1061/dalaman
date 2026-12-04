@@ -33,9 +33,14 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             mkdir -p "$APP_DIR/data"
+            chown -R 1001:1001 "$APP_DIR/data" 2>/dev/null || chmod -R 777 "$APP_DIR/data"
             if [ ! -f "$APP_DIR/.env.production" ]; then
               cp "$APP_DIR/.env.production.example" "$APP_DIR/.env.production"
             fi
             docker compose -f docker-compose.prod.yml up -d --build
             docker image prune -f
             echo "Dalaman.info successfully deployed on 127.0.0.1:3040"
+            sleep 5
+            curl -fsS -X POST "https://api.indexnow.org/indexnow" \
+              -H "Content-Type: application/json; charset=utf-8" \
+              -d '{"host":"dalaman.info","key":"dalamaninfo2026indexnow8a4f9c2e1b","keyLocation":"https://dalaman.info/dalamaninfo2026indexnow8a4f9c2e1b.txt","urlList":["https://dalaman.info/en","https://dalaman.info/ru","https://dalaman.info/de","https://dalaman.info/tr","https://dalaman.info/en/services/transfers","https://dalaman.info/ru/services/transfers","https://dalaman.info/en/articles/airport-dalaman","https://dalaman.info/ru/articles/airport-dalaman","https://dalaman.info/en/yachting","https://dalaman.info/ru/yachting","https://dalaman.info/en/beaches","https://dalaman.info/ru/beaches","https://dalaman.info/en/routes/trekking","https://dalaman.info/ru/routes/trekking"]}' || true

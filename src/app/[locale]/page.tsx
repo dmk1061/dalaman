@@ -6,7 +6,7 @@ import MainContent from "../components/MainContent";
 import Sidebar from "../components/Sidebar";
 import LeftSidebar from "../components/LeftSidebar";
 import Footer from "../components/Footer";
-import { buildPageMetadata } from '@/lib/seo';
+import { buildPageMetadata, getSiteUrl, SUPPORTED_LOCALES } from '@/lib/seo';
 import { getKaleidoscopeLocations } from '@/lib/kaleidoscope';
 
 const homeMetaByLocale: Record<string, { title: string; description: string }> = {
@@ -15,7 +15,7 @@ const homeMetaByLocale: Record<string, { title: string; description: string }> =
         description: 'Ваш экспертный гид по Даламану и курортам юго-запада Турции: Даламан, Сарыгерме, Дальян, Кёйджегиз, Мармарис, Датча, Гёджек, Фетхие, Олюдениз и Каш. Пляжи, маршруты, трансферы и советы.',
     },
     en: {
-        title: 'Dalaman.info — Turquoise Coast Travel Guide (Dalaman, Fethiye, Marmaris,Datça, Kaş)',
+        title: 'Dalaman.info — Turquoise Coast Travel Guide (Dalaman, Fethiye, Marmaris, Datça, Kaş)',
         description: 'Your authoritative guide to Turkey’s Turquoise Coast around Dalaman (DLM): Datça, Marmaris, Köyceğiz, Dalyan, Dalaman, Göcek, Fethiye, and Kaş. Beaches, routes, airport transfers, and local tips.',
     },
     de: {
@@ -41,11 +41,35 @@ export async function generateMetadata({ params }: { params: { locale: string } 
 }
 
 export default function Home({ params }: { params: { locale: string } }) {
-    const locale = params.locale || 'en';
+    const locale = (SUPPORTED_LOCALES as readonly string[]).includes(params.locale) ? params.locale : 'en';
     const locationsPool = getKaleidoscopeLocations(locale);
+    const meta = homeMetaByLocale[locale] || homeMetaByLocale['en'];
+    const siteUrl = getSiteUrl();
+
+    const structuredData = [
+        {
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            name: 'Dalaman.info — Turquoise Coast Travel Guide',
+            url: `${siteUrl}/${locale}`,
+            inLanguage: locale,
+            description: meta.description,
+        },
+        {
+            '@context': 'https://schema.org',
+            '@type': 'Organization',
+            name: 'Dalaman Guide (dalaman.info)',
+            url: siteUrl,
+            logo: `${siteUrl}/hero-bg.jpg`,
+        },
+    ];
 
     return (
         <div className="flex flex-col min-h-screen bg-slate-50">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+            />
             <Header locale={locale} />
             <Hero locale={locale} />
 

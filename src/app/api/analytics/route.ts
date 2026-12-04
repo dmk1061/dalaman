@@ -9,6 +9,8 @@ const HOURS_24_MS = 24 * 60 * 60 * 1000;
 const DAYS_30_MS = 30 * 24 * 60 * 60 * 1000;
 const DATA_DIR = path.join(process.cwd(), 'data');
 const DATA_FILE = path.join(DATA_DIR, 'analytics.json');
+const DATA_BACKUP_FILE = path.join(DATA_DIR, 'analytics.json.bak');
+const DATA_TMP_FILE = path.join(DATA_DIR, 'analytics.json.tmp');
 const ADMIN_SECRET = process.env.ANALYTICS_ADMIN_KEY || 'dalaman2026';
 
 export interface CityGeoNode {
@@ -108,32 +110,48 @@ function createEmptyStore(): AnalyticsStore {
   };
 }
 
-function readStore(): AnalyticsStore {
+function parseStoreFile(filePath: string): AnalyticsStore | null {
   try {
-    if (fs.existsSync(DATA_FILE)) {
-      const raw = fs.readFileSync(DATA_FILE, 'utf8');
-      const parsed = JSON.parse(raw) as Partial<AnalyticsStore>;
-      const store: AnalyticsStore = {
-        activeSessions: parsed.activeSessions && typeof parsed.activeSessions === 'object' ? parsed.activeSessions : {},
-        hourlyViews: parsed.hourlyViews && typeof parsed.hourlyViews === 'object' ? parsed.hourlyViews : {},
-        dailyVisitors: parsed.dailyVisitors && typeof parsed.dailyVisitors === 'object' ? parsed.dailyVisitors : {},
-        dailyViews: parsed.dailyViews && typeof parsed.dailyViews === 'object' ? parsed.dailyViews : {},
-        countries: parsed.countries && typeof parsed.countries === 'object' ? parsed.countries : {},
-        cityNodes: parsed.cityNodes && typeof parsed.cityNodes === 'object' ? parsed.cityNodes : {},
-        pageViews: parsed.pageViews && typeof parsed.pageViews === 'object' ? parsed.pageViews : {},
-        recentLog: Array.isArray(parsed.recentLog) ? parsed.recentLog : [],
-        botHourlyViews: parsed.botHourlyViews && typeof parsed.botHourlyViews === 'object' ? parsed.botHourlyViews : {},
-        botAgents: parsed.botAgents && typeof parsed.botAgents === 'object' ? parsed.botAgents : {},
-        recentBotLog: Array.isArray(parsed.recentBotLog) ? parsed.recentBotLog : [],
-        trafficSources: parsed.trafficSources && typeof parsed.trafficSources === 'object' ? parsed.trafficSources : {},
-        browserLangs: parsed.browserLangs && typeof parsed.browserLangs === 'object' ? parsed.browserLangs : {},
-      };
-      globalForAnalytics.__dalamanAnalytics = store;
-      return store;
-    }
+    if (!fs.existsSync(filePath)) return null;
+    const raw = fs.readFileSync(filePath, 'utf8');
+    if (!raw.trim()) return null;
+    const parsed = JSON.parse(raw) as Partial<AnalyticsStore>;
+    return {
+      activeSessions: parsed.activeSessions && typeof parsed.activeSessions === 'object' ? parsed.activeSessions : {},
+      hourlyViews: parsed.hourlyViews && typeof parsed.hourlyViews === 'object' ? parsed.hourlyViews : {},
+      dailyVisitors: parsed.dailyVisitors && typeof parsed.dailyVisitors === 'object' ? parsed.dailyVisitors : {},
+      dailyViews: parsed.dailyViews && typeof parsed.dailyViews === 'object' ? parsed.dailyViews : {},
+      countries: parsed.countries && typeof parsed.countries === 'object' ? parsed.countries : {},
+      cityNodes: parsed.cityNodes && typeof parsed.cityNodes === 'object' ? parsed.cityNodes : {},
+      pageViews: parsed.pageViews && typeof parsed.pageViews === 'object' ? parsed.pageViews : {},
+      recentLog: Array.isArray(parsed.recentLog) ? parsed.recentLog : [],
+      botHourlyViews: parsed.botHourlyViews && typeof parsed.botHourlyViews === 'object' ? parsed.botHourlyViews : {},
+      botAgents: parsed.botAgents && typeof parsed.botAgents === 'object' ? parsed.botAgents : {},
+      recentBotLog: Array.isArray(parsed.recentBotLog) ? parsed.recentBotLog : [],
+      trafficSources: parsed.trafficSources && typeof parsed.trafficSources === 'object' ? parsed.trafficSources : {},
+      browserLangs: parsed.browserLangs && typeof parsed.browserLangs === 'object' ? parsed.browserLangs : {},
+    };
   } catch (error) {
-    console.warn('Analytics store read warning, using in-memory fallback:', error);
+    console.warn(`Analytics store parse warning for ${filePath}:`, error);
+    return null;
   }
+}
+
+function readStore(): AnalyticsStore {
+  const primary = parseStoreFile(DATA_FILE);
+  if (primary) {
+    globalForAnalytics.__dalamanAnalytics = primary;
+    return primary;
+  }
+
+  // Если основной файл повреждён или обрезан — восстанавливаемся из резервной копии
+  const backup = parseStoreFile(DATA_BACKUP_FILE);
+  if (backup) {
+    console.warn('Analytics store restored from analytics.json.bak');
+    globalForAnalytics.__dalamanAnalytics = backup;
+    return backup;
+  }
+
   if (!globalForAnalytics.__dalamanAnalytics) {
     globalForAnalytics.__dalamanAnalytics = createEmptyStore();
   }
@@ -146,7 +164,15 @@ function writeStore(store: AnalyticsStore): void {
     if (!fs.existsSync(DATA_DIR)) {
       fs.mkdirSync(DATA_DIR, { recursive: true });
     }
-    fs.writeFileSync(DATA_FILE, JSON.stringify(store), 'utf8');
+    const serialized = JSON.stringify(store);
+    // Атомарная запись через временный файл, чтобы обрыв записи не обнулял analytics.json
+    fs.writeFileSync(DATA_TMP_FILE, serialized, 'utf8');
+    fs.renameSync(DATA_TMP_FILE, DATA_FILE);
+    try {
+      fs.copyFileSync(DATA_FILE, DATA_BACKUP_FILE);
+    } catch {
+      // Игнорируем ошибку создания резервной копии, основной файл уже сохранён
+    }
   } catch (error) {
     console.warn('Analytics store write warning (in-memory preserved):', error);
   }
