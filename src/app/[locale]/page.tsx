@@ -12,20 +12,20 @@ import { getKaleidoscopeLocations } from '@/lib/kaleidoscope';
 
 const homeMetaByLocale: Record<string, { title: string; description: string }> = {
     ru: {
-        title: 'Dalaman.info — Путеводитель по Даламану и курортам побережья (Мармарис, Фетхие, Дальян, Датча, Каш)',
-        description: 'Ваш экспертный гид по Даламану и курортам юго-запада Турции: Даламан, Сарыгерме, Дальян, Кёйджегиз, Мармарис, Датча, Гёджек, Фетхие, Олюдениз и Каш. Пляжи, маршруты, трансферы и советы.',
+        title: 'Dalaman.info — Путеводитель от Датчи до Каша (Мармарис, Фетхие, Дальян, Даламан)',
+        description: 'Где Эгейское море встречается со Средиземным: Датча, Мармарис, Кёйджегиз, Дальян, Даламан и Сарыгерме, Гёджек, Фетхие, Олюдениз и Каш. Пляжи, маршруты, трансферы и советы.',
     },
     en: {
-        title: 'Dalaman.info — Turquoise Coast Travel Guide (Dalaman, Fethiye, Marmaris, Datça, Kaş)',
-        description: 'Your authoritative guide to Turkey’s Turquoise Coast around Dalaman (DLM): Datça, Marmaris, Köyceğiz, Dalyan, Dalaman, Göcek, Fethiye, and Kaş. Beaches, routes, airport transfers, and local tips.',
+        title: 'Dalaman.info — Turquoise Coast Travel Guide (Datça, Marmaris, Dalaman, Fethiye, Kaş)',
+        description: 'Where the Aegean meets the Mediterranean: Datça, Marmaris, Köyceğiz, Dalyan, Dalaman & Sarıgerme, Göcek, Fethiye, Ölüdeniz, and Kaş. Beaches, routes, airport transfers, and local tips.',
     },
     de: {
-        title: 'Dalaman.info — Reiseführer für Dalaman & die Küste (Marmaris, Fethiye, Datça, Kaş)',
-        description: 'Ihr Experten-Guide für die Küste rund um Dalaman (DLM): Datça, Marmaris, Köyceğiz, Dalyan, Dalaman, Göcek, Fethiye und Kaş. Strände, Routen und lokale Tipps.',
+        title: 'Dalaman.info — Reiseführer von Datça bis Kaş (Marmaris, Dalaman, Fethiye)',
+        description: 'Wo die Ägäis auf das Mittelmeer trifft: Datça, Marmaris, Köyceğiz, Dalyan, Dalaman & Sarıgerme, Göcek, Fethiye, Ölüdeniz und Kaş. Strände, Routen und lokale Tipps.',
     },
     tr: {
-        title: 'Dalaman.info — Dalaman ve Kıyı Bölgeleri Gezi Rehberi (Marmaris, Fethiye, Datça, Kaş)',
-        description: 'Dalaman ve çevresi için kapsamlı gezi rehberi: Datça, Marmaris, Köyceğiz, Dalyan, Dalaman, Göcek, Fethiye ve Kaş. Plajlar, rotalar ve seyahat ipuçları.',
+        title: 'Dalaman.info — Datça\'dan Kaş\'a Sahil Rehberi (Marmaris, Dalaman, Fethiye)',
+        description: 'Ege ile Akdeniz\'in buluştuğu kıyı rehberi: Datça, Marmaris, Köyceğiz, Dalyan, Dalaman ve Sarıgerme, Göcek, Fethiye, Ölüdeniz ve Kaş. Plajlar, rotalar ve seyahat ipuçları.',
     },
 };
 

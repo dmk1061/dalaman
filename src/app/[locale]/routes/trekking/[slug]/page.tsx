@@ -25,7 +25,7 @@ const CRUMB_LABELS: Record<
     home: 'Главная',
     routes: 'Маршруты',
     atlas: 'Атлас треккинга',
-    metaBrand: 'Дача — Каш',
+    metaBrand: 'Датча — Каш',
   },
   en: {
     home: 'Home',

@@ -36,7 +36,7 @@ const HERO_IMAGE = '/api/images/locations/fethiye/todo/babadag/babadag3.jpg';
 
 const PAGE_COPY: Record<LocaleCode, ParaglidingPageCopy> = {
   ru: {
-    metaTitle: 'Параглайдинг в Олюденизе (Бабадаг 1969 м): 3D-карта, цены 2026 и слоты | Дача — Каш',
+    metaTitle: 'Параглайдинг в Олюденизе (Бабадаг 1969 м): 3D-карта, цены 2026 и слоты | Датча — Каш',
     metaDescription:
       'Полный интерактивный гид по параглайдингу над Голубой лагуной и регионом Даламан: 3D-карта Бабадага, Сакар-Тепе и Каша, высоты 1200–1969 м, Babadağ Teleferik, выбор времени (08:30–17:00), цены и лимиты SHGM.',
     home: 'Главная',

@@ -10,7 +10,7 @@ import { buildPageMetadata } from '@/lib/seo';
 
 const collectionsMetaByLocale: Record<string, { title: string; description: string }> = {
     ru: {
-        title: 'Коллекции впечатлений и Идеи выходного дня | Дача — Каш',
+        title: 'Коллекции впечатлений и Идеи выходного дня | Датча — Каш',
         description: 'Авторские подборки маршрутов: романтические уикенды в Каше, семейный отдых в Дальяне, треккинговые тропы Ликии и гастрономические туры.',
     },
     en: {

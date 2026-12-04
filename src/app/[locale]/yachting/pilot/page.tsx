@@ -37,7 +37,7 @@ const HERO_IMAGE = '/images/yachting-fleet/beneteau-oceanis.jpg';
 const PAGE_COPY: Record<LocaleCode, PilotPageCopy> = {
   ru: {
     metaTitle:
-      'Официальные лоции, карты, формальности Турции (Transitlog, Mavi Kart) и Check-in шкипера | Дача — Каш',
+      'Официальные лоции, карты, формальности Турции (Transitlog, Mavi Kart) и Check-in шкипера | Датча — Каш',
     metaDescription:
       'Справочник первоисточников для яхтсменов в Турции (SHOD, Garmin/Navionics, Imray Heikell Pilot, Navily, MGM, Sahil Güvenlik), правила Mavi Kart и Transitlog, выход в Грецию и интерактивный чек-лист Check-in из 24 пунктов. Не для навигации.',
     home: 'Главная',

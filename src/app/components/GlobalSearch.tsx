@@ -1,73 +1,153 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { MdSearch, MdClose } from 'react-icons/md';
-import { FaMapMarkerAlt, FaUmbrellaBeach, FaBookOpen, FaConciergeBell, FaChevronRight } from 'react-icons/fa';
+import {
+  FaMapMarkerAlt,
+  FaUmbrellaBeach,
+  FaBookOpen,
+  FaConciergeBell,
+  FaChevronRight,
+  FaLandmark,
+  FaCompass,
+} from 'react-icons/fa';
+import { searchItems, type SearchCategory, type SearchItem } from '@/lib/search-utils';
 
-interface SearchEntry {
-  title: Record<string, string>;
-  category: 'city' | 'beach' | 'service' | 'article';
-  href: string;
-  keywords: string;
-}
+const clientIndexCache = new Map<string, SearchItem[]>();
+const clientFetchInFlight = new Map<string, Promise<SearchItem[]>>();
 
-const SEARCH_INDEX: SearchEntry[] = [
-  // Курорты
-  { title: { ru: 'Даламан (Dalaman)', en: 'Dalaman', de: 'Dalaman', tr: 'Dalaman' }, category: 'city', href: '/dalaman', keywords: 'даламан dalaman dlm аэропорт река термы' },
-  { title: { ru: 'Фетхие (Fethiye)', en: 'Fethiye', de: 'Fethiye', tr: 'Fethiye' }, category: 'city', href: '/fethiye', keywords: 'фетхие fethiye олюдениз oludeniz чалыш каякёй' },
-  { title: { ru: 'Мармарис (Marmaris)', en: 'Marmaris', de: 'Marmaris', tr: 'Marmaris' }, category: 'city', href: '/marmaris', keywords: 'мармарис marmaris ичмелер турунч замок марина' },
-  { title: { ru: 'Каш (Kaş)', en: 'Kaş', de: 'Kaş', tr: 'Kaş' }, category: 'city', href: '/kas', keywords: 'каш kas капуташ кекова дайвинг патара' },
-  { title: { ru: 'Гёджек (Göcek)', en: 'Göcek', de: 'Göcek', tr: 'Göcek' }, category: 'city', href: '/gocek', keywords: 'гёджек гечек gocek яхты 12 островов марины' },
-  { title: { ru: 'Дальян (Dalyan)', en: 'Dalyan', de: 'Dalyan', tr: 'Dalyan' }, category: 'city', href: '/dalyan', keywords: 'дальян dalyan изтузу черепахи гробницы каунос грязи' },
-  { title: { ru: 'Датча (Datça)', en: 'Datça', de: 'Datça', tr: 'Datça' }, category: 'city', href: '/dacha', keywords: 'датча дача datca книдос палламутбюкю миндаль' },
-  { title: { ru: 'Кёйджегиз (Köyceğiz)', en: 'Köyceğiz', de: 'Köyceğiz', tr: 'Köyceğiz' }, category: 'city', href: '/koycegiz', keywords: 'кёйджегиз koycegiz озеро султание экинджик' },
-
-  // Пляжи и знаковые места
-  { title: { ru: 'Пляж Сарыгерме (Sarıgerme)', en: 'Sarıgerme Beach', de: 'Sarıgerme Strand', tr: 'Sarıgerme Plajı' }, category: 'beach', href: '/dalaman/beach/Sarigerme', keywords: 'сарыгерме sarigerme пляж песок даламан' },
-  { title: { ru: 'Бухта Сарсала (Sarsala Koyu)', en: 'Sarsala Bay', de: 'Sarsala Bucht', tr: 'Sarsala Koyu' }, category: 'beach', href: '/dalaman/beach/Sarsala', keywords: 'сарсала sarsala бухта пляж даламан' },
-  { title: { ru: 'Голубая лагуна Олюдениз (Ölüdeniz)', en: 'Ölüdeniz Blue Lagoon', de: 'Ölüdeniz Blaue Lagune', tr: 'Ölüdeniz Mavi Lagün' }, category: 'beach', href: '/fethiye/beach/bluelagoon', keywords: 'олюдениз oludeniz лагуна пляж параглайдинг' },
-  { title: { ru: 'Пляж Капуташ (Kaputaş)', en: 'Kaputaş Beach', de: 'Kaputaş Strand', tr: 'Kaputaş Plajı' }, category: 'beach', href: '/kas/beach/kaputas', keywords: 'капуташ kaputas пляж каш бирюзовый' },
-  { title: { ru: 'Черепаший пляж Изтузу (İztuzu)', en: 'İztuzu Turtle Beach', de: 'İztuzu Schildkrötenstrand', tr: 'İztuzu Plajı' }, category: 'beach', href: '/dalyan/beach/Istuzu', keywords: 'изтузу истузу iztuzu черепахи дальян пляж' },
-  { title: { ru: 'Долина Бабочек (Kelebekler Vadisi)', en: 'Butterfly Valley', de: 'Schmetterlingstal', tr: 'Kelebekler Vadisi' }, category: 'beach', href: '/fethiye/beach/kelebekler', keywords: 'долина бабочек kelebekler butterfly фетхие' },
-  { title: { ru: 'Пляж Патара (Patara)', en: 'Patara Beach & Ruins', de: 'Patara Strand', tr: 'Patara Plajı' }, category: 'beach', href: '/kas/beach/patara', keywords: 'патара patara дюны песок руины' },
-  { title: { ru: 'Античный Книдос (Knidos)', en: 'Ancient Knidos', de: 'Antikes Knidos', tr: 'Knidos Antik Kenti' }, category: 'beach', href: '/dacha/sight/knidos', keywords: 'книдос knidos руины амфитеатр датча' },
-  { title: { ru: 'Затонувший город Кекова (Kekova)', en: 'Kekova Sunken City', de: 'Kekova Versunkene Stadt', tr: 'Kekova Batık Şehir' }, category: 'beach', href: '/kas/sight/kekova', keywords: 'кекова kekova затонувший город каш яхты' },
-
-  // Услуги и сервисы
-  { title: { ru: 'Трансферы из аэропорта Даламан (DLM)', en: 'DLM Airport Transfers', de: 'DLM Flughafentransfers', tr: 'DLM Havalimanı Transfer' }, category: 'service', href: '/services/transfers', keywords: 'трансфер такси аэропорт даламан transfer taxi dlm' },
-  { title: { ru: 'Аренда авто без депозита', en: 'Car Rental', de: 'Mietwagen', tr: 'Araç Kiralama' }, category: 'service', href: '/services/car-rental', keywords: 'аренда авто прокат машин car rental скутер' },
-  { title: { ru: 'Аренда яхт и гулет', en: 'Yacht & Gulet Charter', de: 'Yachtcharter', tr: 'Yat ve Tekne Kiralama' }, category: 'service', href: '/services/yacht-rental', keywords: 'аренда яхт лодок гулет катамаран yacht boat' },
-  { title: { ru: 'Авиабилеты и чартеры в Даламан', en: 'Flights to Dalaman', de: 'Flüge nach Dalaman', tr: 'Dalaman Uçak Bileti' }, category: 'service', href: '/services/flights', keywords: 'авиабилеты перелет рейсы чартер flights aviasales' },
-  { title: { ru: 'Отели, виллы и апартаменты', en: 'Hotels & Villas', de: 'Hotels & Villen', tr: 'Oteller ve Villalar' }, category: 'service', href: '/services/hotels', keywords: 'отели жилье виллы апартаменты бронирование hotels' },
-  { title: { ru: 'Экскурсии и активные туры', en: 'Excursions & Tours', de: 'Ausflüge & Touren', tr: 'Turlar ve Geziler' }, category: 'service', href: '/services/excursions-tours', keywords: 'экскурсии туры рафтинг параплан сафари' },
-
-  // Полезные статьи и хабы
-  { title: { ru: 'Все курорты региона: обзор и подбор', en: 'All Resorts Overview & Finder', de: 'Alle Küstenorte im Vergleich', tr: 'Tüm Tatil Bölgeleri Karşılaştırma' }, category: 'city', href: '/city-guide', keywords: 'курорты обзор сравнение выбор база датча мармарис фетхие каш даламан гёджек' },
-  { title: { ru: 'Акьяка и река Азмак (Akyaka)', en: 'Akyaka & Azmak River Guide', de: 'Akyaka & Fluss Azmak', tr: 'Akyaka ve Kadın Azmağı Rehberi' }, category: 'article', href: '/articles/akyaka-azmak', keywords: 'акьяка азмак akyaka azmak река кайт деревянные дома ула cittaslow' },
-  { title: { ru: 'Полуостров Бозбурун: Селимие и Орхание (Кызкуму)', en: 'Bozburun Peninsula: Selimiye & Orhaniye', de: 'Halbinsel Bozburun: Selimiye & Orhaniye', tr: 'Bozburun Yarımadası: Selimiye ve Orhaniye' }, category: 'article', href: '/articles/bozburun-selimiye-orhaniye', keywords: 'селимие орхание кызкуму бозбурун selimiye orhaniye kizkumu bozburun гулет' },
-  { title: { ru: 'Калкан (Kalkan): виллы, крыши и пляжи', en: 'Kalkan: Villas, Rooftops & Beaches', de: 'Kalkan: Villen, Dachterrassen & Strände', tr: 'Kalkan: Villalar, Teraslar ve Plajlar' }, category: 'article', href: '/articles/kalkan-guide', keywords: 'калкан kalkan каламаки виллы пляжные клубы капуташ' },
-  { title: { ru: 'Фаралья и долина Кабак (Faralya & Kabak)', en: 'Faralya & Kabak Valley Guide', de: 'Faralya & Kabak-Tal Guide', tr: 'Faralya ve Kabak Koyu Rehberi' }, category: 'article', href: '/articles/faralya-kabak', keywords: 'фаралья узуньюрт кабак долина бабочек faralya kabak ликийская тропа бунгало' },
-  { title: { ru: 'Кекова и деревня Симена (Калекёй)', en: 'Kekova & Simena (Kaleköy)', de: 'Kekova & Simena (Kaleköy)', tr: 'Kekova ve Simena (Kaleköy)' }, category: 'article', href: '/articles/kekova-simena-kalekoy', keywords: 'кекова симена калекёй учагыз затонувший город kekova simena kalekoy' },
-  { title: { ru: 'Патара: дюны, пляж и античный порт', en: 'Patara: Dunes, Beach & Ancient City', de: 'Patara: Dünen, Strand & Antike Stadt', tr: 'Patara: Kumullar, Plaj ve Antik Kent' }, category: 'article', href: '/articles/patara-guide', keywords: 'патара гелемиш дюны булевтерион маяк черепахи patara gelemis' },
-  { title: { ru: 'Юварлакчай (Yuvarlakçay): река и качели', en: 'Yuvarlakçay: Cold River & Swings', de: 'Yuvarlakçay: Bergfluss & Schaukeln', tr: 'Yuvarlakçay: Buz Gibi Dere ve Salıncak' }, category: 'article', href: '/articles/yuvarlakcay-guide', keywords: 'юварлакчай yuvarlakcay река качели форель беседки даламан кёйджегиз' },
-  { title: { ru: 'Гид по аэропорту Даламан (DLM)', en: 'Dalaman Airport Guide', de: 'Flughafen Dalaman Guide', tr: 'Dalaman Havalimanı Rehberi' }, category: 'article', href: '/articles/airport-dalaman', keywords: 'аэропорт даламан dlm терминал автобусы хаваш мутташ' },
-  { title: { ru: 'Транспорт: автобусы Havaş, Muttaş и долмуши', en: 'Public Transport & Buses', de: 'Öffentlicher Verkehr & Busse', tr: 'Toplu Taşıma ve Otobüsler' }, category: 'article', href: '/articles/transport', keywords: 'транспорт автобусы расписание хаваш мутташ долмуш паром' },
-  { title: { ru: 'Интерактивный Атлас Ликийской тропы', en: 'Lycian Way Trekking Atlas', de: 'Lykischer Weg Wanderatlas', tr: 'Likya Yolu Trekking Atlası' }, category: 'article', href: '/routes/trekking', keywords: 'треккинг ликийская карийская тропа поход горы маршрут' },
-  { title: { ru: 'Идеи выходного дня (48 часов)', en: '48-Hour Weekend Ideas', de: '48h Wochenend-Pläne', tr: '48 Saatlik Hafta Sonu Rotaları' }, category: 'article', href: '/routes/weekends', keywords: 'уикенд выходные маршрут 2 дня 48 часов' },
-  { title: { ru: 'Дежурные аптеки (Nöbetçi Eczane) и экстренные телефоны', en: '24/7 Pharmacies & Useful Contacts', de: 'Notdienstapotheken & Kontakte', tr: 'Nöbetçi Eczaneler ve İletişim' }, category: 'article', href: '/articles/useful-contacts', keywords: 'аптека дежурная медицина больница полиция телефон eczane' },
-];
-
-const categoryLabels: Record<string, Record<string, string>> = {
-  ru: { city: 'Курорты', beach: 'Пляжи и места', service: 'Сервисы', article: 'Путеводитель', empty: 'Ничего не найдено', all_articles: 'Все статьи путеводителя' },
-  en: { city: 'Resorts', beach: 'Beaches & Sights', service: 'Services', article: 'Guides', empty: 'No matches found', all_articles: 'All guide articles' },
-  de: { city: 'Städte', beach: 'Strände & Orte', service: 'Services', article: 'Reiseführer', empty: 'Keine Ergebnisse', all_articles: 'Alle Artikel ansehen' },
-  tr: { city: 'Bölgeler', beach: 'Plajlar ve Yerler', service: 'Hizmetler', article: 'Rehber', empty: 'Sonuç bulunamadı', all_articles: 'Tüm rehber yazıları' },
+const FALLBACK_POPULAR: Record<string, SearchItem[]> = {
+  ru: [
+    { title: 'Даламан (Dalaman)', subtitle: 'Ворота региона (DLM), Сарыгерме, Сарсала', category: 'city', href: '/dalaman', keywords: 'даламан dalaman dlm сарыгерме саригерме' },
+    { title: 'Пляж Сарыгерме (Sarıgerme)', region: 'Даламан', category: 'beach', href: '/dalaman/beach/Sarigerme', keywords: 'сарыгерме саригерме sarigerme пляж даламан' },
+    { title: 'Фетхие (Fethiye)', subtitle: 'Олюдениз, Бабадаг, Каякёй', category: 'city', href: '/fethiye', keywords: 'фетхие олюдениз олудениз fethiye oludeniz' },
+    { title: 'Мармарис (Marmaris)', subtitle: 'Ичмелер, Турунч, Акьяка', category: 'city', href: '/marmaris', keywords: 'мармарис marmaris ичмелер акьяка' },
+    { title: 'Датча (Datça)', subtitle: 'Книдос, Паламутбюкю, Старая Датча', category: 'city', href: '/dacha', keywords: 'датча дача datca книдос' },
+    { title: 'Каш (Kaş)', subtitle: 'Калкан, Капуташ, Кекова, Патара', category: 'city', href: '/kas', keywords: 'каш kas капуташ кекова патара' },
+    { title: 'Дальян (Dalyan)', subtitle: 'Пляж Изтузу, Каунос, гробницы', category: 'city', href: '/dalyan', keywords: 'дальян dalyan изтузу истузу черепахи' },
+    { title: 'Гёджек (Göcek)', subtitle: 'Яхтенные марины и 12 островов', category: 'city', href: '/gocek', keywords: 'гёджек гечек gocek 12 островов яхты' },
+    { title: 'Аэропорт Даламан (DLM)', subtitle: 'Табло, терминалы, автобусы', category: 'article', href: '/articles/airport-dalaman', keywords: 'аэропорт даламан dlm хаваш мутташ' },
+    { title: 'Трансферы из аэропорта DLM', subtitle: 'Такси и индивидуальные трансферы', category: 'service', href: '/services/transfers', keywords: 'трансфер такси аэропорт даламан' },
+  ],
+  en: [
+    { title: 'Dalaman', subtitle: 'Main Gateway (DLM), Sarıgerme, Sarsala', category: 'city', href: '/dalaman', keywords: 'dalaman dlm airport sarigerme sarsala' },
+    { title: 'Sarıgerme Beach', region: 'Dalaman', category: 'beach', href: '/dalaman/beach/Sarigerme', keywords: 'sarigerme beach dalaman' },
+    { title: 'Fethiye', subtitle: 'Ölüdeniz, Babadağ, Kayaköy', category: 'city', href: '/fethiye', keywords: 'fethiye oludeniz' },
+    { title: 'Marmaris', subtitle: 'İçmeler, Turunç, Akyaka', category: 'city', href: '/marmaris', keywords: 'marmaris icmeler turunc' },
+    { title: 'Datça', subtitle: 'Knidos, Palamutbükü, Old Datça', category: 'city', href: '/dacha', keywords: 'datca dacha knidos' },
+    { title: 'Kaş', subtitle: 'Kalkan, Kaputaş, Kekova, Patara', category: 'city', href: '/kas', keywords: 'kas kaputas kekova patara' },
+    { title: 'Dalyan', subtitle: 'İztuzu Turtle Beach, Kaunos', category: 'city', href: '/dalyan', keywords: 'dalyan iztuzu kaunos' },
+    { title: 'Göcek', subtitle: 'Yacht Marinas & 12 Islands', category: 'city', href: '/gocek', keywords: 'gocek marinas 12 islands' },
+  ],
+  de: [
+    { title: 'Dalaman', subtitle: 'Haupttor (DLM), Sarıgerme, Sarsala', category: 'city', href: '/dalaman', keywords: 'dalaman dlm sarigerme sarsala' },
+    { title: 'Sarıgerme-Strand', region: 'Dalaman', category: 'beach', href: '/dalaman/beach/Sarigerme', keywords: 'sarigerme strand dalaman' },
+    { title: 'Fethiye', subtitle: 'Ölüdeniz, Babadağ, Kayaköy', category: 'city', href: '/fethiye', keywords: 'fethiye oludeniz' },
+    { title: 'Marmaris', subtitle: 'İçmeler, Turunç, Akyaka', category: 'city', href: '/marmaris', keywords: 'marmaris icmeler turunc' },
+    { title: 'Datça', subtitle: 'Knidos, Palamutbükü, Alt-Datça', category: 'city', href: '/dacha', keywords: 'datca knidos' },
+    { title: 'Kaş', subtitle: 'Kalkan, Kaputaş, Kekova, Patara', category: 'city', href: '/kas', keywords: 'kas kaputas kekova' },
+  ],
+  tr: [
+    { title: 'Dalaman', subtitle: 'Bölgenin Ana Kapısı (DLM), Sarıgerme', category: 'city', href: '/dalaman', keywords: 'dalaman sarigerme sarsala' },
+    { title: 'Sarıgerme Plajı', region: 'Dalaman', category: 'beach', href: '/dalaman/beach/Sarigerme', keywords: 'sarigerme plaj dalaman' },
+    { title: 'Fethiye', subtitle: 'Ölüdeniz, Babadağ, Kayaköy', category: 'city', href: '/fethiye', keywords: 'fethiye oludeniz' },
+    { title: 'Marmaris', subtitle: 'İçmeler, Turunç, Akyaka', category: 'city', href: '/marmaris', keywords: 'marmaris icmeler turunc' },
+    { title: 'Datça', subtitle: 'Knidos, Palamutbükü, Eski Datça', category: 'city', href: '/dacha', keywords: 'datca knidos' },
+    { title: 'Kaş', subtitle: 'Kalkan, Kaputaş, Kekova, Patara', category: 'city', href: '/kas', keywords: 'kas kaputas kekova' },
+  ],
 };
 
+const categoryLabels: Record<string, Record<SearchCategory | 'empty' | 'all_articles' | 'loading' | 'popular', string>> = {
+  ru: {
+    city: 'Курорты',
+    beach: 'Пляжи и бухты',
+    sight: 'Места и руины',
+    hub: 'Разделы гида',
+    service: 'Сервисы',
+    article: 'Статьи',
+    empty: 'Ничего не найдено — попробуйте другое слово или раздел ниже',
+    all_articles: 'Все статьи путеводителя',
+    loading: 'Загружаем полный каталог...',
+    popular: 'Популярные разделы',
+  },
+  en: {
+    city: 'Resorts',
+    beach: 'Beaches & Bays',
+    sight: 'Sights & Ruins',
+    hub: 'Guide Sections',
+    service: 'Services',
+    article: 'Articles',
+    empty: 'No matches found — try another keyword or browse all guides',
+    all_articles: 'All guide articles',
+    loading: 'Loading full catalog...',
+    popular: 'Popular destinations',
+  },
+  de: {
+    city: 'Orte',
+    beach: 'Strände & Buchten',
+    sight: 'Sehenswürdigkeiten',
+    hub: 'Bereiche',
+    service: 'Services',
+    article: 'Artikel',
+    empty: 'Keine Ergebnisse — versuchen Sie ein anderes Stichwort',
+    all_articles: 'Alle Artikel ansehen',
+    loading: 'Katalog wird geladen...',
+    popular: 'Beliebte Ziele',
+  },
+  tr: {
+    city: 'Bölgeler',
+    beach: 'Plajlar ve Koylar',
+    sight: 'Gezilecek Yerler',
+    hub: 'Rehber Bölümleri',
+    service: 'Hizmetler',
+    article: 'Yazılar',
+    empty: 'Sonuç bulunamadı — başka bir kelime deneyin',
+    all_articles: 'Tüm rehber yazıları',
+    loading: 'Katalog yükleniyor...',
+    popular: 'Popüler noktalar',
+  },
+};
+
+function loadLocaleIndex(locale: string): Promise<SearchItem[]> {
+  const cached = clientIndexCache.get(locale);
+  if (cached) return Promise.resolve(cached);
+
+  const inFlight = clientFetchInFlight.get(locale);
+  if (inFlight) return inFlight;
+
+  const promise = fetch(`/api/search?locale=${encodeURIComponent(locale)}`)
+    .then((res) => {
+      if (!res.ok) throw new Error('Search index fetch failed');
+      return res.json();
+    })
+    .then((data: { items?: SearchItem[] }) => {
+      const items = Array.isArray(data?.items) ? data.items : [];
+      if (items.length > 0) {
+        clientIndexCache.set(locale, items);
+      }
+      clientFetchInFlight.delete(locale);
+      return items;
+    })
+    .catch(() => {
+      clientFetchInFlight.delete(locale);
+      return FALLBACK_POPULAR[locale] || FALLBACK_POPULAR['en'];
+    });
+
+  clientFetchInFlight.set(locale, promise);
+  return promise;
+}
+
 export default function GlobalSearch({ locale = 'ru', placeholder = 'Поиск...' }: { locale?: string; placeholder?: string }) {
+  const router = useRouter();
   const [query, setQuery] = useState('');
   const [isOpen, setIsOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const [items, setItems] = useState<SearchItem[]>(
+    () => clientIndexCache.get(locale) || FALLBACK_POPULAR[locale] || FALLBACK_POPULAR['en']
+  );
+  const [isLoading, setIsLoading] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const labels = categoryLabels[locale] || categoryLabels['en'];
@@ -78,36 +158,104 @@ export default function GlobalSearch({ locale = 'ru', placeholder = 'Поиск.
   };
 
   useEffect(() => {
+    const cached = clientIndexCache.get(locale);
+    if (cached) {
+      setItems(cached);
+    } else {
+      setItems(FALLBACK_POPULAR[locale] || FALLBACK_POPULAR['en']);
+    }
+  }, [locale]);
+
+  const ensureIndexLoaded = () => {
+    if (clientIndexCache.has(locale)) {
+      const cached = clientIndexCache.get(locale)!;
+      if (items !== cached) setItems(cached);
+      return;
+    }
+    setIsLoading(true);
+    loadLocaleIndex(locale).then((loaded) => {
+      if (loaded.length > 0) {
+        setItems(loaded);
+      }
+      setIsLoading(false);
+    });
+  };
+
+  useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setIsOpen(false);
       }
     };
-    const handleKeyDown = (e: KeyboardEvent) => {
+    const handleGlobalEsc = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setIsOpen(false);
     };
     document.addEventListener('mousedown', handleClickOutside);
-    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('keydown', handleGlobalEsc);
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('keydown', handleGlobalEsc);
     };
   }, []);
 
-  const normalizedQuery = query.trim().toLowerCase();
-  const filteredResults = normalizedQuery
-    ? SEARCH_INDEX.filter((item) => {
-        const titleText = (item.title[locale] || item.title['en']).toLowerCase();
-        return titleText.includes(normalizedQuery) || item.keywords.toLowerCase().includes(normalizedQuery);
-      }).slice(0, 8)
-    : SEARCH_INDEX.slice(0, 6);
+  const hasQuery = query.trim().length > 0;
 
-  const getIcon = (cat: SearchEntry['category']) => {
+  const filteredResults = useMemo(() => {
+    if (!hasQuery) {
+      return items.slice(0, 8);
+    }
+    return searchItems(items, query, 10);
+  }, [items, query, hasQuery]);
+
+  useEffect(() => {
+    setActiveIndex(-1);
+  }, [query, isOpen]);
+
+  const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!isOpen && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      setIsOpen(true);
+      ensureIndexLoaded();
+      return;
+    }
+
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (filteredResults.length > 0) {
+        setActiveIndex((prev) => (prev + 1) % filteredResults.length);
+      }
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (filteredResults.length > 0) {
+        setActiveIndex((prev) => (prev <= 0 ? filteredResults.length - 1 : prev - 1));
+      }
+    } else if (e.key === 'Enter') {
+      if (filteredResults.length > 0) {
+        e.preventDefault();
+        const target = activeIndex >= 0 ? filteredResults[activeIndex] : filteredResults[0];
+        if (target) {
+          setIsOpen(false);
+          router.push(localize(target.href));
+        }
+      }
+    } else if (e.key === 'Escape') {
+      setIsOpen(false);
+    }
+  };
+
+  const getIcon = (cat: SearchCategory) => {
     switch (cat) {
-      case 'city': return <FaMapMarkerAlt className="text-cyan-600" size={13} />;
-      case 'beach': return <FaUmbrellaBeach className="text-amber-500" size={13} />;
-      case 'service': return <FaConciergeBell className="text-emerald-600" size={13} />;
-      case 'article': return <FaBookOpen className="text-indigo-500" size={13} />;
+      case 'city':
+        return <FaMapMarkerAlt className="text-cyan-600" size={13} />;
+      case 'beach':
+        return <FaUmbrellaBeach className="text-amber-500" size={13} />;
+      case 'sight':
+        return <FaLandmark className="text-rose-500" size={13} />;
+      case 'hub':
+        return <FaCompass className="text-sky-600" size={13} />;
+      case 'service':
+        return <FaConciergeBell className="text-emerald-600" size={13} />;
+      case 'article':
+        return <FaBookOpen className="text-indigo-500" size={13} />;
     }
   };
 
@@ -118,17 +266,27 @@ export default function GlobalSearch({ locale = 'ru', placeholder = 'Поиск.
         <input
           type="text"
           value={query}
-          onFocus={() => setIsOpen(true)}
+          onFocus={() => {
+            setIsOpen(true);
+            ensureIndexLoaded();
+          }}
           onChange={(e) => {
             setQuery(e.target.value);
             setIsOpen(true);
+            ensureIndexLoaded();
           }}
+          onKeyDown={handleInputKeyDown}
           placeholder={placeholder}
-          className="bg-slate-100 hover:bg-slate-200/70 focus:bg-white text-slate-800 placeholder-slate-400 rounded-full py-2 pl-9 pr-8 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-cyan-500/30 border border-slate-200/80 transition-all w-40 sm:w-52 lg:w-60"
+          aria-label={placeholder}
+          className="bg-slate-100 hover:bg-slate-200/70 focus:bg-white text-slate-800 placeholder-slate-400 rounded-full py-2 pl-9 pr-8 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-cyan-500/30 border border-slate-200/80 transition-all w-40 sm:w-52 lg:w-64"
         />
         {query && (
           <button
-            onClick={() => setQuery('')}
+            type="button"
+            onClick={() => {
+              setQuery('');
+              setActiveIndex(-1);
+            }}
             className="absolute right-2.5 text-slate-400 hover:text-slate-600 transition-colors"
             aria-label="Clear search"
           >
@@ -138,39 +296,66 @@ export default function GlobalSearch({ locale = 'ru', placeholder = 'Поиск.
       </div>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200/80 overflow-hidden z-50">
+        <div className="absolute right-0 mt-2 w-80 sm:w-[420px] bg-white rounded-2xl shadow-2xl border border-slate-200/80 overflow-hidden z-50">
+          {!hasQuery && (
+            <div className="px-4 py-2 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                {labels.popular}
+              </span>
+              {isLoading && (
+                <span className="text-[10px] text-cyan-600 font-medium">{labels.loading}</span>
+              )}
+            </div>
+          )}
+
           <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
             {filteredResults.length > 0 ? (
-              filteredResults.map((item, idx) => (
-                <Link
-                  key={idx}
-                  href={localize(item.href)}
-                  onClick={() => setIsOpen(false)}
-                  className="flex items-center justify-between px-4 py-3 hover:bg-cyan-50/50 transition-colors group"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="w-7 h-7 rounded-lg bg-slate-100 group-hover:bg-white flex items-center justify-center flex-shrink-0 shadow-sm">
-                      {getIcon(item.category)}
-                    </span>
-                    <div className="truncate">
-                      <div className="text-xs font-bold text-slate-800 group-hover:text-cyan-700 truncate">
-                        {item.title[locale] || item.title['en']}
-                      </div>
-                      <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                        {labels[item.category]}
+              filteredResults.map((item, idx) => {
+                const isActive = idx === activeIndex;
+                const metaParts = [labels[item.category], item.region].filter(Boolean);
+                return (
+                  <Link
+                    key={`${item.href}-${idx}`}
+                    href={localize(item.href)}
+                    onClick={() => setIsOpen(false)}
+                    onMouseEnter={() => setActiveIndex(idx)}
+                    className={`flex items-center justify-between px-4 py-2.5 transition-colors group ${
+                      isActive ? 'bg-cyan-50/80' : 'hover:bg-cyan-50/50'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="w-7 h-7 rounded-lg bg-slate-100 group-hover:bg-white flex items-center justify-center flex-shrink-0 shadow-sm">
+                        {getIcon(item.category)}
+                      </span>
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold text-slate-800 group-hover:text-cyan-700 truncate">
+                          {item.title}
+                        </div>
+                        <div className="text-[10px] font-semibold text-slate-400 truncate">
+                          <span className="uppercase tracking-wider">{metaParts.join(' • ')}</span>
+                          {item.subtitle && (
+                            <span className="font-normal text-slate-500"> — {item.subtitle}</span>
+                          )}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  <FaChevronRight size={10} className="text-slate-300 group-hover:text-cyan-600 flex-shrink-0 ml-2" />
-                </Link>
-              ))
+                    <FaChevronRight
+                      size={10}
+                      className={`flex-shrink-0 ml-2 transition-colors ${
+                        isActive ? 'text-cyan-600' : 'text-slate-300 group-hover:text-cyan-600'
+                      }`}
+                    />
+                  </Link>
+                );
+              })
             ) : (
               <div className="px-4 py-6 text-center text-xs text-slate-400 font-medium">
-                {labels.empty}
+                {isLoading ? labels.loading : labels.empty}
               </div>
             )}
           </div>
-          <div className="bg-slate-50 px-4 py-2.5 border-t border-slate-100 flex justify-between items-center">
+
+          <div className="bg-slate-50 px-4 py-2.5 border-t border-slate-100 flex justify-between items-center gap-2">
             <Link
               href={localize('/articles')}
               onClick={() => setIsOpen(false)}
@@ -179,7 +364,9 @@ export default function GlobalSearch({ locale = 'ru', placeholder = 'Поиск.
               <span>{labels.all_articles}</span>
               <FaChevronRight size={9} />
             </Link>
-            <span className="text-[10px] text-slate-400 font-mono">ESC</span>
+            <span className="text-[10px] text-slate-400 font-mono">
+              {hasQuery ? '↑↓ Enter ESC' : 'ESC'}
+            </span>
           </div>
         </div>
       )}

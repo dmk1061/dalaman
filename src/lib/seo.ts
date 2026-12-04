@@ -45,7 +45,7 @@ export function buildPageMetadata({
 
   const canonicalUrl = `${siteUrl}/${activeLocale}${cleanPath}`;
   const fullTitle =
-    title.includes('Dalaman.info') || title.includes('Dalaman Guide') || title.includes('Дача — Каш')
+    title.includes('Dalaman.info') || title.includes('Dalaman Guide') || title.includes('Датча — Каш') || title.includes('Дача — Каш')
       ? title
       : `${title} | Dalaman.info`;
 

@@ -37,7 +37,7 @@ const HERO_IMAGE = '/api/images/locations/kas/beach/limangzi/limangzi.jpg';
 
 const PAGE_COPY: Record<LocaleCode, DivingFishingPageCopy> = {
   ru: {
-    metaTitle: 'Дайвинг и рыбалка в Турции: энциклопедия рыб, прокат и законы 2026 | Дача — Каш',
+    metaTitle: 'Дайвинг и рыбалка в Турции: энциклопедия рыб, прокат и законы 2026 | Датча — Каш',
     metaDescription:
       'Полный гид по дайвингу, снорклингу и морской рыбалке от Датчи до Каша: интерактивная карта спотов, энциклопедия 23 видов рыб с лимитами Tebliğ 6/2, прокат снаряжения, магазины и запретные зоны.',
     home: 'Главная',

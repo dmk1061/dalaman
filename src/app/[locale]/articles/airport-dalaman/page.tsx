@@ -63,7 +63,7 @@ const HERO_IMAGE = '/images/airport-dlm/hero-dlm-terminal.jpg';
 
 const PAGE_COPY: Record<LocaleCode, AirportPageCopy> = {
   ru: {
-    metaTitle: 'Аэропорт Даламан (DLM) и авиасообщение: живое табло, терминалы, автобусы Muttaş и трансферы | Дача — Каш',
+    metaTitle: 'Аэропорт Даламан (DLM) и авиасообщение: живое табло, терминалы, автобусы Muttaş и трансферы | Датча — Каш',
     metaDescription:
       'Единый гид по аэропорту Даламан (DLM / LTBS): живое онлайн-табло YDA, как уехать на шаттлах Muttaş/Havaş и долмушах, карта терминалов T1/T2 и 10 курортов, тоннель Гёджек 75 ₺, Wi-Fi 240 мин, калькулятор выезда и советы 2026.',
     home: 'Главная',

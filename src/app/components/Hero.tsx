@@ -26,12 +26,12 @@ const Hero = ({ locale = 'ru' }: HeroProps) => {
 
   const eyebrowText =
     locale === 'ru'
-      ? '🇹🇷 ДАТЧА • МАРМАРИС • ДАЛАМАН • ФЕТХИЕ • КАШ'
+      ? 'ТУРЦИЯ • ДАТЧА • МАРМАРИС • ДАЛАМАН • ФЕТХИЕ • КАШ'
       : locale === 'de'
-      ? '🇹🇷 DATÇA • MARMARİS • DALAMAN • FETHİYE • KAŞ'
+      ? 'TÜRKEI • DATÇA • MARMARİS • DALAMAN • FETHİYE • KAŞ'
       : locale === 'tr'
-      ? '🇹🇷 DATÇA • MARMARİS • DALAMAN • FETHİYE • KAŞ'
-      : '🇹🇷 DATÇA • MARMARİS • DALAMAN • FETHİYE • KAŞ';
+      ? 'TÜRKİYE • DATÇA • MARMARİS • DALAMAN • FETHİYE • KAŞ'
+      : 'TURKEY • DATÇA • MARMARİS • DALAMAN • FETHİYE • KAŞ';
 
   return (
     <section className="relative min-h-[440px] md:h-[520px] w-full overflow-hidden mb-8 lg:mb-10 flex items-center">

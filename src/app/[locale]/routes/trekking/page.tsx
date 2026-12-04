@@ -29,7 +29,7 @@ const HERO_IMAGE = '/api/images/locations/fethiye/ruines/kayakoy/kayakoy.jpg';
 
 const PAGE_COPY: Record<LocaleCode, TrekkingPageCopy> = {
   ru: {
-    metaTitle: 'Треккинг и Хайкинг в Турции: Атлас Ликийской и Карийской троп | Дача — Каш',
+    metaTitle: 'Треккинг и Хайкинг в Турции: Атлас Ликийской и Карийской троп | Датча — Каш',
     metaDescription:
       'Интерактивный атлас пешеходных маршрутов Ликийской и Карийской троп от Датчи до Каша: дистанции, перепады высот, источники воды и маршруты на карте.',
     home: 'Главная',

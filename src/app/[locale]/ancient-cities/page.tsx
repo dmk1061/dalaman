@@ -36,7 +36,7 @@ const HERO_IMAGE = '/api/images/locations/kas/ruines/theater/theaterkas3.jpg';
 
 const PAGE_COPY: Record<LocaleCode, AncientCitiesPageCopy> = {
   ru: {
-    metaTitle: 'Античные города Ликии и Карии (Патара, Ксантос, Тлос, Книдос, Каунос): 3D-карта и билеты 2026 | Дача — Каш',
+    metaTitle: 'Античные города Ликии и Карии (Патара, Ксантос, Тлос, Книдос, Каунос): 3D-карта и билеты 2026 | Датча — Каш',
     metaDescription:
       'Интерактивный гид по 15 античным городам от Датчи до Демре: 3D-карта руин и гробниц, калькулятор билетов muze.gov.tr и MuseumPass Ege/Akdeniz 2026, 5 бесплатных полисов без касс и готовые маршруты без жары.',
     home: 'Главная',

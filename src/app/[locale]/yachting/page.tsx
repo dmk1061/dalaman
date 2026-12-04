@@ -39,7 +39,7 @@ const HERO_IMAGE = '/images/nightlife/fethiye-marina.jpg';
 const PAGE_COPY: Record<LocaleCode, YachtingPageCopy> = {
   ru: {
     metaTitle:
-      'Яхтинг, марины, маршруты и судовые магазины (Гёчек, Мармарис, Фетхие, Каш): 3D-хаб 2026 | Дача — Каш',
+      'Яхтинг, марины, маршруты и судовые магазины (Гёчек, Мармарис, Фетхие, Каш): 3D-хаб 2026 | Датча — Каш',
     metaDescription:
       'Полный яхтенный хаб региона Даламан: 3D-карта 14 марин и верфей (VHF, Travel-Lift, Port of Entry), 4 Голубых круиза по дням, честная смета чартера с Transitlog, магазины запчастей/рыбалки/ПО, школы IYT/RYA и FindACrew.',
     home: 'Главная',
