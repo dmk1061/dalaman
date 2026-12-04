@@ -33,7 +33,7 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             mkdir -p "$APP_DIR/data"
-            chown -R 1001:1001 "$APP_DIR/data" 2>/dev/null || chmod -R 777 "$APP_DIR/data"
+            chown -R 1001:1001 "$APP_DIR/data" 2>/dev/null || chmod 777 "$APP_DIR/data" 2>/dev/null || true
             if [ ! -f "$APP_DIR/.env.production" ]; then
               cp "$APP_DIR/.env.production.example" "$APP_DIR/.env.production"
             fi
