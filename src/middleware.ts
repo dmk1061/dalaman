@@ -25,15 +25,15 @@ export function middleware(request: NextRequest) {
 
   if (pathnameHasLocale) return;
 
-  // If visiting root '/', redirect to '/ru' directly (as Russian is default for now)
+  // Если пользователь открыл корень '/', отдаём постоянный 301-редирект на /ru (чтобы Google не считал /ru дубликатом '/')
   if (pathname === '/') {
     request.nextUrl.pathname = '/ru';
-    return NextResponse.redirect(request.nextUrl);
+    return NextResponse.redirect(request.nextUrl, 301);
   }
 
-  // Redirect other unlocalized paths to /ru/[path]
+  // Прочие пути без префикса локали перенаправляем с 301 на /ru/[path]
   request.nextUrl.pathname = `/ru${pathname}`;
-  return NextResponse.redirect(request.nextUrl);
+  return NextResponse.redirect(request.nextUrl, 301);
 }
 
 export const config = {

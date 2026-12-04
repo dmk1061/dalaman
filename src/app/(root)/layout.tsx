@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import React from "react";
 import HtmlShell from "@/app/components/HtmlShell";
 
-const verificationMeta = {
+const verificationMeta: NonNullable<Metadata['verification']> = {
+  other: {
+    'msvalidate.01': '3F660018B797A6CF19CCEBA7C600BDBA',
+  },
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
     : {}),
@@ -16,7 +19,7 @@ export const metadata: Metadata = {
   title: "Dalaman.info — Turquoise Coast Guide (Datça to Kaş)",
   description:
     "Your expert travel guide across Turkey's Turquoise Coast: Datça, Marmaris, Köyceğiz, Dalyan, Dalaman, Göcek, Fethiye and Kaş.",
-  ...(Object.keys(verificationMeta).length > 0 ? { verification: verificationMeta } : {}),
+  verification: verificationMeta,
 };
 
 export default function RootSplashLayout({

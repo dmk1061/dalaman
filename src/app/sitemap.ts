@@ -19,14 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
   const routes: MetadataRoute.Sitemap = [];
 
-  // 1. Root and static locale pages
-  routes.push({
-    url: baseUrl,
-    lastModified: new Date(),
-    changeFrequency: 'daily',
-    priority: 1.0,
-  });
-
+  // 1. Static locale pages (редиректный корень '/' не включаем, чтобы не создавать конфликт с '/ru')
   const staticRoutes = [
     '',
     '/articles',
@@ -75,7 +68,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         url: `${baseUrl}/${locale}${route}`,
         lastModified: new Date(),
         changeFrequency: route === '' ? 'daily' : 'weekly',
-        priority: route === '' ? 0.9 : 0.8,
+        priority: route === '' ? 1.0 : 0.8,
         alternates: buildAlternates(baseUrl, route),
       });
     }

@@ -4,7 +4,10 @@ import FloatingMenu from '../components/FloatingMenu';
 import HtmlShell from '../components/HtmlShell';
 import { SUPPORTED_LOCALES } from '@/lib/seo';
 
-const verificationMeta = {
+const verificationMeta: NonNullable<Metadata['verification']> = {
+  other: {
+    'msvalidate.01': '3F660018B797A6CF19CCEBA7C600BDBA',
+  },
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
     : {}),
@@ -18,7 +21,7 @@ export const metadata: Metadata = {
   title: 'Dalaman.info — Путеводитель от Датчи до Каша',
   description:
     'Ваш экспертный гид по Бирюзовому побережью Турции: Датча, Мармарис, Кёйджегиз, Дальян, Даламан, Гёджек, Фетхие и Каш.',
-  ...(Object.keys(verificationMeta).length > 0 ? { verification: verificationMeta } : {}),
+  verification: verificationMeta,
 };
 
 export async function generateStaticParams() {

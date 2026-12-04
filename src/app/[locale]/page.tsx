@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import Header from "../components/Header";
 import Hero from "../components/Hero";
 import MainContent from "../components/MainContent";
@@ -29,7 +30,15 @@ const homeMetaByLocale: Record<string, { title: string; description: string }> =
 };
 
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
-    const locale = params.locale || 'ru';
+    if (!(SUPPORTED_LOCALES as readonly string[]).includes(params.locale)) {
+        return buildPageMetadata({
+            locale: 'en',
+            pathname: '',
+            title: 'Page Not Found',
+            noIndex: true,
+        });
+    }
+    const locale = params.locale;
     const meta = homeMetaByLocale[locale] || homeMetaByLocale['en'];
     return buildPageMetadata({
         locale,
@@ -41,7 +50,10 @@ export async function generateMetadata({ params }: { params: { locale: string } 
 }
 
 export default function Home({ params }: { params: { locale: string } }) {
-    const locale = (SUPPORTED_LOCALES as readonly string[]).includes(params.locale) ? params.locale : 'en';
+    if (!(SUPPORTED_LOCALES as readonly string[]).includes(params.locale)) {
+        notFound();
+    }
+    const locale = params.locale;
     const locationsPool = getKaleidoscopeLocations(locale);
     const meta = homeMetaByLocale[locale] || homeMetaByLocale['en'];
     const siteUrl = getSiteUrl();
