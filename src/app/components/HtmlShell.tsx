@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "@/app/globals.css";
 import { SITE_CONFIG } from "@/lib/site-config";
 import GoogleAnalytics from "@/app/components/GoogleAnalytics";
+import MicrosoftClarity from "@/app/components/MicrosoftClarity";
 import CookieConsentBanner from "@/app/components/CookieConsentBanner";
 
 const inter = Inter({
@@ -45,6 +46,7 @@ export default function HtmlShell({
         className={`${inter.className} antialiased text-slate-800 bg-slate-50 selection:bg-cyan-100 selection:text-cyan-900`}
       >
         <GoogleAnalytics />
+        <MicrosoftClarity />
         {children}
         <CookieConsentBanner />
       </body>

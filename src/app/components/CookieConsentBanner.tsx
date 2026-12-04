@@ -105,6 +105,11 @@ export default function CookieConsentBanner() {
       }
     }
 
+    const clarityFn = (window as Window & { clarity?: (...args: unknown[]) => void }).clarity;
+    if (typeof clarityFn === 'function') {
+      clarityFn('consent', choice === 'accepted');
+    }
+
     setVisible(false);
   };
 

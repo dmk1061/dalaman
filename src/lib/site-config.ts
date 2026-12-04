@@ -23,6 +23,8 @@ export const SITE_CONFIG = {
   analytics: {
     // SOURCE [21.11.2026]: Google Analytics 4 поток данных dalaman.info (Stream ID: 16387303225, Measurement ID: G-P5HJ4VQVLV, URL: https://analytics.google.com)
     ga4MeasurementId: process.env.NEXT_PUBLIC_GA4_ID || 'G-P5HJ4VQVLV',
+    // SOURCE [05.12.2026]: Microsoft Clarity проект Dalaman (Project ID: zo0izgpcr8, URL: https://clarity.microsoft.com)
+    clarityProjectId: process.env.NEXT_PUBLIC_CLARITY_ID || 'zo0izgpcr8',
     yandexMetrikaId: process.env.NEXT_PUBLIC_YM_ID || '',
   },
 };

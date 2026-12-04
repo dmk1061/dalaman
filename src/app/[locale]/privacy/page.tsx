@@ -35,7 +35,7 @@ const privacyTranslations: Record<string, PrivacyLocaleContent> = {
     title: 'Политика конфиденциальности и раскрытие партнёрских ссылок',
     subtitle:
       'Прозрачные правила обработки данных, использования cookies и работы партнёрских программ на портале Dalaman Guide (dalaman.info).',
-    updatedLabel: 'Актуально на: ноябрь 2026',
+    updatedLabel: 'Актуально на: декабрь 2026',
     sections: {
       privacy: {
         title: '1. Политика конфиденциальности (Privacy Policy)',
@@ -56,9 +56,9 @@ const privacyTranslations: Record<string, PrivacyLocaleContent> = {
       cookies: {
         title: '3. Файлы Cookies и сторонние сервисы',
         paragraphs: [
-          'На сайте могут использоваться технические cookies и аналитические скрипты (в том числе скрипт учёта переходов Travelpayouts Drive), которые фиксируют факт перехода по партнёрской ссылке для корректного начисления комиссии партнёром.',
+          'На сайте могут использоваться технические cookies и аналитические сервисы (включая Google Analytics 4, Microsoft Clarity для анонимных тепловых карт и анализа удобства интерфейса без сохранения персональных или платёжных данных, а также скрипт учёта переходов Travelpayouts Drive для корректного начисления комиссии партнёром).',
           'Когда вы переходите на сайт внешнего сервиса бронирования, действуют политика конфиденциальности и правила использования cookies соответствующей платформы.',
-          'Вы в любой момент можете ограничить или полностью отключить сохранение файлов cookies в настройках вашего браузера.',
+          'Вы в любой момент можете ограничить или полностью отключить сохранение файлов cookies в настройках вашего браузера или через баннер настроек cookies на сайте.',
         ],
       },
       contacts: {
@@ -73,7 +73,7 @@ const privacyTranslations: Record<string, PrivacyLocaleContent> = {
     title: 'Privacy Policy & Affiliate Disclosure',
     subtitle:
       'Clear explanation of how Dalaman Guide (dalaman.info) handles visitor privacy, cookies, and affiliate partnerships across Turkey’s Turquoise Coast.',
-    updatedLabel: 'Last updated: November 2026',
+    updatedLabel: 'Last updated: December 2026',
     sections: {
       privacy: {
         title: '1. Privacy Policy',
@@ -94,9 +94,9 @@ const privacyTranslations: Record<string, PrivacyLocaleContent> = {
       cookies: {
         title: '3. Cookies & Third-Party Scripts',
         paragraphs: [
-          'Our website may use essential technical cookies and affiliate attribution scripts (including Travelpayouts Drive) so partner platforms can recognize referrals coming from dalaman.info.',
+          'Our website may use essential technical cookies as well as privacy-oriented analytics and affiliate attribution tools (including Google Analytics 4, Microsoft Clarity for anonymized heatmaps and usability diagnostics without collecting personal or payment details, and Travelpayouts Drive so partner platforms can recognize referrals coming from dalaman.info).',
           'Once you leave dalaman.info for an external booking website, your interaction is governed by that provider’s own privacy policy and cookie practices.',
-          'You can block or delete cookies at any time through your browser settings.',
+          'You can manage your cookie preferences via our consent banner or block and delete cookies at any time through your browser settings.',
         ],
       },
       contacts: {
@@ -111,7 +111,7 @@ const privacyTranslations: Record<string, PrivacyLocaleContent> = {
     title: 'Datenschutzerklärung & Affiliate-Hinweis',
     subtitle:
       'Transparente Informationen zum Datenschutz, zu Cookies und zur Verwendung von Partnerlinks auf Dalaman Guide (dalaman.info).',
-    updatedLabel: 'Stand: November 2026',
+    updatedLabel: 'Stand: Dezember 2026',
     sections: {
       privacy: {
         title: '1. Datenschutz (Privacy Policy)',
@@ -132,9 +132,9 @@ const privacyTranslations: Record<string, PrivacyLocaleContent> = {
       cookies: {
         title: '3. Cookies & Drittanbieter-Skripte',
         paragraphs: [
-          'Unsere Website kann funktionale Cookies sowie Affiliate-Zuordnungsskripte (z. B. Travelpayouts Drive) einsetzen, damit Partnerplattformen Buchungen korrekt zuordnen können.',
+          'Unsere Website kann funktionale Cookies sowie datenschutzfreundliche Analyse- und Affiliate-Skripte einsetzen (einschließlich Google Analytics 4, Microsoft Clarity für anonymisierte Heatmaps und Nutzungsanalysen ohne Erhebung personenbezogener oder zahlungsbezogener Daten sowie Travelpayouts Drive zur korrekten Zuordnung von Partnerbuchungen).',
           'Sobald Sie über einen Link zu einem externen Buchungsportal wechseln, gelten die Datenschutz- und Cookie-Bestimmungen des jeweiligen Anbieters.',
-          'Sie können Cookies jederzeit in den Einstellungen Ihres Browsers deaktivieren oder löschen.',
+          'Sie können Ihre Cookie-Einstellungen über unser Hinweisbanner verwalten oder Cookies jederzeit in den Einstellungen Ihres Browsers deaktivieren oder löschen.',
         ],
       },
       contacts: {
@@ -149,7 +149,7 @@ const privacyTranslations: Record<string, PrivacyLocaleContent> = {
     title: 'Gizlilik Politikası ve İş Ortaklığı (Affiliate) Bildirimi',
     subtitle:
       'Dalaman Guide (dalaman.info) portalında gizlilik ilkeleri, çerez kullanımı ve satış ortaklığı bağlantıları hakkında şeffaf bilgilendirme.',
-    updatedLabel: 'Güncelleme: Kasım 2026',
+    updatedLabel: 'Güncelleme: Aralık 2026',
     sections: {
       privacy: {
         title: '1. Gizlilik Politikası',
@@ -170,9 +170,9 @@ const privacyTranslations: Record<string, PrivacyLocaleContent> = {
       cookies: {
         title: '3. Çerezler ve Üçüncü Taraf Hizmetleri',
         paragraphs: [
-          'Sitemizde teknik çerezler ve yönlendirme takibi sağlayan iş ortaklığı betikleri (örneğin Travelpayouts Drive) kullanılabilir.',
+          'Sitemizde teknik çerezlerin yanı sıra gizlilik odaklı analiz ve yönlendirme araçları (Google Analytics 4, kişisel veya ödeme verisi toplamadan anonim ısı haritaları ve kullanılabilirlik analizi sunan Microsoft Clarity ve iş ortağı yönlendirmelerini takip eden Travelpayouts Drive) kullanılabilir.',
           'Harici bir rezervasyon sitesine geçiş yaptığınızda, ilgili platformun kendi gizlilik politikası ve çerez kuralları geçerli olur.',
-          'Tarayıcı ayarlarınız üzerinden çerez kullanımını dilediğiniz zaman kısıtlayabilir veya devre dışı bırakabilirsiniz.',
+          'Çerez tercihlerinizi sitemizdeki onay bildirimi üzerinden yönetebilir veya tarayıcı ayarlarınızdan çerez kullanımını dilediğiniz zaman kısıtlayabilirsiniz.',
         ],
       },
       contacts: {
