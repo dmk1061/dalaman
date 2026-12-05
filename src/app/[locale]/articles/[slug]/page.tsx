@@ -71,6 +71,7 @@ const slugImages: Record<string, string> = {
     'yuvarlakcay-guide': '/api/images/locations/koycegiz/todo/Youvarlakcay/youvarklakcay.jpg',
     'sarigerme-guide': '/api/images/locations/dalaman/beach/Sarigerme/sarigerme.jpg',
     'sarsala-bay': '/api/images/locations/dalaman/beach/Sarsala/sarsala.jpg',
+    'turkish-phrasebook': '/dalaman1.jpg',
 };
 
 function getArticleFilePaths(dir: string = articlesDirectory): string[] {

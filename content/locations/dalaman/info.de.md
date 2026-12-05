@@ -1,30 +1,13 @@
 ---
-title: "Dalaman: Allgemeine Informationen"
+title: "Dalaman: Tor zur Region, Winter-Thermen Kükürt & Kayacık-Strand"
+description: "„Schön, dass es Dalaman gibt“ (#İyikiDalamanVar) — Tor zur Küste & lebendige Oktober–Mai-Basis mit Kayacık-Strand, Kükürt-Fluss, Schluchten & Dalaman Kart."
 slug: dalaman-info
 ---
 
-Dalaman ist eine Stadt und ein gleichnamiger Landkreis in der Provinz Muğla an der Südwestküste der Türkei. Obwohl Dalaman für viele Touristen in erster Linie mit einem großen internationalen Flughafen in Verbindung gebracht wird, hat die Stadt selbst auch ihre eigene Geschichte und Besonderheiten.
+**„Schön, dass es Dalaman gibt“ (`#İyikiDalamanVar` / *İyi ki Dalaman var*)** — dieser offizielle Leitspruch empfängt Besucher auf der Stadtstele, und wer die Region kennt, versteht sofort warum. Die meisten Reisenden sehen nur den internationalen Flughafen **DLM** und fahren weiter nach Fethiye, Marmaris oder Kaş, dabei liegt Dalaman selbst in einem grünen Zitrus- und Granatapfeltal zwischen Bergen und Meer.
 
-### **Wichtiger Verkehrsknotenpunkt**
+Da die Landebahn nur rund sechs Kilometer entfernt liegt, schweben ankommende Flugzeuge tatsächlich tief über die Bucht und den Talrand ein — besonders bei Sonnenuntergang ein beeindruckendes Schauspiel. Gleichzeitig bewahrt die Stadt einen ruhigen, authentischen Alltag ohne aufdringliche Strandanimation oder überhöhte Touristenpreise und bietet schnelle Verbindungen entlang der gesamten Küste.
 
-Die Hauptrolle von Dalaman in der Tourismusbranche ist die eines Tors zu einer der malerischsten Regionen der Türkei. Der **internationale Flughafen Dalaman (DLM)** ist neben den Flughäfen in Antalya und Bodrum einer der drei Flughäfen, die die Südwestküste bedienen. Er empfängt jährlich Millionen von Touristen, die auf dem Weg zu so beliebten Ferienorten sind wie:
-*   Marmaris
-*   Fethiye
-*   Ölüdeniz
-*   Kaş und Kalkan
-*   Göcek
-*   Dalyan
+Seine größte Stärke zeigt Dalaman **von Oktober bis Mai**. Wenn die Hochsommerhitze nachlässt, machen Wanderungen richtig Spaß, Mietwagen kosten in der Nebensaison deutlich weniger, und bei kühler Luft wird der warme Schwefelfluss zum echten Winter-Highlight. Anders als reine Sommerorte bleibt Dalaman auch im Winter lebendig.
 
-Der Flughafen wurde 1976 erbaut und hat sich seitdem erheblich vergrößert. Das neue internationale Terminal, das 2018 eröffnet wurde, ist modern und kann bis zu 35 Flüge gleichzeitig abfertigen.
-
-### **Die Stadt Dalaman**
-
-Die Stadt Dalaman selbst ist eine kleine, überwiegend landwirtschaftlich geprägte Siedlung. Sie liegt wenige Kilometer nördlich des Flughafens und der Küstenstraße D400. Im Gegensatz zu den geschäftigen Ferienorten verläuft das Leben hier ruhiger. Die Wirtschaft basiert auf der Landwirtschaft und den Flughafendienstleistungen.
-
-Obwohl Dalaman kein Touristenzentrum ist, bietet es ein authentisches türkisches Flair, fernab von der Hektik des Massentourismus. Hier finden Sie lokale Cafés, Geschäfte und lernen den Alltag der türkischen Provinz kennen.
-
-### **Geschichte**
-
-Das Gebiet des heutigen Dalaman ist seit der Antike besiedelt. In der Antike befand sich hier eine antike Stadt, deren genauer Name und Geschichte jedoch noch Gegenstand von Forschungen sind. In der osmanischen Zeit war die Region für ihre fruchtbaren Böden bekannt.
-
-Interessante Tatsache: Anfang des 20. Jahrhunderts kaufte der ägyptische Khedive Abbas Hilmi II. hier ausgedehnte Ländereien und plante den Bau eines Jagdschlosses. Durch einen Fehler wurden die Baumaterialien für eine Bahnstation aus Alexandria hierher geliefert, und in Dalaman wurde ein monumentales Bahnhofsgebäude errichtet, obwohl es hier nie eine Eisenbahn gab. Heute wird dieses Gebäude als staatlicher landwirtschaftlicher Komplex genutzt.
+Im Folgenden finden Sie alles, was direkt zum Kreis Dalaman gehört: Bademöglichkeiten und Sonnenuntergänge, Hinweise zur Einwohnerkarte **Dalaman Kart**, Flüsse und Schluchten der Umgebung, bewährte Lokale und Treffpunkte sowie praktische Tipps vom Wochenmarkt bis zum Bahnhof ohne Gleise.

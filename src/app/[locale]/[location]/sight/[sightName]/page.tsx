@@ -13,6 +13,7 @@ import { buildPageMetadata } from '@/lib/seo';
 import { remark } from 'remark';
 import html from 'remark-html';
 import { localizeMarkdownLinks } from '@/lib/legacy-redirects';
+import InlineYoutubeFacade from '@/app/components/InlineYoutubeFacade';
 
 async function getSightData(location: string, sightName: string, locale: string) {
     const possiblePaths = [
@@ -151,6 +152,189 @@ const uiTextsByLocale: Record<string, any> = {
     }
 };
 
+// SOURCE [05.12.2026]:
+// - Kapıkargın Kükürt (36.7257, 28.8131; +27–28 °C, 17 минералов, 42 га, ~60–100 TL) — Dalaman Belediyesi (URL: https://www.dalaman.bel.tr) и OpenStreetMap Nominatim (URL: https://nominatim.openstreetmap.org).
+// - Dalaman Çayı Akköprü Rafting (36.9510, 28.9191; Grade 3–4, 12 км) — OpenStreetMap Nominatim (URL: https://nominatim.openstreetmap.org).
+// - Dalaman Tren Garı / TİGEM (Ege Mah., Enver Özdemir Cad., 1905–1908 гг.) — TİGEM Dalaman (URL: https://www.tigem.gov.tr) и Anadolu Ajansı (URL: https://www.aa.com.tr).
+const sightFactsOverrides: Record<
+    string,
+    Record<
+        string,
+        {
+            quick_facts: string;
+            era_label: string;
+            era_val: string;
+            type_label: string;
+            type_val: string;
+            adm_label: string;
+            adm_val: string;
+            mapsQuery: string;
+        }
+    >
+> = {
+    kukurt: {
+        ru: {
+            quick_facts: 'Паспорт источника',
+            era_label: 'Лучший сезон:',
+            era_val: 'Октябрь – Май (зимовка, +27…+28 °C)',
+            type_label: 'Тип объекта:',
+            type_val: 'Тёплая серная речка • 17 минералов',
+            adm_label: 'Вход:',
+            adm_val: 'Муниципальный (~60–100 TL) + дикая зона',
+            mapsQuery: '36.7257,28.8131',
+        },
+        en: {
+            quick_facts: 'Spring Quick Facts',
+            era_label: 'Best Season:',
+            era_val: 'Oct – May (Winter & Shoulder, 27–28 °C)',
+            type_label: 'Type:',
+            type_val: 'Warm Sulfur River • 17 Minerals',
+            adm_label: 'Admission:',
+            adm_val: 'Municipal (~60–100 TL) + Wild Spots',
+            mapsQuery: '36.7257,28.8131',
+        },
+        de: {
+            quick_facts: 'Quellen-Übersicht',
+            era_label: 'Beste Zeit:',
+            era_val: 'Okt – Mai (Winter-Highlight, 27–28 °C)',
+            type_label: 'Typ:',
+            type_val: 'Warmer Schwefelfluss • 17 Mineralien',
+            adm_label: 'Eintritt:',
+            adm_val: 'Gemeindepark (~60–100 TL) + Naturbereich',
+            mapsQuery: '36.7257,28.8131',
+        },
+        tr: {
+            quick_facts: 'Kaplıca Özeti',
+            era_label: 'En İyi Sezon:',
+            era_val: 'Ekim – Mayıs (Kışın İdeal, 27–28 °C)',
+            type_label: 'Tür:',
+            type_val: 'Sıcak Kükürt Suyu • 17 Mineral',
+            adm_label: 'Giriş:',
+            adm_val: 'Belediye (~60–100 TL) + Doğal Alan',
+            mapsQuery: '36.7257,28.8131',
+        },
+    },
+    river: {
+        ru: {
+            quick_facts: 'Паспорт реки',
+            era_label: 'Сезон сплавов:',
+            era_val: 'Апрель – Ноябрь (12 км)',
+            type_label: 'Тип объекта:',
+            type_val: 'Горная река и каньон (Grade 3–4)',
+            adm_label: 'Доступ:',
+            adm_val: 'Свободный (рафтинг-туры платно)',
+            mapsQuery: '36.9510,28.9191',
+        },
+        en: {
+            quick_facts: 'River Quick Facts',
+            era_label: 'Rafting Season:',
+            era_val: 'April – November (12 km)',
+            type_label: 'Type:',
+            type_val: 'Mountain River & Canyon (Grade 3–4)',
+            adm_label: 'Access:',
+            adm_val: 'Free Viewpoints (Guided Rafting Paid)',
+            mapsQuery: '36.9510,28.9191',
+        },
+        de: {
+            quick_facts: 'Fluss-Übersicht',
+            era_label: 'Rafting-Saison:',
+            era_val: 'April – November (12 km)',
+            type_label: 'Typ:',
+            type_val: 'Gebirgsfluss & Canyon (Grad 3–4)',
+            adm_label: 'Zugang:',
+            adm_val: 'Frei (Rafting-Touren kostenpflichtig)',
+            mapsQuery: '36.9510,28.9191',
+        },
+        tr: {
+            quick_facts: 'Nehir Özeti',
+            era_label: 'Rafting Sezonu:',
+            era_val: 'Nisan – Kasım (12 km)',
+            type_label: 'Tür:',
+            type_val: 'Dağ Nehri ve Kanyon (Zorluk 3–4)',
+            adm_label: 'Erişim:',
+            adm_val: 'Ücretsiz (Rafting Turları Ücretli)',
+            mapsQuery: '36.9510,28.9191',
+        },
+    },
+    railstation: {
+        ru: {
+            quick_facts: 'Паспорт объекта',
+            era_label: 'Эпоха:',
+            era_val: 'Начало XX века (1905–1908 гг.)',
+            type_label: 'Адрес / Локация:',
+            type_val: 'Ege Mah., Enver Özdemir Cad. (TİGEM)',
+            adm_label: 'Доступ:',
+            adm_val: 'Бесплатно снаружи (через КПП охраны TİGEM)',
+            mapsQuery: 'Dalaman TIGEM Tren Gari',
+        },
+        en: {
+            quick_facts: 'Landmark Facts',
+            era_label: 'Era:',
+            era_val: 'Early 20th Century (1905–1908)',
+            type_label: 'Location:',
+            type_val: 'Ege Mah., Enver Özdemir Cad. (TİGEM)',
+            adm_label: 'Access:',
+            adm_val: 'Free Exterior / Gardens (via TİGEM Gate)',
+            mapsQuery: 'Dalaman TIGEM Tren Gari',
+        },
+        de: {
+            quick_facts: 'Objekt-Übersicht',
+            era_label: 'Epoche:',
+            era_val: 'Frühes 20. Jh. (1905–1908)',
+            type_label: 'Adresse:',
+            type_val: 'Ege Mah., Enver Özdemir Cad. (TİGEM)',
+            adm_label: 'Zugang:',
+            adm_val: 'Außenbereich frei (über TİGEM-Pforte)',
+            mapsQuery: 'Dalaman TIGEM Tren Gari',
+        },
+        tr: {
+            quick_facts: 'Yapı Özeti',
+            era_label: 'Dönem:',
+            era_val: '20. Yüzyıl Başı (1905–1908)',
+            type_label: 'Konum:',
+            type_val: 'Ege Mah., Enver Özdemir Cad. (TİGEM)',
+            adm_label: 'Giriş:',
+            adm_val: 'Dış Cephe & Bahçe Ücretsiz (Güvenlik İzniyle)',
+            mapsQuery: 'Dalaman TIGEM Tren Gari',
+        },
+    },
+};
+
+const kukurtVideoCopy: Record<string, { badge: string; title: string; subtitle: string; watch: string; play: string; note: string }> = {
+    ru: {
+        badge: 'Видеообзор • Капыкаргын Кюкюрт',
+        title: 'Как выглядит тёплая серная речка Кюкюрт вживую',
+        subtitle: 'Реальная прогулка по комплексу Kapıkargın Kükürt Kaplıcası: видно проточную бирюзовую речку, спуск к воде и атмосферу зимнего купания.',
+        watch: 'Открыть на YouTube',
+        play: 'Смотреть видео о Кюкюрте',
+        note: 'Видео загружается с YouTube только после клика.',
+    },
+    en: {
+        badge: 'Video Guide • Kapıkargın Kükürt',
+        title: 'See the Warm Kükürt Sulfur Stream in Person',
+        subtitle: 'On-site walkthrough of Kapıkargın Kükürt Kaplıcası showing the flowing turquoise thermal water, walkways, and winter bathing vibe.',
+        watch: 'Watch on YouTube',
+        play: 'Play Kükürt video',
+        note: 'Loads from YouTube only on click.',
+    },
+    de: {
+        badge: 'Video vor Ort • Kapıkargın Kükürt',
+        title: 'Der warme Kükürt-Schwefelfluss im Video',
+        subtitle: 'Echte Aufnahmen aus der Anlage Kapıkargın Kükürt Kaplıcası: der türkisfarbene Thermalfluss, Holzstege und Winterbade-Atmosphäre.',
+        watch: 'Auf YouTube ansehen',
+        play: 'Kükürt-Video abspielen',
+        note: 'Wird erst beim Klick von YouTube geladen.',
+    },
+    tr: {
+        badge: 'Yerinden Video • Kapıkargın Kükürt',
+        title: 'Kapıkargın Kükürt Kaplıcası Yerinden Görüntüler',
+        subtitle: 'Turkuaz renkli kükürtlü akan su, ahşap yürüyüş yolları ve özellikle kış aylarındaki keyifli atmosfer.',
+        watch: 'YouTube’da Aç',
+        play: 'Kükürt videosunu oynat',
+        note: 'Video yalnızca tıkladığınızda YouTube üzerinden yüklenir.',
+    },
+};
+
 const locationNames: Record<string, Record<string, string>> = {
   en: { 'dacha': 'Datça', 'marmaris': 'Marmaris', 'dalyan': 'Dalyan', 'koycegiz': 'Köyceğiz', 'dalaman': 'Dalaman', 'gocek': 'Göcek', 'fethiye': 'Fethiye', 'kas': 'Kaş' },
   ru: { 'dacha': 'Датча', 'marmaris': 'Мармарис', 'dalyan': 'Дальян', 'koycegiz': 'Кёйджегиз', 'dalaman': 'Даламан', 'gocek': 'Гёджек', 'fethiye': 'Фетхие', 'kas': 'Каш' },
@@ -175,7 +359,13 @@ const SightPage = async ({ params }: SightPageProps) => {
         notFound();
     }
 
-    const ui = uiTextsByLocale[activeLocale] || uiTextsByLocale['en'];
+    const baseUi = uiTextsByLocale[activeLocale] || uiTextsByLocale['en'];
+    const override = sightFactsOverrides[sightName]?.[activeLocale] || sightFactsOverrides[sightName]?.['en'];
+    const ui = override ? { ...baseUi, ...override } : baseUi;
+    const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+        override?.mapsQuery || `${sightData.title} ${locationName}`
+    )}`;
+    const kVideo = kukurtVideoCopy[activeLocale] || kukurtVideoCopy['en'];
 
     return (
         <div className="flex flex-col min-h-screen bg-slate-50">
@@ -231,6 +421,22 @@ const SightPage = async ({ params }: SightPageProps) => {
                             <div dangerouslySetInnerHTML={{ __html: sightData.description }} />
                         </div>
 
+                        {location === 'dalaman' && sightName === 'kukurt' && (
+                            <div className="mt-10">
+                                <InlineYoutubeFacade
+                                    youtubeId="1KjdJGlV_4M"
+                                    title={kVideo.title}
+                                    subtitle={kVideo.subtitle}
+                                    channelName="Gezginle Keşfet"
+                                    channelUrl="https://www.youtube.com/watch?v=1KjdJGlV_4M"
+                                    badgeLabel={kVideo.badge}
+                                    watchOnYoutubeLabel={kVideo.watch}
+                                    playLabel={kVideo.play}
+                                    streamNote={kVideo.note}
+                                />
+                            </div>
+                        )}
+
                         {/* Navigation link back */}
                         <div className="mt-12 pt-8 border-t border-slate-100 flex items-center justify-between">
                             <Link
@@ -269,7 +475,7 @@ const SightPage = async ({ params }: SightPageProps) => {
                                 </div>
                             </div>
                             <a
-                                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(sightData.title + ' ' + locationName)}`}
+                                href={mapsHref}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="w-full text-center block bg-cyan-600 text-white py-3 rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-cyan-700 transition-all shadow-sm"

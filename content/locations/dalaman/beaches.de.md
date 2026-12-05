@@ -1,36 +1,39 @@
 ---
 title: "Strände von Dalaman"
+description: "Strände im Raum Dalaman: der städtische Sonnenuntergangsstrand Kayacık, die Pinienbucht Sarsala, die wilde Kille-Bucht und das benachbarte Sarıgerme."
 slug: dalaman-beaches
 ---
 
-Die Küste in der Region Dalaman ist bekannt für ihre sauberen Strände, einsamen Buchten und das türkisfarbene Meer. Obwohl die Stadt Dalaman selbst etwas abseits der Küste liegt, sind die besten Strände der Region in wenigen Minuten erreichbar.
+Obwohl die Stadt Dalaman einige Kilometer landeinwärts im grünen Tal liegt, erreichen Sie die Strände und Pinienbuchten des Landkreises in nur 10–25 Minuten mit dem Auto.
 
-### [🏖️ <u>**Strand von Sarigerme (Sarıgerme Plajı)**</u>](/dalaman/beach/Sarigerme)
+### [✈️ <u>**Kayacık-Strand (Kayacık Plajı)**</u>](/dalaman/beach/Kayacik)
 
-Sarigerme ist der wohl bekannteste Strand in der Umgebung von Dalaman, nur 12 km vom Stadtzentrum entfernt.
+Der wichtigste Gemeindestrand von Dalaman, nur 10 km vom Stadtzentrum direkt neben der Einflugschneise des Flughafens DLM gelegen.
 
-*   **Beschreibung:** Dies ist ein breiter, 7 Kilometer langer Strand mit feinem goldenem Sand und flachem Einstieg ins Meer, was ihn ideal für den Familienurlaub mit Kindern macht. Der Strand ist von Kiefernwald umgeben, der angenehmen Schatten und Duft spendet.
-*   **Infrastruktur:** Der Strand is hervorragend ausgestattet. Es gibt Liegestühle, Sonnenschirme, Duschen, Umkleidekabinen und Toiletten. Auf dem Gelände gibt es Cafés, in denen man einen Snack zu sich nehmen kann. Ein Wassersportzentrum ist ebenfalls vorhanden.
-*   **Besonderheiten:** Für seine Sauberkeit und Umweltfreundlichkeit wird der Strand von Sarigerme regelmäßig mit der "Blauen Flagge" ausgezeichnet.
+* **Beschreibung:** Ein weiter Sand-Kiesel-Strand am offenen Meer mit dem bekannten **`I ❤️ DALAMAN`**-Monument, Strandschaukeln, großartigen Sonnenuntergängen und Flugzeug-Spotting.
+* **Infrastruktur:** Gepflegt von der Gemeinde Dalaman (Dalaman Belediyesi) — freier Eintritt und kostenloses Parken, günstiges Gemeindecafé, Duschen, Toiletten, Umkleiden und Spielplatz.
+* **Hinweis:** Durch die offene Lage gibt es häufiger Brise und Wellen; ideal für Spaziergänge und den Sonnenuntergang.
 
-### [🏊‍♂️ <u>**Strand von Sarsala (Sarsala Plajı)**</u>](/dalaman/beach/Sarsala)
+### [🏊‍♂️ <u>**Sarsala-Bucht (Sarsala Koyu)**</u>](/dalaman/beach/Sarsala)
 
-Sarsala ist eine charmante und ruhigere Bucht, versteckt zwischen pinienbedeckten Hügeln.
+Eine geschützte, von Pinienwäldern gesäumte Fjord-Bucht 16–18 km südlich von Dalaman.
 
-*   **Beschreibung:** Ein kleiner, aber sehr malerischer Kiesel-Sand-Strand mit kristallklarem und ruhigem Wasser. Ein großartiger Ort für diejenigen, die Ruhe und Verbundenheit mit der Natur suchen.
-*   **Anreise:** Der Weg zum Strand führt über malerische Bergserpentinen. Er liegt etwa 16 km von Dalaman entfernt.
-*   **Infrastruktur:** Am Strand gibt es ein kleines Restaurant, das frische Meeresfrüchte und lokale Gerichte anbietet. Liegestühle und Sonnenschirme können gemietet werden.
+* **Beschreibung:** Kiesel und Sand mit ruhigem, glasklarem türkisfarbenem Wasser ohne starke Wellen — beliebt bei Schwimmern und Seglern.
+* **Anreise:** Über eine asphaltierte Bergserpentinenstraße nahe der Flughafenstraße; im Sommer geringe kommunale Einfahrtsgebühr pro Pkw.
+* **Infrastruktur:** Strandrestaurant, Liegestühle, Sonnenschirme und Duschen.
 
-### [⛵ <u>**Kille-Bucht (Kille Koyu)**</u>](/dalaman/beach/Kayacik)
+### **Kille-Bucht (Kille Koyu)**
 
-Eine weitere schöne Bucht, die bei Campern und Liebhabern des wilden Urlaubs beliebt ist.
+Eine weitläufige, naturbelassene Pinienbucht im Kreis Dalaman nahe Sarsala — geschätzt von Campern, Yachten und Schnorchlern.
 
-*   **Beschreibung:** Eine weitläufige Bucht mit Sand-Kiesel-Strand und unglaublich klarem Wasser. Umgeben von dichtem Wald, was ein Gefühl der Abgeschiedenheit schafft.
-*   **Besonderheiten:** Dies ist ein beliebter Ankerplatz für Yachten. Ausflugsboote halten hier oft. Ein großartiger Ort zum Schnorcheln.
+* **Beschreibung:** Breiter Sand-Kiesel-Strand direkt am dichten Kiefernwald mit sehr klarem Wasser und wenig Trubel.
 
-### **Weitere Strände und Buchten in der Nähe**
+### [🏖️ <u>**Strand von Sarıgerme (Sarıgerme Plajı)**</u>](/dalaman/beach/Sarigerme)
 
-Dank der günstigen Lage sind andere berühmte Strände der Region von Dalaman aus leicht zu erreichen:
+Der nächstgelegene große Ferien-Sandstrand zu Dalaman (15–16 km entfernt; verwaltungsrechtlich zum Nachbarkreis Ortaca gehörend, aber schnell ab DLM erreichbar).
 
-*   **Iztuzu-Strand (Iztuzu Beach):** Dieser einzigartige 5 Kilometer lange Sandstrand im benachbarten Dalyan ist ein Nistplatz für die Unechte Karettschildkröte (Caretta Caretta).
-*   **Buchten von Göcek:** Vom Hafen Göcek aus starten täglich Bootstouren zu den "12 Inseln", bei denen man in den schönsten und einsamsten Buchten wie **Hamam (Kleopatra-Bucht)**, **Göbün** und **Boynuzbükü** schwimmen kann.
+* **Beschreibung:** 7 km feiner Goldsand mit sehr flachem Kindereinstieg, schattigem **SARÇED**-Park und Strandhotels.
+
+---
+
+Alle Strände der Nachbarorte (İztuzu, Göcek, Ölüdeniz) finden Sie im [vollständigen Strand-Guide](/beaches).

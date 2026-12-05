@@ -25,6 +25,21 @@ Still, Turkey enforces strict rules around prescription medication, road traffic
 * **Driving Licenses & Two-Wheelers:** Valid Latin-script driver's licenses from the **UK, EU, US, Canada, and Australia** cover tourist stays up to **6 months** (carrying an International Driving Permit alongside helps eliminate insurance quibbles after a fender-bender). Every scooter rider and passenger must wear a helmet, and anything above **50 cc** legally requires a full **A1 or A motorcycle endorsement**.
 * **Wildfire Forest Bans (June–October):** During heatwaves and strong summer winds, Muğla provincial authorities activate mandatory **forest access bans (*Orman Giriş Yasağı*)** prohibiting trail hikers inside pine preserves alongside absolute bans on open beach fires, disposable barbecues, and shisha coals outdoors—fines hit steeply.
 
+## Drones & FPV Rules in Turkey: SHGM Laws, Customs & No-Fly Zones
+
+<!-- SOURCE [05.12.2026]: Turkish Directorate General of Civil Aviation SHGM SHT-İHA directive (URL: https://iha.shgm.gov.tr, https://web.shgm.gov.tr) -->
+
+Turkey enforces some of the strictest drone regulations in the Mediterranean—particularly for **foreign tourists and FPV pilots**.
+
+* **The 500 g Rule & Registration (*SHT-İHA*):** Any drone with a Maximum Takeoff Weight of **500 g or more** must be registered in Turkey’s **SHGM (`iha.shgm.gov.tr`)** portal, which requires a Turkish ID/residency number (*TC Kimlik*) and is practically inaccessible to short-term tourists. Simple toy exemptions (*Basit İHA*) cover only basic micro-toys (~10 m range / 20 m height)—camera drones and FPV rigs do not qualify.
+* **Tourist Import & Customs (*FR-03* / *FR-23*):** Under SHGM text, foreign visitors legally need advance clearance at least **20 business days** ahead—**Form FR-03** (technical import conformity) and **Form FR-23** (flight permission) requiring civil and military sign-off. While tiny folding sub-250 g drones (like a DJI Mini) sometimes pass [Dalaman Airport (DLM)](/en/articles/airport-dalaman) customs as personal electronics, **larger drones and especially custom FPV setups (carbon frames, goggles, radios, and multiple LiPo packs)** attract tight scrutiny and may be held at customs until your departure flight. *Always carry LiPo batteries strictly in cabin baggage inside fireproof LiPo-safe bags.*
+* **FPV Rules (VLOS, Spotter & VTX Limits):** Turkish aviation rules mandate continuous direct Visual Line of Sight (**VLOS**). Flying **solo with FPV goggles violates VLOS rules**—even with valid permits, a dedicated **visual observer (spotter)** must stand beside the pilot watching the aircraft, and immersive FPV in public spaces without special SHGM clearance is illegal. Video transmitters (**VTX**) must stay within CE/BTK power limits rather than high-wattage 1W+ setups.
+* **Strict No-Fly Zones Around Dalaman:**
+  * **Dalaman Airport (DLM) & Kayacık Beach:** active approach corridor and joint-use airspace—any flight near the runway triggers immediate enforcement.
+  * **Military & State Sites:** Aksaz Naval Base near Marmaris, radar hills, Jandarma posts, and state facilities in Dalaman (including the open prison and TİGEM grounds).
+  * **Babadağ & Ölüdeniz:** heavily congested paragliding airspace where drones pose severe mid-air collision hazards.
+  * **Ancient Ruins, Parks & Crowds:** Kaunos, Knidos, Tlos, beaches, and town centers are off-limits without special permits. Even where cleared, maximum altitude is **120 m AGL**, night flights are banned, and violations carry steep fines plus confiscation.
+
 ## Smart Habits in Town, Bars & on Beaches
 
 * **Leave Passports Locked Away:** Opportunistic beach theft is rare, yet leaving bags, phones, and cash unattended on public Belcekız or Uzunyalı sunbeds while your whole group swims invites misery.
@@ -45,6 +60,7 @@ Still, Turkey enforces strict rules around prescription medication, road traffic
 ---
 
 ### 🔗 See Also
+- **[Essential Turkish Phrasebook](/en/articles/turkish-phrasebook)** — hello, please, thank you, café bills & dolmuş phrases.
 - **[Useful Contacts & 24/7 Duty Pharmacies](/en/articles/useful-contacts)** — emergency links, embassies, and official `Nöbetçi Eczane` tools.
 - **[Vehicle Rental Guide: Cars, Scooters & Insurance](/en/articles/vehicle-rental-cars-scooters-bikes)** — avoiding accident report snags and Göcek Tunnel tolls.
 - **[Mobile SIMs & the 2026 eSIM Warning](/en/articles/mobile-connection-and-internet-sim-cards)** — why travel eSIMs must be installed prior to landing.

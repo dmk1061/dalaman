@@ -7,6 +7,7 @@ import { FaUmbrellaBeach, FaHistory, FaBus, FaChevronRight, FaPlaneArrival, FaSu
 import { ALL_SATELLITES, type LocaleCode } from '@/lib/resorts-data';
 import { CityVideoCard } from './VideoShowcaseSection';
 import ContextualMonetizationBar from './ContextualMonetizationBar';
+import DalamanInsiderSections from './DalamanInsiderSections';
 
 import ru from '@/dictionaries/ru.json';
 import en from '@/dictionaries/en.json';
@@ -15,12 +16,13 @@ import tr from '@/dictionaries/tr.json';
 
 const dictionaries: Record<string, any> = { ru, en, de, tr };
 
+// SOURCE [05.12.2026]: Время от аэропорта DLM до центра Даламана (~6 км / 5–10 мин) и термы Кюкюрт (+27–28 °C круглый год) — Dalaman Belediyesi (URL: https://www.dalaman.bel.tr) и Dalaman Havalimanı (URL: https://www.dalaman-airport.com).
 const quickStatsByCity: Record<string, Record<string, { airport: string, season: string, vibe: string }>> = {
     'dalaman': {
-        ru: { airport: '~15 мин от DLM', season: 'Май – Октябрь', vibe: 'Аэропорт, река Даламан, термальные источники' },
-        en: { airport: '~15 min from DLM', season: 'May – Oct', vibe: 'Gateway hub, river rafting, thermal springs' },
-        de: { airport: '~15 Min vom DLM', season: 'Mai – Okt', vibe: 'Flughafen-Hub, Rafting, Thermalquellen' },
-        tr: { airport: 'DLM den ~15 dk', season: 'Mayıs – Eki', vibe: 'Havalimanı merkezi, nehir raftingi, kaplıcalar' }
+        ru: { airport: '5–10 мин от DLM (6 км)', season: 'Октябрь – Май (зимовка, термы +28 °C)', vibe: '«Хорошо, что есть Даламан» (#İyikiDalamanVar) • Каяджик, Кюкюрт' },
+        en: { airport: '5–10 min from DLM (6 km)', season: 'Oct – May (Winter & Shoulder, 28 °C)', vibe: '“Glad Dalaman Exists” (#İyikiDalamanVar) • Kayacık, Kükürt' },
+        de: { airport: '5–10 Min. ab DLM (6 km)', season: 'Okt – Mai (Winter & Nebensaison, 28 °C)', vibe: '„Schön, dass es Dalaman gibt“ (#İyikiDalamanVar) • Kayacık, Kükürt' },
+        tr: { airport: 'DLM’ye 5–10 dk (6 km)', season: 'Eki – Mayıs (Kış & Bahar, 28 °C)', vibe: '#İyikiDalamanVar • Kayacık Plajı, Kükürt Kaplıcası, Dalaman Çayı' }
     },
     'gocek': {
         ru: { airport: '~25 мин от DLM', season: 'Апрель – Ноябрь', vibe: 'Столица яхтинга, 12 островов, люкс-марины' },
@@ -274,6 +276,9 @@ const CityHub = ({ location, locationName, info, beaches, images = [], locale = 
                     </div>
                 </div>
 
+                {/* Dalaman Insider Sections */}
+                {location === 'dalaman' && <DalamanInsiderSections locale={activeLoc} />}
+
                 {/* Explore Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
                     <FeatureHubCard
@@ -284,6 +289,7 @@ const CityHub = ({ location, locationName, info, beaches, images = [], locale = 
                         color="bg-cyan-600"
                         image={images[2] || `/dalaman1.jpg`}
                         exploreText={dict.city_hub.explore}
+                        location={location}
                     />
                     <FeatureHubCard
                         title={dict.city_hub.history_title}
@@ -293,6 +299,7 @@ const CityHub = ({ location, locationName, info, beaches, images = [], locale = 
                         color="bg-amber-600"
                         image={images[3] || `/dalaman2.jpg`}
                         exploreText={dict.city_hub.explore}
+                        location={location}
                     />
                     <FeatureHubCard
                         title={dict.city_hub.transport_title}
@@ -302,11 +309,14 @@ const CityHub = ({ location, locationName, info, beaches, images = [], locale = 
                         color="bg-slate-800"
                         image={images[4] || `/dalaman1.jpg`}
                         exploreText={dict.city_hub.explore}
+                        location={location}
                     />
                 </div>
 
                 {/* Nearby Gems Section */}
                 <div>
+                    {location !== 'dalaman' && (
+                        <>
                     <div className="flex flex-col sm:flex-row justify-between sm:items-end mb-8 gap-3">
                         <div>
                             <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight mb-1.5">
@@ -326,7 +336,7 @@ const CityHub = ({ location, locationName, info, beaches, images = [], locale = 
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                         {beaches && beaches.slice(0, 8).map((beach: any, idx: number) => {
-                            const isPlaceholder = !beach.image || beach.image.includes('/dalaman');
+                            const isPlaceholder = !beach.image || ((beach.image === '/dalaman1.jpg' || beach.image === '/dalaman2.jpg') && location !== 'dalaman');
                             return (
                                 <Link
                                     href={localize(beach.href)}
@@ -355,6 +365,8 @@ const CityHub = ({ location, locationName, info, beaches, images = [], locale = 
                             );
                         })}
                     </div>
+                        </>
+                    )}
 
                     {/* Nearby Satellites & Authentic Villages */}
                     {citySatellites.length > 0 && (
@@ -454,8 +466,8 @@ const CityHub = ({ location, locationName, info, beaches, images = [], locale = 
     );
 };
 
-const FeatureHubCard = ({ title, description, icon, href, color, image, exploreText }: any) => {
-    const isPlaceholder = image && image.includes('/dalaman');
+const FeatureHubCard = ({ title, description, icon, href, color, image, exploreText, location }: any) => {
+    const isPlaceholder = !image || ((image === '/dalaman1.jpg' || image === '/dalaman2.jpg') && location !== 'dalaman');
     return (
         <Link
             href={href}

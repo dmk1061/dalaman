@@ -25,6 +25,21 @@ Dennoch gelten bei Medizin, Straßenverkehr und Naturschutz verbindliche Regeln,
 * **Führerschein & Roller:** EU-/EWR- und Schweizer Führerscheine gelten touristisch bis sechs Monate. Auf allen Zweirädern herrscht strikte Helmpflicht für beide Fahrer, und für Roller über 50 ccm ist eine echte Motorradklasse **A1 / A** vorgeschrieben (**der deutsche B196 gilt in der Türkei nicht!**).
 * **Waldbrand-Sperren im Sommer:** Zwischen Juni und Oktober verbieten Behörden bei Hitze und Wind regelmäßig das Betreten von Kiefernwäldern sowie jegliches offene Feuer oder Grills im Freien.
 
+## Drohnen & FPV-Drohnen in der Türkei: SHGM-Gesetze, Zoll & Flugverbote
+
+<!-- SOURCE [05.12.2026]: Türkische Zivilluftfahrtbehörde SHGM SHT-İHA Richtlinie (URL: https://iha.shgm.gov.tr, https://web.shgm.gov.tr) -->
+
+Die Türkei zählt bei Drohnen und besonders bei **FPV-Drohnen für ausländische Touristen** zu den strengsten Ländern am Mittelmeer.
+
+* **500-g-Grenze & Registrierung (*SHT-İHA*):** Drohnen ab **500 g** Abfluggewicht müssen im Portal der Behörde **SHGM (`iha.shgm.gov.tr`)** registriert werden — was für Touristen ohne türkische ID/Aufenthaltstitel (*TC Kimlik*) faktisch kaum möglich ist. Die Spielzeug-Ausnahme (*Basit İHA*) gilt nur für einfache Mini-Spielzeuge (~10 m Reichweite / 20 m Höhe), nicht für Kamera- oder FPV-Drohnen.
+* **Einfuhr & Zoll (*FR-03* / *FR-23*):** Rechtlich benötigen ausländische Piloten mindestens **20 Werktage** vorab sowohl die technische Einfuhrgenehmigung (**Formular FR-03**) als auch die zivil-militärische Flugerlaubnis (**Formular FR-23**). Während kompakte Sub-250-g-Faltdrohnen am Flughafen [Dalaman (DLM)](/de/articles/airport-dalaman) mitunter als private Elektronik passieren, ziehen **größere Drohnen und vor allem selbstgebaute FPV-Rigs (Frames, Videobrillen, Sender, LiPo-Akkus)** häufig Zollkontrollen und eine vorläufige Verwahrung bis zum Rückflug nach sich. *LiPo-Akkus gehören im Flugzeug zwingend ins Handgepäck in feuerfesten LiPo-Bags.*
+* **FPV-Besonderheiten (VLOS, Spotter & VTX):** Das türkische Recht verlangt ständigen direkten Sichtkontakt (**VLOS**). **Alleine mit FPV-Brille zu fliegen verstößt gegen VLOS** — selbst mit Genehmigung ist ein **Spotter (Beobachter)** direkt neben dem Piloten vorgeschrieben, und VTX-Sender müssen CE-/BTK-Leistungsgrenzen einhalten (keine 1W+-Systeme).
+* **Strikte Flugverbotszonen rund um Dalaman:**
+  * **Flughafen Dalaman (DLM) & Kayacık-Strand:** Einflugschneise und militärisch-zivile Mischzone — absolutes Flugverbot.
+  * **Militär- & Staatsgelände:** Marinebasis Aksaz bei Marmaris, Radarstationen, Jandarma sowie staatliche Areale in Dalaman (offene Anstalt, TİGEM-Gelände).
+  * **Babadağ & Ölüdeniz:** Intensiver Gleitschirm-Luftraum mit extremer Kollisionsgefahr.
+  * **Antike Stätten, Nationalparks & Menschenmengen:** Kaunos, Knidos, Tlos und Promenaden sind ohne Sondergenehmigung tabu. Maximale Flughöhe bei Genehmigung: **120 m AGL**, keine Nachtflüge; Verstöße führen zu hohen Bußgeldern und Beschlagnahme.
+
 ## Sicherheit abends und am Strand
 
 * **Wertsachen:** Lassen Sie Handtaschen, Ausweise und Smartphones am Stadtstrand (etwa Belcekız oder Uzunyalı) nie unbeobachtet auf der Liege liegen, wenn alle gleichzeitig schwimmen gehen.
@@ -45,6 +60,7 @@ Dennoch gelten bei Medizin, Straßenverkehr und Naturschutz verbindliche Regeln,
 ---
 
 ### Siehe auch
+- **[Türkisch-Sprachführer für Reisende](/de/articles/turkish-phrasebook)** — Hallo, Bitte, Danke, Café, Basar & Dolmuş.
 - **[Wichtige Kontakte, Konsulate & Apotheken 24/7](/de/articles/useful-contacts)** — direkte Links zu offiziellen Notdienstlisten.
 - **[Klima und beste Reisezeit](/de/articles/climate-and-seasons)** — Temperaturen und Regentage je Monat.
 - **[Mietwagen & Roller in Dalaman](/de/articles/vehicle-rental-cars-scooters-bikes)** — Tunnelmaut, B196-Regel und Unfallcheckliste.

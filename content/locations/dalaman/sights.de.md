@@ -1,26 +1,24 @@
 ---
-title: "Sehenswürdigkeiten von Dalaman"
+title: "Sehenswürdigkeiten & Natur in Dalaman"
+description: "Highlights direkt im Landkreis Dalaman: warmer Schwefelfluss Kükürt, Dalaman-Fluss & Akköprü-Schlucht, Gürleyk-Wasserfall, Gizli Vadi, Kocagöl und der Bahnhof ohne Gleise."
 slug: dalaman-sights
 ---
 
-Dalaman ist ein hervorragender Ausgangspunkt, um das reiche historische und natürliche Erbe der Südwesttürkei zu erkunden. Obwohl die Stadt selbst nicht übermäßig viele touristische Attraktionen bietet, ist ihre Umgebung voll von einzigartigen Orten, die leicht zu erreichen sind.
+Alle hier genannten Ziele liegen **direkt innerhalb des Landkreises Dalaman** — Thermalwasser, Bergschluchten, stille Seen und ein kurioses Bauwerk des frühen 20. Jahrhunderts.
 
-### **Innerhalb von Dalaman**
+### **Thermalquellen & Natur in Dalaman**
 
-*   [🚣 <u>**Dalaman-Fluss (Dalaman Çayı)**</u>](/dalaman/sight/river): Dieser Gebirgsfluss ist einer der besten Orte zum Rafting in der Türkei. Stromschnellen mit unterschiedlichen Schwierigkeitsgraden ziehen sowohl Anfänger als auch erfahrene Abenteurer an. Eine Flussfahrt bietet nicht nur Nervenkitzel, sondern auch die Möglichkeit, atemberaubende Ausblicke auf Schluchten zu genießen.
-*   [🏛️ <u>**Antike Stadt Kalynda (Kalynda Antik Kenti)**</u>](/dalaman/sight/kalynda): Die in der Nähe des Zentrums von Dalaman gelegenen Ruinen einer antiken karischen Stadt. Obwohl die Ausgrabungen hier nicht so intensiv wie an anderen Orten waren, kann man Reste der Stadtmauern und der Akropolis sehen, was einen Einblick in die antike Geschichte gewährt.
-*   [🚂 <u>**Historischer Bahnhof**</u>](/dalaman/sight/railstation): Ein einzigartiges und etwas kurioses Gebäude, das Anfang des 20. Jahrhunderts erbaut wurde. Der ägyptische Herrscher bestellte es als Jagdschloss, doch durch einen Fehler wurden die Entwürfe und Materialien für einen Bahnhof aus Alexandria hierher geliefert. So entstand in Dalaman ein Bahnhof, obwohl es hier nie eine Eisenbahn gab. Heute beherbergt er die staatliche Landwirtschaftsverwaltung.
-*   [♨️ <u>**Dalaman-Schwefelquellen**</u>](/dalaman/sight/kukurt): Ein natürliches Heilbad mit Thermalwasser und Heilschlamm. Die Quellen mit hohem Schwefelgehalt sind bekannt für ihre heilende Wirkung bei Hauterkrankungen und Gelenkschmerzen. Ein authentischer Ort für die Gesundheit fernab von touristischem Glanz.
+* [♨️ <u>**Schwefelquellen Kapıkargın Kükürt**</u>](/dalaman/sight/kukurt): Dalamans Winter- und Nebensaison-Highlight nur 5 km ab DLM. Ein fließender türkisfarbener Schwefelfluss mit **+27–28 °C**, 17 Mineralien und Heilschlamm. Im Hochsommer wenig spektakulär, doch von Oktober bis Mai bei frischer Luft ein Genuss. Mit 42-Hektar-Gemeindepark, Café, Caravan-Stellplätzen und dem benachbarten **Therme Maris**.
+* [🚣 <u>**Dalaman-Fluss (Dalaman Çayı) & Akköprü-Schlucht**</u>](/dalaman/sight/river): Der 229 km lange Gebirgsfluss, der der Stadt ihren Namen gab — mit einer der besten Rafting-Strecken (12 km, Grad 3–4) bei Akköprü und breitem Tal bis zur Mündung.
+* **Wasserfall & Schlucht Gürleyk (Gürleyk Şelalesi):** Kühler Gebirgsbach mit smaragdgrünen Felsbecken im Bergdorf Gürleyk (~28 km ab Zentrum) — ideal im Hochsommer.
+* **Akkaya / Gizli Vadi (Verstecktes Tal):** Kiefern-Canyon mit Waldbächen, Reit- und Wanderwegen sowie dem Waldrestaurant Akkaya.
+* **Fluss Tersakan & Seen Kocagöl / Kargın:** Das Talgewässer rund um Flughafen und Kükürt samt schilfgesäumten Quellseen zum Kajakfahren und Spazieren.
 
-### **Nähere Umgebung (Tagesausflüge)**
+### **Geschichte & Stadt-Kuriositäten**
 
-*   **Dalyan:** Nur eine 30-minütige Fahrt von Dalaman entfernt liegt dieses einzigartige Städtchen, durch das der gleichnamige Fluss fließt. Eine Bootstour ist ein Muss, um Folgendes zu sehen:
-    *   **Lykische Felsengräber:** Majestätische Königsgräber, die im 4. Jahrhundert v. Chr. in die Klippen gehauen wurden.
-    *   **Antike Stadt Kaunos:** Die Ruinen einer einst blühenden Hafenstadt mit einem gut erhaltenen Amphitheater, römischen Bädern und einer Akropolis.
-    *   **Schlammbäder und Thermalquellen:** Die berühmten Sultaniye-Quellen, die sich positiv auf Haut und Gesundheit auswirken.
+* [🚂 <u>**Historischer Bahnhof ohne Gleise (TİGEM)**</u>](/dalaman/sight/railstation): Anfang des 20. Jh. bestellte der ägyptische Khedive ein Jagdschloss, doch irrtümlich trafen Bahnhofspläne aus Alexandria ein — heute das Wahrzeichen im palmengesäumten TİGEM-Park.
+* [🏛️ <u>**Antike Stadt Kalynda**</u>](/dalaman/sight/kalynda): Überreste einer alten karischen Siedlung nahe dem Zentrum mit Mauerresten, Akropolis und Blick über die Ebene.
 
-*   **Göcek und die "12 Inseln"-Tour:** Göcek ist eine elegante Hafenstadt, von der aus die beliebten Bootstouren im Golf von Fethiye starten. Dies ist eine Gelegenheit, den ganzen Tag auf See zu verbringen und in einsamen türkisfarbenen Buchten zu schwimmen.
+---
 
-*   **Tlos und Saklıkent:**
-    *   **Tlos:** Eine der ältesten und wichtigsten Städte des Lykischen Bundes. Hier können Sie eine beeindruckende Akropolis, Felsengräber, ein Stadion und ein Theater besichtigen.
-    *   **Saklıkent:** Die tiefste Schlucht der Türkei mit einer Länge von 18 km. Touristen können mehrere Kilometer tief in die Schlucht wandern, und zwar durch das eiskalte Wasser eines Gebirgsflusses, was an einem heißen Tag ein unvergessliches Abenteuer ist.
+Ausflüge über Dalaman hinaus finden Sie unter [Schluchten & Flüsse](/canyons-rivers), [Thermen & Spas](/thermal-spa) und [Alle 8 Küstenorte](/city-guide).

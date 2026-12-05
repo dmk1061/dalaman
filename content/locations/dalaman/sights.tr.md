@@ -1,26 +1,24 @@
 ---
-title: "Dalaman Gezilecek Yerler"
+title: "Dalaman Gezilecek Yerler ve Doğal Güzellikler"
+description: "Doğrudan Dalaman ilçe sınırları içindeki noktalar: sıcak Kükürt kaplıcası, Dalaman Çayı ve Akköprü Kanyonu, Gürleyk Şelalesi, Gizli Vadi, Kocagöl ve rayları olmayan gar."
 slug: dalaman-sights
 ---
 
-Dalaman, Türkiye'nin güneybatısındaki zengin tarihi ve doğal mirası keşfetmek için mükemmel bir başlangıç noktasıdır. Şehrin kendisi turistik yerler bakımından çok zengin olmasa da, çevresi kolayca ulaşılabilecek benzersiz mekanlarla doludur.
+Burada sıralanan yerlerin tamamı **doğrudan Dalaman ilçe sınırları içinde** yer alır — termal sular, dağ kanyonları, sakin göller ve 20. yüzyıldan kalma ilginç bir mimari hikâye.
 
-### **Dalaman Sınırları İçinde**
+### **Dalaman’ın Termal Suları ve Doğası**
 
-*   [🚣 <u>**Dalaman Çayı**</u>](/dalaman/sight/river): Bu dağ nehri, Türkiye'nin en iyi rafting noktalarından biridir. Farklı zorluk derecelerindeki parkurlar hem yeni başlayanları hem de deneyimli adrenalin tutkunlarını cezbeder. Nehirde rafting yapmak sadece adrenalin değil, aynı zamanda kanyonların muhteşem manzarasını izleme fırsatı da sunar.
-*   [🏛️ <u>**Kalynda Antik Kenti**</u>](/dalaman/sight/kalynda): Dalaman merkezine yakın bir konumda bulunan antik bir Karya kentinin kalıntılarıdır. Buradaki kazılar diğer yerler kadar aktif yürütülmemiş olsa da şehir surlarının ve akropolün kalıntıleri görülebilir, bu da antik tarihe dokunmanıza olanak tanır.
-*   [🚂 <u>**Tarihi Tren Garı**</u>](/dalaman/sight/railstation): 20. yüzyılın başlarında inşa edilmiş benzersiz ve biraz da mizahi bir hikayesi olan binadır. Mısır yöneticisi burayı av köşkü olarak sipariş etmiş, ancak bir hata sonucu İskenderiye için hazırlanan gar projesi ve malzemeleri buraya ulaştırılmıştır. Böylece demiryolunun hiç olmadığı Dalaman'da bir tren garı inşa edilmiştir. Bugün bina TİGEM (Devlet Tarım İşletmesi) idari binası olarak kullanılmaktadır.
-*   [♨️ <u>**Dalaman Kükürt Kaplıcaları**</u>](/dalaman/sight/kukurt): Termal su ve şifalı çamurların yer aldığı doğal bir şifa kaynağıdır. Yüksek kükürt içerikli kaynak sularının cilt hastalıkları ve eklem ağrılarına şifa olduğu bilinmektedir. Turistik gösterişten uzak, şifa bulmak için otantik bir mekandır.
+* [♨️ <u>**Kapıkargın Kükürt Kaplıcası**</u>](/dalaman/sight/kukurt): DLM Havalimanı’na 5 km mesafede Dalaman’ın kış ve ara sezon yıldızı. **+27–28 °C** sıcaklıktaki 17 mineralli turkuaz kükürtlü akan su ve şifalı çamur. Yaz sıcağında sıradan gelse de Ekim–Mayıs arasında serin havada yüzmek eşsizdir. 42 dönümlük belediye parkı, karavan alanı, doğal bölümler ve yanında **Therme Maris** bulunur.
+* [🚣 <u>**Dalaman Çayı ve Akköprü Kanyonu**</u>](/dalaman/sight/river): İlçeye adını veren 229 km’lik dağ nehri. Yukarı havzadaki tarihi Akköprü mevkiinde 12 km’lik 3–4. derece rafting parkuru uzanır.
+* **Gürleyk Şelalesi ve Kanyonu:** Merkeze ~28 km mesafedeki Gürleyk mahallesinde buz gibi dağ suları ve zümrüt kaya havuzlarıyla yazın en serin kaçış noktasıdır.
+* **Akkaya / Gizli Vadi:** Çam ormanları içinde dereler, doğa yürüyüşü, at turları ve vadi restoranıyla keyifli bir kanyon vadisidir.
+* **Tersakan Çayı, Kocagöl ve Kargın Gölü:** Havalimanı ve Kükürt hattından geçerek kıyıya uzanan Tersakan Çayı ile tabanından kaynak suları çıkan sakin sazlık gölleri.
 
-### **Yakın Çevre (Günübirlik Geziler)**
+### **Tarih ve Şehir Simgeleri**
 
-*   **Dalyan:** Dalaman'a arabayla sadece 30 dakika uzaklıkta bulunan ve içinden aynı adı taşıyan nehrin geçtiği bu benzersiz kasabada, aşağıdakileri görmek için mutlaka bir tekne turu yapılmalıdır:
-    *   **Likya Kaya Mezarları:** M.Ö. IV. yüzyılda kayalara oyulmuş görkemli kral mezarları.
-    *   **Kaunos Antik Kenti:** İyi korunmuş amfitiyatrosu, Roma hamamları ve akropolü ile bir zamanlar gelişen liman kentinin kalıntıları.
-    *   **Çamur Banyoları ve Termal Kaynaklar:** Cilde ve sağlığa iyi gelen ünlü Sultaniye kaplıcaları.
+* [🚂 <u>**Rayları Olmayan Tarihi Tren Garı (TİGEM)**</u>](/dalaman/sight/railstation): Mısır Hıdivi II. Abbas Hilmi’nin av köşkü siparişi yerine İskenderiye’den yanlışlıkla gar projesinin gelmesiyle inşa edilen ve palmiyeler arasında korunan tarihi yapı.
+* [🏛️ <u>**Kalynda Antik Kenti**</u>](/dalaman/sight/kalynda): Dalaman merkezine yakın tepede yer alan antik Karya kenti sur kalıntıları ve ova manzarası.
 
-*   **Göcek ve "12 Adalar" Turu:** Göcek, Fethiye Körfezi'ndeki popüler tekne turlarının başladığı lüks bir liman kasabasıdır. Tenha turkuaz koylarında yüzerek denizde tam bir gün geçirmek için harika bir fırsattır.
+---
 
-*   **Tlos ve Saklıkent:**
-    *   **Tlos:** Likya Birliği'nin en eski ve en önemli kentlerinden biridir. Burada etkileyici akropolü, kaya mezarlarını, stadyumu ve tiyatroyu görebilirsiniz.
-    *   **Saklıkent:** 18 km uzunluğu ile Türkiye'nin en derin kanyonudur. Turistler, sıcak bir günde unutulmaz bir macera sunan dağ nehrinin buz gibi sularında kanyonun derinliklerine doğru birkaç kilometre yürüyebilirler.
+İlçe dışındaki rotalar için [Kanyonlar ve Nehirler](/canyons-rivers), [Kaplıcalar ve Spa](/thermal-spa) ve [Tüm 8 Bölge](/city-guide) sayfalarına geçebilirsiniz.

@@ -40,12 +40,12 @@ const resortsShowcase: ResortShowcaseItem[] = [
     isGateway: true,
     name: { ru: 'Даламан', en: 'Dalaman', de: 'Dalaman', tr: 'Dalaman' },
     highlights: {
-      ru: 'Главные ворота (DLM) • Сарыгерме • Бухта Сарсала • Термы',
-      en: 'Main Gateway (DLM) • Sarıgerme • Sarsala Bay • Hot Springs',
-      de: 'Haupttor (DLM) • Sarıgerme • Sarsala-Bucht • Thermen',
-      tr: 'Ana Kapı (DLM) • Sarıgerme • Sarsala Koyu • Kaplıcalar',
+      ru: 'Ворота региона (DLM) • Пляж Каяджик • Термы Кюкюрт • Река и бухты',
+      en: 'Regional Gateway (DLM) • Kayacık Beach • Kükürt Springs • River & Coves',
+      de: 'Tor zur Region (DLM) • Kayacık-Strand • Kükürt-Thermen • Fluss & Buchten',
+      tr: 'Bölgenin Kapısı (DLM) • Kayacık Plajı • Kükürt Kaplıcası • Çay ve Koylar',
     },
-    image: '/api/images/locations/dalaman/beach/Sarigerme/sarigerme.jpg',
+    image: '/api/images/locations/dalaman/beach/Kayacik/kayacik.jpg',
   },
   {
     slug: '/fethiye',
@@ -446,7 +446,7 @@ const MainContent = ({ locale = 'ru', locationsPool = [] }: MainContentProps) =>
               {resort.isGateway && (
                 <div className="absolute top-3 left-3">
                   <span className="px-2.5 py-0.5 rounded-full bg-cyan-500 text-white text-[10px] font-bold uppercase tracking-wider shadow-xs">
-                    ✈️ {locale === 'ru' ? 'Главные ворота' : 'Main Gateway'}
+                    ✈️ {locale === 'ru' ? 'Ворота региона' : locale === 'de' ? 'Tor zur Region' : locale === 'tr' ? 'Bölgenin Kapısı' : 'Regional Gateway'}
                   </span>
                 </div>
               )}

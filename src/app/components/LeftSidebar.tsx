@@ -17,6 +17,7 @@ import {
   FaShip,
   FaChevronRight,
   FaExternalLinkAlt,
+  FaComments,
 } from 'react-icons/fa';
 import { getDictionary, Locale } from '@/lib/dictionary';
 import {
@@ -40,30 +41,31 @@ const LeftSidebar = async ({ locale = 'ru' }: LeftSidebarProps) => {
 
   const gatewayTitle =
     locale === 'ru'
-      ? 'Главные ворота: Даламан'
+      ? 'Ворота региона: Даламан'
       : locale === 'de'
-      ? 'Das Tor zur Region: Dalaman'
+      ? 'Tor zur Region: Dalaman'
       : locale === 'tr'
       ? 'Bölgenin Kapısı: Dalaman'
-      : 'Gateway Hub: Dalaman';
+      : 'Gateway to the Coast: Dalaman';
 
   const gatewayPlace =
     locale === 'ru'
-      ? 'Бухта Сарсала, Сарыгерме и термы'
+      ? 'Пляж Каяджик, термы Кюкюрт и город'
       : locale === 'de'
-      ? 'Sarsala-Bucht, Sarıgerme & Thermen'
+      ? 'Kayacık-Strand, Kükürt-Thermen & Stadt'
       : locale === 'tr'
-      ? 'Sarsala Koyu, Sarıgerme ve Kaplıcalar'
-      : 'Sarsala Bay, Sarıgerme & Thermal Springs';
+      ? 'Kayacık Plajı, Kükürt Kaplıcası ve Şehir'
+      : 'Kayacık Beach, Kükürt Springs & Town';
 
+  // SOURCE [05.12.2026]: Расстояние от аэропорта DLM до терм Кюкюрт (~5 км), центра города (~6 км) и пляжа Каяджик (~10 км) — Dalaman Belediyesi (URL: https://www.dalaman.bel.tr) и Dalaman Havalimanı (URL: https://www.dalaman-airport.com); городской девиз #İyikiDalamanVar — официальная стела Dalaman Belediyesi.
   const gatewaySub =
     locale === 'ru'
-      ? '15–25 минут от аэропорта DLM'
+      ? '5–15 мин от DLM • #İyikiDalamanVar'
       : locale === 'de'
-      ? '15–25 Min. vom Flughafen DLM'
+      ? '5–15 Min. ab DLM • #İyikiDalamanVar'
       : locale === 'tr'
-      ? 'DLM Havalimanına 15–25 dk'
-      : '15–25 min from DLM Airport';
+      ? 'DLM’ye 5–15 dk • #İyikiDalamanVar'
+      : '5–15 min from DLM • #İyikiDalamanVar';
 
   const gatewayBtn =
     locale === 'ru'
@@ -203,21 +205,42 @@ const LeftSidebar = async ({ locale = 'ru' }: LeftSidebarProps) => {
       bg: 'bg-cyan-50',
       title:
         locale === 'ru'
-          ? 'Безопасность, дороги и медицина'
+          ? 'Безопасность, дороги, дроны и медицина'
           : locale === 'de'
-          ? 'Sicherheit, Straßen & Medizin'
+          ? 'Sicherheit, Drohnen, Straßen & Medizin'
           : locale === 'tr'
-          ? 'Güvenlik, Yollar ve Sağlık İpuçları'
-          : 'Safety, Roads & Medical Tips',
+          ? 'Güvenlik, Drone, Yollar ve Sağlık'
+          : 'Safety, Drones, Roads & Medical',
       subtitle:
         locale === 'ru'
-          ? 'Практические советы и страховка в регионе'
+          ? 'Страховка, ПДД, правила FPV-дронов SHGM и аптеки'
           : locale === 'de'
-          ? 'Verkehrsregeln, Notfalltipps & Versicherung'
+          ? 'Notruf, FPV-Drohnenregeln (SHGM), Verkehr & Tipps'
           : locale === 'tr'
-          ? 'Pratik kurallar, sürüş ve seyahat sigortası'
-          : 'Practical rules, driving tips & insurance',
+          ? 'SHGM FPV drone kuralları, trafik ve sigorta'
+          : 'Insurance, FPV drone SHGM laws, driving & clinics',
       href: '/articles/useful-tips',
+    },
+    {
+      icon: <FaComments className="text-indigo-600" size={14} />,
+      bg: 'bg-indigo-50',
+      title:
+        locale === 'ru'
+          ? 'Турецкий разговорник'
+          : locale === 'de'
+          ? 'Türkisch-Sprachführer'
+          : locale === 'tr'
+          ? 'Günlük Türkçe İfadeler'
+          : 'Turkish Phrasebook',
+      subtitle:
+        locale === 'ru'
+          ? 'Merhaba, спасибо, счёт, рынок и долмуш'
+          : locale === 'de'
+          ? 'Merhaba, Danke, Café, Basar & Dolmuş'
+          : locale === 'tr'
+          ? 'Misafirler için temel selamlaşma ve nezaket'
+          : 'Merhaba, thank you, cafés, markets & dolmuş',
+      href: '/articles/turkish-phrasebook',
     },
   ];
 
@@ -299,9 +322,9 @@ const LeftSidebar = async ({ locale = 'ru' }: LeftSidebarProps) => {
         <div className="p-5">
           <Link href={localize('/dalaman')} className="block relative h-40 mb-4 group/ad overflow-hidden rounded-xl">
             <Image
-              src="/api/images/locations/dalaman/beach/Sarsala/sarsala.jpg"
+              src="/api/images/locations/dalaman/todo/kukurt/kukurt3.jpg"
               fill
-              alt="Sarsala Bay Dalaman"
+              alt="Dalaman — Kapıkargın Kükürt Thermal River"
               className="object-cover group-hover/ad:scale-105 transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/30 to-transparent flex flex-col justify-end p-3.5">

@@ -1,30 +1,13 @@
 ---
-title: "Dalaman: Genel Bilgiler"
+title: "Dalaman: Bölgenin Kapısı, Kışlık Kükürt Kaplıcası ve Kayacık Plajı"
+description: "«İyi ki Dalaman var» (#İyikiDalamanVar) — Ekim–Mayıs dönemi için canlı merkez: Kayacık Plajı, sıcak Kükürt nehri, kanyonlar ve Dalaman Kart."
 slug: dalaman-info
 ---
 
-Dalaman, Türkiye'nin güneybatı kıyısında, Muğla iline bağlı bir ilçe ve aynı adı taşıyan şehirdir. Birçok turist için Dalaman öncelikle büyük bir uluslararası havalimanı ile bağdaştırılsa da, şehrin kendisi de kendi tarihine ve özelliklerine sahiptir.
+**«İyi ki Dalaman var» (`#İyikiDalamanVar`)** — Dalaman girişindeki şehir tabelasında yazan bu resmi motto, ilçeyi yakından tanıyanların ortak duygusudur. Ziyaretçilerin çoğu **Dalaman Uluslararası Havalimanı’na (DLM)** indikten sonra hemen Fethiye, Marmaris veya Kaş’a geçer; oysa Dalaman’ın kendisi dağlarla deniz arasına kurulmuş bereketli bir narenciye ve nar ovasıdır.
 
-### **Kritik Ulaşım Merkezi**
+Havalimanı pisti ilçe merkezine yalnızca altı kilometre mesafede olduğu için inişe geçen uçaklar sahil ve vadi üzerinden gerçekten oldukça alçaktan geçer — özellikle akşam saatlerinde fotoğraf tutkunları için keyifli bir manzara sunar. Şehir merkezi ise turistik kalabalıktan ve abartılı fiyatlardan uzak, sakin ve gerçek bir Türk kasabası ritmini korur.
 
-Dalaman'ın turizm sektöründeki ana rolü, Türkiye'nin en pitoresk bölgelerinden birine açılan kapı olmasıdır. **Dalaman Uluslararası Havalimanı (DLM)**; Antalya ve Bodrum'daki havalimanlarının yanı sıra güneybatı kıyısına hizmet veren üç havalimanından biridir. Her yıl, aşağıdaki gibi popüler tatil beldelerine giden milyonlarca turisti ağırlar:
-*   Marmaris
-*   Fethiye
-*   Ölüdeniz
-*   Kaş ve Kalkan
-*   Göcek
-*   Dalyan
+Dalaman en güzel yüzünü **Ekim’den Mayıs’a** kadar gösterir. Yaz sıcağı çekildiğinde çevre parkurlarda yürüyüş yapmak keyifli hâle gelir, kışın araç kiralama fiyatları belirgin şekilde düşer ve yazın sıradan gelebilen sıcak kükürt suyu asıl serin havalarda büyük bir şifa keyfi sunar. Kışın kapanan tatil beldelerinin aksine Dalaman dört mevsim canlıdır.
 
-Havalimanı 1976 yılında inşa edilmiş ve o zamandan beri önemli ölçüde büyümüştür. 2018 yılında hizmete giren yeni dış hatlar terminali son derece moderndir ve aynı anda 35 uçuşa hizmet verebilmektedir.
-
-### **Dalaman Şehri**
-
-Dalaman şehrinin kendisi küçük, çoğunlukla tarımla uğraşan bir yerleşim yeridir. Havalimanının ve D400 kıyı yolunun birkaç kilometre kuzeyinde yer alır. Hareketli tatil beldelerinin aksine, burada hayat daha sakin ve düzenli akar. Ekonominin temelini tarım ve havalimanı hizmetleri oluşturur.
-
-Dalaman bir turizm merkezi olmasa da, kitle turizminin telaşından uzak, otantik bir Türk esintisi sunar. Burada yerel kafeler, dükkanlar bulabilir ve Türk taşrasının günlük yaşamıyla tanışabilirsiniz.
-
-### **Tarih**
-
-Modern Dalaman topraklarında antik çağlardan beri yerleşim kurulmuştur. Antik dönemde burada bir antik kent yer alıyordu ancak kesin adı ve tarihi halen araştırma konusudur. Osmanlı döneminde ise bölge verimli topraklarıyla tanınıyordu.
-
-İlginç bir bilgi: 20. yüzyılın başlarında Mısır Hıdivi II. Abbas Hilmi, buradan geniş araziler satın almış ve bir av köşkü inşa etmeyi planlamıştı. Bir hata sonucu, İskenderiye için sipariş edilen tren istasyonu inşaat malzemeleri buraya ulaştırıldı ve Dalaman'da hiçbir zaman demiryolu olmamasına rağmen anıtsal bir istasyon binası inşa edildi. Bugün bu bina devlet tarım işletmesi (TİGEM) binası olarak kullanılmaktadır.
+Aşağıda doğrudan Dalaman ilçe sınırlarına ait noktaları bulabilirsiniz: nerede denize girilip gün batımı izlenir, ikamet edenler için **Dalaman Kart** nasıl avantaj sağlar, ilçenin nehir ve kanyonları nerededir, şehirde nerede yemek yenip buluşulur ve uçuş öncesi pratik duraklar hangileridir.

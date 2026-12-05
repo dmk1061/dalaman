@@ -36,11 +36,19 @@ const LocationPage = async ({ params }: LocationPageProps) => {
   }
 
   // Fetch all "Gems" (Beaches, Ruins, ToDo)
+  const categoryLabelsByLocale: Record<string, { beach: string; ruine: string; todo: string }> = {
+    ru: { beach: 'Пляж', ruine: 'История', todo: 'Место / Досуг' },
+    en: { beach: 'Beach', ruine: 'History', todo: 'Place / Activity' },
+    de: { beach: 'Strand', ruine: 'Geschichte', todo: 'Ort / Aktivität' },
+    tr: { beach: 'Plaj', ruine: 'Tarih', todo: 'Yer / Aktivite' },
+  };
+  const catLabels = categoryLabelsByLocale[activeLocale] || categoryLabelsByLocale['en'];
+
   const gems: any[] = [];
   const categories = [
-    { dir: 'beach', label: 'Пляж', slugPart: 'beach' },
-    { dir: 'ruine', label: 'История', slugPart: 'sight' },
-    { dir: 'todo', label: 'Развлечение', slugPart: 'sight' }
+    { dir: 'beach', label: catLabels.beach, slugPart: 'beach' },
+    { dir: 'ruine', label: catLabels.ruine, slugPart: 'sight' },
+    { dir: 'todo', label: catLabels.todo, slugPart: 'sight' }
   ];
 
   for (const cat of categories) {
@@ -50,9 +58,27 @@ const LocationPage = async ({ params }: LocationPageProps) => {
         const subDirs = fs.readdirSync(dirPath).filter(d => fs.statSync(path.join(dirPath, d)).isDirectory());
         for (const sub of subDirs) {
           const fullSubPath = path.join(dirPath, sub);
-          const files = fs.readdirSync(fullSubPath).filter(f => f.match(/\.(jpg|jpeg|png|webp)$/i));
+          const allFiles = fs.readdirSync(fullSubPath);
+          const files = allFiles.filter(f => f.match(/\.(jpg|jpeg|png|webp)$/i));
+
+          let displayName = sub;
+          const localizedTxt =
+            allFiles.find(f => f.toLowerCase() === `${sub.toLowerCase()}.${activeLocale}.txt`) ||
+            allFiles.find(f => f.toLowerCase() === `${sub.toLowerCase()}.txt`) ||
+            allFiles.find(f => f.endsWith('.txt'));
+
+          if (localizedTxt) {
+            try {
+              const firstLine = fs.readFileSync(path.join(fullSubPath, localizedTxt), 'utf8').split(/\r?\n/)[0] || '';
+              const cleaned = firstLine.replace(/^#+\s*/, '').trim();
+              if (cleaned) {
+                displayName = cleaned.split(/\s+[—–-]\s+/)[0].trim();
+              }
+            } catch { }
+          }
+
           gems.push({
-            name: sub,
+            name: displayName,
             label: cat.label,
             slug: sub,
             href: `/${location}/${cat.slugPart}/${sub}`,
@@ -63,8 +89,26 @@ const LocationPage = async ({ params }: LocationPageProps) => {
     } catch (e) { }
   }
 
+  if (location === 'dalaman') {
+    const dalamanPriority = ['Kayacik', 'kukurt', 'Sarsala', 'river', 'railstation', 'kalynda', 'Sarigerme'];
+    gems.sort((a, b) => {
+      const idxA = dalamanPriority.indexOf(a.slug);
+      const idxB = dalamanPriority.indexOf(b.slug);
+      return (idxA === -1 ? 999 : idxA) - (idxB === -1 ? 999 : idxB);
+    });
+  }
+
   // Determine Hero images
-  const heroImages = gems.filter(g => g.image).map(g => g.image).slice(0, 5);
+  const heroImages = location === 'dalaman'
+    ? [
+        '/api/images/locations/dalaman/beach/Kayacik/kayacik.jpg',
+        '/dalaman1.jpg',
+        '/api/images/locations/dalaman/beach/Sarsala/sarsala.jpg',
+        '/api/images/locations/dalaman/todo/railstation/railstation.jpg',
+        '/images/airport-dlm/hero-dlm-terminal.jpg',
+      ]
+    : gems.filter(g => g.image).map(g => g.image).slice(0, 5);
+
   if (heroImages.length === 0) {
     heroImages.push(`/api/images/locations/${location}/ruine/knidos/knidos.jpg`); // Default fallback
   }

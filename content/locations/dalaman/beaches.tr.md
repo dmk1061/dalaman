@@ -1,36 +1,37 @@
 ---
 title: "Dalaman Plajları"
+description: "Dalaman plajları ve koyları: gün batımıyla ünlü belediye Kayacık Plajı, çam ormanlı Sarsala Koyu, bakir Kille Koyu ve yakındaki Sarıgerme."
 slug: dalaman-beaches
 ---
 
-Dalaman bölgesindeki kıyı şeridi temiz plajları, tenha koyları ve turkuaz denizi ile ünlüdür. Dalaman şehrinin kendisi kıyıdan biraz içeride yer alsa da, bölgenin en iyi plajlarına sadece birkaç dakikada ulaşılabilir.
+Dalaman ilçe merkezi kıyıdan birkaç kilometre içeride, yeşil bir ovada yer alsa da ilçenin plajlarına ve çam ormanlı koylarına araçla 10–25 dakikada ulaşılır.
+
+### [✈️ <u>**Kayacık Plajı**</u>](/dalaman/beach/Kayacik)
+
+İlçe merkezine sadece 10 km mesafede, DLM Havalimanı pistinin hemen yanında uzanan Dalaman’ın ana halk plajıdır.
+
+* **Açıklama:** Açık denize bakan geniş kum-çakıl sahilde meşhur **`I ❤️ DALAMAN`** yazısı, salıncaklar, muhteşem gün batımları ve alçaktan iniş yapan uçak manzarası bulunur.
+* **Altyapı:** Dalaman Belediyesi tarafından işletilir; giriş ve otopark ücretsizdir. Uygun fiyatlı belediye kafeteryası, duşlar, tuvalet, soyunma kabinleri ve çocuk parkı vardır.
+
+### [🏊‍♂️ <u>**Sarsala Koyu**</u>](/dalaman/beach/Sarsala)
+
+Dalaman’ın güneyinde, yaklaşık 16–18 km mesafede çam ağaçlı tepelerin arasına gizlenmiş korunaklı koydur.
+
+* **Açıklama:** Küçük çakıl ve kum karışımı sahili ile dalgasız, cam gibi turkuaz suyuyla yüzmek ve tekne demirlemek için idealdir.
+* **Altyapı:** Sahil restoranı, şezlong-şemsiye kiralama ve duş imkânları mevcuttur; yaz sezonunda araç girişi küçük bir belediye ücretine tabidir.
+
+### **Kille Koyu**
+
+Sarsala’nın hemen komşusu olan ve Dalaman sınırları içinde yer alan geniş, bakir bir koydur.
+
+* **Özellikleri:** Sık çam ormanlarıyla çevrili doğal yapısı sayesinde kampçılar, şnorkel tutkunları ve mavi yolculuk tekneleri tarafından tercih edilir.
 
 ### [🏖️ <u>**Sarıgerme Plajı**</u>](/dalaman/beach/Sarigerme)
 
-Sarıgerme, şehir merkezine sadece 12 km uzaklıkta bulunan, Dalaman civarındaki şüphesiz en ünlü plajdır.
+Dalaman’a ve havalimanına en yakın büyük kumlu tatil plajıdır (15–16 km; idari olarak komşu Ortaca ilçesine bağlı olsa da Dalaman’a en yakın sığ kumsaldır).
 
-*   **Açıklama:** İnce altın sarısı kumu ve sığ denize girişi ile 7 kilometrelik geniş bir plaj olup, çocuklu ailelerin tatili için son derece uygundur. Plaj, hoş bir gölge ve koku sunan çam ormanlarıyla çevrilidir.
-*   **Altyapı:** Plaj mükemmel bir şekilde donatılmıştır. Şezlong, şemsiye, duş, soyunma kabinleri ve tuvaletler mevcuttur. Tesis bünyesinde atıştırabileceğiniz kafeler hizmet vermektedir. Ayrıca bir su sporları merkezi de bulunmaktadır.
-*   **Özellikleri:** Sarıgerme Plajı, temizliği ve çevre dostu yapısı sayesinde düzenli olarak "Mavi Bayrak" ödülü almaktadır.
+* **Açıklama:** 7 km ince altın kum, çocuklar için çok sığ deniz, gölgeli **SARÇED** parkı ve sahil otelleri sunar.
 
-### [🏊‍♂️ <u>**Sarsala Plajı**</u>](/dalaman/beach/Sarsala)
+---
 
-Sarsala, çam ağaçlarıyla kaplı tepelerin arasına gizlenmiş, büyüleyici ve daha tenha bir koydur.
-
-*   **Açıklama:** Kristal berraklığında ve dalgasız suya sahip, küçük ama oldukça pitoresk çakıl-kum karışımı bir plajdır. Sessizlik ve doğayla baş başa kalmak isteyenler için harika bir yerdir.
-*   **Nasıl Gidilir:** Plaja giden yol, virajlı dağ yollarından geçmektedir. Dalaman'a yaklaşık 16 km mesafededir.
-*   **Altyapı:** Plajda taze deniz ürünleri ve yerel lezzetler sunan küçük bir restoran bulunmaktadır. Şezlong ve şemsiye kiralamak mümkündür.
-
-### [⛵ <u>**Kille Koyu**</u>](/dalaman/beach/Kayacik)
-
-Kamp ve doğa tatili sevenler arasında popüler olan bir diğer güzel koydur.
-
-*   **Açıklama:** Kum-çakıl plajı ve inanılmaz berraklıktaki suyuyla geniş bir koydur. Sık ormanlarla çevrili olması tenha bir yer hissi uyandırır.
-*   **Özellikleri:** Yatların demirlemesi için popüler bir noktadır. Buraya sık sık tur tekneleri uğrar. Şnorkelle yüzmek için harika bir yerdir.
-
-### **Yakındaki Diğer Plajlar ve Koylar**
-
-Dalaman, elverişli konumu sayesinde bölgedeki diğer ünlü plajlara kolay erişim sağlar:
-
-*   **İztuzu Plajı:** Komşu Dalyan'da yer alan bu benzersiz 5 kilometrelik kumsal, Caretta Caretta deniz kaplumbağalarının yumurtlama alanıdır.
-*   **Göcek Koyları:** Göcek limanından her gün düzenlenen "12 Adalar" tekne turları ile **Hamam (Kleopatra Hamamı Koyu)**, **Göbün** ve **Boynuzbükü** gibi en güzel ve tenha koylar ziyaret edilerek buralarda denize girilebilir.
+Komşu beldelerdeki (İztuzu, Göcek, Ölüdeniz) plajlar için [Bölgenin Tüm Plajları](/beaches) rehberine göz atabilirsiniz.

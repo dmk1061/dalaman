@@ -1,30 +1,13 @@
 ---
-title: "Dalaman: General Information"
+title: "Dalaman: Regional Gateway, Winter Kükürt Springs & Kayacık Beach"
+description: "“Glad Dalaman Exists” (#İyikiDalamanVar) — the coast’s gateway and lively October–May base with Kayacık Beach, warm Kükürt river, canyons & Dalaman Kart."
 slug: dalaman-info
 ---
 
-Dalaman is a city and district of the same name in Muğla Province, located on the southwestern coast of Turkey. Although for many tourists Dalaman is associated primarily with a major international airport, the city itself also has its own history and features.
+**“Glad Dalaman Exists” (`#İyikiDalamanVar` / *İyi ki Dalaman var*)** is the official motto greeting arrivals on the city’s landmark sign — and for people who know the coast well, it rings completely true. Most travelers only see **Dalaman International Airport (DLM)** before heading straight to Fethiye, Marmaris, or Kaş, yet Dalaman itself is a lush citrus and pomegranate valley tucked naturally between pine mountains and the sea.
 
-### **Key Transport Hub**
+With the runway just six kilometers from the center, descending aircraft genuinely pass low right over the bay and valley edge — an unforgettable sight on evening walks rather than a nuisance. Away from the terminal, the town keeps an unhurried, everyday Turkish rhythm free of pushy resort promoters or inflated marina markups, while giving you fast road access in every direction along the coast.
 
-Dalaman's main role in the tourism industry is as a gateway to one of Turkey's most scenic regions. **Dalaman International Airport (DLM)** is one of three airports serving the southwestern coast, along with those in Antalya and Bodrum. It welcomes millions of tourists annually who are heading to popular resorts such as:
-*   Marmaris
-*   Fethiye
-*   Ölüdeniz
-*   Kaş and Kalkan
-*   Göcek
-*   Dalyan
+Dalaman shows its strongest side **from October through May**. Once intense midsummer heat fades, coastal hiking turns pleasant, off-season rental cars become dramatically cheaper, and cool fresh air turns Dalaman’s warm sulfur stream into a true winter highlight rather than a lukewarm summer pool. Unlike seasonal beach villages that shutter in November, Dalaman stays open and lively all winter.
 
-The airport was built in 1976 and has expanded significantly since then. The new international terminal, opened in 2018, is modern and can handle up to 35 flights simultaneously.
-
-### **The City of Dalaman**
-
-The city of Dalaman itself is a small, predominantly agricultural settlement. It is located a few kilometers north of the airport and the D400 coastal highway. Unlike the bustling resorts, life here flows at a more measured pace. The basis of the economy is agriculture and airport services.
-
-Although Dalaman is not a tourist center, it offers authentic Turkish flavor, free from the hustle and bustle of mass tourism. Here you can find local cafes, shops and get acquainted with the everyday life of the Turkish province.
-
-### **History**
-
-The territory of modern Dalaman has been inhabited since ancient times. In antiquity, an ancient city was located here, although its exact name and history are still the subject of research. During the Ottoman period, the region was known for its fertile lands.
-
-Interesting fact: at the beginning of the 20th century, the Egyptian Khedive Abbas Hilmi II bought up vast lands here and planned to build a hunting lodge. By mistake, materials for the construction of a railway station from Alexandria were delivered here, and a monumental station building was built in Dalaman, although there was never a railway here. Today this building is used as a state agricultural complex.
+Below is a focused guide to Dalaman district itself — where to swim and catch sunset, how **Dalaman Kart** works for residents, which rivers and canyons lie right inside the district, where locals eat or meet for coffee, and what practical stops sit minutes from your gate.

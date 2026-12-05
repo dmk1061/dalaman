@@ -70,7 +70,26 @@ type BeachPageProps = {
     }
 }
 
+// SOURCE [05.12.2026]: Характеристики пляжей Даламана (Каяджик, Сарсала, Сарыгерме) — Dalaman Belediyesi (URL: https://www.dalaman.bel.tr) и src/lib/beaches/beach-metadata.ts.
 const beachSpecsMulti: Record<string, Record<string, { cover: string, entry: string, amenities: string, access: string }>> = {
+    'Kayacik': {
+        ru: { cover: 'Песок и мелкая галька', entry: 'Открытое море, бывают волны', amenities: 'Муниципальное кафе, души, WC, качели, парковка', access: 'Асфальт, 10 мин от центра и DLM (бесплатно)' },
+        en: { cover: 'Sand and fine pebbles', entry: 'Open sea, breezy waves', amenities: 'Municipal café, showers, WC, swings, parking', access: 'Paved road, 10 min from center & DLM (free)' },
+        de: { cover: 'Sand und Feinkiesel', entry: 'Offenes Meer, oft Brise/Wellen', amenities: 'Gemeindecafé, Duschen, WC, Schaukeln, Parkplatz', access: 'Asphalt, 10 Min. ab Zentrum & DLM (kostenlos)' },
+        tr: { cover: 'Kum ve ince çakıl', entry: 'Açık deniz, rüzgarlı/dalgalı', amenities: 'Belediye kafesi, duş, WC, salıncaklar, otopark', access: 'Asfalt, merkezden ve DLM’den 10 dk (ücretsiz)' }
+    },
+    'Sarsala': {
+        ru: { cover: 'Мелкая галька и песок', entry: 'Закрытая бухта, спокойная вода', amenities: 'Кафе-ресторан, шезлонги, зонтики, души', access: 'Горный серпантин, 16–18 км от Даламана' },
+        en: { cover: 'Fine pebbles and sand', entry: 'Sheltered bay, calm water', amenities: 'Beach café-restaurant, sunbeds, showers', access: 'Mountain switchbacks, 16–18 km from Dalaman' },
+        de: { cover: 'Feiner Kiesel und Sand', entry: 'Geschützte Bucht, ruhiges Wasser', amenities: 'Strandrestaurant, Liegen, Schirme, Duschen', access: 'Bergserpentinen, 16–18 km ab Dalaman' },
+        tr: { cover: 'İnce çakıl ve kum', entry: 'Korunaklı koy, sakin su', amenities: 'Restoran, şezlong, şemsiye, duş', access: 'Virajlı orman yolu, Dalaman’dan 16–18 km' }
+    },
+    'Sarigerme': {
+        ru: { cover: 'Мелкий золотистый песок (7 км)', entry: 'Очень пологий, идеально для детей', amenities: 'Парк SARÇED, шезлонги, кафе, водный спорт', access: 'Асфальт, 15–16 км от Даламана и DLM' },
+        en: { cover: 'Fine golden sand (7 km)', entry: 'Very shallow, ideal for kids', amenities: 'SARÇED park, sunbeds, cafés, watersports', access: 'Paved road, 15–16 km from Dalaman & DLM' },
+        de: { cover: 'Feiner Goldsand (7 km)', entry: 'Sehr flach, ideal für Kinder', amenities: 'SARÇED-Park, Liegen, Cafés, Wassersport', access: 'Asphalt, 15–16 km ab Dalaman & DLM' },
+        tr: { cover: 'İnce altın kum (7 km)', entry: 'Çok sığ, çocuklar için ideal', amenities: 'SARÇED parkı, şezlong, kafeler, su sporları', access: 'Asfalt, Dalaman ve DLM’den 15–16 km' }
+    },
     'Domuzbuku': {
         ru: { cover: 'Мелкая галька', entry: 'Умеренно глубокий', amenities: 'Дикий пляж, без инфраструктуры', access: 'Только на лодке' },
         en: { cover: 'Fine pebbles', entry: 'Moderately deep', amenities: 'Wild beach, no infrastructure', access: 'Boat access only' },
