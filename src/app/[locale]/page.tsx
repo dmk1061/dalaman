@@ -7,6 +7,7 @@ import MainContent from "../components/MainContent";
 import Sidebar from "../components/Sidebar";
 import LeftSidebar from "../components/LeftSidebar";
 import Footer from "../components/Footer";
+import InteractiveMap from "./map/InteractiveMap";
 import { buildPageMetadata, getSiteUrl, SUPPORTED_LOCALES } from '@/lib/seo';
 import { getKaleidoscopeLocations } from '@/lib/kaleidoscope';
 
@@ -113,6 +114,11 @@ export default function Home({ params }: { params: { locale: string } }) {
                     </div>
                 </div>
             </div>
+
+            {/* Full-bleed Regional Map (symmetrical with Hero banner above) */}
+            <section className="w-full mt-4">
+                <InteractiveMap locale={locale} variant="fullbleed" />
+            </section>
 
             <Footer locale={locale} />
         </div>

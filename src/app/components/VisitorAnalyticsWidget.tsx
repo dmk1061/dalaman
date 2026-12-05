@@ -7,7 +7,7 @@ import { FaGlobeEurope, FaUsers, FaChartLine, FaEye } from 'react-icons/fa';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 export interface VisitorAnalyticsProps {
-    variant?: "footer" | "sidebar" | "floating" | "compact";
+    variant?: "footer" | "footer-inline" | "sidebar" | "floating" | "compact";
     locale?: string;
     trackingId?: string;
     provider?: "ga4" | "yandex" | "umami" | "plausible";
@@ -197,6 +197,55 @@ export default function VisitorAnalyticsWidget({
             )}
         </>
     );
+
+    if (variant === "footer-inline") {
+        const short24h = isRu ? "24ч" : isTr ? "24s" : "24h";
+        const short30d = isRu ? "30д" : isDe ? "30T" : isTr ? "30g" : "30d";
+        return (
+            <>
+                {externalScripts}
+                <div
+                    className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[11px] font-semibold text-white/95"
+                    aria-label={t.title}
+                >
+                    <span
+                        className="inline-flex items-center gap-1.5"
+                        title={`${t.liveNow} ${formatVal(metrics.onlineNow)} ${t.readers}`}
+                    >
+                        <span className="relative flex h-1.5 w-1.5">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
+                            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400"></span>
+                        </span>
+                        <span className={`tabular-nums transition-colors duration-300 ${isUpdating ? "text-emerald-200" : ""}`}>
+                            {formatVal(metrics.onlineNow)}
+                        </span>
+                    </span>
+
+                    <span className="w-px h-3 bg-white/20" aria-hidden="true" />
+
+                    <span
+                        className="inline-flex items-center gap-1"
+                        title={`${t.todayViews} ${formatVal(metrics.views24h)}`}
+                    >
+                        <FaEye className="text-cyan-200 flex-shrink-0" size={11} />
+                        <span className="tabular-nums">{formatVal(metrics.views24h)}</span>
+                        <span className="text-[10px] font-normal text-cyan-200/80">{short24h}</span>
+                    </span>
+
+                    <span className="w-px h-3 bg-white/20" aria-hidden="true" />
+
+                    <span
+                        className="inline-flex items-center gap-1"
+                        title={`${t.monthUnique} ${formatVal(metrics.visitors30d)}`}
+                    >
+                        <FaChartLine className="text-cyan-200 flex-shrink-0" size={11} />
+                        <span className="tabular-nums">{formatVal(metrics.visitors30d)}</span>
+                        <span className="text-[10px] font-normal text-cyan-200/80">{short30d}</span>
+                    </span>
+                </div>
+            </>
+        );
+    }
 
     if (variant === "compact") {
         return (

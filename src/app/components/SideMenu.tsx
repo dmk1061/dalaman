@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import {
@@ -89,13 +90,33 @@ type SideMenuProps = {
 const SideMenu = ({ isOpen: controlledOpen, onClose, locale: propLocale }: SideMenuProps) => {
   const params = useParams();
   const [internalOpen, setInternalOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   const isControlled = typeof controlledOpen === 'boolean';
   const isOpen = isControlled ? controlledOpen : internalOpen;
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     if (onClose) onClose();
     setInternalOpen(false);
-  };
+  }, [onClose]);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') handleClose();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isOpen, handleClose]);
 
   const locale = propLocale || (params?.locale as string) || 'ru';
   const dict = dicts[locale] || dicts['ru'];
@@ -120,20 +141,18 @@ const SideMenu = ({ isOpen: controlledOpen, onClose, locale: propLocale }: SideM
         </button>
       )}
 
-      {/* Overlay */}
-      {isOpen && (
-        <div
-          className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 transition-opacity duration-300"
-          onClick={handleClose}
-        />
-      )}
+      {isOpen && mounted && createPortal(
+        <>
+          {/* Overlay */}
+          <div
+            className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-[100] transition-opacity duration-300"
+            onClick={handleClose}
+          />
 
-      {/* Side Drawer */}
-      <div
-        className={`fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-white shadow-2xl z-50 transform transition-transform duration-300 flex flex-col ${
-          isOpen ? 'translate-x-0' : 'translate-x-full'
-        }`}
-      >
+          {/* Side Drawer */}
+          <div
+            className="fixed top-0 right-0 h-[100dvh] w-80 max-w-[85vw] bg-white shadow-2xl z-[101] flex flex-col"
+          >
         {/* Header */}
         <div className="bg-cyan-700 text-white px-5 py-4 flex items-center justify-between">
           <div>
@@ -417,7 +436,10 @@ const SideMenu = ({ isOpen: controlledOpen, onClose, locale: propLocale }: SideM
             </div>
           </div>
         </div>
-      </div>
+          </div>
+        </>,
+        document.body
+      )}
     </>
   );
 };

@@ -12,11 +12,13 @@
 
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
     @apply text-slate-900 antialiased;
     background-color: #f8fafc; /* slate-50 */
+    overflow-x: clip;
   }
 }
 

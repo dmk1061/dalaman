@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import Slider from 'react-slick';
 import {
   FaPlane,
   FaBuilding,
@@ -11,18 +10,14 @@ import {
   FaShip,
   FaCompass,
   FaCarSide,
-  FaChevronLeft,
   FaChevronRight,
   FaPlay,
   FaComments,
   FaBookReader,
   FaBullhorn,
+  FaSyncAlt,
 } from 'react-icons/fa';
-import InteractiveMap from '@/app/[locale]/map/InteractiveMap';
 import type { KaleidoscopeLocationItem } from '@/lib/kaleidoscope';
-
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
 
 import ru from '@/dictionaries/ru.json';
 import en from '@/dictionaries/en.json';
@@ -147,18 +142,29 @@ type MainContentProps = {
 
 const MainContent = ({ locale = 'ru', locationsPool = [] }: MainContentProps) => {
   const dict = dictionaries[locale] || dictionaries['en'];
-  const sliderRef = useRef<Slider>(null);
 
-  // Initial deterministic slice prevents hydration mismatch; useEffect shuffles across the full dynamic pool of 55+ locations
+  // Initial deterministic slice prevents hydration mismatch; useEffect shuffles across the full dynamic pool of locations
   const [kaleidoscopeItems, setKaleidoscopeItems] = useState<KaleidoscopeLocationItem[]>(
     locationsPool.slice(0, 12)
   );
+  const [isShuffling, setIsShuffling] = useState(false);
 
   useEffect(() => {
     if (locationsPool.length > 0) {
-      setKaleidoscopeItems(shuffleArray(locationsPool).slice(0, 18));
+      setKaleidoscopeItems(shuffleArray(locationsPool).slice(0, 12));
     }
   }, [locationsPool]);
+
+  const handleShuffleKaleidoscope = () => {
+    if (locationsPool.length === 0) return;
+    setIsShuffling(true);
+    const currentIds = new Set(kaleidoscopeItems.map((item) => item.id));
+    const unseen = shuffleArray(locationsPool.filter((item) => !currentIds.has(item.id)));
+    const seen = shuffleArray(locationsPool.filter((item) => currentIds.has(item.id)));
+    const nextBatch = [...unseen, ...seen].slice(0, 12);
+    setKaleidoscopeItems(nextBatch);
+    setTimeout(() => setIsShuffling(false), 400);
+  };
 
   const localize = (path: string) => {
     if (!path || path === '#' || path.startsWith('http') || path.startsWith('tel:')) return path;
@@ -366,49 +372,23 @@ const MainContent = ({ locale = 'ru', locationsPool = [] }: MainContentProps) =>
     };
   }, [locale]);
 
-  const sliderSettings = {
-    dots: false,
-    infinite: true,
-    speed: 700,
-    slidesToShow: 3,
-    slidesToScroll: 1,
-    autoplay: true,
-    autoplaySpeed: 3800,
-    pauseOnHover: true,
-    arrows: false,
-    responsive: [
-      {
-        breakpoint: 1024,
-        settings: {
-          slidesToShow: 2,
-        },
-      },
-      {
-        breakpoint: 640,
-        settings: {
-          slidesToShow: 1.15,
-        },
-      },
-    ],
-  };
-
   const resortsSectionTitle =
     locale === 'ru'
-      ? '8 курортов вокруг Даламана: куда поехать'
+      ? 'Куда поехать'
       : locale === 'de'
-      ? '8 Küstenregionen rund um Dalaman'
+      ? 'Wohin reisen'
       : locale === 'tr'
-      ? 'Dalaman Çevresindeki 8 Tatil Bölgesi'
-      : '8 Resorts Around Dalaman: Where to Go';
+      ? 'Nereye Gidilir'
+      : 'Where to Go';
 
   const resortsSectionSub =
     locale === 'ru'
-      ? 'От центрального хаба Даламан на запад к Мармарису и Датче — и на восток к Фетхие, Олюденизу и Кашу'
+      ? 'От Датчи и Мармариса на западе — через Дальян, Даламан и Гёджек — к Фетхие, Олюденизу и Кашу'
       : locale === 'de'
-      ? 'Vom Knotenpunkt Dalaman westwärts nach Marmaris & Datça — und ostwärts nach Fethiye, Ölüdeniz & Kaş'
+      ? 'Von Datça und Marmaris im Westen — über Dalyan, Dalaman & Göcek — bis nach Fethiye, Ölüdeniz und Kaş'
       : locale === 'tr'
-      ? 'Dalaman merkezinden batıda Marmaris ve Datça’ya, doğuda Fethiye, Ölüdeniz ve Kaş’a uzanan kıyı kuşağı'
-      : 'From Dalaman Gateway west to Marmaris & Datça — and east to Fethiye, Ölüdeniz & Kaş';
+      ? 'Batıda Datça ve Marmaris’ten Dalyan, Dalaman ve Göcek üzerinden Fethiye, Ölüdeniz ve Kaş’a'
+      : 'From Datça and Marmaris in the west — via Dalyan, Dalaman & Göcek — to Fethiye, Ölüdeniz, and Kaş';
 
   const pulseTitle =
     locale === 'ru'
@@ -429,7 +409,7 @@ const MainContent = ({ locale = 'ru', locationsPool = [] }: MainContentProps) =>
       : 'Key coastal updates, transport logistics, wildlife seasons, and the regional festival calendar';
 
   return (
-    <div className="space-y-12 pb-12">
+    <div className="space-y-12 pb-4">
       {/* 1. 8 Coastal Resorts Showcase */}
       <section>
         <div className="flex flex-col sm:flex-row justify-between sm:items-end mb-5 gap-2">
@@ -510,44 +490,43 @@ const MainContent = ({ locale = 'ru', locationsPool = [] }: MainContentProps) =>
               {dict.main_content.kaleidoscope.subtitle}
             </p>
           </div>
-          <div className="flex items-center space-x-2.5 self-start sm:self-end">
+          <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-end">
             <button
-              onClick={() => sliderRef.current?.slickPrev()}
-              aria-label="Previous slide"
-              className="p-2.5 rounded-full bg-white shadow-sm hover:bg-slate-50 transition-all border border-slate-200/80 group"
+              type="button"
+              onClick={handleShuffleKaleidoscope}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white text-slate-700 hover:text-cyan-700 hover:border-cyan-300 shadow-sm border border-slate-200/80 text-xs font-bold tracking-wider uppercase transition-all"
             >
-              <FaChevronLeft className="text-slate-500 group-hover:text-cyan-600 transition-colors" size={13} />
-            </button>
-            <button
-              onClick={() => sliderRef.current?.slickNext()}
-              aria-label="Next slide"
-              className="p-2.5 rounded-full bg-white shadow-sm hover:bg-slate-50 transition-all border border-slate-200/80 group"
-            >
-              <FaChevronRight className="text-slate-500 group-hover:text-cyan-600 transition-colors" size={13} />
+              <FaSyncAlt size={11} className={`text-cyan-600 transition-transform ${isShuffling ? 'animate-spin' : ''}`} />
+              <span>
+                {locale === 'ru'
+                  ? 'Обновить калейдоскоп'
+                  : locale === 'de'
+                  ? 'Neu mischen'
+                  : locale === 'tr'
+                  ? 'Yenile'
+                  : 'Shuffle'}
+              </span>
             </button>
             <Link
               href={localize('/beaches')}
-              className="ml-2 px-5 py-2.5 bg-slate-900 text-white text-xs font-bold tracking-wider rounded-full hover:bg-cyan-600 transition-all uppercase"
+              className="px-5 py-2.5 bg-slate-900 text-white text-xs font-bold tracking-wider rounded-full hover:bg-cyan-600 transition-all uppercase"
             >
               {locale === 'ru' ? 'Все пляжи и места' : 'All Locations'}
             </Link>
           </div>
         </div>
 
-        <div className="-mx-2">
-          <Slider ref={sliderRef} {...sliderSettings}>
-            {kaleidoscopeItems.map((item) => (
-              <div key={item.id} className="px-2.5 py-2">
-                <KaleidoscopeCard
-                  title={item.title}
-                  subtitle={item.subtitle}
-                  region={item.regionName}
-                  image={item.image}
-                  href={localize(item.href)}
-                />
-              </div>
-            ))}
-          </Slider>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
+          {kaleidoscopeItems.map((item) => (
+            <KaleidoscopeCard
+              key={item.id}
+              title={item.title}
+              subtitle={item.subtitle}
+              region={item.regionName}
+              image={item.image}
+              href={localize(item.href)}
+            />
+          ))}
         </div>
       </section>
 
@@ -636,26 +615,6 @@ const MainContent = ({ locale = 'ru', locationsPool = [] }: MainContentProps) =>
           ))}
         </div>
       </section>
-
-      {/* 6. Interactive Map Section */}
-      <section>
-        <div className="flex flex-col sm:flex-row justify-between sm:items-end mb-5 gap-2">
-          <div>
-            <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
-              {dict.main_content.map.title}
-            </h2>
-          </div>
-          <Link
-            href={localize('/map')}
-            className="text-cyan-600 font-bold text-xs hover:text-cyan-700 flex items-center gap-1.5 uppercase tracking-wider"
-          >
-            {dict.main_content.map.open_interactive} <FaChevronRight size={10} />
-          </Link>
-        </div>
-        <div className="rounded-2xl overflow-hidden shadow-sm border border-slate-200/80 bg-white">
-          <InteractiveMap locale={locale} />
-        </div>
-      </section>
     </div>
   );
 };
@@ -740,7 +699,7 @@ const KaleidoscopeCard = ({
   return (
     <Link
       href={href}
-      className="block relative h-72 rounded-2xl overflow-hidden shadow-sm border border-slate-200/70 group"
+      className="block relative h-40 sm:h-44 rounded-2xl overflow-hidden shadow-sm border border-slate-200/70 group hover:-translate-y-0.5 hover:shadow-md transition-all duration-300"
     >
       <Image
         src={imgSrc}
@@ -754,20 +713,19 @@ const KaleidoscopeCard = ({
           }
         }}
       />
-      <div className="absolute top-3.5 left-3.5 z-10">
-        <span className="px-2.5 py-1 rounded-full bg-slate-900/75 backdrop-blur-md text-cyan-200 border border-white/15 text-[10px] font-bold uppercase tracking-wider">
+      <div className="absolute top-2.5 left-2.5 z-10">
+        <span className="px-2 py-0.5 rounded-full bg-slate-900/75 backdrop-blur-md text-cyan-200 border border-white/15 text-[10px] font-bold uppercase tracking-wider">
           {region}
         </span>
       </div>
-      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/25 to-transparent group-hover:from-cyan-950/90 transition-all duration-300" />
-      <div className="absolute bottom-0 left-0 right-0 p-5">
-        <h3 className="font-bold text-white text-base leading-snug drop-shadow-sm group-hover:text-cyan-200 transition-colors">
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/30 to-transparent group-hover:from-cyan-950/90 transition-all duration-300" />
+      <div className="absolute bottom-0 left-0 right-0 p-3.5">
+        <h3 className="font-bold text-white text-sm leading-snug drop-shadow-sm group-hover:text-cyan-200 transition-colors line-clamp-2">
           {title}
         </h3>
         {subtitle && (
-          <p className="text-white/75 text-xs font-medium mt-1 line-clamp-1">{subtitle}</p>
+          <p className="text-white/75 text-[11px] font-medium mt-0.5 line-clamp-1">{subtitle}</p>
         )}
-        <div className="w-8 h-1 bg-cyan-400 mt-2.5 rounded-full transform scale-x-50 group-hover:scale-x-100 transition-transform origin-left duration-300" />
       </div>
     </Link>
   );

@@ -613,6 +613,17 @@ function buildHubsAndServicesItems(locale: LocaleKey): SearchItem[] {
       keywords: 'услуги сервисы трансфер авто яхты отели билеты экскурсии services',
     },
     {
+      href: '/services/hot-deals',
+      category: 'service',
+      title: {
+        ru: 'Горящее: дешёвые авиабилеты и туры в Даламан (DLM)',
+        en: 'Hot Deals: Cheap Flights & Last-Minute Tours to DLM',
+        de: 'Last-Minute & Deals: Günstige Flüge & Hotels nach Dalaman',
+        tr: 'Fırsatlar: Dalaman (DLM) Ucuz Uçak Bileti ve Tatil İndirimleri',
+      },
+      keywords: 'горящее горящие туры путевки скидки дешевые билеты распродажа чартеры даламан hot deals last minute',
+    },
+    {
       href: '/services/transfers',
       category: 'service',
       title: {

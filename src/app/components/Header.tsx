@@ -238,6 +238,10 @@ const Header = async ({ locale = 'ru' }: HeaderProps) => {
       href: localize('/services'),
       dropdown: [
         {
+          name: locale === 'ru' ? 'Горящее' : locale === 'de' ? 'Last-Minute & Deals' : locale === 'tr' ? 'Fırsatlar' : 'Hot Deals',
+          href: '/services/hot-deals',
+        },
+        {
           name: locale === 'ru' ? 'Трансфер и такси из аэропорта DLM' : locale === 'de' ? 'Flughafentransfer & Taxi (DLM)' : locale === 'tr' ? 'Dalaman Havalimanı (DLM) Transfer' : 'DLM Airport Transfers & Taxi',
           href: '/services/transfers',
         },
