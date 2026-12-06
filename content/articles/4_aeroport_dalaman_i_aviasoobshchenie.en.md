@@ -116,6 +116,15 @@ Inside the arrivals hall, global brands (Avis, Budget, Europcar, Hertz, Sixt, En
 > [!TIP]
 > **Insider Tip:** Driving east from the airport toward Göcek, Fethiye, or Kaş takes you straight through the **Göcek Tunnel (*Göcek Tüneli*)**—one of the coast's few private toll tunnels (**75 ₺ / ~€1.35** for a standard car in 2026). **Booths do not accept cash:** either your rental car carries an electronic **HGS** windshield tag (settled when you return the car) or an attendant taps your contactless bank card at the gate. In daylight with zero rush, you can swing onto the free old mountain pass above the tunnel for sweeping aerial views over Göcek Bay.
 
+## How to Get from Dalaman Airport (DLM) to Kaş (148 km, 2–2.5 Hours)
+
+Kaş sits on the eastern edge of the region in Antalya Province, roughly **148 km** from Dalaman terminals (**2 to 2.5 hours** along the scenic **D400** coastal road):
+
+* **Public Bus + Dolmuş (Budget Option via Fethiye):** Board the **MUTTAŞ** or **HAVAŞ** shuttle outside Domestic Terminal T1 to Fethiye Bus Station (*Fethiye Otogarı* — ~45–60 min, **360 ₺**). Transfer there to a *Batı Antalya* regional minibus bound for **Kaş** via Kalkan (~2 hrs 15 min).
+* **Private Transfer or Taxi:** The most comfortable door-to-door route straight to your hotel, villa, or Kaş Harbor boat pier (~2 hours driving time, ~**5,300 ₺ / ~€95** per car baseline; you can [book a fixed-rate transfer](/en/services/transfers) in advance).
+* **Rental Car (D400 Coastal Highway):** Turn right onto the D400 exiting the airport and drive straight through Göcek Tunnel, Fethiye, Kalkan, and the dramatic clifftop stretch above Kaputaş Beach into Kaş.
+* **Planning Your Days in Kaş:** Check our [Kaş travel guide](/en/articles/kas-guide) for beaches, ferries to Meis, and old-town tips, plus the [Kekova & Kaleköy guide](/en/articles/kekova-simena-kalekoy) for sunken-city boat trips departing Kaş Harbor.
+
 ---
 
 ### 🔗 See Also

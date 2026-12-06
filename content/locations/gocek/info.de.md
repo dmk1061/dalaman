@@ -1,24 +1,13 @@
 ---
-title: "Göcek: Allgemeine Informationen"
+title: "Göcek: sechs Marinas, 12 Inseln und ruhiges Leben an der Bucht"
+description: "Ehrlicher Guide für Göcek: Yachthäfen und Superyachten, wo man im Sommer und Winter wirklich badet (Blue Point, İnlice, Göcek Halk Plajı & 12 Inseln), Gemeindecafé Halk Evi, Sonntagsmarkt und Tunnel-Umfahrung."
 slug: gocek-info
 ---
 
-Göcek ist ein kleiner, aber weltberühmter Elite-Kurort in der Provinz Muğla, gelegen zwischen Fethiye und Dalyan. Es liegt gemütlich in einer großen und abgelegenen Bucht, umgeben von pinienbedeckten Bergen, was es zu einem der am besten geschützten und schönsten natürlichen Häfen im Mittelmeer macht.
+**Göcek** ist ein überschaubares, zweistöckig bebautes Hafenstädtchen in einer pinienbestandenen Ecke des Golfs von Fethiye, nur **22 km (20–25 Minuten)** vom Flughafen Dalaman (**DLM**) entfernt. Seit 1988 steht der Ort als Besonderes Umweltschutzgebiet unter strengem Baugesetz, sodass große All-inclusive-Bettenburgen hier verboten sind. Hinter dem modernen Yacht-Image steckt eine geerdete Geschichte: In der Antike lag hier der lykische Hafen **Kalimache** zwischen Telmessos und Kaunos, später überwinterten Yörük-Nomaden an der Bucht (von *göç* für Wanderung stammt der Ortsname), und noch in den 1930er Jahren war Göcek ein schlichter Verladehafen für Chromerz, bevor in den 1980ern der Segelboom begann.
 
-### **Hauptstadt des Yacht-Tourismus**
+Heute liegen gleich sechs Marinas entlang weniger Kilometer Küste, in denen Holz-Gulets direkt neben rund hundert Meter langen Superyachten festmachen. Abends trifft man sich auf der verkehrsberuhigten Uferpromenade **Kordon** und in den Gassen rund um das Zentrum **Çarşı** — ohne laute Großraumdiskos oder aufdringliche Kellner, sodass gegen 23:30 Uhr nur noch das Klappern der Fallen an den Masten zu hören ist. Ein praktisches Detail sollte man allerdings vor der Anreise kennen: Da Stege und Yachthäfen fast das gesamte Ortsufer belegen, gibt es direkt im Zentrum keinen weitläufigen kostenlosen Sandstrand.
 
-Göcek gilt zu Recht als die inoffizielle Hauptstadt des Yacht-Tourismus in der Türkei. Die Stadt ist berühmt für ihre sechs erstklassigen Marinas, darunter D-Marin, Skopea Marina und Marinturk, die Yachtsportler aus der ganzen Welt anziehen.
-*   **Geschützter Hafen:** Die einzigartige Lage in einer Bucht voller Inseln und Buchten sorgt für ruhiges Wasser und Schutz vor Winden, was ideale Bedingungen für den Segelsport schafft.
-*   **Natürliche Schönheit:** Göcek und seine Umgebung sind Teil eines **Besonderen Umweltschutzgebiets**, was die Bebauung einschränkt und hilft, die unberührte Natur zu bewahren. Der Bau von mehrstöckigen Gebäuden ist hier verboten, wodurch die Stadt ihr gemütliches und harmonisches Erscheinungsbild bewahrt.
+Die klassische Segel- und Badesaison reicht von **April bis November**, wobei der Mai sowie die Herbstregatten im Oktober und November besonders angenehm sind. Im Gegensatz zu reinen Sommerorten fällt Göcek im Winter nicht in den Tiefschlaf: In den Werften wird an den Schiffen gearbeitet, Supermärkte, Cafés und das Gemeindecafé am Wasser bleiben geöffnet, und bei milden +14 bis +18 °C eignet sich der leere Kordon hervorragend für ruhige Spaziergänge.
 
-### **Atmosphäre und Erholung**
-
-Im Gegensatz zu großen und lauten Ferienorten bietet Göcek eine Atmosphäre der Ruhe, des Luxus und der Privatsphäre.
-*   **Elite-Kurort:** Die Stadt ist beliebt bei Prominenten, Geschäftsleuten und allen, die einen ruhigen und qualitativ hochwertigen Urlaub schätzen. An der Promenade befinden sich exquisite Restaurants, Boutiquen und Cafés.
-*   **Legenden und Geschichte:** In der Antike war dieser Ort als **Kalimache** bekannt. Einer lokalen Legende nach stürzte Ikarus hier auf der Flucht aus der Gefangenschaft ins Meer.
-
-### **Aktivitäten**
-
-*   **Bootstouren:** Die Hauptunterhaltung in Göcek ist natürlich das Meer. Täglich legen Dutzende von Booten und Yachten im Hafen zu Ausflügen zu den **12 Inseln** ab.
-*   **Wandern:** Die malerischen Hügel rund um die Stadt bieten hervorragende Trekkingrouten mit Panoramablick auf die Bucht.
-*   **Ruhige Erholung:** Genießen Sie die entspannte Atmosphäre an der Uferpromenade, probieren Sie mediterrane Küche und erholen Sie sich einfach abseits der Hektik.
+Im Folgenden finden Sie alle praktischen Fakten zu Göcek und seinen Buchten: wie Baden im Sommer wie im Winter funktioniert — vom kleinen teuren **Blue Point Beach** beim D-Resort bis zum freien **İnlice**, dem **Göcek Halk Plajı** und den **12 Inseln** —, worin sich die sechs Marinas und schwimmenden Supermärkte unterscheiden, wo man vom günstigen Gemeindecafé **Halk Evi** bis zum Fischrestaurant am Steg gut isst und wie Sonntagsmarkt sowie die kostenlose Passstraße am Göcek-Tunnel funktionieren.

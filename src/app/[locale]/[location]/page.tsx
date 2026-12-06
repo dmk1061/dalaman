@@ -98,6 +98,15 @@ const LocationPage = async ({ params }: LocationPageProps) => {
     });
   }
 
+  if (location === 'gocek') {
+    const gocekPriority = ['dresort', 'inlice', 'hamam', 'bedri', 'tersane', 'yassica'];
+    gems.sort((a, b) => {
+      const idxA = gocekPriority.indexOf(a.slug);
+      const idxB = gocekPriority.indexOf(b.slug);
+      return (idxA === -1 ? 999 : idxA) - (idxB === -1 ? 999 : idxB);
+    });
+  }
+
   // Determine Hero images
   const heroImages = location === 'dalaman'
     ? [
@@ -106,6 +115,14 @@ const LocationPage = async ({ params }: LocationPageProps) => {
         '/api/images/locations/dalaman/beach/Sarsala/sarsala.jpg',
         '/api/images/locations/dalaman/todo/railstation/railstation.jpg',
         '/images/airport-dlm/hero-dlm-terminal.jpg',
+      ]
+    : location === 'gocek'
+    ? [
+        '/api/images/locations/gocek/beach/bedri/bedri.jpg',
+        '/api/images/locations/gocek/beach/yassica/yassica.jpg',
+        '/api/images/locations/gocek/beach/inlice/inlice.jpg',
+        '/api/images/locations/gocek/beach/tersane/tersane.jpg',
+        '/api/images/locations/gocek/beach/dresort/dresort.jpg',
       ]
     : gems.filter(g => g.image).map(g => g.image).slice(0, 5);
 

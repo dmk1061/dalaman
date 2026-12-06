@@ -77,8 +77,8 @@
   },
   "city_hub": {
     "turkish_coast": "TÜRKİYE TURKUAZ KIYILARI",
-    "magic_prefix": "Keşfedin: ",
-    "magic_suffix": "bir tatil beldesinden fazlası",
+    "magic_prefix": "",
+    "magic_suffix": "yerel gezi rehberi",
     "default_desc": "Turkuaz koylar ve antik kalıntılar arasında zamanın durduğu eşsiz bir kıyı.",
     "beaches_title": "Plajlar ve Koylar",
     "beaches_desc": "Kristal berraklığında suya sahip açık koylar ve gizli lagünler.",

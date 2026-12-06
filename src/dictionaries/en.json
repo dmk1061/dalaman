@@ -77,8 +77,8 @@
   },
   "city_hub": {
     "turkish_coast": "TURKISH TURQUOISE COAST",
-    "magic_prefix": "Discover ",
-    "magic_suffix": "more than a resort",
+    "magic_prefix": "",
+    "magic_suffix": "essential local guide",
     "default_desc": "A place where time stands still among turquoise bays and ancient ruins.",
     "beaches_title": "Turquoise Beaches",
     "beaches_desc": "Open bays and secluded lagoons with crystal-clear water.",

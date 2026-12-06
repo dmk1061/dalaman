@@ -37,7 +37,7 @@ Kekova Adası'nın tam karşısındaki yarımada yamacında **Kaleköy** bulunur
 
 ## Kekova'ya Ulaşmanın Üç Yolu (2026)
 
-* **Kaş veya Üçağız Çıkışlı Günlük Tekne Turları:** Klasik ~10:00–17:30 programı teknede öğle yemeği ve dört yüzme koyunu kapsar. Kaş'tan gidiş-dönüş deniz yolu ~1 saat 15 dk sürerken, kara yoluyla **Üçağız** limanına geçip buradan tekneye binmek deniz yolculuğunu 10–15 dakikaya düşürür.
+* **Kaş veya Üçağız Çıkışlı Günlük Tekne Turları:** Klasik ~10:00–17:30 programı teknede öğle yemeği ve dört yüzme koyunu kapsar. Kaş'tan gidiş-dönüş deniz yolu ~1 saat 15 dk sürerken, kara yoluyla **Üçağız** limanına geçip buradan tekneye binmek deniz yolculuğunu 10–15 dakikaya düşürür. Kaş merkezde araçsız konaklıyor veya yüksek sesli müzik yayını olmayan sakin bir seyir tercih ediyorsanız, Kaş Limanı’ndan doğrudan kalkan [Batın 1 ile müziksiz günlük Kekova turu](/tr/excursions/batin-1-kekova-daily-tour) ve [Batın Boat Tours](/tr/partners/batin-boat-tours) (09:30 buluşma, ~18:00 dönüş — [uygun tekne turlarını aşağıda inceleyin ↓](#article-excursions)) seçeneklerini inceleyebilirsiniz.
 * **Üçağız'dan Özel Küçük Tekne Kiralama:** Aracınızla Kaş'tan ~35 dakikada Üçağız iskelesine ulaşıp 4–8 kişilik grubunuz için yerel bir kaptanla anlaşabilirsiniz. Kalabalık tur teknelerinin öğle yoğunluğundan önce veya sonra kaleye çıkmak için harikadır ([yatçılık ve tekne rehberi](/tr/articles/yachting)).
 * **Sabah Deniz Kanosu (07:30–11:30):** Üçağız çıkışlı rehberli kano turları öğleden sonra dalgası çıkmadan durgun suda batık kıyı boyunca ilerleme şansı verir.
 
@@ -49,7 +49,7 @@ Kekova Adası'nın tam karşısındaki yarımada yamacında **Kaleköy** bulunur
 * **Sessiz Bir Gece Seçeneği:** 12:30–15:30 arası günübirlik teknelerle hareketlenen Kaleköy'de saat **17:00 sonrası** tüm gezi tekneleri ayrılır. Köydeki birkaç taş pansiyonda geceleyen misafirler yıldızların altında mutlak bir sessizliğe kavuşur.
 
 > [!TIP]
-> **Araçlı Gezginler İçin En İyi Plan:** Kaş limanından uzun tekne gidiş-dönüşü yerine sabah **09:00 civarı doğrudan Üçağız iskelesine** sürün. Burada sabah kano turuna veya 3–4 saatlik özel küçük tekneye binerek Kekova'yı sabah ışığında görün, Simena Kalesi'ne öğle kalabalığından önce çıkın ve dönüşte sadece 25 dakika doğudaki [Demre ve Antik Myra'yı](/tr/articles/myra-ancient-city) ziyaret edin.
+> **Ulaşıma Göre En İyi Plan:** Kiralık aracınız varsa sabah **09:00 civarı Üçağız iskelesine** geçip kano veya kısa özel tekneyle öğle kalabalığından önce Kekova’yı görebilir, ardından 25 dakika doğudaki [Demre ve Antik Myra’yı](/tr/articles/myra-ancient-city) gezebilirsiniz. Kaş merkezde araçsız konaklıyor ve gürültülü müzik olmadan doğrudan limandan tam gün denize açılmak istiyorsanız, [Batın 1 ile müziksiz Kekova turu](/tr/excursions/batin-1-kekova-daily-tour) ([Batın Boat Tours](/tr/partners/batin-boat-tours)) doğrudan Kaş Limanı’ndan kalkmaktadır.
 
 ---
 

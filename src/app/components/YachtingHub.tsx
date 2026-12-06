@@ -57,6 +57,13 @@ const HUB_UI: Record<
     compareFleetCta: string;
     calcPilotCta: string;
     calcSchoolCta: string;
+    guletsEyebrow: string;
+    guletsTitle: string;
+    guletsDesc: string;
+    guletsBullets: string[];
+    guletsGuideCta: string;
+    guletsPartnerCta: string;
+    guletsPhotoAlt: string;
     shopsEyebrow: string;
     shopsTitle: string;
     shopsDesc: string;
@@ -105,6 +112,17 @@ const HUB_UI: Record<
     compareFleetCta: 'Энциклопедия флота (26 моделей)',
     calcPilotCta: 'Лоции, Mavi Kart и Check-in',
     calcSchoolCta: 'Школы шкиперов и COLREGs',
+    guletsEyebrow: 'ТРАДИЦИЯ MAVI YOLCULUK • ДЕРЕВЯННЫЕ ГУЛЕТЫ',
+    guletsTitle: 'Турецкие гулеты: плавучий бутик-отель на 6–10 гостей с капитаном и шеф-поваром',
+    guletsDesc:
+      'В отличие от обычных парусников, гулет строится для максимально расслабленного отдыха среди бухт Гёджека, Фетхие и Кековы: широкая тиковая палуба, отдельные санузлы в каютах и полная команда на борту.',
+    guletsBullets: [
+      'Чем гулет отличается от парусника, как устроены Master и Double каюты и питание Full Board / APA',
+      'Пример в Фетхие / Гёджеке — 24-метровый гулет Gulet Afilli (5 кают, рефит 2020)',
+    ],
+    guletsGuideCta: 'Читать полный гид по гулетам →',
+    guletsPartnerCta: 'Gulet Afilli (24 м) →',
+    guletsPhotoAlt: 'Белый двухмачтовый гулет Afilli днём в бухте Фетхие',
     shopsEyebrow: 'СУДОВЫЕ МАСТЕРСКИЕ, ВЕРФИ И МАГАЗИНЫ',
     shopsTitle: 'Где купить запчасти, отремонтировать яхту и взять снасти для рыбалки / ПО',
     shopsDesc:
@@ -155,6 +173,17 @@ const HUB_UI: Record<
     compareFleetCta: 'Fleet Encyclopedia (26 Models)',
     calcPilotCta: 'Official Pilots & Mavi Kart',
     calcSchoolCta: 'Skipper Schools & COLREGs',
+    guletsEyebrow: 'MAVİ YOLCULUK HERITAGE • WOODEN GULETS',
+    guletsTitle: 'Turkish Wooden Gulets: Floating Boutique-Hotel Living With Captain & Chef',
+    guletsDesc:
+      'Unlike bareboat sailboats, traditional wooden gulets offer wide teak decks, private en-suite cabins, and a dedicated 3–4 person crew handling sailing, mooring, and freshly cooked Mediterranean dining.',
+    guletsBullets: [
+      'Master vs. Double cabins, generator AC rules, Full Board vs. supermarket provisioning & top routes',
+      'Real example out of Fethiye & Göcek: 24 m Gulet Afilli (5 cabins, 2020 refit)',
+    ],
+    guletsGuideCta: 'Read Full Gulet Guide →',
+    guletsPartnerCta: 'Gulet Afilli (24 m) →',
+    guletsPhotoAlt: 'White two-masted Gulet Afilli anchored in Fethiye Bay in daylight',
     shopsEyebrow: 'CHANDLERIES, BOATYARDS & FISHING SHOPS',
     shopsTitle: 'Marine parts, 330 t refit yards, offshore fishing & spearfishing gear',
     shopsDesc:
@@ -205,6 +234,17 @@ const HUB_UI: Record<
     compareFleetCta: 'Flotten-Lexikon (26 Modelle)',
     calcPilotCta: 'Revier-Quellen & Mavi Kart',
     calcSchoolCta: 'Segelschulen & KVR-Spickzettel',
+    guletsEyebrow: 'TRADITION BLAUE REISE • TÜRKISCHE HOLZ-GULETS',
+    guletsTitle: 'Türkische Gulets: Schwimmendes Boutique-Hotel mit Kapitän & Privatkoch',
+    guletsDesc:
+      'Anders als Sport-Segelyachten bieten Gulets breite Teakdecks, eigene Duschbäder in allen Kabinen und eine komplette 3–4-köpfige Crew für Navigation, Ankern und frische Bordküche.',
+    guletsBullets: [
+      'Unterschied zur Segelyacht, Master- vs. Doppelkabinen, Verpflegung & die schönsten Buchten',
+      'Konkretes Beispiel ab Fethiye & Göcek: 24 m Gulet Afilli (5 Kabinen, Refit 2020)',
+    ],
+    guletsGuideCta: 'Zum großen Gulet-Ratgeber →',
+    guletsPartnerCta: 'Gulet Afilli (24 m) →',
+    guletsPhotoAlt: 'Weißes Holz-Gulet Afilli bei Tageslicht in einer Bucht vor Fethiye',
     shopsEyebrow: 'SCHIFFSAUSRÜSTER, WERFTEN & ANGELSHOPS',
     shopsTitle: 'Ersatzteile, Refit-Werften bis 330 t & Shops für Hochseeangeln / Harpunen',
     shopsDesc:
@@ -254,6 +294,17 @@ const HUB_UI: Record<
     compareFleetCta: 'Filo Ansiklopedisi (26 Model)',
     calcPilotCta: 'Seyir Kılavuzları & Mavi Kart',
     calcSchoolCta: 'Yelken Okulları & COLREG',
+    guletsEyebrow: 'MAVİ YOLCULUK GELENEĞİ • AHŞAP GULETLER',
+    guletsTitle: 'Türk Guletleri: Kaptan ve Özel Aşçıyla Yüzen Butik Otel Konforu',
+    guletsDesc:
+      'Kaptansız yelkenlilerden farklı olarak geleneksel ahşap guletler; geniş tik güverteleri, özel banyolu kabinleri ve 3–4 kişilik mürettebatıyla Göcek, Fethiye ve Kekova koylarında zahmetsiz tatil sunar.',
+    guletsBullets: [
+      'Master ve Double kabin farkları, kumanya/tam pansiyon yemek düzeni ve klasik rotalar',
+      'Fethiye ve Göcek çıkışlı örnek tekne: 24 m Afilli Gulet (5 kabin, 2020 yenileme)',
+    ],
+    guletsGuideCta: 'Gulet Rehberini Oku →',
+    guletsPartnerCta: 'Afilli Gulet (24 m) →',
+    guletsPhotoAlt: 'Gündüz saatlerinde Fethiye koyunda demirli beyaz Afilli Gulet',
     shopsEyebrow: 'YAT MARKETLERİ, TERSANELER VE BALIKÇILIK',
     shopsTitle: 'Tekne malzemesi, 330 tonluk çekek sahaları ve olta/zıpkın mağazaları',
     shopsDesc:
@@ -607,6 +658,61 @@ export default function YachtingHub({ locale }: YachtingHubProps) {
               </span>
               <FaArrowRight size={10} />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 3.5. Turkish Gulets & Mavi Yolculuk Feature */}
+      <section id="turkish-gulets" className="scroll-mt-24">
+        <div className="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12">
+          <div className="relative min-h-[240px] lg:col-span-5 bg-sky-50">
+            <Image
+              src="/images/partners/afilli-gulet/exterior-day.jpg"
+              alt={ui.guletsPhotoAlt}
+              fill
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              className="object-cover"
+            />
+          </div>
+
+          <div className="p-6 sm:p-8 lg:col-span-7 flex flex-col justify-between space-y-5">
+            <div className="space-y-3">
+              <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-amber-700">
+                <FaShip size={12} />
+                <span>{ui.guletsEyebrow}</span>
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                {ui.guletsTitle}
+              </h2>
+              <p className="text-sm text-slate-600 font-medium leading-relaxed">{ui.guletsDesc}</p>
+              <ul className="space-y-1.5 pt-1">
+                {ui.guletsBullets.map((item, idx) => (
+                  <li
+                    key={idx}
+                    className="text-xs sm:text-sm text-slate-700 font-semibold flex items-start gap-2"
+                  >
+                    <span className="text-amber-600 mt-0.5">•</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="flex flex-wrap gap-3 pt-1">
+              <Link
+                href={`/${locale}/articles/turkish-gulets-blue-cruise`}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-cyan-700 hover:bg-cyan-600 text-white text-xs font-extrabold transition-colors shadow-sm"
+              >
+                <span>{ui.guletsGuideCta}</span>
+              </Link>
+              <Link
+                href={`/${locale}/partners/afilli-gulet`}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-50 hover:bg-cyan-50 border border-cyan-200 text-cyan-900 text-xs font-extrabold transition-colors"
+              >
+                <FaAnchor size={11} />
+                <span>{ui.guletsPartnerCta}</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>

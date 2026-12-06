@@ -37,7 +37,7 @@ Direkt gegenüber der Insel Kekova schmiegt sich **Kaleköy** („Burgdorf“) a
 
 ## Drei Möglichkeiten für den Ausflug (2026)
 
-* **Tages-Bootstour ab Kaş oder Üçağız:** Klassische Tagestouren (~10:00–17:30 Uhr) inklusive Mittagessen an Bord und vier Badestopps. Ab Kaş dauert die Überfahrt rund 75 Minuten je Strecke; ab dem kleinen Hafen **Üçağız** ist man in nur 10–15 Minuten direkt vor Ort – ideal für Selbstfahrer.
+* **Tages-Bootstour ab Kaş oder Üçağız:** Klassische Tagestouren (~10:00–17:30 Uhr) inklusive Mittagessen an Bord und vier Badestopps. Ab Kaş dauert die Überfahrt rund 75 Minuten je Strecke; ab dem kleinen Hafen **Üçağız** ist man in nur 10–15 Minuten direkt vor Ort – ideal für Selbstfahrer. Wer ohne Mietwagen direkt ab dem Hafen Kaş starten und ruhige Buchten ohne Partymusik genießen möchte, findet mit der [ruhigen Tagestour auf der Batın 1](/de/excursions/batin-1-kekova-daily-tour) von [Batın Boat Tours](/de/partners/batin-boat-tours) (Treffpunkt 09:30, Rückkehr ~18:00 — [passende Bootstouren unten ansehen ↓](#article-excursions)) eine passende Alternative.
 * **Privates Kleinboot ab Üçağız:** Mit dem Mietwagen in ~35 Minuten ab Kaş bis zum Pier von Üçağız fahren und mit einer Gruppe von 4–8 Personen direkt einen lokalen Kapitän buchen. So besucht man die Burg von Simena gezielt außerhalb des Mittagsandrangs (siehe auch unseren [Yachting-Guide](/de/articles/yachting)).
 * **Morgendliche Seekajaktour (07:30–11:30 Uhr):** Startet ab Üçağız mit Guide; leise gleitet man entlang der versunkenen Stufen von Kekova über spiegelglattes Wasser.
 
@@ -49,7 +49,7 @@ Direkt gegenüber der Insel Kekova schmiegt sich **Kaleköy** („Burgdorf“) a
 * **Tipp für Übernachtungsgäste:** Zwischen 12:30 und 15:30 Uhr legen viele Ausflugsboote an; ab **17:00 Uhr** fahren alle Schiffe zurück und Kaleköy gehört wieder allein den Gästen der wenigen Steinhaus-Pensionen in völliger Stille unter dem Sternenhimmel.
 
 > [!TIP]
-> **Optimaler Selbstfahrer-Plan:** Wer ein Auto hat, spart viel Fahrzeit auf dem Wasser, indem er morgens bis **09:00 Uhr direkt nach Üçağız** fährt und dort ein frühes Kajak oder ein kleines Privatboot für 3–4 Stunden nimmt. Sie sehen die Ruinen im klaren Morgenlicht ohne Wellen und ersteigen Simena vor der großen Mittagswelle – und haben nachmittags noch Zeit für [das antike Myra und Demre](/de/articles/myra-ancient-city) 25 Minuten weiter östlich.
+> **Planungs-Tipp je nach Anreise:** Mit dem Mietwagen sparen Sie Fahrtzeit auf dem Wasser, wenn Sie bis **09:00 Uhr direkt nach Üçağız** fahren und dort ein frühes Kajak oder kleines Privatboot nehmen (anschließend lohnt ein Abstecher nach [Myra und Demre](/de/articles/myra-ancient-city) 25 Min. östlich). Wer hingegen direkt in Kaş ohne Auto wohnt und eine ruhige Tagestour ohne Partymusik ab dem Zentrum bevorzugt, hat mit der [Tagestour auf der Batın 1 ab Kaş](/de/excursions/batin-1-kekova-daily-tour) von [Batın Boat Tours](/de/partners/batin-boat-tours) die entspannteste Option.
 
 ---
 

@@ -8,6 +8,7 @@ import { ALL_SATELLITES, type LocaleCode } from '@/lib/resorts-data';
 import { CityVideoCard } from './VideoShowcaseSection';
 import ContextualMonetizationBar from './ContextualMonetizationBar';
 import DalamanInsiderSections from './DalamanInsiderSections';
+import GocekInsiderSections from './GocekInsiderSections';
 
 import ru from '@/dictionaries/ru.json';
 import en from '@/dictionaries/en.json';
@@ -25,10 +26,10 @@ const quickStatsByCity: Record<string, Record<string, { airport: string, season:
         tr: { airport: 'DLM’ye 5–10 dk (6 km)', season: 'Eki – Mayıs (Kış & Bahar, 28 °C)', vibe: '#İyikiDalamanVar • Kayacık Plajı, Kükürt Kaplıcası, Dalaman Çayı' }
     },
     'gocek': {
-        ru: { airport: '~25 мин от DLM', season: 'Апрель – Ноябрь', vibe: 'Столица яхтинга, 12 островов, люкс-марины' },
-        en: { airport: '~25 min from DLM', season: 'Apr – Nov', vibe: 'Yachting capital, 12 islands, luxury marinas' },
-        de: { airport: '~25 Min vom DLM', season: 'Apr – Nov', vibe: 'Jacht-Hauptstadt, 12 Inseln, Luxus-Marinas' },
-        tr: { airport: 'DLM den ~25 dk', season: 'Nis – Kas', vibe: 'Yat başkenti, 12 adalar, lüks marinalar' }
+        ru: { airport: '20–25 мин от DLM (22 км)', season: 'Апрель – Ноябрь (яхтинг); зима — тихие прогулки', vibe: '6 марин и суперъяхты • 12 островов • 2 этажа без «всё включено»' },
+        en: { airport: '20–25 min from DLM (22 km)', season: 'Apr – Nov (Sailing); calm winter walks', vibe: '6 marinas & superyachts • 12 Islands • low-rise bay' },
+        de: { airport: '20–25 Min. ab DLM (22 km)', season: 'Apr – Nov (Segeln); ruhiger Winter', vibe: '6 Marinas & Superyachten • 12 Inseln • flache Bebauung' },
+        tr: { airport: 'DLM’den 20–25 dk (22 km)', season: 'Nis – Kas (Yatçılık); sakin kış yürüyüşleri', vibe: '6 marina ve süperyatlar • 12 Adalar • iki katlı mimari' }
     },
     'dalyan': {
         ru: { airport: '~35 мин от DLM', season: 'Май – Октябрь', vibe: 'Черепахи Caretta, гробницы Ликии, грязевые ванны' },
@@ -73,6 +74,21 @@ const statsUiLabels: Record<string, { airport: string, season: string, vibe: str
     en: { airport: 'Airport DLM Transfer', season: 'Best Season', vibe: 'Vibe & Highlights' },
     de: { airport: 'Transfer vom Flughafen', season: 'Beste Reisezeit', vibe: 'Atmosphäre & Highlights' },
     tr: { airport: 'Havalimanı Ulaşım', season: 'En İyi Sezon', vibe: 'Atmosfer ve Öne Çıkanlar' }
+};
+
+const introHeadlineByCity: Record<string, Record<LocaleCode, { prefix: string; highlight: string }>> = {
+    dalaman: {
+        ru: { prefix: 'Даламан:', highlight: 'ворота региона, термы и город без суеты' },
+        en: { prefix: 'Dalaman:', highlight: 'regional gateway, thermal springs & everyday life' },
+        de: { prefix: 'Dalaman:', highlight: 'Tor zur Region, Thermen & echtes Stadtleben' },
+        tr: { prefix: 'Dalaman:', highlight: 'bölgenin kapısı, kaplıcalar ve sakin şehir' },
+    },
+    gocek: {
+        ru: { prefix: 'Гёджек:', highlight: 'шесть марин, 12 островов и тихая жизнь у залива' },
+        en: { prefix: 'Göcek:', highlight: 'six marinas, 12 islands & calm bay life' },
+        de: { prefix: 'Göcek:', highlight: 'sechs Marinas, 12 Inseln & ruhiges Buchtleben' },
+        tr: { prefix: 'Göcek:', highlight: 'altı marina, 12 adalar ve sakin körfez' },
+    },
 };
 
 const hubNavLabels: Record<string, {
@@ -257,8 +273,24 @@ const CityHub = ({ location, locationName, info, beaches, images = [], locale = 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                         <div className="lg:col-span-7">
                             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 mb-6 leading-tight">
-                                {dict.city_hub.magic_prefix}{locationName}:{' '}
-                                <span className="text-cyan-600">{dict.city_hub.magic_suffix}</span>
+                                {(() => {
+                                    const customHeadline = introHeadlineByCity[location]?.[activeLoc];
+                                    if (customHeadline) {
+                                        return (
+                                            <>
+                                                {customHeadline.prefix}{' '}
+                                                <span className="text-cyan-600">{customHeadline.highlight}</span>
+                                            </>
+                                        );
+                                    }
+                                    return (
+                                        <>
+                                            {dict.city_hub.magic_prefix}
+                                            {locationName}:{' '}
+                                            <span className="text-cyan-600">{dict.city_hub.magic_suffix}</span>
+                                        </>
+                                    );
+                                })()}
                             </h2>
                             <div
                                 className="markdown-body max-w-none"
@@ -276,8 +308,9 @@ const CityHub = ({ location, locationName, info, beaches, images = [], locale = 
                     </div>
                 </div>
 
-                {/* Dalaman Insider Sections */}
+                {/* Dalaman & Göcek Insider Sections */}
                 {location === 'dalaman' && <DalamanInsiderSections locale={activeLoc} />}
+                {location === 'gocek' && <GocekInsiderSections locale={activeLoc} />}
 
                 {/* Explore Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
@@ -315,7 +348,7 @@ const CityHub = ({ location, locationName, info, beaches, images = [], locale = 
 
                 {/* Nearby Gems Section */}
                 <div>
-                    {location !== 'dalaman' && (
+                    {location !== 'dalaman' && location !== 'gocek' && (
                         <>
                     <div className="flex flex-col sm:flex-row justify-between sm:items-end mb-8 gap-3">
                         <div>

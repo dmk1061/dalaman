@@ -114,6 +114,15 @@ In der Ankunftshalle haben rund um die Uhr sowohl große internationale Ketten (
 
 > **Insider-Tipp für die erste Stunde am Steuer:** Auf dem Weg Richtung Osten nach Göcek, Fethiye oder Kaş passieren Sie nach gut 15 Minuten den privaten **Göcek-Tunnel (*Göcek Tüneli*)**. Die Maut für Pkw beträgt 2026 **75 ₺** (rund 1,35 €) pro Durchfahrt. **An der Mautschranke wird kein Bargeld akzeptiert:** Entweder klebt am Mietwagen ein elektronischer **HGS**-Transponder (abgerechnet wird bei Rückgabe) oder ein Kassierer hält ein mobiles Kartenterminal ans Fenster. Alternativ dürfen Sie ohne Stress auf die kostenlose alte Passstraße über den Bergrücken oberhalb des Tunnels ausweichen — inklusive grandiosem Blick über den Golf von Göcek.
 
+## So kommen Sie vom Flughafen Dalaman nach Kaş (148 km, 2–2,5 Std.)
+
+Kaş liegt am östlichen Rand der Region in der Provinz Antalya, rund **148 km** vom Flughafen Dalaman entfernt (ca. **2 bis 2,5 Stunden** entlang der Küstenstraße **D400**):
+
+* **Öffentlicher Bus + Dolmuş (über Fethiye):** Nehmen Sie vor dem Inlandsterminal T1 den **MUTTAŞ**- oder **HAVAŞ**-Bus bis zum Busbahnhof Fethiye (*Fethiye Otogarı* — ~45–60 Min., **360 ₺**). Dort steigen Sie in den Regional-Dolmuş (*Batı Antalya*) über Kalkan nach **Kaş** um (~2 Std. 15 Min.).
+* **Privattransfer oder Taxi:** Die bequemste Verbindung direkt zu Ihrem Hotel, Ihrer Villa oder bis zum Hafen von Kaş (~2 Stunden Fahrtzeit, Richtwert ~**5.300 ₺ / ~95 €** pro Pkw; Festpreis vorab über unseren [Transfer-Service](/de/services/transfers)).
+* **Mietwagen (Küstenstraße D400):** Nach der Ausfahrt vom Terminal rechts auf die D400 abbiegen und über den Göcek-Tunnel, Fethiye, Kalkan und die Panoramastraße am Kaputaş-Strand weiter nach Kaş fahren.
+* **Vor Ort weiterplanen:** Alle Tipps zu Stränden, Fähren nach Meis und Altstadt finden Sie im [Kaş-Reiseführer](/de/articles/kas-guide), Informationen zu Bootstouren in die versunkene Stadt im [Kekova- & Kaleköy-Guide](/de/articles/kekova-simena-kalekoy).
+
 ---
 
 ### Siehe auch

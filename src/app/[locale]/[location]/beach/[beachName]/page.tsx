@@ -70,8 +70,44 @@ type BeachPageProps = {
     }
 }
 
-// SOURCE [05.12.2026]: Характеристики пляжей Даламана (Каяджик, Сарсала, Сарыгерме) — Dalaman Belediyesi (URL: https://www.dalaman.bel.tr) и src/lib/beaches/beach-metadata.ts.
+// SOURCE [06.12.2026]: Характеристики пляжей Даламана (Каяджик, Сарсала, Сарыгерме) и Гёджека (Blue Point D-Resort, Инлидже, Хамам, Бедри Рахми, Терсане, Яссыджа) — Dalaman Belediyesi (URL: https://www.dalaman.bel.tr), Fethiye Belediyesi (URL: https://www.fethiye.bel.tr), D-Resort Göcek (URL: https://www.dresortgocek.com) и src/lib/beaches/beach-metadata.ts.
 const beachSpecsMulti: Record<string, Record<string, { cover: string, entry: string, amenities: string, access: string }>> = {
+    'dresort': {
+        ru: { cover: 'Привозной белый песок, компактная лагуна', entry: 'Спокойная закрытая вода', amenities: 'Шезлонги, кабаны, ресторан The Breeze, сервис (летом)', access: 'У марины D-Marin (дорогой Day Pass летом, клуб закрыт зимой)' },
+        en: { cover: 'Imported white sand, compact shore', entry: 'Calm sheltered lagoon', amenities: 'Sunbeds, cabanas, The Breeze restaurant, towels (summer)', access: 'At D-Marin (steep Day Pass in summer, club closed in winter)' },
+        de: { cover: 'Importierter weißer Sand, kleine Fläche', entry: 'Ruhige geschützte Lagune', amenities: 'Liegen, Cabanas, Restaurant The Breeze (im Sommer)', access: 'Bei D-Marin (teurer Day Pass im Sommer, Club im Winter zu)' },
+        tr: { cover: 'İthal beyaz kum, dar kıyı şeridi', entry: 'Sakin korunaklı lagün', amenities: 'Şezlong, kabana, The Breeze restoran (yaz sezonunda)', access: 'D-Marin yanı (yazın yüksek Day Pass, kışın kulüp kapalı)' }
+    },
+    'inlice': {
+        ru: { cover: 'Тёмный вулканический песок и галька', entry: 'Быстро нарастает глубина', amenities: 'Муниципальное кафе, души, WC, шезлонги, пикник-зона', access: '5–6 км по D400 к Фетхие (без туннеля, пешком бесплатно)' },
+        en: { cover: 'Dark volcanic sand and pebbles', entry: 'Deepens fairly quickly', amenities: 'Municipal café, showers, WC, sunbeds, pine picnic park', access: '5–6 km east on D400 (no toll tunnel, free on foot)' },
+        de: { cover: 'Dunkler Vulkansand und Kiesel', entry: 'Wird relativ zügig tief', amenities: 'Gemeindecafé, Duschen, WC, Liegen, Picknickwald', access: '5–6 km östlich über D400 (ohne Tunnel, zu Fuß gratis)' },
+        tr: { cover: 'Koyu volkanik kum ve ince çakıl', entry: 'Nispeten çabuk derinleşir', amenities: 'Belediye kafesi, duş, WC, şezlong, çam piknik alanı', access: 'D400 Fethiye yönü 5–6 km (tünelsiz, yaya ücretsiz)' }
+    },
+    'hamam': {
+        ru: { cover: 'Галька и подводные руины', entry: 'Бирюзовая вода, нужны аквашузы', amenities: 'Ресторанчики с причалами на берегу', access: 'Только с моря или 1,5–2 ч пешком от Сарсалы' },
+        en: { cover: 'Pebbles & submerged ruins', entry: 'Clear turquoise water, water shoes advised', amenities: 'Bayfront restaurants with timber jetties', access: 'By boat only or 1.5–2 hr trail from Sarsala' },
+        de: { cover: 'Kiesel & versunkene Ruinen', entry: 'Klares Wasser, Badeschuhe nötig', amenities: 'Buchtrestaurants mit Holzstegen', access: 'Nur per Boot oder 1,5–2 Std. Wanderung ab Sarsala' },
+        tr: { cover: 'Çakıl ve su altı kalıntıları', entry: 'Berrak su, deniz ayakkabısı önerilir', amenities: 'Ahşap iskeleli kıyı restoranları', access: 'Tekne ile veya Sarsala’dan 1,5–2 sa yürüyüş' }
+    },
+    'bedri': {
+        ru: { cover: 'Галька и скалы у сосен', entry: 'Глубокая изумрудная вода', amenities: 'Причалы ресторанов, души и WC при кафе', access: 'Только с моря (яхта, экскурсия, водное такси)' },
+        en: { cover: 'Pebbles and pine-lined rocks', entry: 'Deep emerald water', amenities: 'Restaurant piers, showers & WC for guests', access: 'By sea only (yacht, boat tour, water taxi)' },
+        de: { cover: 'Kiesel und pinienbestandene Felsen', entry: 'Tiefes smaragdgrünes Wasser', amenities: 'Restaurantstege, Duschen & WC vor Ort', access: 'Nur über das Meer (Yacht, Ausflugsboot, Wassertaxi)' },
+        tr: { cover: 'Çakıl ve çamlı kayalık kıyı', entry: 'Derin zümrüt su', amenities: 'Restoran iskeleleri, duş ve WC', access: 'Yalnızca deniz yoluyla (yat, tur teknesi, deniz taksi)' }
+    },
+    'tersane': {
+        ru: { cover: 'Галька (Летняя и Зимняя гавани)', entry: 'Спокойная бухта, лучше в аквашузах', amenities: 'Один ресторан с причалом в Летней гавани', access: 'Только с моря (около 9 км от порта Гёджек)' },
+        en: { cover: 'Pebbles (Summer & Winter Harbours)', entry: 'Sheltered water, water shoes recommended', amenities: 'One dockside restaurant in Summer Harbour', access: 'By sea only (~9 km from Göcek harbour)' },
+        de: { cover: 'Kiesel (Sommer- & Winterhafen)', entry: 'Geschützte Bucht, Badeschuhe ratsam', amenities: 'Ein Restaurant mit Steg im Sommerhafen', access: 'Nur per Boot (~9 km ab Hafen Göcek)' },
+        tr: { cover: 'Çakıl (Yaz ve Kış Limanları)', entry: 'Korunaklı koy, deniz ayakkabısı önerilir', amenities: 'Yaz Limanı’nda iskeleli tek restoran', access: 'Yalnızca denizden (Göcek limanından ~9 km)' }
+    },
+    'yassica': {
+        ru: { cover: 'Песчаная коса и мелкая галька', entry: 'Мелководная лагуна, удобно с детьми', amenities: 'Дикие острова; в сезон лодки с гёзлеме', access: 'Только с моря (~7 км от Гёджека)' },
+        en: { cover: 'Sandy spit and fine pebbles', entry: 'Shallow natural lagoon, kid-friendly', amenities: 'Uninhabited; seasonal boat vendors (gözleme)', access: 'By sea only (~7 km from Göcek)' },
+        de: { cover: 'Sandzunge und feiner Kiesel', entry: 'Flache Lagune, familienfreundlich', amenities: 'Naturbelassen; im Sommer Gözleme-Boote', access: 'Nur per Boot (~7 km ab Göcek)' },
+        tr: { cover: 'Kumsal dil ve ince çakıl', entry: 'Sığ doğal havuz, çocuklara uygun', amenities: 'Tesis yok; yazın gözlemeci kayıklar', access: 'Yalnızca denizden (Göcek’ten ~7 km)' }
+    },
     'Kayacik': {
         ru: { cover: 'Песок и мелкая галька', entry: 'Открытое море, бывают волны', amenities: 'Муниципальное кафе, души, WC, качели, парковка', access: 'Асфальт, 10 мин от центра и DLM (бесплатно)' },
         en: { cover: 'Sand and fine pebbles', entry: 'Open sea, breezy waves', amenities: 'Municipal café, showers, WC, swings, parking', access: 'Paved road, 10 min from center & DLM (free)' },

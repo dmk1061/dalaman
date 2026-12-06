@@ -77,8 +77,8 @@
   },
   "city_hub": {
     "turkish_coast": "TÜRKISCHE KÜSTE",
-    "magic_prefix": "Entdecken Sie ",
-    "magic_suffix": "mehr als ein Ferienort",
+    "magic_prefix": "",
+    "magic_suffix": "kompakter Ortsguide",
     "default_desc": "Ein Ort, an dem die Zeit zwischen türkisfarbenen Buchten und antiken Ruinen stillsteht.",
     "beaches_title": "Strände & Buchten",
     "beaches_desc": "Offene Buchten und geheime Lagunen mit kristallklarem Wasser.",

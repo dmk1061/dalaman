@@ -116,6 +116,15 @@ Geliş salonunda Avis, Budget, Europcar, Hertz, Sixt, Enterprise, Garenta ve Çi
 > [!TIP]
 > **İlk Kilometre İpucu:** Doğuya — Göcek, Fethiye veya Kaş'a — sürüyorsanız Dalaman çıkışından kısa süre sonra bölgenin tek paralı geçidi olan **Göcek Tüneli**'ne gireceksiniz (2026 yılı otomobil geçiş ücreti **75 ₺**). Gişelerde **kesinlikle nakit kabul edilmez**: kiralık aracınızın camında **HGS** etiketi varsa geçiş bedeli kira hesabınıza eklenir, yoksa gişedeki görevliye temassız banka/kredi kartıyla ödeme yapabilirsiniz. Vaktiniz bolsa tünel girişinden hemen önceki ücretsiz **Göcek Rampası** (eski dağ yolu) üzerinden devam edip harika Göcek Körfezi manzarasıyla inebilirsiniz.
 
+## Dalaman Havalimanı'ndan Kaş'a Nasıl Gidilir? (148 km, 2–2,5 Saat)
+
+Antalya sınırında yer alan Kaş, Dalaman Havalimanı'na (**DLM**) yaklaşık **148 km** mesafededir ve **D400** sahil yolu üzerinden yolculuk ortalama **2 ila 2,5 saat** sürer:
+
+* **Toplu Taşıma (Ekonomik Rota — Fethiye Aktarmalı):** İç Hatlar (T1) kapısı önündeki **MUTTAŞ** veya **HAVAŞ** servisleriyle Fethiye Otogarı'na (~45–60 dk, **360 ₺**), oradan da Kalkan üzerinden **Kaş** yönüne işleyen *Batı Antalya* ve bölge minibüslerine (~2 saat 15 dk) binebilirsiniz.
+* **Özel Transfer ve Taksi:** Özellikle valizli aileler veya doğrudan **Kaş Limanı**'ndaki sabah tekne buluşma noktalarına yetişmek isteyenler için en konforlu kapıdan kapıya seçenektir (~2 saat, araç başı ~**5.300 ₺ / ~95 €** referans bandı; sabit fiyatlı [DLM özel transfer sayfamızı](/tr/services/transfers) inceleyebilirsiniz).
+* **Araç Kiralama (D400 Sahil Yolu):** Havalimanı çıkışından sağa D400 yönüne dönerek Göcek Tüneli (75 ₺, HGS veya temassız kart), Fethiye, Kalkan ve Kaputaş kıyı manzarası eşliğinde kesintisiz Kaş'a ulaşabilirsiniz.
+* **Kaş ve Kekova Planı:** Varış sonrası konaklama, plajlar ve Meis feribotu için [Kaş Gezi Rehberi](/tr/articles/kas-guide), günlük tekne turları ve Batık Şehir için ise [Kekova ve Simena (Kaleköy) Rehberi](/tr/articles/kekova-simena-kalekoy) sayfalarına göz atabilirsiniz.
+
 ---
 
 ### 🔗 İlgili Rehberler

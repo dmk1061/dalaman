@@ -864,12 +864,115 @@ function formatDurationHm(totalMinutes: number, locale: LocaleCode): string {
   return `${h}h ${m}m`;
 }
 
+type AirportHubTab = 'transit' | 'map' | 'scenarios' | 'terminals' | 'board' | 'faq';
+
+interface AirportTabItem {
+  id: AirportHubTab;
+  hash: string;
+  label: Record<LocaleCode, string>;
+}
+
+const AIRPORT_HUB_TABS: AirportTabItem[] = [
+  {
+    id: 'transit',
+    hash: 'public-transport-and-exit',
+    label: {
+      ru: 'Автобусы, схема и такси',
+      en: 'Buses, Layout & Taxis',
+      de: 'Busse, Lageplan & Taxi',
+      tr: 'Otobüs, Şema & Taksi',
+    },
+  },
+  {
+    id: 'map',
+    hash: 'dlm-map',
+    label: {
+      ru: 'Карта DLM и 10 курортов',
+      en: 'Campus & 10-Resort Map',
+      de: 'Terminal- & Küstenkarte',
+      tr: 'DLM ve Bölge Haritası',
+    },
+  },
+  {
+    id: 'scenarios',
+    hash: 'scenarios',
+    label: {
+      ru: 'Прилёт / вылет и расчёт',
+      en: 'Arrival / Departure Timing',
+      de: 'Ankunft / Abflug & Rechner',
+      tr: 'Geliş / Gidiş & Hesaplama',
+    },
+  },
+  {
+    id: 'terminals',
+    hash: 'terminals-aviation',
+    label: {
+      ru: 'Терминалы T1/T2 и авиасеть',
+      en: 'Terminals T1/T2 & Airlines',
+      de: 'Terminals T1/T2 & Airlines',
+      tr: 'Terminaller & Havayolları',
+    },
+  },
+  {
+    id: 'board',
+    hash: 'live-board',
+    label: {
+      ru: 'Живое табло YDA',
+      en: 'Live YDA Flight Board',
+      de: 'Live-Flugtafel YDA',
+      tr: 'Canlı YDA Uçuş Tablosu',
+    },
+  },
+  {
+    id: 'faq',
+    hash: 'faq',
+    label: {
+      ru: 'FAQ и фразы',
+      en: 'FAQ & Phrases',
+      de: 'FAQ & Sätze',
+      tr: 'SSS & İfadeler',
+    },
+  },
+];
+
+function resolveTabFromHash(rawHash: string): AirportHubTab | null {
+  const h = rawHash.replace(/^#/, '').trim();
+  if (!h) return null;
+  if (h === 'live-board') return 'board';
+  if (h === 'public-transport-and-exit' || h === 'terminal-schematic' || h === 'taxi-prices') {
+    return 'transit';
+  }
+  if (h === 'dlm-map') return 'map';
+  if (h === 'scenarios') return 'scenarios';
+  if (h === 'terminals-aviation') return 'terminals';
+  if (h === 'faq') return 'faq';
+  return null;
+}
+
+function renderHubTabIcon(id: AirportHubTab) {
+  switch (id) {
+    case 'transit':
+      return <FaBus size={13} />;
+    case 'map':
+      return <FaCompass size={13} />;
+    case 'scenarios':
+      return <FaClock size={13} />;
+    case 'terminals':
+      return <FaRegBuilding size={13} />;
+    case 'board':
+      return <FaPlaneArrival size={13} />;
+    case 'faq':
+      return <FaQuestionCircle size={13} />;
+  }
+}
+
 export default function AirportClient({ locale }: AirportClientProps) {
   const t = COPY[locale] || COPY.en;
+  const [activeTab, setActiveTab] = useState<AirportHubTab>('transit');
 
   // Live YDA flight board state
   const [boardData, setBoardData] = useState<DlmFlightsApiResponse | null>(null);
-  const [boardLoading, setBoardLoading] = useState<boolean>(true);
+  const [boardLoading, setBoardLoading] = useState<boolean>(false);
   const [flightDir, setFlightDir] = useState<'arrival' | 'departure'>('arrival');
   const [terminalFilter, setTerminalFilter] = useState<'all' | 'T2' | 'T1'>('all');
   const [flightQuery, setFlightQuery] = useState<string>('');
@@ -912,8 +1015,36 @@ export default function AirportClient({ locale }: AirportClientProps) {
   }, []);
 
   useEffect(() => {
-    loadLiveFlights();
-  }, [loadLiveFlights]);
+    const syncFromHash = () => {
+      if (typeof window === 'undefined') return;
+      const hashId = window.location.hash.replace(/^#/, '');
+      const matched = resolveTabFromHash(hashId);
+      if (matched) {
+        setActiveTab(matched);
+        if (hashId === 'terminal-schematic' || hashId === 'taxi-prices') {
+          window.setTimeout(() => {
+            document.getElementById(hashId)?.scrollIntoView({ behavior: 'smooth' });
+          }, 80);
+        }
+      }
+    };
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
+  }, []);
+
+  useEffect(() => {
+    if (activeTab === 'board' && !boardData && !boardLoading) {
+      loadLiveFlights();
+    }
+  }, [activeTab, boardData, boardLoading, loadLiveFlights]);
+
+  const handleSelectTab = (tab: AirportTabItem) => {
+    setActiveTab(tab.id);
+    if (typeof window !== 'undefined') {
+      window.history.replaceState(null, '', `#${tab.hash}`);
+    }
+  };
 
   const filteredFlights = useMemo<NormalizedDlmFlight[]>(() => {
     const list = boardData?.flights || [];
@@ -957,10 +1088,39 @@ export default function AirportClient({ locale }: AirportClientProps) {
   }, [boardData?.updatedAt, locale]);
 
   return (
-    <div className="space-y-14 pb-12">
+    <div className="space-y-6 pb-12">
+      {/* Top Hub Tab Bar (no infinite scroll wall; Live Board is off the default first tab) */}
+      <div
+        role="tablist"
+        aria-label={locale === 'ru' ? 'Разделы гида по аэропорту Даламан' : 'Dalaman Airport hub sections'}
+        className="rounded-2xl bg-white border border-slate-200 p-2 shadow-sm flex flex-wrap gap-1.5"
+      >
+        {AIRPORT_HUB_TABS.map((tab) => {
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => handleSelectTab(tab)}
+              className={`inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition-colors ${
+                isActive
+                  ? 'bg-cyan-700 text-white shadow-sm'
+                  : 'bg-slate-50 hover:bg-sky-50 text-slate-700 border border-slate-200 hover:border-cyan-300'
+              }`}
+            >
+              {renderHubTabIcon(tab.id)}
+              <span>{tab.label[locale]}</span>
+            </button>
+          );
+        })}
+      </div>
+
       {/* ===================================================================== */}
-      {/* 1. LIVE YDA FLIGHT BOARD                                              */}
+      {/* TAB 5: LIVE YDA FLIGHT BOARD                                          */}
       {/* ===================================================================== */}
+      {activeTab === 'board' && (
       <section
         id="live-board"
         className="scroll-mt-24 bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6"
@@ -1222,10 +1382,13 @@ export default function AirportClient({ locale }: AirportClientProps) {
           </Link>
         </div>
       </section>
+      )}
 
       {/* ===================================================================== */}
-      {/* 1.5 TERMINAL SCHEMATIC & BUS BAY FINDER                               */}
+      {/* TAB 1 (DEFAULT): TERMINAL SCHEMATIC, TRANSIT, EXIT ESTIMATOR & TAXIS  */}
       {/* ===================================================================== */}
+      {activeTab === 'transit' && (
+      <div className="space-y-10">
       <AirportTerminalSchematic locale={locale} />
 
       {/* ===================================================================== */}
@@ -1614,10 +1777,13 @@ export default function AirportClient({ locale }: AirportClientProps) {
       {/* 2.5 OFFICIAL DLM COOPERATIVE TAXI PRICE LIST                          */}
       {/* ===================================================================== */}
       <DlmTaxiPriceTable locale={locale} />
+      </div>
+      )}
 
       {/* ===================================================================== */}
-      {/* 3. INTERACTIVE 2-MODE MAP & DIRECTORY                                 */}
+      {/* TAB 2: INTERACTIVE 2-MODE MAP & DIRECTORY                             */}
       {/* ===================================================================== */}
+      {activeTab === 'map' && (
       <section id="dlm-map" className="scroll-mt-24 space-y-6">
         <div className="space-y-1.5">
           <span className="text-xs font-extrabold uppercase tracking-widest text-cyan-700 block">
@@ -1727,10 +1893,12 @@ export default function AirportClient({ locale }: AirportClientProps) {
           </div>
         </div>
       </section>
+      )}
 
       {/* ===================================================================== */}
-      {/* 4. PASSENGER PLAYBOOK SCENARIOS & DEPARTURE TIMING CALCULATOR         */}
+      {/* TAB 3: PASSENGER PLAYBOOK SCENARIOS & DEPARTURE TIMING CALCULATOR     */}
       {/* ===================================================================== */}
+      {activeTab === 'scenarios' && (
       <section id="scenarios" className="scroll-mt-24 space-y-6">
         <div className="space-y-1.5">
           <span className="text-xs font-extrabold uppercase tracking-widest text-cyan-700 block">
@@ -1924,10 +2092,12 @@ export default function AirportClient({ locale }: AirportClientProps) {
           </div>
         </div>
       </section>
+      )}
 
       {/* ===================================================================== */}
-      {/* 5. TERMINALS, SERVICES, MONETIZATION & SEASONALITY                    */}
+      {/* TAB 4: TERMINALS, SERVICES, MONETIZATION & SEASONALITY                */}
       {/* ===================================================================== */}
+      {activeTab === 'terminals' && (
       <section id="terminals-aviation" className="scroll-mt-24 space-y-8">
         <div className="space-y-1.5">
           <span className="text-xs font-extrabold uppercase tracking-widest text-cyan-700 block">
@@ -2109,10 +2279,12 @@ export default function AirportClient({ locale }: AirportClientProps) {
           </div>
         </div>
       </section>
+      )}
 
       {/* ===================================================================== */}
-      {/* 6. FAQ, PHRASES, OFFICIAL CONTACTS & INTERLINKING                     */}
+      {/* TAB 6: FAQ, PHRASES, OFFICIAL CONTACTS & INTERLINKING                 */}
       {/* ===================================================================== */}
+      {activeTab === 'faq' && (
       <section id="faq" className="scroll-mt-24 space-y-8">
         <div className="space-y-1.5">
           <span className="text-xs font-extrabold uppercase tracking-widest text-cyan-700 block">
@@ -2280,6 +2452,7 @@ export default function AirportClient({ locale }: AirportClientProps) {
           </div>
         </div>
       </section>
+      )}
     </div>
   );
 }

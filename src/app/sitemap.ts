@@ -4,6 +4,7 @@ import path from 'path';
 import { getSiteUrl, SUPPORTED_LOCALES } from '@/lib/seo';
 import { DETAILED_TRAIL_SLUGS } from '@/lib/trekking-data';
 import { LEGACY_ARTICLE_REDIRECTS, STATIC_ARTICLE_ROUTES } from '@/lib/legacy-redirects';
+import { getAllOfferSlugs, getAllPartnerSlugs } from '@/lib/partners';
 
 const locations = ['dacha', 'marmaris', 'koycegiz', 'dalyan', 'dalaman', 'gocek', 'fethiye', 'kas'];
 
@@ -46,6 +47,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/services/tuna-fishing',
     '/services/yacht-rental',
     '/services/flights',
+    '/partners',
+    ...getAllPartnerSlugs().map((slug) => `/partners/${slug}`),
+    '/excursions',
+    ...getAllOfferSlugs().map((slug) => `/excursions/${slug}`),
     '/thermal-spa',
     '/markets-crafts',
     '/gastronomy',

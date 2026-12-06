@@ -39,7 +39,7 @@ Directly facing Kekova Island across the narrow channel clings tiny **Kaleköy**
 
 Choosing how you approach the bay dramatically shifts the experience:
 
-* **Full-Day Boat Cruise from Kaş or Üçağız:** Classic ~10:00–17:30 day gulets include freshly cooked lunch aboard plus four swimming coves. Departing from Kaş involves ~1 hr 15 min open-sea sailing each way; launching from tiny **Üçağız harbor** cuts boat transit to 10–15 minutes—ideal for self-drivers wanting minimal transit and maximum cove time.
+* **Full-Day Boat Cruise from Kaş or Üçağız:** Classic ~10:00–17:30 day gulets include freshly cooked lunch aboard plus four swimming coves. Departing from Kaş involves ~1 hr 15 min open-sea sailing each way; launching from tiny **Üçağız harbor** cuts boat transit to 10–15 minutes—ideal for self-drivers wanting minimal transit and maximum cove time. Staying in Kaş without a car (or looking for a peaceful deck without loud party music)? Consider a direct Kaş Harbor departure such as the [music-free Batın 1 Kekova day cruise](/en/excursions/batin-1-kekova-daily-tour) operated by [Batın Boat Tours](/en/partners/batin-boat-tours) (09:30 meet, ~18:00 return — [see recommended boat options below ↓](#article-excursions)).
 * **Private Small Boat from Üçağız:** Drive ~35 minutes from Kaş straight to Üçağız pier and hire a local wooden boat captain privately with 4–8 friends or family. You control the exact schedule and climb Simena Fortress outside peak midday excursion hours ([regional yachting guide](/en/articles/yachting)).
 * **Guided Morning Sea Kayak (07:30–11:30):** Launches smoothly from Üçağız with a certified guide, paddling quietly along the shallow edges of Kekova's sunken staircases before midday breezes ruffle the water.
 
@@ -51,7 +51,7 @@ Choosing how you approach the bay dramatically shifts the experience:
 * **Consider Spending One Quiet Night:** Between 12:30 and 15:30 Kaleköy's lanes fill with day-boat crews, yet after **17:00** every excursion vessel returns to Kaş and Üçağız. A handful of tiny stone pensions stay open, leaving overnight guests dining under brilliant stars over silent water.
 
 > [!TIP]
-> **Best Self-Drive Plan:** Skip long bus transfers down to Kaş harbor if you already have a rental car. Drive directly to **Üçağız pier by 09:00**, park near the waterfront, and board either a morning kayak group or a private small wooden boat for 3–4 hours. You experience Kekova's sunken stone stairs in glass-calm morning light and climb Simena Castle ahead of peak midday tour crowds—leaving time to continue 25 minutes east toward [ancient Myra and Demre](/en/articles/myra-ancient-city).
+> **Insider Planning Split:** With a rental car, driving straight to **Üçağız pier by 09:00** lets you grab a morning kayak or 3–4 hr small private boat ahead of peak midday crowds—with time afterward to visit [ancient Myra and Demre](/en/articles/myra-ancient-city) 25 minutes east. Staying in Kaş without a car (or simply preferring a relaxed boat day directly from town without loud speakers)? Consider the [music-free Batın 1 daily Kekova departure](/en/excursions/batin-1-kekova-daily-tour) operated by [Batın Boat Tours](/en/partners/batin-boat-tours).
 
 ---
 

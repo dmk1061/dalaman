@@ -1,0 +1,783 @@
+import type { ExcursionOffer, PartnerGalleryItem, PartnerProfile } from './types';
+
+// SOURCE [06.12.2026]: Прямое письмо от Batın Boat Tours (info@batinboat.com) от 06.12.2026 и открытые страницы туров (URL: https://batinboat.com/kekova-tekne-turu/ , https://batinboat.com/teknelerimiz/)
+// Уточнены характеристики судов Batın 1 (до 57 гостей, дневные шезлонги/лежаки для каждого гостя, формат без музыкальной трансляции) и Batın 2 (3 каюты, 2–12 гостей, индивидуальные маршруты по бухтам Каша, Кековы и на закат), расписание дневного тура (сбор 09:30 в порту Каша, выход 10:00, возвращение ~18:00), питание (обед, чай, кекс, фрукты) и право использования 4 фотографий с обязательной подписью «Fotoğraf: Batın Boat Tours».
+
+const BATIN_SHARED_GALLERY: PartnerGalleryItem[] = [
+  {
+    src: '/images/partners/batin-boat-tours/batin-1.webp',
+    category: 'exterior',
+    alt: {
+      ru: 'Двухпалубное прогулочное судно Batın 1 на дневном маршруте из Каша к Кекове (Фото: Batın Boat Tours)',
+      en: 'Two-deck excursion boat Batın 1 cruising toward Kekova from Kaş Harbor (Photo: Batın Boat Tours)',
+      de: 'Zweideckiges Ausflugsschiff Batın 1 auf Tagestour ab Kaş nach Kekova (Foto: Batın Boat Tours)',
+      tr: 'Kaş Limanı çıkışlı Kekova günlük turunda Batın 1 teknesi (Fotoğraf: Batın Boat Tours)',
+    },
+    caption: {
+      ru: 'Batın 1: просторное судно для спокойного дневного тура без громкой музыки (Фото: Batın Boat Tours)',
+      en: 'Batın 1: spacious boat built for relaxed, music-free daily Kekova cruises (Photo: Batın Boat Tours)',
+      de: 'Batın 1: geräumiges Schiff für ruhige Tagestouren ohne Musikbeschallung (Foto: Batın Boat Tours)',
+      tr: 'Batın 1: müzik yayını olmayan sakin Kekova günlük turu teknesi (Fotoğraf: Batın Boat Tours)',
+    },
+  },
+  {
+    src: '/images/partners/batin-boat-tours/batin-2.jpg',
+    category: 'exterior',
+    alt: {
+      ru: 'Приватный катер Batın 2 на якоре в прозрачной бирюзовой бухте Каша (Фото: Batın Boat Tours)',
+      en: 'Private charter boat Batın 2 anchored over crystal-clear turquoise water off Kaş (Photo: Batın Boat Tours)',
+      de: 'Privatboot Batın 2 vor Anker in einer glasklaren Bucht bei Kaş (Foto: Batın Boat Tours)',
+      tr: 'Kaş koylarında demirli özel tur teknesi Batın 2 (Fotoğraf: Batın Boat Tours)',
+    },
+    caption: {
+      ru: 'Batın 2: индивидуальные маршруты для компаний 2–12 гостей по бухтам Каша и Кековы (Фото: Batın Boat Tours)',
+      en: 'Batın 2: private boat trips for groups of 2–12 guests across Kaş and Kekova bays (Photo: Batın Boat Tours)',
+      de: 'Batın 2: private Touren für 2–12 Gäste zu den Buchten von Kaş und Kekova (Foto: Batın Boat Tours)',
+      tr: 'Batın 2: 2–12 kişilik gruplar için özel Kaş ve Kekova rotaları (Fotoğraf: Batın Boat Tours)',
+    },
+  },
+  {
+    src: '/images/partners/batin-boat-tours/inonu-bay.webp',
+    category: 'exterior',
+    alt: {
+      ru: 'Судно Batın 1 на якоре в бирюзовой бухте Инёню по пути в Кекову (Фото: Batın Boat Tours)',
+      en: 'Boat Batın 1 anchored inside turquoise İnönü Bay during a swim stop (Photo: Batın Boat Tours)',
+      de: 'Schiff Batın 1 beim Badestopp in der türkisfarbenen İnönü-Bucht (Foto: Batın Boat Tours)',
+      tr: 'Kekova yolundaki İnönü Koyu yüzme molasında Batın 1 teknesi (Fotoğraf: Batın Boat Tours)',
+    },
+    caption: {
+      ru: 'Купание в бирюзовой бухте Инёню — одной из главных остановок маршрута (Фото: Batın Boat Tours)',
+      en: 'Swimming in emerald İnönü Bay, one of the signature coves on the route (Photo: Batın Boat Tours)',
+      de: 'Badestopp in der geschützten İnönü-Bucht auf dem Weg nach Kekova (Foto: Batın Boat Tours)',
+      tr: 'Rotanın en sevilen duraklarından İnönü Koyu’nda yüzme molası (Fotoğraf: Batın Boat Tours)',
+    },
+  },
+];
+
+export const BATIN_BOAT_PARTNER: PartnerProfile = {
+  slug: 'batin-boat-tours',
+  name: 'Batın Boat Tours',
+  partnerType: 'boat_tour_operator',
+  partnerTypeLabel: {
+    ru: 'МОРСКИЕ ПРОГУЛКИ • ПОРТ КАШ',
+    en: 'BOAT TOURS • KAŞ HARBOR',
+    de: 'BOOTSTOUREN • HAFEN KAŞ',
+    tr: 'TEKNE TURLARI • KAŞ LİMANI',
+  },
+  verified: false,
+  foundingPartner: false,
+  leadCategory: 'yacht',
+  resortSlug: 'kas',
+  basePortIds: ['kas'],
+  excursionCategories: ['boat_tour'],
+  homePort: {
+    ru: 'Порт Каш (Kaş Limanı), Анталья',
+    en: 'Kaş Harbor (Kaş Limanı), Antalya',
+    de: 'Hafen Kaş (Kaş Limanı), Antalya',
+    tr: 'Kaş Limanı, Antalya',
+  },
+  serviceAreas: ['Kaş Limanı', 'Kekova', 'Kaleköy (Simena)', 'İnönü Koyu', 'Akvaryum Koyu'],
+  eyebrow: {
+    ru: 'СЕМЕЙНАЯ КОМПАНИЯ В КАШЕ • БЕЗ ГРОМКОЙ МУЗЫКИ НА БОРТУ',
+    en: 'FAMILY-RUN IN KAŞ • MUSIC-FREE DAILY & PRIVATE BOAT TRIPS',
+    de: 'FAMILIENBETRIEB IN KAŞ • RUHIGE TAGES- & PRIVATTOUREN',
+    tr: 'KAŞ LİMANI • MÜZİKSİZ GÜNLÜK VE ÖZEL TEKNE TURLARI',
+  },
+  tagline: {
+    ru: 'Спокойные дневные туры в Кекову без громкой музыки (Batın 1) и приватный катер для 2–12 гостей (Batın 2) из порта Каша',
+    en: 'Music-free daily Kekova cruises (Batın 1) & private trips for 2–12 guests (Batın 2) from Kaş Harbor',
+    de: 'Ruhige Kekova-Tagestouren ohne Musik (Batın 1) & Privatboot für 2–12 Gäste (Batın 2) ab Kaş',
+    tr: 'Kaş Limanı’ndan müziksiz günlük Kekova turu (Batın 1) ve 2–12 kişilik özel turlar (Batın 2)',
+  },
+  summary: {
+    ru: 'Семейный морской оператор из порта Каша с более чем 35-летним опытом. На большом судне Batın 1 (до 57 мест) не включают музыкальную трансляцию — гости слышат только море, купаются в бухтах Инёню и Аквариум, осматривают Затонувший город Кековы и гуляют по Калекёй. Для уединённого отдыха компаний до 12 человек работает второй катер Batın 2 (3 каюты) с гибким маршрутом и временем выхода.',
+    en: 'A family-operated Kaş boat company with over 35 years on the water. Daily shared Kekova trips aboard Batın 1 (up to 57 guests) intentionally run without onboard music broadcasts, combining swim stops in İnönü and Aquarium Bays, boat-side views of the Kekova Sunken City, lunch aboard, and roughly an hour in Kaleköy. Private groups of 2–12 can book Batın 2 (3 cabins) with custom route, timing, and dining.',
+    de: 'Ein Familienunternehmen im Hafen von Kaş mit über 35 Jahren Erfahrung. Auf den Tagestouren mit der Batın 1 (bis 57 Gäste) wird bewusst auf Musikbeschallung verzichtet: Badestopps in den Buchten İnönü und Aquarium, Ausblick auf die versunkene Stadt Kekova, Mittagessen an Bord und rund eine Stunde Aufenthalt in Kaleköy. Für Gruppen von 2–12 Personen steht die Batın 2 (3 Kabinen) exklusiv bereit.',
+    tr: 'Kaş Limanı’nda 35 yılı aşkın denizcilik tecrübesine sahip aile işletmesi. Paylaşımlı günlük Kekova turunda Batın 1 teknesinde müzik yayını yapılmaz; İnönü ve Akvaryum koylarında yüzme, Kekova Batık Şehir geçişi, Kaleköy’de serbest zaman ve teknede öğle yemeği sunulur. Özel turlar için 3 kabinli Batın 2 ile saat, rota ve menü grubunuza göre planlanır.',
+  },
+  heroImage: '/images/partners/batin-boat-tours/batin-1.webp',
+  heroAlt: {
+    ru: 'Судно Batın 1 на маршруте из порта Каш в Кекову — фото Batın Boat Tours',
+    en: 'Excursion boat Batın 1 sailing out of Kaş Harbor toward Kekova — Photo: Batın Boat Tours',
+    de: 'Ausflugsschiff Batın 1 auf Kurs von Kaş nach Kekova — Foto: Batın Boat Tours',
+    tr: 'Kaş Limanı’ndan Kekova’ya seyreden Batın 1 teknesi — Fotoğraf: Batın Boat Tours',
+  },
+  kpiBadges: {
+    ru: [
+      'Отправление из центра Каша',
+      '2 судна: до 57 мест и приват до 12',
+      'Без музыкальной трансляции',
+      'Прямой WhatsApp капитана',
+    ],
+    en: [
+      'Direct Kaş Harbor departure',
+      '2 boats: group (57) & private (2–12)',
+      'Music-free peaceful decks',
+      'Direct captain WhatsApp',
+    ],
+    de: [
+      'Start im Zentrum von Kaş',
+      '2 Boote: Gruppe & Privat (2–12)',
+      'Ohne Musikbeschallung',
+      'Direkter WhatsApp-Kontakt',
+    ],
+    tr: [
+      'Kaş Limanı’ndan doğrudan kalkış',
+      '2 tekne: Batın 1 ve Batın 2',
+      'Teknede müzik yayını yok',
+      'Doğrudan WhatsApp iletişimi',
+    ],
+  },
+  specs: {
+    basePort: { ru: 'Порт Каш (Kaş Limanı)', en: 'Kaş Harbor (Kaş Limanı)', de: 'Hafen Kaş (Kaş Limanı)', tr: 'Kaş Limanı' },
+    cruisingArea: { ru: 'Каш — Кекова — Калекёй', en: 'Kaş — Kekova — Kaleköy', de: 'Kaş — Kekova — Kaleköy', tr: 'Kaş — Kekova — Kaleköy' },
+    vesselSummary: { ru: '2 судна: Batın 1 и Batın 2 (3 каюты)', en: '2 vessels: Batın 1 & Batın 2 (3 cabins)', de: '2 Boote: Batın 1 & Batın 2 (3 Kabinen)', tr: '2 tekne: Batın 1 ve Batın 2 (3 kabin)' },
+    capacity: { ru: 'До 57 (групп.) / 2–12 (приват)', en: 'Up to 57 (shared) / 2–12 (private)', de: 'Bis 57 (Gruppe) / 2–12 (Privat)', tr: '57 kişi (günlük) / 2–12 (özel)' },
+    meals: { ru: 'Обед, чай, кекс, фрукты / по запросу', en: 'Lunch, tea, cake, fruit / custom', de: 'Mittagessen, Tee, Kuchen / n. Absprache', tr: 'Öğle yemeği, çay, kek, meyve / özel' },
+    formats: { ru: 'Групповой день и приватный тур', en: 'Shared day tour & private charter', de: 'Gruppentour & Privatcharter', tr: 'Paylaşımlı gün ve özel tur' },
+  },
+  gallery: BATIN_SHARED_GALLERY,
+  highlights: {
+    ru: [
+      'Отправление прямо от причала в центре Каша (сбор в 09:30, выход в 10:00) — не нужно ехать на машине в Учагыз.',
+      'На дневном маршруте Batın 1 принципиально нет музыкальной трансляции и пенных шоу — только шум волн и спокойный отдых.',
+      'В стоимость группового тура уже включён горячий обед на борту (домашние мезе, булгур-плов, курица или рыба), а во второй половине дня — чай, кекс и фрукты.',
+      'Индивидуальные заказы выполняются на отдельном катере Batın 2 (3 каюты, компании 2–12 человек) с выбором бухт Каша, Кековы или заката.',
+      'Прямая связь с владельцами по WhatsApp без наценок посредников.',
+    ],
+    en: [
+      'Departs straight from central Kaş Harbor (09:30 meet, 10:00 sailing)—no extra road transfer required.',
+      'Music-free concept aboard Batın 1: enjoy quiet coves and turquoise swimming stops without loud speakers.',
+      'Shared daily cruise includes freshly prepared onboard lunch plus afternoon tea, cake, and seasonal fruit.',
+      'Private charters run on Batın 2 (3 cabins, 2–12 guests) with flexible timing, routes around Kaş or Kekova, sunset sails, and custom meal options.',
+      'Direct WhatsApp booking and route confirmation with the family crew.',
+    ],
+    de: [
+      'Direkte Abfahrt im Zentrum von Kaş (Treffpunkt 09:30 Uhr, Auslaufen 10:00 Uhr) ohne Umweg nach Üçağız.',
+      'Konzept ohne Bordmusik: Auf der Batın 1 genießen Sie das Meeresrauschen statt lauter Lautsprecher.',
+      'Mittagessen an Bord (Meze, Bulgurpilaw, Hähnchen oder Fisch) sowie Tee, Kuchen und Obst am Nachmittag inklusive.',
+      'Private Charterfahrten für 2–12 Gäste finden auf der Batın 2 (3 Kabinen) nach Ihrem Wunschzeitplan statt.',
+      'Direkter Kontakt per WhatsApp ohne Zwischenhändler.',
+    ],
+    tr: [
+      'Kaş Limanı merkezden doğrudan çıkış (09:30 buluşma, 10:00 hareket) — ayrıca araçla Üçağız’a geçmenize gerek kalmaz.',
+      'Batın 1 teknesinde müzik yayını yapılmaz; yalnızca denizin ve doğanın sesi eşliğinde sakin bir gün sunar.',
+      'Paylaşımlı Kekova turuna mezeli ve ana yemekli öğle yemeği ile öğleden sonra çay, kek ve meyve ikramı dahildir.',
+      'Batın 2 ile 2–12 kişilik gruplara özel Kaş koyları, Kekova veya gün batımı rotaları esnek saat ve menüyle planlanır.',
+      'Aracısız, doğrudan tekne işletmesiyle WhatsApp ve telefon üzerinden hızlı iletişim.',
+    ],
+  },
+  contact: {
+    mode: 'direct_whatsapp_and_form',
+    whatsappNumber: '+905325409184',
+    phoneDisplay: '+90 532 540 91 84',
+    whatsappPrefill: {
+      ru: 'Здравствуйте! Пишу с Dalaman.info — подскажите, пожалуйста, свободные места и стоимость тура Batın Boat Tours из Каша:',
+      en: 'Hello! I found Batın Boat Tours on Dalaman.info and would like to check availability & rates from Kaş Harbor:',
+      de: 'Hallo! Ich komme über Dalaman.info und möchte Verfügbarkeit und Preise für Batın Boat Tours ab Kaş anfragen:',
+      tr: 'Merhaba! Dalaman.info üzerinden ulaşıyorum, Kaş çıkışlı Batın Boat Tours turu için müsaitlik ve fiyat bilgisi alabilir miyim?',
+    },
+    websiteUrl: 'https://batinboat.com/kekova-tekne-turu/',
+    websiteLabel: 'batinboat.com',
+    reciprocalVerified: true,
+  },
+  relatedLinks: [
+    {
+      href: '/articles/kekova-simena-kalekoy',
+      label: {
+        ru: 'Полный гид по Кекове и Калекёй',
+        en: 'Kekova & Kaleköy Complete Guide',
+        de: 'Kekova & Kaleköy Reiseführer',
+        tr: 'Kekova ve Simena (Kaleköy) Rehberi',
+      },
+    },
+    {
+      href: '/articles/kas-guide',
+      label: {
+        ru: 'Путеводитель по курорту Каш',
+        en: 'Kaş Travel Guide',
+        de: 'Kaş Reiseführer',
+        tr: 'Kaş Gezi Rehberi',
+      },
+    },
+    {
+      href: '/excursions',
+      label: {
+        ru: 'Все экскурсии и туры',
+        en: 'All Excursions & Boat Tours',
+        de: 'Alle Ausflüge & Touren',
+        tr: 'Tüm Turlar ve Rotalar',
+      },
+    },
+  ],
+  metaTitle: {
+    ru: 'Batın Boat Tours (Каш — Кекова): морские прогулки без музыки и приватный катер | Dalaman.info',
+    en: 'Batın Boat Tours (Kaş Harbor to Kekova): Music-Free Daily Cruise & Private Boat | Dalaman.info',
+    de: 'Batın Boat Tours (ab Kaş nach Kekova): Ruhige Tagestour & Privates Boot | Dalaman.info',
+    tr: 'Batın Boat Tours (Kaş Limanı): Müziksiz Kekova Turu ve Özel Tekne Kiralama | Dalaman.info',
+  },
+  metaDescription: {
+    ru: 'Дневные туры из порта Каша в Кекову и Калекёй на судне Batın 1 (09:30–18:00, обед включён, без музыки) и индивидуальные прогулки для 2–12 гостей на Batın 2. Прямой WhatsApp.',
+    en: 'Boat tours straight from Kaş Harbor: Batın 1 music-free shared Kekova day cruise with lunch, tea & cake, plus Batın 2 private charter for 2–12 guests. Direct WhatsApp contact.',
+    de: 'Bootstouren ab Hafen Kaş: Batın 1 Tagestour nach Kekova & Kaleköy (09:30–18:00, inkl. Mittagessen, ohne Musik) sowie Batın 2 Privatboot für 2–12 Gäste.',
+    tr: 'Kaş Limanı’ndan Batın 1 ile müziksiz günlük Kekova–Kaleköy turu (09:30–18:00, yemek dahil) ve Batın 2 ile 2–12 kişilik özel turlar. Doğrudan WhatsApp iletişimi.',
+  },
+};
+
+export const BATIN_BOAT_OFFERS: ExcursionOffer[] = [
+  {
+    slug: 'batin-1-kekova-daily-tour',
+    partnerSlug: 'batin-boat-tours',
+    category: 'boat_tour',
+    categoryLabel: {
+      ru: 'ГРУППОВАЯ МОРСКАЯ ПРОГУЛКА • ПОРТ КАШ',
+      en: 'SHARED DAILY BOAT TOUR • KAŞ HARBOR',
+      de: 'TAGES-BOOTSTOUR • HAFEN KAŞ',
+      tr: 'PAYLAŞIMLI GÜNLÜK TUR • KAŞ LİMANI',
+    },
+    format: 'group',
+    formatLabel: {
+      ru: 'Дневной тур на судне Batın 1',
+      en: 'Shared Day Cruise on Batın 1',
+      de: 'Gruppen-Tagestour auf Batın 1',
+      tr: 'Batın 1 ile Günlük Paylaşımlı Tur',
+    },
+    resortSlug: 'kas',
+    relatedArticleSlugs: ['kekova-simena-kalekoy', 'kas-guide'],
+    departurePortIds: ['kas'],
+    departurePort: {
+      ru: 'Порт Каш (сбор в 09:30, выход 10:00)',
+      en: 'Kaş Harbor (09:30 meet, 10:00 sail)',
+      de: 'Hafen Kaş (Treffpunkt 09:30, Start 10:00)',
+      tr: 'Kaş Limanı (09:30 buluşma, 10:00 hareket)',
+    },
+    badge: {
+      ru: 'КЕКОВА И КАЛЕКЁЙ • БЕЗ МУЗЫКИ',
+      en: 'KEKOVA & KALEKÖY • MUSIC-FREE',
+      de: 'KEKOVA & KALEKÖY • OHNE MUSIK',
+      tr: 'KEKOVA & KALEKÖY • MÜZİKSİZ',
+    },
+    title: {
+      ru: 'Дневной круиз из Каша в Кекову и Калекёй на судне Batın 1 (09:30–18:00)',
+      en: 'Full-Day Kaş to Kekova & Kaleköy Boat Tour on Batın 1 (09:30–18:00)',
+      de: 'Tagestour ab Kaş nach Kekova & Kaleköy mit der Batın 1 (09:30–18:00)',
+      tr: 'Batın 1 ile Kaş Çıkışlı Günlük Kekova ve Kaleköy Tekne Turu (09:30–18:00)',
+    },
+    subtitle: {
+      ru: 'Бухты Инёню и Аквариум, осмотр Затонувшего города Кековы с воды, ~1 час в Калекёй, обед, чай, кекс и фрукты — и никакой громкой музыки.',
+      en: 'Swimming in İnönü & Aquarium Bays, Kekova Sunken City boat viewing, ~1 hour in Kaleköy, lunch + tea/cake/fruit aboard, and zero onboard music broadcasts.',
+      de: 'Baden in den Buchten İnönü & Aquarium, Vorbeifahrt an der versunkenen Stadt Kekova, ca. 1 Std. Kaleköy, Mittagessen & Tee/Kuchen an Bord – ohne Musik.',
+      tr: 'İnönü ve Akvaryum koylarında yüzme, tekneden Kekova Batık Şehir geçişi, Kaleköy’de ~1 saat serbest zaman, öğle yemeği, çay, kek ve meyve — müzik yayını yok.',
+    },
+    summary: {
+      ru: 'Классический полнодневный выход из самого центра Каша для тех, кто хочет увидеть Кекову и средневековую Симену без перегона машины в Учагыз и без шумной дискотеки на палубе. Встреча на причале в 09:30, отправление в 10:00, возвращение в Каш около 18:00.',
+      en: 'Classic full-day Kekova itinerary departing directly from Kaş Harbor—no need to drive to Üçağız and no loud party speakers on deck. Meet at 09:30, depart at 10:00, return around 18:00 after swim coves, Sunken City viewing, Kaleköy ashore time, and onboard lunch.',
+      de: 'Klassische Ganztagestour direkt ab Kaş – ohne Anfahrt nach Üçağız und ohne laute Partymusik an Deck. Treffpunkt 09:30 Uhr, Abfahrt 10:00 Uhr, Rückkehr gegen 18:00 Uhr inklusive Badestopps, Mittagessen und Aufenthalt in Kaleköy.',
+      tr: 'Üçağız’a araçla gitmeye gerek kalmadan doğrudan Kaş Limanı’ndan kalkan sakin Kekova programı. 09:30 buluşma, 10:00 hareket ve yaklaşık 18:00 dönüş; yüzme molaları, Kaleköy gezisi ve öğle yemeği ile gün boyu huzurlu seyir.',
+    },
+    coverImage: '/images/partners/batin-boat-tours/inonu-bay.webp',
+    coverAlt: {
+      ru: 'Судно Batın 1 на якорной стоянке в бирюзовой бухте Инёню — фото Batın Boat Tours',
+      en: 'Batın 1 anchored in turquoise İnönü Bay — Photo: Batın Boat Tours',
+      de: 'Batın 1 vor Anker in der İnönü-Bucht — Foto: Batın Boat Tours',
+      tr: 'İnönü Koyu yüzme molasında Batın 1 — Fotoğraf: Batın Boat Tours',
+    },
+    gallery: [
+      BATIN_SHARED_GALLERY[0],
+      BATIN_SHARED_GALLERY[2],
+    ],
+    durationLabel: {
+      ru: 'Полный день (~8 часов)',
+      en: 'Full Day (10:00–18:00)',
+      de: 'Ganztagestour (10:00–18:00)',
+      tr: 'Tam Gün (10:00–18:00)',
+    },
+    capacityLabel: {
+      ru: 'Групповой борт (до 57 гостей)',
+      en: 'Shared cruise (up to 57 guests)',
+      de: 'Gruppentour (bis 57 Gäste)',
+      tr: 'Paylaşımlı tur (57 kişiye kadar)',
+    },
+    scheduleNote: {
+      ru: 'Сбор в порту Каша в 09:30, выход в 10:00, возвращение ~18:00. Последовательность остановок может меняться по погодным и морским условиям.',
+      en: 'Meet at Kaş Harbor at 09:30, depart 10:00, return around 18:00. Swim stops may adjust depending on weather and sea conditions.',
+      de: 'Treffpunkt 09:30 Uhr im Hafen Kaş, Abfahrt 10:00 Uhr, Rückkehr ca. 18:00 Uhr. Reihenfolge der Stopps je nach Wetter und Seegang.',
+      tr: 'Kaş Limanı’nda 09:30 buluşma, 10:00 hareket, yaklaşık 18:00 dönüş. Duraklar hava ve deniz koşullarına göre değişiklik gösterebilir.',
+    },
+    specs: {
+      departurePort: { ru: 'Порт Каш (Kaş Limanı)', en: 'Kaş Harbor (Kaş Limanı)', de: 'Hafen Kaş (Kaş Limanı)', tr: 'Kaş Limanı' },
+      routeSummary: { ru: 'Инёню — Аквариум — Кекова — Калекёй', en: 'İnönü — Aquarium — Kekova — Kaleköy', de: 'İnönü — Aquarium — Kekova — Kaleköy', tr: 'İnönü — Akvaryum — Kekova — Kaleköy' },
+      duration: { ru: 'Полный день (09:30–18:00)', en: 'Full day (09:30–18:00)', de: 'Ganztagestour (09:30–18:00)', tr: 'Tam gün (09:30–18:00)' },
+      capacity: { ru: 'До 57 гостей (групповой)', en: 'Up to 57 guests (shared)', de: 'Bis 57 Gäste (Gruppe)', tr: '57 kişiye kadar (paylaşımlı)' },
+      meals: { ru: 'Обед, чай, кекс и фрукты включены', en: 'Lunch, tea, cake & fruit included', de: 'Mittagessen, Tee, Kuchen & Obst inkl.', tr: 'Öğle yemeği, çay, kek ve meyve dahil' },
+      format: { ru: 'Групповой выход (без музыки)', en: 'Shared cruise (music-free)', de: 'Gruppentour (ohne Musik)', tr: 'Paylaşımlı tur (müziksiz)' },
+    },
+    pricing: {
+      currency: 'EUR',
+      unitLabel: {
+        ru: 'Стоимость за 1 гостя (групповой выход)',
+        en: 'Per-guest rate (shared daily tour)',
+        de: 'Preis pro Gast (Gruppentour)',
+        tr: 'Kişi başı fiyat (günlük tur)',
+      },
+      priceOnRequestLabel: {
+        ru: 'Актуальная цена — по запросу в WhatsApp',
+        en: 'Current seasonal rate via WhatsApp',
+        de: 'Tagespreis auf Anfrage per WhatsApp',
+        tr: 'Güncel sezon fiyatı WhatsApp üzerinden',
+      },
+      yearLabel: '2026',
+      referenceDisclaimer: {
+        ru: 'Точную стоимость на выбранную дату и наличие мест подтверждает напрямую экипаж Batın Boat Tours по WhatsApp или телефону +90 532 540 91 84.',
+        en: 'Exact per-person seasonal pricing and seat availability for your date are confirmed directly by Batın Boat Tours via WhatsApp (+90 532 540 91 84).',
+        de: 'Den genauen Saisonpreis pro Person und freie Plätze bestätigt Ihnen das Team von Batın Boat Tours direkt per WhatsApp (+90 532 540 91 84).',
+        tr: 'Seçtiğiniz tarih için güncel kişi başı fiyat ve kontenjan bilgisi doğrudan Batın Boat Tours (+90 532 540 91 84) tarafından paylaşılır.',
+      },
+    },
+    highlights: {
+      ru: [
+        'Комфортное размещение: на каждого гостя предусмотрены лежак/зона отдыха и тент от солнца.',
+        'Полное отсутствие громкой музыки на борту — редкий плюс среди групповых катеров региона.',
+        'Около часа свободного времени в Калекёй (Симена): можно подняться к крепости, купить домашнее мороженое и погулять по улочкам без машин.',
+      ],
+      en: [
+        'Spacious two-deck layout with shaded seating and sunbeds arranged without overcrowding.',
+        'No music broadcasts aboard, keeping bays peaceful and authentic.',
+        'Roughly one hour free time ashore in Kaleköy (Simena) to climb up to the castle or explore the waterfront lanes.',
+      ],
+      de: [
+        'Zweideck-Aufteilung mit Schattenplätzen und Sonnenliegen ohne Gedränge.',
+        'Garantiert keine Musikbeschallung – ideal für Natur- und Ruheliebhaber.',
+        'Rund eine Stunde Freizeit in Kaleköy (Simena) für Burgbesuch und Hafenbummel.',
+      ],
+      tr: [
+        'İki katlı ferah düzen, gölgelik alanlar ve güneşlenme minderleri.',
+        'Teknede müzik yayını olmaması sayesinde koylarda gerçek huzur.',
+        'Kaleköy’de yaklaşık 1 saat serbest zaman ile kaleye çıkış ve köy sokaklarında yürüyüş imkânı.',
+      ],
+    },
+    included: {
+      ru: [
+        'Полнодневный морской выход из порта Каш (сбор 09:30, выход 10:00, возврат ~18:00)',
+        'Обед на борту (холодные закуски-мезе, булгур-плов, курица или рыба)',
+        'Послеобеденная подача чая, домашнего кекса и сезонных фруктов',
+        'Остановки для купания в бухтах Инёню и Аквариум, проход вдоль Затонувшего города Кековы',
+        'Около 1 часа свободного времени в деревне Калекёй (Симена)',
+      ],
+      en: [
+        'Full-day cruise from Kaş Harbor (09:30 meet, 10:00 depart, ~18:00 return)',
+        'Onboard lunch (meze starters, pilaf, chicken or fish)',
+        'Afternoon Turkish tea, cake, and fresh fruit service',
+        'Swim stops in İnönü and Aquarium Bays plus boat pass alongside the Kekova Sunken City',
+        'Approx. 1 hour free time ashore in Kaleköy (Simena)',
+      ],
+      de: [
+        'Ganztagstour ab Hafen Kaş (09:30 Treffpunkt, 10:00 Abfahrt, ca. 18:00 Rückkehr)',
+        'Mittagessen an Bord (Meze, Bulgurpilaw, Hähnchen oder Fisch)',
+        'Nachmittags Tee, Kuchen und frisches Obst',
+        'Badestopps in İnönü & Aquarium-Bucht sowie Fahrt an der versunkenen Stadt Kekova vorbei',
+        'Ca. 1 Stunde Landgang in Kaleköy (Simena)',
+      ],
+      tr: [
+        'Kaş Limanı’ndan tam gün tur (09:30 buluşma, 10:00 hareket, ~18:00 dönüş)',
+        'Teknede öğle yemeği (mezeler, meyhane pilavı ve tavuk veya balık)',
+        'Öğleden sonra çay, kek ve taze meyve ikramı',
+        'İnönü ve Akvaryum koylarında yüzme molaları, Kekova Batık Şehir seyri',
+        'Kaleköy’de (Simena) yaklaşık 1 saat serbest zaman',
+      ],
+    },
+    excluded: {
+      ru: [
+        'Прохладительные и алкогольные напитки в баре на борту',
+        'Входной билет на территорию крепости Симена в Калекёй (по желанию при подъёме)',
+        'Трансфер до причала порта Каша',
+      ],
+      en: [
+        'Soft drinks, bottled water extras, and alcoholic beverages from the onboard bar',
+        'Optional entrance ticket to Simena Castle in Kaleköy (MuseumPass accepted / standard ticket)',
+        'Land transfer to Kaş Harbor',
+      ],
+      de: [
+        'Erfrischungs- und alkoholische Getränke an der Bordbar',
+        'Optionales Eintrittsticket für die Burg Simena in Kaleköy',
+        'Landtransfer zum Hafen Kaş',
+      ],
+      tr: [
+        'Tekne barından alınan soğuk ve alkollü içecekler',
+        'Kaleköy’de Simena Kalesi giriş ücreti (kaleye çıkmak isteyenler için)',
+        'Kaş Limanı’na kara ulaşımı',
+      ],
+    },
+    routes: [
+      {
+        id: 'kas-inonu-akvaryum',
+        title: {
+          ru: 'Утренний переход и купание (Инёню и Аквариум)',
+          en: 'Morning Crossing & Swim Coves (İnönü & Aquarium Bays)',
+          de: 'Überfahrt & Badestopps (İnönü- & Aquarium-Bucht)',
+          tr: 'Sabah Seyri ve Yüzme Koyları (İnönü & Akvaryum)',
+        },
+        duration: { ru: '10:00 – 13:30', en: '10:00 – 13:30', de: '10:00 – 13:30', tr: '10:00 – 13:30' },
+        stops: {
+          ru: 'Порт Каш → Бухта Инёню → Бухта Аквариум',
+          en: 'Kaş Harbor → İnönü Bay → Aquarium Bay',
+          de: 'Hafen Kaş → İnönü-Bucht → Aquarium-Bucht',
+          tr: 'Kaş Limanı → İnönü Koyu → Akvaryum Koyu',
+        },
+        description: {
+          ru: 'Отправление из центра Каша и переход вдоль скалистого берега к прозрачным лагунам Инёню и Аквариум, где удобно нырять с маской и где подаётся обед на борту.',
+          en: 'Cruise eastward from Kaş Harbor into sheltered İnönü Bay and Aquarium Bay for crystal-clear snorkeling before lunch is served aboard.',
+          de: 'Entlang der Felsenküste nach Osten zu den klaren Badebuchten İnönü und Aquarium inklusive Mittagessen auf See.',
+          tr: 'Kaş Limanı’ndan hareket sonrası berrak sularıyla bilinen İnönü ve Akvaryum koylarında yüzme molaları ve teknede öğle yemeği.',
+        },
+      },
+      {
+        id: 'kekova-kalekoy-return',
+        title: {
+          ru: 'Затонувший город Кековы, Калекёй и вечерний возврат',
+          en: 'Kekova Sunken City, Kaleköy Ashore & Return to Kaş',
+          de: 'Versunkene Stadt Kekova, Kaleköy & Rückfahrt nach Kaş',
+          tr: 'Kekova Batık Şehir, Kaleköy ve Kaş’a Dönüş',
+        },
+        duration: { ru: '13:30 – ~18:00', en: '13:30 – ~18:00', de: '13:30 – ~18:00', tr: '13:30 – ~18:00' },
+        stops: {
+          ru: 'Остров Кекова → Калекёй (~1 час) → Бухты обратного пути → Каш',
+          en: 'Kekova Sunken City → Kaleköy (~1 hr ashore) → Return swim stop → Kaş',
+          de: 'Kekova → Kaleköy (~1 Std.) → Badestopp → Kaş',
+          tr: 'Kekova Batık Şehir → Kaleköy (~1 saat) → Dönüş koyu → Kaş',
+        },
+        description: {
+          ru: 'Медленный проход вдоль руин Затонувшего города (купание там запрещено законом), высадка примерно на час в Калекёй (Симена), чай с кексом и фруктами на обратном пути и возвращение в Каш около 18:00. Набор бухт может корректироваться капитаном с учётом ветра и волны.',
+          en: 'Slow boat-side pass past the protected Sunken City ruins, ~1 hour ashore at Kaleköy, afternoon tea/cake/fruit and another swim cove on the way back to Kaş (~18:00). Order of bays may adjust with sea and wind conditions.',
+          de: 'Langsame Vorbeifahrt an der unter Schutz stehenden versunkenen Stadt, ca. 1 Stunde Landgang in Kaleköy sowie Tee, Kuchen, Obst und ein weiterer Badestopp auf dem Rückweg nach Kaş (~18:00).',
+          tr: 'Koruma altındaki Batık Şehir kıyısından sakin seyir, Kaleköy’de yaklaşık 1 saat serbest zaman, dönüşte çay-kek-meyve ikramı ile ~18:00’de Kaş Limanı’na varış. Hava koşullarına göre koy sırası değişebilir.',
+        },
+      },
+    ],
+    faqs: [
+      {
+        id: 'music-policy',
+        question: {
+          ru: 'Правда ли, что на судне не включают музыку?',
+          en: 'Is the Batın 1 Kekova cruise really music-free?',
+          de: 'Stimmt es, dass auf der Batın 1 keine Musik gespielt wird?',
+          tr: 'Batın 1 teknesinde gerçekten müzik yayını yapılmıyor mu?',
+        },
+        answer: {
+          ru: 'Да. Это принципиальная концепция Batın Boat Tours на дневном туре Batın 1 — гости отдыхают в тишине бухт без фоновой поп-музыки и анимации.',
+          en: 'Yes. Running without onboard music broadcasts is a core principle of Batın Boat Tours so guests can enjoy the quiet coves naturally.',
+          de: 'Ja, der bewusste Verzicht auf Musikbeschallung ist ein fester Grundsatz bei den Tagestouren mit der Batın 1.',
+          tr: 'Evet. Batın 1 ile düzenlenen günlük Kekova turunda koylardaki doğallığı korumak için müzik yayını yapılmamaktadır.',
+        },
+      },
+      {
+        id: 'depart-port',
+        question: {
+          ru: 'Откуда именно отходит лодка и во сколько нужно прийти?',
+          en: 'Where exactly do we board and what time should we arrive?',
+          de: 'Wo genau startet das Boot und wann ist Treffpunkt?',
+          tr: 'Tekne nereden kalkıyor, saat kaçta limanda olmalıyız?',
+        },
+        answer: {
+          ru: 'Встреча на причале в центре порта Каш (Kaş Limanı) в 09:30, отправление ровно в 10:00, возвращение ориентировочно в 18:00.',
+          en: 'Boarding is at Kaş Harbor (center): meet at 09:30 for a 10:00 departure, returning around 18:00.',
+          de: 'Treffpunkt ist um 09:30 Uhr direkt im Hafen von Kaş; Abfahrt ist um 10:00 Uhr, Rückkehr gegen 18:00 Uhr.',
+          tr: 'Buluşma saati 09:30’da Kaş Limanı’ndadır; tekne 10:00’da hareket eder ve yaklaşık 18:00’de limana döner.',
+        },
+      },
+      {
+        id: 'sunken-city-swim',
+        question: {
+          ru: 'Можно ли купаться прямо над Затонувшим городом Кековы?',
+          en: 'Can guests swim inside the Kekova Sunken City zone?',
+          de: 'Darf man direkt über der versunkenen Stadt Kekova schwimmen?',
+          tr: 'Kekova Batık Şehir üzerinde yüzmek serbest mi?',
+        },
+        answer: {
+          ru: 'Нет: Затонувший город — охраняемый археологический памятник, поэтому судно проходит вдоль берега на малом ходу для осмотра с палубы, а купание проходит в разрешённых чистых бухтах Инёню и Аквариум.',
+          en: 'No—Kekova Sunken City is a protected archaeological zone inspected slowly from the boat, while swimming takes place in designated clear coves such as İnönü and Aquarium Bays.',
+          de: 'Nein, die versunkene Stadt steht unter Denkmalschutz und wird vom Boot aus betrachtet; gebadet wird in den umliegenden klaren Buchten wie İnönü und Aquarium.',
+          tr: 'Hayır, Batık Şehir koruma altındaki arkeolojik alan olduğu için tekneden izlenir; yüzme molaları İnönü ve Akvaryum gibi izinli berrak koylarda verilir.',
+        },
+      },
+    ],
+    metaTitle: {
+      ru: 'Круиз из Каша в Кекову и Калекёй на Batın 1 (без музыки, 09:30–18:00) | Dalaman.info',
+      en: 'Kaş to Kekova & Kaleköy Daily Boat Tour on Batın 1 (Music-Free, 09:30–18:00) | Dalaman.info',
+      de: 'Kekova-Tagestour ab Kaş mit Batın 1 (Ohne Musik, 09:30–18:00) | Dalaman.info',
+      tr: 'Kaş Çıkışlı Kekova ve Kaleköy Günlük Tekne Turu — Batın 1 (Müziksiz) | Dalaman.info',
+    },
+    metaDescription: {
+      ru: 'Дневной тур на судне Batın 1 из порта Каша в Кекову: бухты Инёню и Аквариум, Калекёй ~1 час, обед, чай, кекс и фрукты без громкой музыки.',
+      en: 'Shared full-day boat trip from Kaş Harbor to Kekova & Kaleköy on Batın 1: 09:30–18:00, İnönü & Aquarium swim stops, lunch, tea & cake, zero onboard music.',
+      de: 'Tagestour ab Hafen Kaş nach Kekova & Kaleköy mit Batın 1: 09:30–18:00 Uhr, Badestopps İnönü & Aquarium, Mittagessen, Tee & Kuchen, ohne Musik.',
+      tr: 'Kaş Limanı’ndan 09:30–18:00 Batın 1 Kekova turu: İnönü ve Akvaryum koyları, Kaleköy serbest zaman, öğle yemeği, çay, kek ve meyve dahil; müzik yayını yok.',
+    },
+  },
+  {
+    slug: 'batin-2-kas-private-boat',
+    partnerSlug: 'batin-boat-tours',
+    category: 'boat_tour',
+    categoryLabel: {
+      ru: 'ПРИВАТНЫЙ КАТЕР • ПОРТ КАШ',
+      en: 'PRIVATE BOAT CHARTER • KAŞ HARBOR',
+      de: 'PRIVATES BOOT • HAFEN KAŞ',
+      tr: 'ÖZEL TEKNE TURU • KAŞ LİMANI',
+    },
+    format: 'private',
+    formatLabel: {
+      ru: 'Индивидуальный выход на катере Batın 2 (2–12 гостей)',
+      en: 'Private Charter on Batın 2 (2–12 Guests)',
+      de: 'Exklusiver Charter auf Batın 2 (2–12 Gäste)',
+      tr: 'Batın 2 ile Özel Tekne (2–12 Misafir)',
+    },
+    resortSlug: 'kas',
+    relatedArticleSlugs: ['kekova-simena-kalekoy', 'kas-guide'],
+    departurePortIds: ['kas'],
+    departurePort: {
+      ru: 'Порт Каш (время по договорённости)',
+      en: 'Kaş Harbor (flexible timing)',
+      de: 'Hafen Kaş (flexible Abfahrt)',
+      tr: 'Kaş Limanı (esnek kalkış saati)',
+    },
+    badge: {
+      ru: 'ПРИВАТ • 2–12 ГОСТЕЙ • 3 КАЮТЫ',
+      en: 'PRIVATE • 2–12 GUESTS • 3 CABINS',
+      de: 'PRIVAT • 2–12 GÄSTE • 3 KABINEN',
+      tr: 'ÖZEL TUR • 2–12 KİŞİ • 3 KABİN',
+    },
+    title: {
+      ru: 'Индивидуальная прогулка на катере Batın 2 (2–12 гостей): бухты Каша, Кекова или закат',
+      en: 'Private Boat Trip Aboard Batın 2 (2–12 Guests): Kaş Bays, Kekova or Sunset',
+      de: 'Private Bootstour auf der Batın 2 (2–12 Gäste): Buchten von Kaş, Kekova oder Sonnenuntergang',
+      tr: 'Batın 2 ile Kişiye Özel Tur (2–12 Kişi): Kaş Koyları, Kekova veya Gün Batımı',
+    },
+    subtitle: {
+      ru: 'Судно целиком только для вашей семьи или компании: время выхода, маршрут, длительность и меню согласовываются индивидуально.',
+      en: 'Your own wooden boat just for family or friends—departure time, swim route, duration, and onboard dining tailored to your request.',
+      de: 'Ganz privat für Familie oder Freunde: Abfahrtszeit, Badebuchten, Dauer und Verpflegung werden individuell abgestimmt.',
+      tr: 'Yalnızca aileniz veya grubunuz için kiralanan teknede saat, rota ve yemek seçenekleri tamamen talebinize göre planlanır.',
+    },
+    summary: {
+      ru: 'Уютный 3-каютный катер Batın 2 создан для приватных прогулок малых компаний от 2 до 12 человек. Можно выбрать короткий выход к островам и тихим бухтам рядом с Кашем, целый день в Кекове или романтический закатный круиз — капитан и команда подстраивают график и питание под ваш запрос.',
+      en: 'A charming 3-cabin private boat ideal for 2 to 12 guests departing Kaş Harbor. Choose between quiet Kaş bays and nearby islands, a full private Kekova day, or a custom sunset cruise with tailored meal arrangements.',
+      de: 'Das 3-Kabinen-Boot Batın 2 eignet sich perfekt für private Ausflüge mit 2 bis 12 Gästen ab Kaş. Wählen Sie zwischen nahen Inseln und Buchten, einer privaten Kekova-Tagestour oder einer Sonnenuntergangsfahrt.',
+      tr: '3 kabinli Batın 2 teknesi, 2 ila 12 kişilik özel gruplar için hazırlanmıştır. Kaş koyları ve adaları, tam gün özel Kekova rotası veya gün batımı turu için saat ve menüyü grubunuza göre birlikte netleştirebilirsiniz.',
+    },
+    coverImage: '/images/partners/batin-boat-tours/batin-2.jpg',
+    coverAlt: {
+      ru: 'Приватный деревянный катер Batın 2 в бирюзовой бухте Каша — фото Batın Boat Tours',
+      en: 'Private boat Batın 2 in a clear cove near Kaş — Photo: Batın Boat Tours',
+      de: 'Privates Holzboot Batın 2 in einer Bucht bei Kaş — Foto: Batın Boat Tours',
+      tr: 'Kaş açıklarında özel tur teknesi Batın 2 — Fotoğraf: Batın Boat Tours',
+    },
+    gallery: [
+      BATIN_SHARED_GALLERY[1],
+      BATIN_SHARED_GALLERY[2],
+    ],
+    durationLabel: {
+      ru: 'Гибко: от полудня / заката до полного дня',
+      en: 'Custom: Half-Day, Sunset or Full Day',
+      de: 'Flexibel: Halbtag, Sonnenuntergang oder Ganztag',
+      tr: 'Esnek: Yarım Gün, Gün Batımı veya Tam Gün',
+    },
+    capacityLabel: {
+      ru: 'Только ваша группа (2–12 гостей)',
+      en: 'Private charter (2–12 guests)',
+      de: 'Exklusiv für 2–12 Gäste',
+      tr: 'Yalnızca grubunuz (2–12 misafir)',
+    },
+    scheduleNote: {
+      ru: 'Часы выхода, бухты и формат питания (обед/ужин или свои продукты) оговариваются индивидуально по запросу в WhatsApp.',
+      en: 'Departure window, swim coves, and meal setup are agreed individually in advance via WhatsApp.',
+      de: 'Startzeit, Buchten und Verpflegung werden vorab individuell per WhatsApp vereinbart.',
+      tr: 'Kalkış saati, rota durakları ve yemek tercihi talebinize göre önceden netleştirilir.',
+    },
+    specs: {
+      departurePort: { ru: 'Порт Каш (Kaş Limanı)', en: 'Kaş Harbor (Kaş Limanı)', de: 'Hafen Kaş (Kaş Limanı)', tr: 'Kaş Limanı' },
+      routeSummary: { ru: 'Бухты Каша, Кекова или закат', en: 'Kaş bays, Kekova or sunset', de: 'Kaş-Buchten, Kekova oder Sunset', tr: 'Kaş koyları, Kekova veya gün batımı' },
+      duration: { ru: 'Полдня, полный день или закат', en: 'Half-day, full day or sunset', de: 'Halb-, Ganztag oder Sunset', tr: 'Yarım gün, tam gün veya gün batımı' },
+      capacity: { ru: '2–12 гостей (приват)', en: '2–12 guests (private)', de: '2–12 Gäste (privat)', tr: '2–12 misafir (özel)' },
+      meals: { ru: 'Меню по договорённости', en: 'Custom meals on request', de: 'Verpflegung nach Absprache', tr: 'Menü talebe göre planlanır' },
+      format: { ru: 'Приватный катер (3 каюты)', en: 'Private boat (3 cabins)', de: 'Privates Boot (3 Kabinen)', tr: 'Özel tekne (3 kabin)' },
+    },
+    pricing: {
+      currency: 'EUR',
+      unitLabel: {
+        ru: 'Аренда катера Batın 2 целиком (2–12 гостей)',
+        en: 'Private charter rate for Batın 2 (2–12 guests)',
+        de: 'Privat-Charterpreis für Batın 2 (2–12 Gäste)',
+        tr: 'Batın 2 özel tekne kiralama (2–12 kişi)',
+      },
+      priceOnRequestLabel: {
+        ru: 'Расчёт индивидуально под маршрут и дату',
+        en: 'Custom quote based on route & menu',
+        de: 'Individuelles Angebot nach Route & Dauer',
+        tr: 'Rota, saat ve menüye göre özel fiyat',
+      },
+      yearLabel: '2026',
+      referenceDisclaimer: {
+        ru: 'Цена зависит от длительности (дневной выход или закат), дальности маршрута (бухты Каша или Кекова) и выбранного меню. Точный расчёт уточняйте напрямую у Batın Boat Tours (+90 532 540 91 84).',
+        en: 'Private charter rates vary by duration (sunset, half-day, or full day), destination (Kaş islands vs. Kekova), and meal setup. Message Batın Boat Tours directly (+90 532 540 91 84) for an exact quote.',
+        de: 'Der Preis richtet sich nach Dauer, Zielgebiet (Kaş-Buchten vs. Kekova) und Verpflegung. Direktes Angebot über WhatsApp (+90 532 540 91 84).',
+        tr: 'Özel tur ücreti süreye, rotaya (Kaş koyları veya Kekova) ve yemek seçimine göre belirlenir; net teklifi +90 532 540 91 84 üzerinden alabilirsiniz.',
+      },
+    },
+    highlights: {
+      ru: [
+        'Полная приватность: на борту только ваша компания от 2 до 12 человек и капитан с командой.',
+        'Гибкое время старта — удобно сочетать с утренним сном, фотосессией или семейным праздником.',
+        'В наличии носовой лежак для загара, затенённая корма со столом и 3 каюты для переодевания и отдыха.',
+      ],
+      en: [
+        'Complete privacy for couples, families, or friend groups of 2–12 guests.',
+        'Flexible departure timing—easy to tailor for relaxed mornings, celebrations, or golden-hour sunset sails.',
+        'Forward sunbeds, shaded aft dining area, and 3 cabins for changing and resting.',
+      ],
+      de: [
+        'Absolute Privatsphäre für Paare, Familien oder Freundeskreise bis 12 Personen.',
+        'Flexible Abfahrtszeiten – ideal für entspannte Tage oder besondere Anlässe.',
+        'Sonnenpolster am Bug, schattiger Essbereich am Heck und 3 Kabinen.',
+      ],
+      tr: [
+        '2–12 kişilik gruplar için teknede tamamen size özel alan ve esnek tempo.',
+        'Doğum günü, kutlama, gün batımı veya sakin aile günü için kişiselleştirilebilir program.',
+        'Ön güvertede güneşlenme minderleri, gölgelikli oturma alanı ve 3 kabin.',
+      ],
+    },
+    included: {
+      ru: [
+        'Аренда всего катера Batın 2 с капитаном и обслуживанием команды',
+        'Согласование маршрута, остановок и графика исключительно под вашу группу',
+        'Питание (обед / ужин / чай и фрукты) — по выбранному вами формату при бронировании',
+      ],
+      en: [
+        'Exclusive charter of Batın 2 with experienced local captain and crew',
+        'Custom route, timing, and swim bay selection for your group',
+        'Onboard meals arranged according to your pre-agreed menu preference',
+      ],
+      de: [
+        'Exklusiv-Charter der Batın 2 inklusive Kapitän und Crew',
+        'Individuell festgelegte Route, Abfahrtszeit und Badestopps',
+        'Verpflegung nach vorheriger Absprache',
+      ],
+      tr: [
+        'Kaptan ve mürettebatıyla birlikte Batın 2 teknesinin özel tahsisi',
+        'Grubunuza özel rota, saat ve koy planlaması',
+        'Rezervasyon sırasında netleştirilen yemek ve ikram seçenekleri',
+      ],
+    },
+    excluded: {
+      ru: [
+        'Напитки сверх согласованного пакета (уточняется при переписке)',
+        'Входные билеты на береговые объекты (например, крепость Симена при заходе в Кекову)',
+        'Трансфер до порта Каш',
+      ],
+      en: [
+        'Beverages outside the agreed menu package',
+        'Optional shore entrance tickets (such as Simena Castle)',
+        'Land transport to Kaş Harbor',
+      ],
+      de: [
+        'Getränke außerhalb der vereinbarten Verpflegung',
+        'Optionale Eintrittsgelder an Land (z. B. Burg Simena)',
+        'Transfer zum Hafen Kaş',
+      ],
+      tr: [
+        'Anlaşılan menü dışında kalan ekstra içecekler',
+        'Kaleköy kalesi gibi karadaki ören yeri giriş ücretleri',
+        'Kaş Limanı’na kara transferi',
+      ],
+    },
+    routes: [
+      {
+        id: 'private-kas-islands',
+        title: {
+          ru: 'Бухты и острова Каша (без длинных переходов)',
+          en: 'Private Kaş Bays & Islands Route',
+          de: 'Private Kaş-Buchten & Inseln',
+          tr: 'Özel Kaş Koyları ve Adalar Rotası',
+        },
+        duration: { ru: 'Полдня или полный день', en: 'Half-Day or Full Day', de: 'Halb- oder Ganztag', tr: 'Yarım veya Tam Gün' },
+        stops: {
+          ru: 'Порт Каш → Тихие бухты полуострова → Ближайшие острова Каша',
+          en: 'Kaş Harbor → Sheltered Peninsula Coves → Nearby Islands',
+          de: 'Hafen Kaş → Geschützte Halbinselbuchten → Inseln vor Kaş',
+          tr: 'Kaş Limanı → Çukurbağ / Limanağzı Çevresi → Yakın Adalar',
+        },
+        description: {
+          ru: 'Быстрый выход к изумрудным бухтам прямо рядом с Кашем — максимум времени в воде при минимальных морских переходах.',
+          en: 'Short cruising hops straight out of Kaş Harbor for maximum swimming time in serene turquoise coves without long open-sea crossings.',
+          de: 'Kurze Anfahrtswege und besonders viel Badezeit in ruhigen, nur per Boot erreichbaren Buchten vor Kaş.',
+          tr: 'Uzun deniz yolculuğu olmadan Kaş’a yakın berrak koylarda daha fazla yüzme ve dinlenme süresi isteyen gruplar için.',
+        },
+      },
+      {
+        id: 'private-kekova-or-sunset',
+        title: {
+          ru: 'Приватная Кекова или закатный выход',
+          en: 'Private Kekova Day or Golden-Hour Sunset Cruise',
+          de: 'Privater Kekova-Törn oder Sonnenuntergangstour',
+          tr: 'Özel Kekova Turu veya Gün Batımı Seyri',
+        },
+        duration: { ru: 'Под ваш запрос', en: 'Custom Duration', de: 'Nach Absprache', tr: 'Talebe Göre Esnek' },
+        stops: {
+          ru: 'Кекова — Калекёй — Аквариум ИЛИ закат в бухтах Каша',
+          en: 'Kekova — Kaleköy — Aquarium Bay OR Kaş Sunset Coves',
+          de: 'Kekova — Kaleköy — Aquarium-Bucht ODER Sonnenuntergang vor Kaş',
+          tr: 'Kekova — Kaleköy — Akvaryum VEYA Kaş Gün Batımı',
+        },
+        description: {
+          ru: 'Индивидуальная поездка к Затонувшему городу Кековы и Калекёй в вашем ритме либо вечерняя прогулка к закату с ужином на борту.',
+          en: 'Sail to Kekova and Kaleköy on your own timetable or reserve the late-afternoon sunset slot with dinner served right on deck.',
+          de: 'Entweder ganztägig nach Kekova im eigenen Tempo oder am späten Nachmittag zum Sonnenuntergang mit Abendessen an Bord.',
+          tr: 'Kendi temponuzda tam gün özel Kekova gezisi ya da gün batımı saatlerinde teknede akşam yemeği eşliğinde özel tur.',
+        },
+      },
+    ],
+    faqs: [
+      {
+        id: 'private-customization',
+        question: {
+          ru: 'Что можно настроить при бронировании Batın 2?',
+          en: 'What can we customize on a private Batın 2 trip?',
+          de: 'Was lässt sich bei der privaten Tour mit Batın 2 anpassen?',
+          tr: 'Batın 2 özel turunda neleri grubumuza göre belirleyebiliriz?',
+        },
+        answer: {
+          ru: 'С компанией Batın Boat Tours заранее согласовываются точное время выхода, выбранные бухты (Каш, Кекова или закат) и состав питания под вашу группу от 2 до 12 человек.',
+          en: 'Departure timing, exact route (Kaş bays, Kekova, or sunset), and meal preferences are all customized directly with the crew for 2–12 guests.',
+          de: 'Abfahrtszeit, gewünschte Buchten (Kaş, Kekova oder Sonnenuntergang) sowie Art und Umfang der Verpflegung werden individuell vereinbart.',
+          tr: 'Kalkış ve dönüş saatleri, rota seçimi (Kaş koyları, Kekova veya gün batımı) ile yemek menüsü 2–12 kişilik grubunuz için doğrudan talebe göre planlanır.',
+        },
+      },
+      {
+        id: 'how-to-book',
+        question: {
+          ru: 'Как уточнить свободную дату и стоимость приватного выхода?',
+          en: 'How do we check available dates and get an exact quote?',
+          de: 'Wie fragen wir freie Termine und den Preis an?',
+          tr: 'Müsaitlik ve özel fiyat teklifini nasıl alabiliriz?',
+        },
+        answer: {
+          ru: 'Напишите напрямую в WhatsApp (+90 532 540 91 84), указав желаемую дату, количество гостей (от 2 до 12) и предпочтительный маршрут.',
+          en: 'Send a direct WhatsApp message to +90 532 540 91 84 with your preferred date, group size (2–12), and route preference.',
+          de: 'Schreiben Sie direkt per WhatsApp an +90 532 540 91 84 mit Wunschdatum, Personenzahl (2–12) und Routenwunsch.',
+          tr: 'Tarih, kişi sayısı (2–12) ve rota tercihinizi doğrudan +90 532 540 91 84 numaralı WhatsApp hattına iletmeniz yeterlidir.',
+        },
+      },
+    ],
+    metaTitle: {
+      ru: 'Приватный катер Batın 2 в Каше (2–12 гостей, 3 каюты): бухты, Кекова, закат | Dalaman.info',
+      en: 'Private Boat Batın 2 in Kaş (2–12 Guests, 3 Cabins): Bays, Kekova & Sunset | Dalaman.info',
+      de: 'Privates Boot Batın 2 in Kaş (2–12 Gäste, 3 Kabinen): Buchten & Kekova | Dalaman.info',
+      tr: 'Kaş Özel Tekne Turu — Batın 2 (2–12 Kişi, 3 Kabin) | Dalaman.info',
+    },
+    metaDescription: {
+      ru: 'Индивидуальная аренда катера Batın 2 в порту Каш для компаний 2–12 человек: бухты Каша, Кекова или закат, гибкое время и меню. Прямой WhatsApp оператора.',
+      en: 'Charter private 3-cabin boat Batın 2 from Kaş Harbor for 2–12 guests: custom timing, routes around Kaş bays, Kekova, or sunset sails. Direct WhatsApp booking.',
+      de: 'Privatcharter auf der Batın 2 ab Hafen Kaş für 2–12 Gäste: flexible Routen zu den Buchten von Kaş, Kekova oder zum Sonnenuntergang.',
+      tr: 'Kaş Limanı’ndan 2–12 kişilik gruplar için 3 kabinli Batın 2 özel tekne kiralama: Kaş koyları, Kekova veya gün batımı rotaları. Doğrudan WhatsApp.',
+    },
+  },
+];

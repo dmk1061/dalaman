@@ -85,6 +85,14 @@ interface YachtRentalUiCopy {
   partnerBody: string;
   partnerEmailBtn: string;
   partnerEmailSubject: string;
+  partnerCatalogBtn: string;
+  featuredEyebrow: string;
+  featuredTitle: string;
+  featuredDesc: string;
+  featuredPrice: string;
+  featuredPartnerBtn: string;
+  featuredTourBtn: string;
+  featuredGuideBtn: string;
 
   bridgeEyebrow: string;
   bridgeTitle: string;
@@ -158,6 +166,15 @@ const UI_COPY: Record<LocaleCode, YachtRentalUiCopy> = {
       'Мы открываем этот раздел для прямых проверенных судовладельцев (без цепочки посредников). Можно разместить ваши лодки, реальные даты и прямую заявку на 4 языках.',
     partnerEmailBtn: 'Написать по партнёрству на email',
     partnerEmailSubject: 'Партнёрство по аренде яхт и гулет (dalaman.info)',
+    partnerCatalogBtn: 'Локальные операторы и суда',
+    featuredEyebrow: 'ФЕТХИЕ / ГЁДЖЕК • 24 МЕТРА',
+    featuredTitle: 'Gulet Afilli (24 м): 5 кают (2 Master + 3 Double) до 10 гостей, рефит 2020',
+    featuredDesc:
+      'Частный деревянный гулет в Фетхие и Гёджеке: 15 реальных фотографий, полный экипаж с шеф-поваром, калькулятор на компанию и ориентиры сезона 2026 от €1 300/ночь.',
+    featuredPrice: 'от €1 300 / ночь (ориентир 2026)',
+    featuredPartnerBtn: 'Подробнее о Gulet Afilli →',
+    featuredTourBtn: 'Недельный тур (7 ночей)',
+    featuredGuideBtn: 'Гид по гулетам',
 
     bridgeEyebrow: 'ЧЕМ ОТЛИЧАЕТСЯ ОТ РАЗДЕЛА «ЯХТИНГ»',
     bridgeTitle: 'Нужна не просто аренда, а 3D-карта марин, маршруты и 26 моделей лодок?',
@@ -250,6 +267,15 @@ const UI_COPY: Record<LocaleCode, YachtRentalUiCopy> = {
       'We keep this slot open for licensed local yacht owners and fleet managers looking to list direct vessels across 4 languages without fake middleman leads.',
     partnerEmailBtn: 'Contact Editorial Team for Partnership',
     partnerEmailSubject: 'Yacht & Gulet Charter Partnership (dalaman.info)',
+    partnerCatalogBtn: 'Local Operators & Vessels',
+    featuredEyebrow: 'FETHİYE / GÖCEK • 24M WOODEN GULET',
+    featuredTitle: 'Gulet Afilli (24 m): 5 En-Suite Cabins (2 Master + 3 Double), up to 10 Guests',
+    featuredDesc:
+      'Private wooden gulet out of Fethiye & Göcek: 15 real onboard photos, 3–4 person crew with private chef, group cost estimator, and 2026 seasonal reference rates from €1,300/night.',
+    featuredPrice: 'from €1,300 / night (2026 ref.)',
+    featuredPartnerBtn: 'Gulet Afilli Profile →',
+    featuredTourBtn: '7-Night Blue Cruise',
+    featuredGuideBtn: 'Gulet Guide',
 
     bridgeEyebrow: 'HOW THIS DIFFERS FROM OUR YACHTING ENCYCLOPEDIA',
     bridgeTitle: 'Looking for 3D Marina Maps, Day-by-Day Cruises & 26 Boat Models?',
@@ -342,6 +368,15 @@ const UI_COPY: Record<LocaleCode, YachtRentalUiCopy> = {
       'Wir vergeben diesen Bereich an seriöse Flottenbetreiber für eine transparente Präsenz auf Deutsch, Englisch, Russisch und Türkisch.',
     partnerEmailBtn: 'Redaktion per E-Mail kontaktieren',
     partnerEmailSubject: 'Yachtcharter Partnerschaft (dalaman.info)',
+    partnerCatalogBtn: 'Lokale Anbieter & Schiffe',
+    featuredEyebrow: 'FETHİYE / GÖCEK • 24M HOLZ-GULET',
+    featuredTitle: 'Gulet Afilli (24 m): 5 Suiten (2 Master + 3 Double) für bis zu 10 Gäste',
+    featuredDesc:
+      'Privates Holz-Gulet ab Fethiye & Göcek: 15 Originalfotos, komplette Crew mit Privatkoch, Pro-Kopf-Rechner und Saison-Richtwerte 2026 ab 1.300 €/Nacht.',
+    featuredPrice: 'ab 1.300 € / Nacht (Richtwert 2026)',
+    featuredPartnerBtn: 'Gulet Afilli ansehen →',
+    featuredTourBtn: '7-Nächte-Törn',
+    featuredGuideBtn: 'Gulet-Ratgeber',
 
     bridgeEyebrow: 'ABGRENZUNG ZUR YACHTING-ENZYKLOPÄDIE',
     bridgeTitle: '3D-Marinakarte, Törnvorschläge & 26 Bootsmodelle im Detail?',
@@ -434,6 +469,15 @@ const UI_COPY: Record<LocaleCode, YachtRentalUiCopy> = {
       'Sahte aracı yönlendirmeleri olmadan doğrudan filolarınızı 4 dilde tanıtmak için editör ekibimizle iletişime geçebilirsiniz.',
     partnerEmailBtn: 'İş Birliği İçin E-Posta Gönderin',
     partnerEmailSubject: 'Yat ve Gulet Kiralama İş Birliği (dalaman.info)',
+    partnerCatalogBtn: 'Yerel Tekneler ve İşletmeler',
+    featuredEyebrow: 'FETHİYE / GÖCEK • 24M AHŞAP GULET',
+    featuredTitle: 'Afilli Gulet (24 m): 5 Özel Banyolu Kabin (2 Master + 3 Double), 10 Misafir',
+    featuredDesc:
+      'Fethiye ve Göcek çıkışlı özel ahşap gulet: 15 gerçek tekne fotoğrafı, kaptan ve aşçılı ekip, kişi başı maliyet hesabı ve gecelik €1.300’dan başlayan 2026 sezon referansları.',
+    featuredPrice: 'gecelik €1.300’dan (2026 ref.)',
+    featuredPartnerBtn: 'Afilli Gulet Sayfası →',
+    featuredTourBtn: '7 Gecelik Mavi Tur',
+    featuredGuideBtn: 'Gulet Rehberi',
 
     bridgeEyebrow: 'YATÇILIK ANSİKLOPEDİMİZLE BAĞLANTI',
     bridgeTitle: '3D Marina Haritası, Mavi Yolculuk Rotaları ve 26 Tekne Modeli',
@@ -947,6 +991,57 @@ export default function YachtRentalClient({ locale }: { locale?: string }) {
           ))}
         </div>
 
+        {/* Featured Gulet Card */}
+        <div className="rounded-3xl bg-white border border-cyan-200 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <div className="relative min-h-[220px] lg:col-span-4 bg-sky-50">
+            <Image
+              src="/images/partners/afilli-gulet/exterior-day.jpg"
+              alt={t.featuredTitle}
+              fill
+              sizes="(max-width: 1024px) 100vw, 33vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="p-6 md:p-7 lg:col-span-8 flex flex-col justify-between gap-4">
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-cyan-50 border border-cyan-200 text-cyan-800">
+                  <FaShip size={10} />
+                  <span>{t.featuredEyebrow}</span>
+                </span>
+                <span className="text-xs font-black text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+                  {t.featuredPrice}
+                </span>
+              </div>
+              <h3 className="text-xl md:text-2xl font-extrabold text-slate-900">
+                {t.featuredTitle}
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">{t.featuredDesc}</p>
+            </div>
+
+            <div className="flex flex-wrap gap-2.5">
+              <Link
+                href={`/${activeLocale}/partners/afilli-gulet`}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-700 hover:bg-cyan-600 text-white text-xs font-extrabold transition-colors shadow-sm"
+              >
+                <span>{t.featuredPartnerBtn}</span>
+              </Link>
+              <Link
+                href={`/${activeLocale}/excursions/afilli-gulet-weekly-blue-cruise`}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-cyan-50 border border-cyan-200 text-cyan-900 text-xs font-extrabold transition-colors"
+              >
+                <span>{t.featuredTourBtn}</span>
+              </Link>
+              <Link
+                href={`/${activeLocale}/articles/turkish-gulets-blue-cruise`}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition-colors"
+              >
+                <span>{t.featuredGuideBtn}</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+
         {/* Honest Partner Slot */}
         <div className="rounded-3xl bg-gradient-to-r from-amber-50 via-white to-sky-50 border border-amber-200 text-slate-900 p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
           <div className="max-w-2xl">
@@ -958,13 +1053,21 @@ export default function YachtRentalClient({ locale }: { locale?: string }) {
             <p className="text-sm text-slate-700 leading-relaxed">{t.partnerBody}</p>
           </div>
           <div className="shrink-0 space-y-2 text-left md:text-right">
-            <a
-              href={partnerMailHref}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold transition-colors shadow-sm"
-            >
-              <FaEnvelope size={12} />
-              <span>{t.partnerEmailBtn}</span>
-            </a>
+            <div className="flex flex-wrap md:justify-end gap-2">
+              <Link
+                href={`/${activeLocale}/partners`}
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white hover:bg-sky-50 border border-slate-300 text-slate-900 text-xs font-extrabold transition-colors"
+              >
+                <span>{t.partnerCatalogBtn}</span>
+              </Link>
+              <a
+                href={partnerMailHref}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold transition-colors shadow-sm"
+              >
+                <FaEnvelope size={12} />
+                <span>{t.partnerEmailBtn}</span>
+              </a>
+            </div>
             <span className="block text-xs text-slate-500 font-medium">
               {SITE_CONFIG.contactEmail}
             </span>

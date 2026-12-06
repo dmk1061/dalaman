@@ -19,6 +19,13 @@ import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
 import Sidebar from '@/app/components/Sidebar';
 import ArticleActions from '@/app/components/ArticleActions';
+import ArticleExcursionsWidget from '@/app/components/partners/ArticleExcursionsWidget';
+import {
+    getPartnerBySlug,
+    getRecommendedOffersForArticle,
+    resolvePartnerLocale,
+    type PartnerProfile,
+} from '@/lib/partners';
 
 const articlesDirectory = path.join(process.cwd(), 'content/articles');
 
@@ -71,6 +78,7 @@ const slugImages: Record<string, string> = {
     'yuvarlakcay-guide': '/api/images/locations/koycegiz/todo/Youvarlakcay/youvarklakcay.jpg',
     'sarigerme-guide': '/api/images/locations/dalaman/beach/Sarigerme/sarigerme.jpg',
     'sarsala-bay': '/api/images/locations/dalaman/beach/Sarsala/sarsala.jpg',
+    'turkish-gulets-blue-cruise': '/images/partners/afilli-gulet/exterior-day.jpg',
     'turkish-phrasebook': '/dalaman1.jpg',
 };
 
@@ -230,6 +238,15 @@ const ArticlePage = async ({ params }: ArticlePageProps) => {
     }
 
     const recommended = getRecommendedArticles(slug, activeLocale);
+    const partnerLocale = resolvePartnerLocale(activeLocale);
+    const recommendedOffers = getRecommendedOffersForArticle(slug);
+    const offerPartnersBySlug: Record<string, PartnerProfile> = {};
+    for (const offer of recommendedOffers) {
+        const partner = getPartnerBySlug(offer.partnerSlug);
+        if (partner) {
+            offerPartnersBySlug[partner.slug] = partner;
+        }
+    }
 
     return (
         <div className="flex flex-col min-h-screen bg-slate-50">
@@ -291,6 +308,22 @@ const ArticlePage = async ({ params }: ArticlePageProps) => {
                                     <span className="flex items-center gap-1 bg-slate-100 text-slate-700 px-3 py-1 rounded-full">
                                         🔄 {articleData.updatedAt ? `${ui.updatedPrefix} ${articleData.updatedAt}` : ui.updated}
                                     </span>
+                                    {recommendedOffers.length > 0 && (
+                                        <a
+                                            href="#article-excursions"
+                                            className="inline-flex items-center gap-1.5 bg-cyan-50 hover:bg-cyan-100 text-cyan-900 border border-cyan-200 px-3 py-1 rounded-full font-bold transition-colors"
+                                        >
+                                            <span>
+                                                {activeLocale === 'ru'
+                                                    ? `⛵ Морские прогулки по маршруту (${recommendedOffers.length}) ↓`
+                                                    : activeLocale === 'de'
+                                                    ? `⛵ Bootstouren auf dieser Route (${recommendedOffers.length}) ↓`
+                                                    : activeLocale === 'tr'
+                                                    ? `⛵ Bu Rotadaki Tekne Turları (${recommendedOffers.length}) ↓`
+                                                    : `⛵ Boat Tours on This Route (${recommendedOffers.length}) ↓`}
+                                            </span>
+                                        </a>
+                                    )}
                                     <div className="ml-auto pt-2 sm:pt-0">
                                         <ArticleActions locale={activeLocale} title={articleData.title} />
                                     </div>
@@ -410,6 +443,15 @@ const ArticlePage = async ({ params }: ArticlePageProps) => {
                                 )}
 
                                 <div className="markdown-body max-w-none" dangerouslySetInnerHTML={{ __html: articleData.contentHtml }} />
+
+                                {recommendedOffers.length > 0 && (
+                                    <ArticleExcursionsWidget
+                                        locale={partnerLocale}
+                                        offers={recommendedOffers}
+                                        partnersBySlug={offerPartnersBySlug}
+                                        variant="inline"
+                                    />
+                                )}
                             </div>
                         </div>
 
@@ -428,8 +470,33 @@ const ArticlePage = async ({ params }: ArticlePageProps) => {
                                                 </a>
                                             </li>
                                         ))}
+                                        {recommendedOffers.length > 0 && (
+                                            <li className="pt-1 border-t border-slate-100">
+                                                <a
+                                                    href="#article-excursions"
+                                                    className="text-cyan-700 hover:text-cyan-600 font-bold transition-colors block leading-snug py-0.5"
+                                                >
+                                                    {activeLocale === 'ru'
+                                                        ? '⛵ Морские прогулки и суда ↓'
+                                                        : activeLocale === 'de'
+                                                        ? '⛵ Bootstouren & Schiffe ↓'
+                                                        : activeLocale === 'tr'
+                                                        ? '⛵ Tekne Turları ↓'
+                                                        : '⛵ Boat Tours & Boats ↓'}
+                                                </a>
+                                            </li>
+                                        )}
                                     </ul>
                                 </div>
+                            )}
+
+                            {recommendedOffers.length > 0 && (
+                                <ArticleExcursionsWidget
+                                    locale={partnerLocale}
+                                    offers={recommendedOffers}
+                                    partnersBySlug={offerPartnersBySlug}
+                                    variant="sidebar"
+                                />
                             )}
 
                             {recommended.length > 0 && (

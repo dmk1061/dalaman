@@ -5,15 +5,7 @@ import Link from 'next/link';
 import {
   FaBus,
   FaChevronRight,
-  FaClock,
-  FaCompass,
   FaHome,
-  FaPlane,
-  FaPlaneArrival,
-  FaQuestionCircle,
-  FaRegBuilding,
-  FaRoute,
-  FaTaxi,
 } from 'react-icons/fa';
 import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
@@ -48,14 +40,6 @@ interface AirportPageCopy {
   kpiHighway: string;
   kpiResorts: string;
   kpiWifi: string;
-  btnBoard: string;
-  btnSchematic: string;
-  btnTransit: string;
-  btnTaxiPrices: string;
-  btnMap: string;
-  btnScenarios: string;
-  btnTerminals: string;
-  btnFaq: string;
   btnFullTransport: string;
 }
 
@@ -78,14 +62,6 @@ const PAGE_COPY: Record<LocaleCode, AirportPageCopy> = {
     kpiHighway: '6 км до города и трассы D400',
     kpiResorts: '20–140 мин до 10 курортов',
     kpiWifi: 'Wi-Fi 240 мин бесплатно',
-    btnBoard: 'Живое табло YDA',
-    btnSchematic: 'Схема и где автобусы',
-    btnTransit: 'Автобусы и выезд из DLM',
-    btnTaxiPrices: 'Прайс такси 2026',
-    btnMap: 'Карта DLM и курортов',
-    btnScenarios: 'Прилёт / Вылет и расчёт',
-    btnTerminals: 'Терминалы и авиасеть',
-    btnFaq: 'FAQ и фразы',
     btnFullTransport: 'Весь общественный транспорт региона →',
   },
   en: {
@@ -104,14 +80,6 @@ const PAGE_COPY: Record<LocaleCode, AirportPageCopy> = {
     kpiHighway: '6 km to town & D400',
     kpiResorts: '20–140 min to 10 resorts',
     kpiWifi: 'Free 240-min Wi-Fi',
-    btnBoard: 'Live YDA Board',
-    btnSchematic: 'Terminal & Bus Map',
-    btnTransit: 'Buses & Leaving DLM',
-    btnTaxiPrices: 'Taxi Price List 2026',
-    btnMap: 'Campus & Coast Map',
-    btnScenarios: 'Arrival / Departure Steps',
-    btnTerminals: 'Terminals & Airlines',
-    btnFaq: 'FAQ & Phrases',
     btnFullTransport: 'Full Regional Public Transport Guide →',
   },
   de: {
@@ -130,14 +98,6 @@ const PAGE_COPY: Record<LocaleCode, AirportPageCopy> = {
     kpiHighway: '6 km bis Stadt & D400',
     kpiResorts: '20–140 Min. zu 10 Orten',
     kpiWifi: '240 Min. Gratis-WLAN',
-    btnBoard: 'Live-Flugtafel YDA',
-    btnSchematic: 'Lageplan & Bussteig',
-    btnTransit: 'Busse & Weiterfahrt',
-    btnTaxiPrices: 'Taxi-Preisliste 2026',
-    btnMap: 'Terminal- & Küstenkarte',
-    btnScenarios: 'Ankunft / Abflug & Rechner',
-    btnTerminals: 'Terminals & Airlines',
-    btnFaq: 'FAQ & Sätze',
     btnFullTransport: 'Zum kompletten Nahverkehrs-Guide →',
   },
   tr: {
@@ -156,14 +116,6 @@ const PAGE_COPY: Record<LocaleCode, AirportPageCopy> = {
     kpiHighway: 'İlçeye ve D400’e 6 km',
     kpiResorts: '10 beldeye 20–140 dk',
     kpiWifi: '240 dk ücretsiz Wi-Fi',
-    btnBoard: 'Canlı YDA Tablosu',
-    btnSchematic: 'Havalimanı Şeması & Otobüs',
-    btnTransit: 'Otobüs & Çıkış Seçici',
-    btnTaxiPrices: 'Taksi Fiyatları 2026',
-    btnMap: 'DLM & Bölge Haritası',
-    btnScenarios: 'Geliş / Gidiş & Süre',
-    btnTerminals: 'Terminaller & Hatlar',
-    btnFaq: 'SSS & İfadeler',
     btnFullTransport: 'Tüm Toplu Taşıma & Dolmuş Rehberi →',
   },
 };
@@ -296,69 +248,12 @@ export default function AirportPage({ params }: PageProps) {
               </span>
             </div>
 
-            {/* Quick Anchor Navigation + Prominent Public Transport Link */}
+            {/* Single Primary Transit Hub CTA (sections are tabbed cleanly below) */}
             <div className="flex flex-wrap items-center gap-2.5">
-              <a
-                href="#live-board"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold tracking-wide transition-colors shadow-lg shadow-cyan-600/25"
-              >
-                <FaPlaneArrival size={12} />
-                <span>{copy.btnBoard}</span>
-              </a>
-              <a
-                href="#terminal-schematic"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold tracking-wide transition-colors shadow-lg shadow-emerald-600/25"
-              >
-                <FaRoute size={12} />
-                <span>{copy.btnSchematic}</span>
-              </a>
-              <a
-                href="#public-transport-and-exit"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/70 hover:bg-slate-800 border border-white/20 text-white text-xs font-bold tracking-wide transition-colors backdrop-blur-sm"
-              >
-                <FaBus size={12} className="text-emerald-300" />
-                <span>{copy.btnTransit}</span>
-              </a>
-              <a
-                href="#taxi-prices"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/70 hover:bg-slate-800 border border-white/20 text-white text-xs font-bold tracking-wide transition-colors backdrop-blur-sm"
-              >
-                <FaTaxi size={12} className="text-amber-300" />
-                <span>{copy.btnTaxiPrices}</span>
-              </a>
-              <a
-                href="#dlm-map"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/70 hover:bg-slate-800 border border-white/20 text-white text-xs font-bold tracking-wide transition-colors backdrop-blur-sm"
-              >
-                <FaCompass size={12} className="text-sky-300" />
-                <span>{copy.btnMap}</span>
-              </a>
-              <a
-                href="#scenarios"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/70 hover:bg-slate-800 border border-white/20 text-white text-xs font-bold tracking-wide transition-colors backdrop-blur-sm"
-              >
-                <FaClock size={12} className="text-amber-300" />
-                <span>{copy.btnScenarios}</span>
-              </a>
-              <a
-                href="#terminals-aviation"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/70 hover:bg-slate-800 border border-white/20 text-white text-xs font-bold tracking-wide transition-colors backdrop-blur-sm"
-              >
-                <FaRegBuilding size={12} className="text-cyan-300" />
-                <span>{copy.btnTerminals}</span>
-              </a>
-              <a
-                href="#faq"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/70 hover:bg-slate-800 border border-white/20 text-white text-xs font-bold tracking-wide transition-colors backdrop-blur-sm"
-              >
-                <FaQuestionCircle size={12} className="text-indigo-300" />
-                <span>{copy.btnFaq}</span>
-              </a>
               <Link
                 href={`/${activeLocale}/articles/transport`}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold tracking-wide transition-colors shadow-lg"
               >
-                <FaPlane size={11} className="hidden" />
                 <FaBus size={12} />
                 <span>{copy.btnFullTransport}</span>
               </Link>
@@ -378,7 +273,7 @@ export default function AirportPage({ params }: PageProps) {
         </section>
 
         {/* Main Interactive Airport Hub */}
-        <section className="py-10 md:py-14">
+        <section className="py-6 md:py-8">
           <div className="portal-container">
             <AirportClient locale={activeLocale} />
           </div>
